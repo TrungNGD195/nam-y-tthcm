@@ -1,0 +1,44 @@
+Bài 3.1. Histogram và |g−4|
+
+
+Câu (a) — Biểu đồ tần suất
+Bước 1. Tính biểu đồ tần suất h(g) của ảnh I.
+Công thức: h(g)=\#\{(r,c):I(r,c)=g\},\quad N=\sum_{g=0}^{L-1} h(g)
+Thực hiện: Đếm số điểm ảnh tại từng mức xám g ∈ {0..9} trên ma trận ảnh I:
+• h(0) = 4, h(1) = 5, h(2) = 6, h(3) = 6, h(4) = 4, h(5) = 4, h(6) = 4, h(7) = 0, h(8) = 1, h(9) = 2.
+• Kiểm tra tổng số điểm ảnh: N = 4 + 5 + 6 + 6 + 4 + 4 + 4 + 0 + 1 + 2 = 36.
+Kết luận: Biểu đồ tần suất h(g) gồm 10 mức xám với tổng N = 36 điểm ảnh.
+
+g	h(g)
+0	4
+1	5
+2	6
+3	6
+4	4
+5	4
+6	4
+7	0
+8	1
+9	2
+
+Câu (b) — Biến đổi/làm trơn histogram
+Bước 1. Tính biểu đồ tần suất h′(s) với hàm biến đổi f(g) = |g-4|.
+Công thức: h'(s)=\sum_{g:\,f(g)=s}h(g),\quad f(g)=|g-4|
+Thực hiện: Tính mức xám mới s = f(g) = |g-4| cho từng mức g ∈ {0..9}:
+• f(4) = 0;  f(3) = f(5) = 1;  f(2) = f(6) = 2;  f(1) = f(7) = 3;  f(0) = f(8) = 4;  f(9) = 5.
+Cộng tần suất h(g) của các mức xám cũ cùng biến đổi về mức mới s:
+• h′(0) = h(4) = 4.
+• h′(1) = h(3) + h(5) = 6 + 4 = 10.
+• h′(2) = h(2) + h(6) = 6 + 4 = 10.
+• h′(3) = h(1) + h(7) = 5 + 0 = 5.
+• h′(4) = h(0) + h(8) = 4 + 1 = 5.
+• h′(5) = h(9) = 2.
+Kết luận: Tổng tần suất sau biến đổi: ∑ h′(s) = 4 + 10 + 10 + 5 + 5 + 2 = 36 = N (bảo toàn tổng số điểm ảnh).
+
+s	h′(s)
+0	4
+1	10
+2	10
+3	5
+4	5
+5	2

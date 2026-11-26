@@ -1,0 +1,108 @@
+Bài 4.4. So sánh biên ảnh có dải sáng
+ Đề gốc đánh nhãn a hai lần; lời giải gọi yêu cầu xử lý ảnh thứ hai là câu (b), giữ nguyên dữ kiện và thứ tự.
+
+Câu (a) — Xử lý ảnh thứ nhất
+Bước 1. Tính đáp ứng nhân chập theo hướng ngang Gx = I ⊗ Hx.
+Công thức: G_x(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_x(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hx tại từng vị trí (r,c) (đánh số từ 1, ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gx(1,1) = 0·1 + 0·(-1) + 0·2 + 5·(-2) + 0·1 + 5·(-1) = -15.
+• Tại (3,2): Gx(3,2) = 5·1 + 5·(-1) + 5·2 + 5·(-2) + 5·1 + 5·(-1) = 0.
+• Tại (3,3): Gx(3,3) = 5·1 + 5·(-1) + 5·2 + 5·(-2) + 5·1 + 5·(-1) = 0.
+Kết luận: Thu được ma trận đáp ứng theo hướng ngang I ⊗ Hx như trên.
+I₁ ⊗ Hx
+-15	0	0	0	0	0	15
+-20	0	0	0	0	0	20
+-20	0	0	0	0	0	20
+-20	0	1	1	0	0	19
+-19	1	3	3	0	0	16
+-16	3	3	3	0	0	13
+-10	3	1	1	0	0	9
+Bước 2. Tính đáp ứng nhân chập theo hướng dọc Gy = I ⊗ Hy.
+Công thức: G_y(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_y(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hy tại từng vị trí (r,c) (ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gy(1,1) = 0·1 + 0·2 + 0·1 + 0·(-1) + 5·(-2) + 5·(-1) = -15.
+• Tại (2,3): Gy(2,3) = 5·1 + 5·2 + 5·1 + 5·(-1) + 5·(-2) + 5·(-1) = 0.
+• Tại (3,3): Gy(3,3) = 5·1 + 5·2 + 5·1 + 5·(-1) + 5·(-2) + 5·(-1) = 0.
+Kết luận: Thu được ma trận đáp ứng theo hướng dọc I ⊗ Hy như trên.
+I₁ ⊗ Hy
+-15	-20	-20	-20	-20	-20	-15
+0	0	0	0	0	0	0
+0	0	0	0	0	0	0
+0	0	1	3	4	4	3
+1	3	5	7	8	8	6
+4	7	7	5	4	4	3
+14	17	15	13	12	12	9
+Bước 3. Tổng hợp hai đáp ứng Gx và Gy theo đúng yêu cầu đề bài.
+Công thức: I_1(r,c)=G_x(r,c)+G_y(r,c)
+Thực hiện: Cộng đại số từng cặp phần tử cùng tọa độ của hai ma trận đáp ứng Gx và Gy:
+• Tại biên (1,1): I₁(1,1) = (-15) + (-15) = -30.
+• Tại (3,2): I₁(3,2) = (0) + (0) = 0.
+• Tại (3,3): I₁(3,3) = (0) + (0) = 0.
+Kết luận: Thu được ma trận tổng hợp đáp ứng đạo hàm bậc nhất như trên.
+I₁₁ = Gx + Gy (cộng có dấu theo đề)
+-30	-20	-20	-20	-20	-20	0
+-20	0	0	0	0	0	20
+-20	0	0	0	0	0	20
+-20	0	2	4	4	4	22
+-18	4	8	10	8	8	22
+-12	10	10	8	4	4	16
+4	20	16	14	12	12	18
+
+Câu (b) — Xử lý ảnh thứ hai
+Bước 1. Tính đáp ứng nhân chập theo hướng ngang Gx = I ⊗ Hx.
+Công thức: G_x(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_x(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hx tại từng vị trí (r,c) (đánh số từ 1, ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gx(1,1) = 0·1 + 0·(-1) + 0·2 + 5·(-2) + 0·1 + 5·(-1) = -15.
+• Tại (3,2): Gx(3,2) = 5·1 + 5·(-1) + 5·2 + 5·(-2) + 5·1 + 5·(-1) = 0.
+• Tại (3,3): Gx(3,3) = 5·1 + 5·(-1) + 5·2 + 5·(-2) + 5·1 + 5·(-1) = 0.
+Kết luận: Thu được ma trận đáp ứng theo hướng ngang I ⊗ Hx như trên.
+I₂ ⊗ Hx
+-15	0	0	0	0	0	15
+-20	0	0	0	0	0	20
+-20	0	0	0	0	0	20
+-20	0	-9	-9	0	0	29
+-29	-9	-7	-7	0	0	36
+-36	-7	13	13	0	0	23
+-20	13	11	11	0	0	9
+Bước 2. Tính đáp ứng nhân chập theo hướng dọc Gy = I ⊗ Hy.
+Công thức: G_y(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_y(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hy tại từng vị trí (r,c) (ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gy(1,1) = 0·1 + 0·2 + 0·1 + 0·(-1) + 5·(-2) + 5·(-1) = -15.
+• Tại (2,3): Gy(2,3) = 5·1 + 5·2 + 5·1 + 5·(-1) + 5·(-2) + 5·(-1) = 0.
+• Tại (3,3): Gy(3,3) = 5·1 + 5·2 + 5·1 + 5·(-1) + 5·(-2) + 5·(-1) = 0.
+Kết luận: Thu được ma trận đáp ứng theo hướng dọc I ⊗ Hy như trên.
+I₂ ⊗ Hy
+-15	-20	-20	-20	-20	-20	-15
+0	0	0	0	0	0	0
+0	0	0	0	0	0	0
+0	0	-9	-27	-36	-36	-27
+-9	-27	-25	-3	8	8	6
+-16	-3	17	35	44	44	33
+24	47	45	23	12	12	9
+Bước 3. Tổng hợp hai đáp ứng Gx và Gy theo đúng yêu cầu đề bài.
+Công thức: I_1(r,c)=G_x(r,c)+G_y(r,c)
+Thực hiện: Cộng đại số từng cặp phần tử cùng tọa độ của hai ma trận đáp ứng Gx và Gy:
+• Tại biên (1,1): I₁(1,1) = (-15) + (-15) = -30.
+• Tại (3,2): I₁(3,2) = (0) + (0) = 0.
+• Tại (3,3): I₁(3,3) = (0) + (0) = 0.
+Kết luận: Thu được ma trận tổng hợp đáp ứng đạo hàm bậc nhất như trên.
+I₂₁ = Gx + Gy (cộng có dấu theo đề)
+-30	-20	-20	-20	-20	-20	0
+-20	0	0	0	0	0	20
+-20	0	0	0	0	0	20
+-20	0	-18	-36	-36	-36	2
+-38	-36	-32	-10	8	8	42
+-52	-10	30	48	44	44	56
+4	60	56	34	12	12	18
+
+Câu (c) — So sánh hai ảnh
+Bước 1. So sánh hai ảnh kết quả I₁′ và I₂′.
+Giải thích: 1. Ở ảnh I₁, vùng chuyển tiếp giữa mức 5 và mức 3 có mức xám trung gian là 4 nên độ chênh mức xám nhỏ, đáp ứng đạo hàm I₁′ quanh vùng biên biến thiên êm và có biên độ nhỏ.
+2. Ở ảnh I₂, dải chuyển tiếp được thay bằng mức xám đột biến 14 (lớn hơn hẳn cả hai miền 5 và 3), tạo ra độ dốc lớn hai phía của dải 14 làm xuất hiện các đáp ứng dương và âm biên độ lớn quanh dải đó trên I₂′.
+3. Nhận xét: Phép đạo hàm bậc nhất rất nhạy với các đỉnh sáng đột biến hoặc nhiễu; do đó cần làm trơn/khử nhiễu trước khi lấy đạo hàm, đồng thời dùng |Gx| + |Gy| thay vì cộng đại số Gx + Gy để tránh hai thành phần trái dấu tự triệt tiêu.
+Bước 2. Nhận xét I₁, I₂ và nêu các bước tiếp theo để thu được ảnh biên.
+Giải thích: 1. I₁ và I₂ chưa phải là ảnh biên hoàn chỉnh mà mới là các ma trận đáp ứng đạo hàm (còn chứa giá trị âm, biên dày nhiều pixel và có đáp ứng giả tại viền ảnh do đệm 0).
+2. Các bước cần thực hiện tiếp để có ảnh biên rõ ràng:
+• Lấy độ lớn gradient G(r,c) = |Gx(r,c)| + |Gy(r,c)| (tránh hiện tượng Gx và Gy trái dấu tự triệt tiêu khi cộng đại số; ví dụ tại (3,3): |0| + |0| = 0).
+• Phân ngưỡng (Thresholding) với ngưỡng τ phù hợp (ví dụ chọn τ = 20: các vị trí có G(r,c) ≥ 20 quanh vùng mức xám cao được giữ làm điểm biên bằng 1, nền bằng 0; với Laplace I₂ thì tìm điểm đổi dấu zero-crossing có độ chênh vượt ngưỡng).
+• Làm mảnh biên (non-maximum suppression) và liên kết biên để thu được đường biên mảnh 1 pixel.

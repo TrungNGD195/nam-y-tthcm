@@ -1,0 +1,41 @@
+Bài 3.T6. Lọc trung bình và lọc trọng số
+
+
+Câu (a) — Tính tại tâm (2,2)
+Bước 1. Tính giá trị lọc trung bình và lọc trọng số tại tâm (2,2) (đếm từ 0).
+Công thức: g_{\mathrm{TB}}(r,c)=\frac{1}{9}\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j),\quad g_{\mathrm{TS}}(r,c)=\frac{1}{16}\sum_{i=-1}^{1}\sum_{j=-1}^{1}w(i,j)I(r+i,c+j)
+Thực hiện: Cửa sổ 3×3 tâm (2,2) (mức xám tâm = 60) gồm 9 điểm: [40, 42, 41; 43, 60, 45; 44, 46, 47]:
+• Lọc trung bình (hệ số 1/9): g_TB(2,2) = (40 + 42 + 41 + 43 + 60 + 45 + 44 + 46 + 47) / 9 = 398 / 9 ≈ 44.22222.
+• Lọc trọng số (ma trận [1 2 1; 2 4 2; 1 2 1]/16): g_TS(2,2) = (1·40 + 2·42 + 1·41 + 2·43 + 4·60 + 2·45 + 1·44 + 2·46 + 1·47) / 16 = 724 / 16 = 45.25.
+Kết luận: Tại tâm (2,2): bộ lọc trung bình cho giá trị 44.22222, bộ lọc trọng số cho giá trị 45.25 (gần giá trị tâm 60 hơn vì tâm có trọng số lớn nhất 4/16).
+
+Câu (b) — Kết quả tại chín điểm trong
+Bước 1. Tính giá trị lọc trung bình và lọc trọng số tại toàn bộ 9 điểm trong (hàng 1..3, cột 1..3).
+Công thức: g_{\mathrm{TB}}(r,c)=\frac{1}{9}\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j),\quad g_{\mathrm{TS}}(r,c)=\frac{1}{16}\sum_{i=-1}^{1}\sum_{j=-1}^{1}w(i,j)I(r+i,c+j)
+Thực hiện: Dịch tâm cửa sổ 3×3 qua 9 vị trí điểm trong (r, c ∈ {1, 2, 3}, đánh chỉ số từ 0):
+• Tâm (1,1) [mức gốc = 40]: g_TB = 239/9 ≈ 26.55556;   g_TS = 467/16 = 29.1875.
+• Tâm (1,2) [mức gốc = 42]: g_TB = 307/9 ≈ 34.11111;   g_TS = 585/16 = 36.5625.
+• Tâm (1,3) [mức gốc = 41]: g_TB = 247/9 ≈ 27.44444;   g_TS = 482/16 = 30.125.
+• Tâm (2,1) [mức gốc = 43]: g_TB = 308/9 ≈ 34.22222;   g_TS = 591/16 = 36.9375.
+• Tâm (2,2) [mức gốc = 60]: g_TB = 408/9 ≈ 45.33333;   g_TS = 764/16 = 47.75.
+• Tâm (2,3) [mức gốc = 45]: g_TB = 317/9 ≈ 35.22222;   g_TS = 611/16 = 38.1875.
+• Tâm (3,1) [mức gốc = 44]: g_TB = 248/9 ≈ 27.55556;   g_TS = 491/16 = 30.6875.
+• Tâm (3,2) [mức gốc = 46]: g_TB = 318/9 ≈ 35.33333;   g_TS = 619/16 = 38.6875.
+• Tâm (3,3) [mức gốc = 47]: g_TB = 257/9 ≈ 28.55556;   g_TS = 513/16 = 32.0625.
+Kết luận: Thu được hai ma trận kết quả 3×3 của bộ lọc trung bình và bộ lọc trọng số tại 9 điểm trong như trên.
+Lọc trung bình 3×3 — 9 điểm trong
+26.55556	34.11111	27.44444
+34.22222	45.33333	35.22222
+27.55556	35.33333	28.55556
+Lọc trọng số 3×3 — 9 điểm trong
+29.1875	36.5625	30.125
+36.9375	47.75	38.1875
+30.6875	38.6875	32.0625
+
+Câu (c) — Hai cách xử lý góc
+Bước 1. Tính giá trị tại góc (0,0) với bộ lọc trung bình 3×3 theo hai cách xử lý biên.
+Công thức: g_{\text{dem }0}(0,0)=\frac{I_{00}+I_{01}+I_{10}+I_{11}}9,\quad g_{\text{lap ria}}(0,0)=\frac{4I_{00}+2I_{01}+2I_{10}+I_{11}}9
+Thực hiện: Tại góc (0,0), 4 điểm trong ảnh nằm trong cửa sổ 3×3 là I(0,0)=10, I(0,1)=12, I(1,0)=11, I(1,1)=40:
+• Cách 1 — Thêm điểm ảnh 0 (Zero-padding): 5 ô ngoài ảnh bằng 0 ⇒ g_0(0,0) = (0 + 0 + 0 + 0 + 10 + 12 + 0 + 11 + 40) / 9 = 73 / 9 ≈ 8.11111.
+• Cách 2 — Lặp lại điểm ảnh rìa (Replicate): 3 ô góc ngoài lấy I(0,0)=10, ô trên phải lấy I(0,1)=12, ô trái dưới lấy I(1,0)=11 ⇒ g_lặp(0,0) = (4·10 + 2·12 + 2·11 + 40) / 9 = 126 / 9 = 14.
+Kết luận: Nhận xét: Đệm 0 đưa 5 giá trị 0 vào cửa sổ nên kéo độ sáng tại (0,0) giảm xuống còn 8.11111 (gây hiệu ứng viền tối quanh biên ảnh); lặp lại điểm ảnh rìa giữ mức xám (14) phù hợp với vùng nền thực tế (10..12) quanh góc.

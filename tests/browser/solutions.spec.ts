@@ -142,7 +142,7 @@ test('exercise subpart buttons jump to their PDF heading and text exports explai
   const href=await page.getByRole('link',{name:'Bản văn bản',exact:true}).getAttribute('href');
   const res=await page.request.get(href!);expect(res.ok()).toBe(true);
   const text=await res.text();
-  for(const label of ['Câu (a)','Câu (g)','Ký hiệu:','Cách làm:','Thay số / thực hiện:'])expect(text).toContain(label);
+  for(const label of ['Câu (a)','Câu (g)','Công thức:','Thực hiện:','Kết luận:'])expect(text).toContain(label);
   await page.screenshot({path:'test-results/worked-subpart.png'});
   await page.goto('/#/mon/xu-ly-anh/bai/uyen-7-L8');
   await expect(page.locator('.prompt-subpart')).toHaveCount(4);

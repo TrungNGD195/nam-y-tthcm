@@ -1,0 +1,36 @@
+Bài 3.10. Co, giãn với SE chữ thập
+Bảng co trong đáp án tham khảo có điểm 1 tại vị trí vốn là 0, ví dụ (4,3), trái với điều kiện fit khi tâm SE là 1. Lời giải tính lại từ đúng ma trận X và kiểm tra ảnh co phải là tập con của X.
+
+Phép tính — Co ảnh
+Bước 1. Tính ảnh co X₁ = X ⊖ B theo điều kiện Fit.
+Công thức: E(p)=\bigwedge_{b\in B}X(p+b)
+Thực hiện: Các độ lệch (Δr, Δc) có giá trị 1 trong B tính từ tâm (0,0): [(-1, 0), (0, -1), (0, 0), (0, 1), (1, 0)] (ngoài biên ảnh quy ước bằng 0).
+• Tại các điểm viền như (1,1): cửa sổ B có ô rơi ra ngoài biên ảnh (quy ước bằng 0) nên không thỏa điều kiện Fit ⇒ X₁(1,1) = 0.
+• Chỉ những tâm (r,c) mà mọi ô bằng 1 của B đều nằm trên điểm 1 của X mới nhận giá trị 1 (5 vị trí): (3,6), (3,7), (4,5), (4,6), (5,4).
+Kết luận: Thu được ma trận ảnh co X₁ = X ⊖ B gồm 5 điểm ảnh bằng 1 như trên.
+X₁ = X ⊖ B (phép co)
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	1	1	0
+0	0	0	0	1	1	0	0
+0	0	0	1	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+
+Phép tính — Giãn ảnh
+Bước 1. Tính ảnh giãn X₂ = X ⊕ B theo điều kiện Hit.
+Công thức: D_{hit}(p)=\bigvee_{b\in B}X(p+b)
+Thực hiện: Các độ lệch (Δr, Δc) có giá trị 1 trong B tính từ tâm (0,0): [(-1, 0), (0, -1), (0, 0), (0, 1), (1, 0)] (ngoài biên ảnh quy ước bằng 0).
+• Tại mỗi tâm (r,c), chỉ cần ít nhất một ô bằng 1 của B chạm vào điểm 1 của X thì X₂(r,c) = 1 (ví dụ tại (1,1) có X₂(1,1) = 1).
+• Chỉ có 2 vị trí mà toàn bộ các ô hoạt động của B đều rơi vào điểm 0 là nhận giá trị X₂ = 0: (1,8), (2,4).
+Kết luận: Thu được ma trận ảnh giãn X₂ = X ⊕ B gồm 62 điểm ảnh bằng 1 (và 2 điểm bằng 0) như trên.
+X₂ = X ⊕ B (phép giãn theo hit B)
+1	1	1	1	1	1	1	0
+1	1	1	0	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1

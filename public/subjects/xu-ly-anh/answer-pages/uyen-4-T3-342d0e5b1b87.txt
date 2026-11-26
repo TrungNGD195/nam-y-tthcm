@@ -1,0 +1,60 @@
+Bài 4.T3. Khuếch tán lỗi một chiều
+Câu 4.T3 phần b nói dòng 2 toàn 90 nhưng ma trận cho dòng 2 là 143,27,5,251,33,76. Giữ đúng ma trận; dòng toàn 90 nằm ở 4.T4. Không thay dữ kiện để khớp câu nhận xét.
+
+Câu (a) — Thực hiện khuếch tán lỗi
+Bước 1. Thực hiện khuếch tán lỗi một chiều theo từng hàng với ngưỡng θ = 127.
+Công thức: u_{rc}=I_{rc}-e_{r,c-1},\quad b_{rc}=\begin{cases}0&u_{rc}<\theta\\255&u_{rc}\ge\theta\end{cases},\quad e_{rc}=b_{rc}-u_{rc}\quad(e_{r,0}=0)
+Thực hiện: Với ngưỡng θ = 127, miền mức xám [0, 255], đầu mỗi hàng đặt e_{r,0} = 0:
+• Hàng 1:
+  (1,1): u = 8 − 0 = 8 < 127 ⇒ b = 0, e = 0 − 8 = -8;   (1,2): u = 64 − (-8) = 72 < 127 ⇒ b = 0, e = 0 − 72 = -72;
+  (1,3): u = 190 − (-72) = 262 ≥ 127 ⇒ b = 255, e = 255 − 262 = -7;   (1,4): u = 12 − (-7) = 19 < 127 ⇒ b = 0, e = 0 − 19 = -19;
+  (1,5): u = 99 − (-19) = 118 < 127 ⇒ b = 0, e = 0 − 118 = -118;   (1,6): u = 205 − (-118) = 323 ≥ 127 ⇒ b = 255, e = 255 − 323 = -68.
+• Hàng 2:
+  (2,1): u = 143 − 0 = 143 ≥ 127 ⇒ b = 255, e = 255 − 143 = 112;   (2,2): u = 27 − 112 = -85 < 127 ⇒ b = 0, e = 0 − (-85) = 85;
+  (2,3): u = 5 − 85 = -80 < 127 ⇒ b = 0, e = 0 − (-80) = 80;   (2,4): u = 251 − 80 = 171 ≥ 127 ⇒ b = 255, e = 255 − 171 = 84;
+  (2,5): u = 33 − 84 = -51 < 127 ⇒ b = 0, e = 0 − (-51) = 51;   (2,6): u = 76 − 51 = 25 < 127 ⇒ b = 0, e = 0 − 25 = -25.
+• Hàng 3:
+  (3,1): u = 220 − 0 = 220 ≥ 127 ⇒ b = 255, e = 255 − 220 = 35;   (3,2): u = 101 − 35 = 66 < 127 ⇒ b = 0, e = 0 − 66 = -66;
+  (3,3): u = 60 − (-66) = 126 < 127 ⇒ b = 0, e = 0 − 126 = -126;   (3,4): u = 134 − (-126) = 260 ≥ 127 ⇒ b = 255, e = 255 − 260 = -5;
+  (3,5): u = 18 − (-5) = 23 < 127 ⇒ b = 0, e = 0 − 23 = -23;   (3,6): u = 240 − (-23) = 263 ≥ 127 ⇒ b = 255, e = 255 − 263 = -8.
+Kết luận: Từ bảng tính truyền sai số từng điểm theo từng hàng ở trên, ta thu được ma trận ảnh kết quả sau khuếch tán lỗi I_kq gồm hai mức 0 và 255.
+Bảng tính truyền sai số từng điểm
+Hàng	Cột	I	e trước	u = I − e trước	b	e mới = b − u
+1	1	8	0	8	0	-8
+1	2	64	-8	72	0	-72
+1	3	190	-72	262	255	-7
+1	4	12	-7	19	0	-19
+1	5	99	-19	118	0	-118
+1	6	205	-118	323	255	-68
+2	1	143	0	143	255	112
+2	2	27	112	-85	0	85
+2	3	5	85	-80	0	80
+2	4	251	80	171	255	84
+2	5	33	84	-51	0	51
+2	6	76	51	25	0	-25
+3	1	220	0	220	255	35
+3	2	101	35	66	0	-66
+3	3	60	-66	126	0	-126
+3	4	134	-126	260	255	-5
+3	5	18	-5	23	0	-23
+3	6	240	-23	263	255	-8
+Ảnh kết quả khuếch tán lỗi I_kq
+0	0	255	0	0	255
+255	0	0	255	0	0
+255	0	0	255	0	255
+
+Câu (b) — Mục đích và so sánh
+Bước 1. Mục đích của khuếch tán lỗi và so sánh với ảnh tách ngưỡng thông thường.
+Công thức: \bar I=\frac1N\sum_{r,c}I(r,c)
+Thực hiện: 1. Mục đích và ưu điểm của kỹ thuật khuếch tán lỗi:
+• Mục đích: Dùng để biểu diễn ảnh đa mức xám (0..255) sang ảnh nhị phân chỉ có hai mức (0 và 255) phục vụ in ấn hoặc hiển thị hai mức mà vẫn giữ được cảm nhận chi tiết và sắc độ xám.
+• Ưu điểm hơn tách ngưỡng thông thường: Bằng cách cộng dồn sai số lượng tử hóa sang các điểm ảnh kế tiếp, tổng (và trung bình) độ sáng trên từng vùng lân cận cũng như toàn ảnh được bảo toàn sát với ảnh gốc hơn.
+2. Đối chiếu số liệu trên bài toán:
+• Số điểm trắng (mức 255): ảnh khuếch tán lỗi có 7/18 điểm; ảnh tách ngưỡng thông thường có 7/18 điểm.
+• Độ sáng trung bình: ảnh gốc Ī = 1886/18 ≈ 104.77778; ảnh khuếch tán lỗi Ī_kt = 1785/18 = 99.16667 (sai lệch 5.61111); ảnh tách ngưỡng thông thường Ī_ng = 1785/18 = 99.16667 (sai lệch 5.61111).
+• Nhận xét riêng cho dòng có toàn bộ điểm ảnh gốc bằng 90 (với ngưỡng θ = 100 ở bài 4.T4; lưu ý ở đề 4.T3 câu b ghi nhầm chú thích dòng 2 toàn 90 của 4.T4): Khi tách ngưỡng thông thường vì 90 < θ nên cả dòng bị gán toàn bộ thành [0, 0, 0, 0, 0] làm mất hoàn toàn độ sáng; ngược lại khi khuếch tán lỗi, điểm đầu ra 0 tạo sai số âm e = −90 bù sang điểm thứ hai làm u = 90 − (−90) = 180 ≥ θ ⇒ bật lên 255, tạo dãy xen kẽ [0, 255, 0, 255, 0] giúp tái tạo chính xác sắc độ xám trung bình của dòng.
+Kết luận: Ảnh khuếch tán lỗi phân bố mật độ điểm trắng (255) hợp lý hơn và giữ độ sáng trung bình toàn ảnh sát với ảnh gốc hơn so với tách ngưỡng thông thường.
+Ảnh tách ngưỡng thông thường (θ = 127)
+0	0	255	0	0	255
+255	0	0	255	0	0
+255	0	0	255	0	255

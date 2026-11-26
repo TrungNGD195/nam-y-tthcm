@@ -74,11 +74,9 @@ test('worked subparts match the source clauses and formulas explain symbols befo
     const html=exerciseHtml(item,data.sources,[]);
     assert.equal((html.match(/class="answer-part"/g)??[]).length,letters.length,id);
     for(const piece of html.split('class="answer-step"').slice(1)){
-      assert.match(piece,/Bước \d+\./);
-      if(piece.includes('class="equation"')){
-        assert(piece.indexOf('class="equation"')<piece.indexOf('Ký hiệu:'));
-        assert(piece.indexOf('Ký hiệu:')<piece.indexOf('Cách làm:'));
-        if(piece.includes('Thay số / thực hiện:'))assert(piece.indexOf('Cách làm:')<piece.indexOf('Thay số / thực hiện:'));
+      assert(!piece.includes('Ký hiệu:')&&!piece.includes('Cách làm:')&&!piece.includes('Thay số / thực hiện:'));
+      if(piece.includes('class="equation"')&&piece.includes('class="substitution"')){
+        assert(piece.indexOf('class="equation"')<piece.indexOf('class="substitution"'));
       }
     }
   }

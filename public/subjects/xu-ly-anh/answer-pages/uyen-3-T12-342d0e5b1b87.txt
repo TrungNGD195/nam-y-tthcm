@@ -1,0 +1,27 @@
+Bài 3.T12. Tìm ngưỡng tam giác
+
+
+Bài giải
+Bước 1. Xác định đường thẳng nối đỉnh với chân đuôi dài và tìm khoảng cách cực đại.
+Công thức: d(g)=\frac{|A g + B h(g) + C|}{\sqrt{A^2+B^2}}
+Thực hiện: • Tọa độ đỉnh cao nhất: P₁(5, 160); tọa độ điểm cuối đuôi dài: P₂(13, 2).
+• Phương trình đường thẳng Δ đi qua P₁, P₂: A·g + B·h + C = 0 với A = y₁ − y₂ = 158, B = x₂ − x₁ = 8, C = x₁y₂ − x₂y₁ = -2070 ⇒ 158g + 8h + (-2070) = 0; mẫu số √(A² + B²) = √(158² + 8²) = √25028 ≈ 158.2024.
+• Khoảng cách từ từng điểm (g, h(g)) trên đoạn [5, 13] tới Δ:
+  • d(5) = 0/√25028 ≈ 0;   d(6) = 162/√25028 ≈ 1.024.
+  • d(7) = 484/√25028 ≈ 3.05937;   d(8) = 534/√25028 ≈ 3.37542.
+  • d(9) = 488/√25028 ≈ 3.08466;   d(10) = 402/√25028 ≈ 2.54105.
+  • d(11) = 284/√25028 ≈ 1.79517;   d(12) = 150/√25028 ≈ 0.94815.
+  • d(13) = 0/√25028 ≈ 0.
+Kết luận: Khoảng cách vuông góc đạt cực đại tại mức xám g = 8 (d(8) ≈ 3.37542) ⇒ Chọn ngưỡng T = 8.
+• Lưu ý phạm vi áp dụng: Thuật toán tam giác phù hợp khi biểu đồ có một đỉnh nền trội rõ và một đuôi dài (đối tượng nhỏ bị lẫn vào đuôi); không nên dùng khi biểu đồ có nhiều đỉnh lớn hoặc đỉnh nằm gần giữa.
+Bảng khoảng cách vuông góc từ (g, h(g)) tới đường thẳng Δ
+g	h(g)	|A·g + B·h(g) + C|	d(g)
+5	160	0	0
+6	120	162	1.024
+7	60	484	3.05937
+8	34	534	3.37542
+9	20	488	3.08466
+10	11	402	2.54105
+11	6	284	1.79517
+12	3	150	0.94815
+13	2	0	0

@@ -1,0 +1,91 @@
+Bài 3.T5. Các toán tử điểm
+
+
+Câu (a) — Tăng sáng
+Bước 1. Áp dụng toán tử điểm: +60.
+Công thức: s=\min(255,\max(0,r+60))
+Thực hiện: • Hàng 1: r = 20 ⇒ s = 80;  r = 45 ⇒ s = 105;  r = 90 ⇒ s = 150.
+• Hàng 2: r = 130 ⇒ s = 190;  r = 180 ⇒ s = 240;  r = 230 ⇒ s = 255.
+• Hàng 3: r = 10 ⇒ s = 70;  r = 100 ⇒ s = 160;  r = 250 ⇒ s = 255.
+Kết luận: Thu được ma trận ảnh kết quả 3×3 ứng với phép biến đổi (+60) như trên.
++60
+80	105	150
+190	240	255
+70	160	255
+
+Câu (b) — Giảm sáng
+Bước 1. Áp dụng toán tử điểm: −60.
+Công thức: s=\min(255,\max(0,r-60))
+Thực hiện: • Hàng 1: r = 20 ⇒ s = 0;  r = 45 ⇒ s = 0;  r = 90 ⇒ s = 30.
+• Hàng 2: r = 130 ⇒ s = 70;  r = 180 ⇒ s = 120;  r = 230 ⇒ s = 170.
+• Hàng 3: r = 10 ⇒ s = 0;  r = 100 ⇒ s = 40;  r = 250 ⇒ s = 190.
+Kết luận: Thu được ma trận ảnh kết quả 3×3 ứng với phép biến đổi (−60) như trên.
+−60
+0	0	30
+70	120	170
+0	40	190
+
+Câu (c) — Âm bản
+Bước 1. Áp dụng toán tử điểm: Âm bản.
+Công thức: s=255-r
+Thực hiện: • Hàng 1: r = 20 ⇒ s = 235;  r = 45 ⇒ s = 210;  r = 90 ⇒ s = 165.
+• Hàng 2: r = 130 ⇒ s = 125;  r = 180 ⇒ s = 75;  r = 230 ⇒ s = 25.
+• Hàng 3: r = 10 ⇒ s = 245;  r = 100 ⇒ s = 155;  r = 250 ⇒ s = 5.
+Kết luận: Thu được ma trận ảnh kết quả 3×3 ứng với phép biến đổi (Âm bản) như trên.
+Âm bản
+235	210	165
+125	75	25
+245	155	5
+
+Câu (d) — Logarithm
+Bước 1. Áp dụng toán tử điểm: Log.
+Công thức: s=\operatorname{round}\!\left(\frac{255}{\ln256}\ln(1+r)\right)
+Thực hiện: • Hàng 1: r = 20 ⇒ s = 140;  r = 45 ⇒ s = 176;  r = 90 ⇒ s = 207.
+• Hàng 2: r = 130 ⇒ s = 224;  r = 180 ⇒ s = 239;  r = 230 ⇒ s = 250.
+• Hàng 3: r = 10 ⇒ s = 110;  r = 100 ⇒ s = 212;  r = 250 ⇒ s = 254.
+Kết luận: Thu được ma trận ảnh kết quả 3×3 ứng với phép biến đổi (Log) như trên.
+Log
+140	176	207
+224	239	250
+110	212	254
+
+Câu (e) — Hai giá trị gamma
+Bước 1. Áp dụng toán tử điểm: Gamma = 2.
+Công thức: s=\operatorname{round}\!\left(255\left(\frac{r}{255}\right)^2\right)
+Thực hiện: • Hàng 1: r = 20 ⇒ s = 2;  r = 45 ⇒ s = 8;  r = 90 ⇒ s = 32.
+• Hàng 2: r = 130 ⇒ s = 66;  r = 180 ⇒ s = 127;  r = 230 ⇒ s = 207.
+• Hàng 3: r = 10 ⇒ s = 0;  r = 100 ⇒ s = 39;  r = 250 ⇒ s = 245.
+Kết luận: Thu được ma trận ảnh kết quả 3×3 ứng với phép biến đổi (Gamma = 2) như trên.
+Gamma = 2
+2	8	32
+66	127	207
+0	39	245
+Bước 2. Áp dụng toán tử điểm: Gamma = 0,5.
+Công thức: s=\operatorname{round}\!\left(255\left(\frac{r}{255}\right)^{0.5}\right)
+Thực hiện: • Hàng 1: r = 20 ⇒ s = 71;  r = 45 ⇒ s = 107;  r = 90 ⇒ s = 151.
+• Hàng 2: r = 130 ⇒ s = 182;  r = 180 ⇒ s = 214;  r = 230 ⇒ s = 242.
+• Hàng 3: r = 10 ⇒ s = 50;  r = 100 ⇒ s = 160;  r = 250 ⇒ s = 252.
+Kết luận: Thu được ma trận ảnh kết quả 3×3 ứng với phép biến đổi (Gamma = 0,5) như trên.
+Gamma = 0,5
+71	107	151
+182	214	242
+50	160	252
+
+Câu (f) — Kéo giãn và nhận xét
+Bước 1. Áp dụng toán tử điểm: Kéo giãn.
+Công thức: s=\begin{cases}0&r<50\\\operatorname{round}(255(r-50)/150)&50\le r\le200\\255&r>200\end{cases}
+Thực hiện: • Hàng 1: r = 20 ⇒ s = 0;  r = 45 ⇒ s = 0;  r = 90 ⇒ s = 68.
+• Hàng 2: r = 130 ⇒ s = 136;  r = 180 ⇒ s = 221;  r = 230 ⇒ s = 255.
+• Hàng 3: r = 10 ⇒ s = 0;  r = 100 ⇒ s = 85;  r = 250 ⇒ s = 255.
+Kết luận: Thu được ma trận ảnh kết quả 3×3 ứng với phép biến đổi (Kéo giãn) như trên.
+Kéo giãn
+0	0	68
+136	221	255
+0	85	255
+Bước 2. Nhận xét ảnh hưởng của từng toán tử điểm lên độ sáng và tương phản.
+Giải thích: • Tăng độ sáng (+60): dịch toàn bộ mức xám lên cao làm ảnh sáng hơn; các điểm có r + 60 > 255 (như 230, 250) bị bão hòa ở 255.
+• Giảm độ sáng (−60): dịch mức xám xuống thấp làm ảnh tối đi; các điểm có r − 60 < 0 (như 10, 20, 45) bị cắt về 0.
+• Âm bản (255 − r): đảo ngược sáng–tối, giúp làm nổi bật chi tiết sáng nằm trên vùng nền tối.
+• Biến đổi Log và Gamma = 0,5 (γ < 1): mở rộng dải mức xám tối và nén dải mức xám sáng, làm ảnh sáng hơn và rõ chi tiết vùng tối.
+• Biến đổi Gamma = 2 (γ > 1): nén vùng tối và giãn vùng sáng, làm ảnh tối đi.
+• Kéo giãn tương phản đoạn [50, 200] lên [0, 255]: tăng mạnh độ tương phản cho các mức xám trung gian trong [50, 200], đồng thời đưa mọi điểm < 50 về 0 và > 200 về 255.

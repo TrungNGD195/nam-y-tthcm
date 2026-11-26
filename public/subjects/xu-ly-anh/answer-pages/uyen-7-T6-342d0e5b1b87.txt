@@ -1,0 +1,67 @@
+Bài 7.T6. Mở/đóng, bao hàm và lũy đẳng
+
+
+Câu (a) — Tính mở và đóng
+Bước 1. Tính ảnh mở A ∘ B = (A ⊖ B) ⊕ B và ảnh đóng A • B = (A ⊕ B) ⊖ B với SE vuông 3×3.
+Công thức: O=(A\ominus B)\oplus B,\quad C=(A\oplus B)\ominus B
+Thực hiện: • Phép mở O = A ∘ B: Khi co A bằng SE vuông 3×3, chỉ có duy nhất 2 vị trí tâm là (4,6) và (5,6) có đủ cửa sổ 3×3 toàn 1 ⇒ A ⊖ B có 2 điểm 1. Giãn lại A ⊖ B thu được O gồm khối 4×3 bên phải (12 điểm 1: hàng 3..6, cột 5..7).
+• Phép đóng C = A • B: Giãn A bằng SE vuông 3×3 rồi co lại thu được C gồm 27 điểm 1 (lấp đầy lỗ (4,4) và các góc lõm (2,5), (2,6), (6,2), (6,3), (6,4)).
+Kết luận: Thu được ma trận ảnh mở O = A ∘ B (12 điểm 1) và ảnh đóng C = A • B (24 điểm 1) như trên.
+Ảnh co trung gian A ⊖ B
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	1	0	0
+0	0	0	0	0	1	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+Ảnh mở A ∘ B = (A ∘ B) ∘ B
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0
+Ảnh đóng A • B = (A • B) • B
+0	0	0	0	0	0	0	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0
+
+Câu (b) — Kiểm tra bao hàm
+Bước 1. Kiểm tra trực tiếp quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B trên từng điểm ảnh.
+Giải thích: Đối chiếu tọa độ các điểm bằng 1 trên ba ma trận O = A ∘ B (12 điểm 1), A (21 điểm 1) và C = A • B (24 điểm 1):
+• Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A ⇒ A ∘ B ⊆ A.
+• Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng chỉ bổ sung thêm 3 điểm 1 tại lỗ (4,4) và hai góc lõm (2,5), (2,6)) ⇒ A ⊆ A • B.
+• Vậy quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được.
+
+Câu (c) — Lặp lại và tính lũy đẳng
+Bước 1. Tính (A ∘ B) ∘ B và (A • B) • B, so sánh với câu (a) và rút ra tính chất.
+Công thức: (A\circ B)\circ B=A\circ B,\quad (A\bullet B)\bullet B=A\bullet B
+Thực hiện: • Mở lần 2 trên O = A ∘ B (khối đặc 4×3 ở hàng 3..6, cột 5..7): khi co O bằng SE 3×3 thu được đúng 2 điểm (4,6), (5,6); giãn lại bằng SE 3×3 thu được lại chính khối 4×3 ban đầu ⇒ (A ∘ B) ∘ B = A ∘ B.
+• Đóng lần 2 trên C = A • B: giãn C bằng SE 3×3 rồi co lại vẫn thu được đúng 24 điểm 1 của C ⇒ (A • B) • B = A • B.
+Kết luận: Kết quả áp dụng phép mở hoặc phép đóng lần thứ hai với cùng phần tử cấu trúc B không làm ảnh thay đổi so với lần thứ nhất. Đây là tính chất lũy đẳng (idempotence) của phép mở và phép đóng.
+Ảnh mở A ∘ B = (A ∘ B) ∘ B
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0
+Ảnh đóng A • B = (A • B) • B
+0	0	0	0	0	0	0	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0
+
+Câu (d) — Vì sao mất phần bên trái
+Bước 1. Giải thích nguyên nhân toàn bộ phần bên trái (cột 2..4) bị xóa sau phép mở dù rộng đúng 3 điểm ảnh.
+Giải thích: Phần bên trái của đối tượng (cột 2..4, hàng 2..5) tuy có bề rộng 3 cột và chiều cao 4 hàng nhưng bên trong lại bị khuyết một lỗ bằng 0 tại vị trí (4,4). Mọi cửa sổ vuông 3×3 đặt trong vùng cột 2..4 (như tâm tại (3,3) hay (4,3)) đều phủ lên điểm khuyết (4,4) = 0 này nên không có bất kỳ vị trí nào trong phần bên trái thỏa mãn điều kiện fit ở bước co A ⊖ B; hệ quả là toàn bộ phần bên trái bị xóa sạch sau phép mở.

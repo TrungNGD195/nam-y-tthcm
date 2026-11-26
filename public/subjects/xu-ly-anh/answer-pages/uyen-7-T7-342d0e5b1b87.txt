@@ -1,0 +1,47 @@
+Bài 7.T7. Tách biên bằng ảnh co và phần bù
+
+
+Câu (a) — Ảnh co E
+Bước 1. Tính ảnh co E = A ⊖ s với phần tử cấu trúc vuông 3×3.
+Công thức: E=A\ominus s
+Thực hiện: Đặt tâm cửa sổ vuông s (3×3) lên từng điểm của ảnh A (6×10, ngoài biên ảnh coi bằng 0):
+• Mọi điểm nằm ở hàng 1, hàng 6, cột 1, cột 10 hoặc kề các ô 0 của A đều có ít nhất một ô trong cửa sổ 3×3 bằng 0 nên E(r,c) = 0.
+• Chỉ có 19 điểm lõi bên trong có toàn bộ 9 ô lân cận 3×3 đều bằng 1 nên nhận E(r,c) = 1: (2,2), (2,3), (2,8), (2,9), (3,2), (3,3), (3,8), (4,2), (4,3), (4,4), (4,5), (4,6), (4,7), (4,8), (5,3), (5,4), (5,5), (5,6), (5,7).
+Kết luận: Thu được ma trận ảnh co E = A ⊖ s gồm 19 điểm ảnh bằng 1 như trên.
+Ảnh co E = A ⊖ s
+0	0	0	0	0	0	0	0	0	0
+0	1	1	0	0	0	0	1	1	0
+0	1	1	0	0	0	0	1	0	0
+0	1	1	1	1	1	1	1	0	0
+0	0	1	1	1	1	1	0	0	0
+0	0	0	0	0	0	0	0	0	0
+
+Câu (b) — Phần bù Eᶜ
+Bước 1. Tính ma trận phần bù Eᶜ của ảnh co E.
+Công thức: E^c(r,c)=1-E(r,c)
+Thực hiện: Đảo giá trị nhị phân 0 ↔ 1 tại từng điểm của ma trận E (kích thước 6×10 = 60 điểm):
+• 8 vị trí có E(r,c) = 1 (tại (2,2), (2,3), (2,8), (2,9), (3,2), (3,3), (3,8), (4,2), (4,3), (4,4), (4,5), (4,6), (4,7), (4,8), (5,3), (5,4), (5,5), (5,6), (5,7)) đổi thành Eᶜ(r,c) = 0.
+• 52 vị trí còn lại có E(r,c) = 0 đổi thành Eᶜ(r,c) = 1.
+Kết luận: Thu được ma trận phần bù Eᶜ gồm 41 điểm bằng 1 và 19 điểm bằng 0 như trên.
+Phần bù Eᶜ = 1 − E
+1	1	1	1	1	1	1	1	1	1
+1	0	0	1	1	1	1	0	0	1
+1	0	0	1	1	1	1	0	1	1
+1	0	0	0	0	0	0	0	1	1
+1	1	0	0	0	0	0	1	1	1
+1	1	1	1	1	1	1	1	1	1
+
+Câu (c) — Biên trong và số điểm
+Bước 1. Tính biên trong β(A) = A − (A ⊖ s) = Eᶜ AND A và đếm số điểm biên.
+Công thức: \beta(A)=A\cap E^c
+Thực hiện: • Ảnh gốc A (6×10) có 51 điểm ảnh bằng 1.
+• Ảnh co E = A ⊖ s (với s vuông 3×3, ngoài khung ảnh quy ước bằng 0): chỉ có 19 điểm nằm hoàn toàn bên trong đối tượng thỏa mãn cửa sổ 3×3 toàn 1 là: (2,2), (2,3), (2,8), (2,9), (3,2), (3,3), (3,8), (4,2), (4,3), (4,4), (4,5), (4,6), (4,7), (4,8), (5,3), (5,4), (5,5), (5,6), (5,7).
+• Giao A với phần bù Eᶜ (tức loại bỏ 19 điểm trong E khỏi A): thu được biên trong β(A) gồm 51 − 19 = 32 điểm biên.
+Kết luận: Kết luận: Đối tượng trong ảnh A có tổng cộng 32 điểm biên (mọi điểm thuộc A trừ 8 điểm lõi bên trong thuộc E).
+Ảnh biên trong β(A) = A ∩ Eᶜ
+1	1	1	1	0	0	1	1	1	1
+1	0	0	1	0	0	1	0	0	1
+1	0	0	1	1	1	1	0	1	1
+1	0	0	0	0	0	0	0	1	0
+1	1	0	0	0	0	0	1	1	0
+0	1	1	1	1	1	1	1	0	0

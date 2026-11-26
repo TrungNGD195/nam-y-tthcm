@@ -74,7 +74,7 @@ for record in render['items']:
         if step['section']!=section:
             section=step['section'];local_step=0;plain.append('\n'+section)
         local_step+=1
-        names=dict(formula='Công thức',symbols='Ký hiệu',method='Cách làm',substitution='Thay số / thực hiện',text='Giải thích',result='Kết luận')
+        names=dict(formula='Công thức',substitution='Thực hiện',text='Giải thích',result='Kết luận')
         plain.extend([f'Bước {local_step}. {step["lead"]}',*(f'{names[k]}: {step[k]}' for k in names if k in step)])
         for block in step.get('blocks',[]):
             plain.append(block.get('caption',''))

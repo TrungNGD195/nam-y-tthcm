@@ -1,0 +1,34 @@
+Bài 7.T5. Đóng ảnh: lấp lỗ và khe
+
+
+Câu (a) — Giãn trung gian
+Bước 1. Thực hiện phép giãn D = A ⊕ B trên ảnh gốc A.
+Công thức: D(p)=\bigvee_{b\in B}A(p+b)
+Thực hiện: • Bước 1 — Phép giãn D = A ⊕ B (SE chữ thập): Từ 29 điểm 1 ban đầu, phép giãn mở rộng biên đối tượng ra 4 hướng thành 57 điểm 1 (lấp kín lỗ (3,3) và toàn bộ khe dọc ở cột 6 trên các hàng 2..5).
+Kết luận: Thu được ma trận A ⊕ B gồm 57 điểm ảnh bằng 1.
+Ảnh giãn trung gian A ⊕ B
+0	1	1	1	1	0	1	1	1	0	0
+1	1	1	1	1	1	1	1	1	1	0
+1	1	1	1	1	1	1	1	1	1	0
+1	1	1	1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1	1	1	1
+0	1	1	1	1	0	1	1	1	1	0
+
+Câu (b) — Đóng ảnh
+Bước 1. Thực hiện phép co trên ảnh giãn để được ảnh đóng A • B = (A ⊕ B) ⊖ B.
+Công thức: A\bullet B=(A\oplus B)\ominus B
+Thực hiện: • Bước 2 — Phép co A • B = D ⊖ B: Co ảnh D bằng SE chữ thập thu được ảnh đóng gồm 32 điểm 1 (cột 6 của ảnh đóng từ hàng 1 đến hàng 6 có giá trị: [0, 0, 1, 1, 0, 0]).
+Kết luận: Thu được ma trận ảnh đóng A • B gồm 32 điểm ảnh bằng 1.
+Ảnh đóng A • B = (A ⊕ B) ⊖ B
+0	0	0	0	0	0	0	0	0	0	0
+0	1	1	1	1	0	1	1	1	0	0
+0	1	1	1	1	1	1	1	1	0	0
+0	1	1	1	1	1	1	1	1	1	0
+0	1	1	1	1	0	1	1	1	1	0
+0	0	0	0	0	0	0	0	0	0	0
+
+Câu (c) — Giải thích các chi tiết thay đổi
+Bước 1. Đối chiếu ảnh đầu vào A với ảnh kết quả và giải thích theo nguyên lý hình thái.
+Giải thích: 1. Lỗ nhỏ tại (3,3) bên trong khối trái: Được lấp đầy hoàn toàn (từ 0 thành 1) vì sau bước giãn, cả (3,3) và 4 láng giềng chữ thập quanh nó đều bằng 1 nên được giữ nguyên sau bước co.
+2. Khe hẹp rộng 1 pixel ở cột 6 (ngăn giữa hai khối): Chỉ được lấp và nối liền ở các hàng trong (hàng 3 và hàng 4: giá trị bằng 1), còn ở hàng 2 và hàng 5 vẫn bằng 0.
+3. Giải thích: Ở bước giãn D = A ⊕ B, tại vị trí (1,6) và (6,6) (hàng viền trên và dưới của cột 6), cả điểm đó lẫn hai bên trái (1,5)/(6,5) và phải (1,7)/(6,7) trong A đều bằng 0 nên D(1,6) = D(6,6) = 0. Khi thực hiện bước co D ⊖ B, tại (2,6) nhánh trên của chữ thập chạm vào D(1,6) = 0 và tại (5,6) nhánh dưới chạm vào D(6,6) = 0 nên hai đầu khe bị co mất, chỉ giữ lại cầu nối ở hai hàng giữa (3,6) và (4,6).

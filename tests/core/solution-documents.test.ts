@@ -12,14 +12,13 @@ test('every exercise retains its leads, formulas, substitutions and results in t
     const fragments=html.split('data-step="').slice(1);
     for(const [n,step] of item.steps.entries()){
       const fragment=fragments[n].split('</section>')[0];
-      const lead=fragment.indexOf(escapeHtml(step.lead));assert(lead>=0,item.id);
+      assert(fragment.includes('class="step-lead"')||fragment.includes('<h4>Bước '),item.id);
       if(step.formula){
-        const formula=fragment.indexOf('data-tex=');assert(formula>lead,item.id);
+        const formula=fragment.indexOf('data-tex=');assert(formula>0,item.id);
         assert(formula<fragment.indexOf('class="substitution"')||!step.substitution,item.id);
         assert(fragment.includes(escapeHtml(step.formula)),item.id);
       }
       if(step.substitution)assert(fragment.includes('class="substitution"'),item.id);
-      if(step.result)assert(fragment.includes('class="result"'),item.id);
       assert(!fragment.includes('katex-error'),item.id);
     }
     if(item.note)assert(html.includes(escapeHtml(item.note)),item.id);

@@ -1,0 +1,56 @@
+Bài 3.6. Khuếch tán lỗi một chiều
+
+
+Câu (a) — Thực hiện khuếch tán lỗi
+Bước 1. Thực hiện khuếch tán lỗi một chiều theo từng hàng với ngưỡng θ = 127.
+Công thức: u_{rc}=I_{rc}-e_{r,c-1},\quad b_{rc}=\begin{cases}0&u_{rc}<\theta\\255&u_{rc}\ge\theta\end{cases},\quad e_{rc}=b_{rc}-u_{rc}\quad(e_{r,0}=0)
+Thực hiện: Với ngưỡng θ = 127, miền mức xám [0, 255], đầu mỗi hàng đặt e_{r,0} = 0:
+• Hàng 1:
+  (1,1): u = 1 − 0 = 1 < 127 ⇒ b = 0, e = 0 − 1 = -1;   (1,2): u = 23 − (-1) = 24 < 127 ⇒ b = 0, e = 0 − 24 = -24;
+  (1,3): u = 156 − (-24) = 180 ≥ 127 ⇒ b = 255, e = 255 − 180 = 75;   (1,4): u = 22 − 75 = -53 < 127 ⇒ b = 0, e = 0 − (-53) = 53;
+  (1,5): u = 45 − 53 = -8 < 127 ⇒ b = 0, e = 0 − (-8) = 8.
+• Hàng 2:
+  (2,1): u = 133 − 0 = 133 ≥ 127 ⇒ b = 255, e = 255 − 133 = 122;   (2,2): u = 13 − 122 = -109 < 127 ⇒ b = 0, e = 0 − (-109) = 109;
+  (2,3): u = 12 − 109 = -97 < 127 ⇒ b = 0, e = 0 − (-97) = 97;   (2,4): u = 12 − 97 = -85 < 127 ⇒ b = 0, e = 0 − (-85) = 85;
+  (2,5): u = 212 − 85 = 127 ≥ 127 ⇒ b = 255, e = 255 − 127 = 128.
+• Hàng 3:
+  (3,1): u = 12 − 0 = 12 < 127 ⇒ b = 0, e = 0 − 12 = -12;   (3,2): u = 232 − (-12) = 244 ≥ 127 ⇒ b = 255, e = 255 − 244 = 11;
+  (3,3): u = 127 − 11 = 116 < 127 ⇒ b = 0, e = 0 − 116 = -116;   (3,4): u = 32 − (-116) = 148 ≥ 127 ⇒ b = 255, e = 255 − 148 = 107;
+  (3,5): u = 21 − 107 = -86 < 127 ⇒ b = 0, e = 0 − (-86) = 86.
+Kết luận: Từ bảng tính truyền sai số từng điểm theo từng hàng ở trên, ta thu được ma trận ảnh kết quả sau khuếch tán lỗi I_kq gồm hai mức 0 và 255.
+Bảng tính truyền sai số từng điểm
+Hàng	Cột	I	e trước	u = I − e trước	b	e mới = b − u
+1	1	1	0	1	0	-1
+1	2	23	-1	24	0	-24
+1	3	156	-24	180	255	75
+1	4	22	75	-53	0	53
+1	5	45	53	-8	0	8
+2	1	133	0	133	255	122
+2	2	13	122	-109	0	109
+2	3	12	109	-97	0	97
+2	4	12	97	-85	0	85
+2	5	212	85	127	255	128
+3	1	12	0	12	0	-12
+3	2	232	-12	244	255	11
+3	3	127	11	116	0	-116
+3	4	32	-116	148	255	107
+3	5	21	107	-86	0	86
+Ảnh kết quả khuếch tán lỗi I_kq
+0	0	255	0	0
+255	0	0	0	255
+0	255	0	255	0
+
+Câu (b) — Mục đích và so sánh
+Bước 1. Mục đích của khuếch tán lỗi và so sánh với ảnh tách ngưỡng thông thường.
+Công thức: \bar I=\frac1N\sum_{r,c}I(r,c)
+Thực hiện: 1. Mục đích và ưu điểm của kỹ thuật khuếch tán lỗi:
+• Mục đích: Dùng để biểu diễn ảnh đa mức xám (0..255) sang ảnh nhị phân chỉ có hai mức (0 và 255) phục vụ in ấn hoặc hiển thị hai mức mà vẫn giữ được cảm nhận chi tiết và sắc độ xám.
+• Ưu điểm hơn tách ngưỡng thông thường: Bằng cách cộng dồn sai số lượng tử hóa sang các điểm ảnh kế tiếp, tổng (và trung bình) độ sáng trên từng vùng lân cận cũng như toàn ảnh được bảo toàn sát với ảnh gốc hơn.
+2. Đối chiếu số liệu trên bài toán:
+• Số điểm trắng (mức 255): ảnh khuếch tán lỗi có 5/15 điểm; ảnh tách ngưỡng thông thường có 5/15 điểm.
+• Độ sáng trung bình: ảnh gốc Ī = 1053/15 ≈ 70.2; ảnh khuếch tán lỗi Ī_kt = 1275/15 = 85 (sai lệch 14.8); ảnh tách ngưỡng thông thường Ī_ng = 1275/15 = 85 (sai lệch 14.8).
+Kết luận: Ảnh khuếch tán lỗi phân bố mật độ điểm trắng (255) hợp lý hơn và giữ độ sáng trung bình toàn ảnh sát với ảnh gốc hơn so với tách ngưỡng thông thường.
+Ảnh tách ngưỡng thông thường (θ = 127)
+0	0	255	0	0
+255	0	0	0	255
+0	255	255	0	0

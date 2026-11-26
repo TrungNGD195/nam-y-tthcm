@@ -1,0 +1,72 @@
+Bài 3.8. Huffman theo khối 2×2
+
+
+Phần 1 — Chia khối 2×2 và lập bảng tần suất
+Bước 1. Chia ảnh thành các khối 2×2 và lập bảng tần suất, xác suất xuất hiện.
+Công thức: p_i=\frac{n_i}{N_b},\quad \sum_i n_i = N_b
+Thực hiện: • Ảnh kích thước 6 × 20 = 120 bit được chia thành N_b = (6/2) × (20/2) = 3 × 10 = 30 khối 2×2.
+• Mỗi khối 2×2 viết thành chuỗi 4 bit (hàng trên + hàng dưới). Đếm tần suất n_i và xác suất p_i = n_i / N_b cho từng mẫu khối:
+  • Khối 00/00 (0000): n = 3, p = 3/30 ≈ 0.1;   Khối 00/11 (0011): n = 3, p = 3/30 ≈ 0.1.
+  • Khối 01/01 (0101): n = 2, p = 2/30 ≈ 0.06667;   Khối 10/01 (1001): n = 5, p = 5/30 ≈ 0.16667.
+  • Khối 10/10 (1010): n = 3, p = 3/30 ≈ 0.1;   Khối 11/00 (1100): n = 2, p = 2/30 ≈ 0.06667.
+  • Khối 11/10 (1110): n = 5, p = 5/30 ≈ 0.16667;   Khối 11/11 (1111): n = 7, p = 7/30 ≈ 0.23333.
+Kết luận: Tổng số khối: ∑ n_i = 30 khối (gồm 8 mẫu khối 2×2 khác nhau).
+Ma trận các khối 2×2 của ảnh I (hàng trên/dưới và chuỗi 4 bit)
+1111	1001	1111	1111	1110	1010	1111	1110	1010	0101
+1001	1001	1110	1100	1010	0101	1110	0011	0011	0000
+1100	1001	1111	1110	1111	1001	0011	0000	0000	1111
+Bảng tần suất và xác suất các khối 2×2
+khối (2 hàng viết liền)	số lần	xác suất
+0000	3	0.1
+0011	3	0.1
+0101	2	0.06667
+1001	5	0.16667
+1010	3	0.1
+1100	2	0.06667
+1110	5	0.16667
+1111	7	0.23333
+
+Phần 2 — Cây Huffman, bảng mã và ma trận mã hóa I_kq
+Bước 1. Xây dựng cây Huffman và thay từ mã vào từng khối để được ảnh mã hóa I_kq.
+Công thức: w_{\mathrm{cha}}=w_{\mathrm{trai}}+w_{\mathrm{phai}}
+Thực hiện: Ghép lần lượt 2 nút có tần suất nhỏ nhất (nhánh trái gán bit 0, nhánh phải gán bit 1):
+• N1: ghép (khối 0101, n=2) [nhánh 0] với (khối 1100, n=2) [nhánh 1] → tổng trọng số = 4.
+• N2: ghép (khối 0000, n=3) [nhánh 0] với (khối 0011, n=3) [nhánh 1] → tổng trọng số = 6.
+• N3: ghép (khối 1010, n=3) [nhánh 0] với (N1, n=4) [nhánh 1] → tổng trọng số = 7.
+• N4: ghép (khối 1001, n=5) [nhánh 0] với (khối 1110, n=5) [nhánh 1] → tổng trọng số = 10.
+• N5: ghép (N2, n=6) [nhánh 0] với (khối 1111, n=7) [nhánh 1] → tổng trọng số = 13.
+• N6: ghép (N3, n=7) [nhánh 0] với (N4, n=10) [nhánh 1] → tổng trọng số = 17.
+• N7: ghép (N5, n=13) [nhánh 0] với (N6, n=17) [nhánh 1] → tổng trọng số = 30.
+• Từ gốc N7 đọc xuống các lá, ta được bộ mã Huffman: 0000 (00/00) → 000 (3 bit),  0011 (00/11) → 001 (3 bit),  0101 (01/01) → 1010 (4 bit),  1001 (10/01) → 110 (3 bit),  1010 (10/10) → 100 (3 bit),  1100 (11/00) → 1011 (4 bit),  1110 (11/10) → 111 (3 bit),  1111 (11/11) → 01 (2 bit).
+Kết luận: Thay mỗi khối 2×2 trong ảnh bằng từ mã tương ứng thu được ma trận mã hóa I_kq dưới đây.
+Bảng các bước ghép nút tạo cây Huffman
+cây con trái	n trái	cây con phải	n phải	n cha
+0101	2	1100	2	4
+0000	3	0011	3	6
+1010	3	('0101', '1100')	4	7
+1001	5	1110	5	10
+('0000', '0011')	6	1111	7	13
+('1010', ('0101', '1100'))	7	('1001', '1110')	10	17
+(('0000', '0011'), '1111')	13	(('1010', ('0101', '1100')), ('1001', '1110'))	17	30
+Bảng tần suất, xác suất và từ mã Huffman của các khối 2×2
+khối (2 hàng viết liền)	số lần	xác suất	mã
+0000	3	0.1	000
+0011	3	0.1	001
+0101	2	0.06667	1010
+1001	5	0.16667	110
+1010	3	0.1	100
+1100	2	0.06667	1011
+1110	5	0.16667	111
+1111	7	0.23333	01
+Ma trận mã hóa I_kq theo hàng khối
+01	110	01	01	111	100	01	111	100	1010
+110	110	111	1011	100	1010	111	001	001	000
+1011	110	01	111	01	110	001	000	000	01
+
+Phần 3 — Tính dung lượng bit và tỷ lệ nén CR
+Bước 1. Tính số bit trước mã hóa N₁, số bit sau mã hóa N₂ và tỷ lệ nén CR.
+Công thức: N_1=M\cdot N,\quad N_2=\sum_i n_i\ell_i,\quad C_R=\frac{N_1}{N_2}
+Thực hiện: • Số bit trước khi mã hóa: N₁ = 6 × 20 = 4 × 30 = 120 bit.
+• Số bit sau khi mã hóa: N₂ = ∑ n_i · ℓ_i = 3·3 + 3·3 + 2·4 + 5·3 + 3·3 + 2·4 + 5·3 + 7·2 = 87 bit.
+• Tỷ lệ nén: CR = N₁ / N₂ = 120 / 87 ≈ 1.37931 (làm tròn 2 chữ số thập phân: CR ≈ 1.38).
+Kết luận: Vậy số bit trước mã hóa là N₁ = 120 bit, số bit sau mã hóa là N₂ = 87 bit và tỷ lệ nén đạt CR = 120/87 ≈ 1.38.

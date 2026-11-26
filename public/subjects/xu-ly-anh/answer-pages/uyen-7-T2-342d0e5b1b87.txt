@@ -1,0 +1,55 @@
+Bài 7.T2. SE bất đối xứng: hit và giãn chuẩn
+
+
+Câu (a) — Co và giãn ảnh
+Bước 1. Tính ảnh co X₁ = X ⊖ B theo điều kiện Fit.
+Công thức: E(p)=\bigwedge_{b\in B}X(p+b)
+Thực hiện: Các độ lệch (Δr, Δc) có giá trị 1 trong B tính từ tâm (0,0): [(-1, 1), (0, -1), (0, 0), (1, 1)] (ngoài biên ảnh quy ước bằng 0).
+• Tại các điểm viền như (1,1): cửa sổ B có ô rơi ra ngoài biên ảnh (quy ước bằng 0) nên không thỏa điều kiện Fit ⇒ X₁(1,1) = 0.
+• Chỉ những tâm (r,c) mà mọi ô bằng 1 của B đều nằm trên điểm 1 của X mới nhận giá trị 1 (10 vị trí): (2,3), (3,2), (3,5), (3,6), (4,4), (5,3), (5,6), (6,4), (6,5), (7,6).
+Kết luận: Thu được ma trận ảnh co X₁ = X ⊖ B gồm 10 điểm ảnh bằng 1 như trên.
+X₁ = X ⊖ B (phép co)
+0	0	0	0	0	0	0	0
+0	0	1	0	0	0	0	0
+0	1	0	0	1	1	0	0
+0	0	0	1	0	0	0	0
+0	0	1	0	0	1	0	0
+0	0	0	1	1	0	0	0
+0	0	0	0	0	1	0	0
+0	0	0	0	0	0	0	0
+Bước 2. Tính ảnh giãn X₂ = X ⊕ B theo điều kiện Hit.
+Công thức: D_{hit}(p)=\bigvee_{b\in B}X(p+b)
+Thực hiện: Các độ lệch (Δr, Δc) có giá trị 1 trong B tính từ tâm (0,0): [(-1, 1), (0, -1), (0, 0), (1, 1)] (ngoài biên ảnh quy ước bằng 0).
+• Tại mỗi tâm (r,c), chỉ cần ít nhất một ô bằng 1 của B chạm vào điểm 1 của X thì X₂(r,c) = 1 (ví dụ tại (1,1) có X₂(1,1) = 1).
+• Chỉ có 1 vị trí mà toàn bộ các ô hoạt động của B đều rơi vào điểm 0 là nhận giá trị X₂ = 0: (3,8).
+Kết luận: Thu được ma trận ảnh giãn X₂ = X ⊕ B gồm 63 điểm ảnh bằng 1 (và 1 điểm bằng 0) như trên.
+X₂ = X ⊕ B (phép giãn theo hit B)
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	0
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+
+Câu (b) — SE phản xạ và giãn chuẩn
+Bước 1. Lấy đối xứng phần tử cấu trúc B̂ và tính phép giãn theo định nghĩa tập hợp chuẩn.
+Công thức: \hat B(u,v)=B(-u,-v),\quad D_{std}(p)=\bigvee_{b\in B}X(p-b)=\bigvee_{u\in\hat B}X(p+u)
+Thực hiện: • Phần tử cấu trúc B không đối xứng qua tâm; khi lấy đối xứng B qua tâm (quay 180°) ta được ma trận B̂ bên dưới.
+• Dò điều kiện Hit bằng B̂ trên ảnh X thu được ma trận giãn chuẩn (gồm 62 điểm 1).
+• Đối chiếu với kết quả câu trước: ảnh giãn chuẩn khác với dò Hit trực tiếp bằng B tại 3 vị trí: (1,1), (3,8), (6,1). Phép co X ⊖ B vẫn giữ nguyên điều kiện (B)_p ⊆ X nên không bị ảnh hưởng.
+Kết luận: Khi B bất đối xứng, phép giãn chuẩn dùng B̂ khác với dò Hit trực tiếp tại 3 điểm: (1,1), (3,8), (6,1); phép co không thay đổi.
+B̂ — phần tử cấu trúc B lấy đối xứng qua tâm
+1	0	0
+0	1	1
+1	0	0
+X ⊕ B (giãn chuẩn dùng B̂)
+0	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+0	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1

@@ -1,0 +1,36 @@
+Bài 6.T8. DCT khối hai vùng sáng
+
+
+Câu (a) — Hệ số DC T(0,0)
+Bước 1. Tính hệ số một chiều (DC) T(0,0) của khối ảnh P(x,y) 8×8.
+Công thức: T(u,v)=\frac14C(u)C(v)\sum_{x=0}^7\sum_{y=0}^7P(x,y)\cos\frac{(2x+1)u\pi}{16}\cos\frac{(2y+1)v\pi}{16},\quad C(0)=\frac{1}{\sqrt2},\ C(k>0)=1
+Thực hiện: • Tại u = 0, v = 0: C(0) = 1/√2, cos(0) = 1. Khối P có 32 điểm bằng 30 (4 cột trái) và 32 điểm bằng 110 (4 cột phải):
+  T(0,0) = (1/4)·(1/√2)·(1/√2)·(32·30 + 32·110) = (1/8)·(960 + 3520) = 4480 / 8 = 560.
+Kết luận: Vậy hệ số DC của khối ảnh là T(0,0) = 560.
+
+Câu (b) — Ba hệ số T(0,v)
+Bước 1. Tính các hệ số tần số ngang T(0,1), T(0,2) và T(0,3).
+Công thức: T(u,v)=\frac14C(u)C(v)\sum_{x=0}^7\sum_{y=0}^7P(x,y)\cos\frac{(2x+1)u\pi}{16}\cos\frac{(2y+1)v\pi}{16},\quad C(0)=\frac{1}{\sqrt2},\ C(k>0)=1
+Thực hiện: • Với u = 0, v > 0: C(0) = 1/√2, C(v) = 1, tổng theo x của 8 hàng giống nhau bằng 8 nên:
+  T(0,v) = (1/4)·(1/√2)·1·8·∑_{y=0..7} P(0,y)cos((2y+1)vπ/16) = √2 · [30·∑_{y=0..3} cos((2y+1)vπ/16) + 110·∑_{y=4..7} cos((2y+1)vπ/16)].
+Thay lần lượt v = 1, 2, 3:
+• v = 1: Do cos((15−2y)π/16) = −cos((2y+1)π/16), tổng 4 cột đầu là S₁ = cos(π/16)+cos(3π/16)+cos(5π/16)+cos(7π/16) ≈ 2,56292 và 4 cột sau là −S₁ ⇒ T(0,1) = √2·(30 − 110)·S₁ = −80√2·S₁ ≈ -289.96078.
+• v = 2: Tổng 4 cột đầu là cos(2π/16)+cos(6π/16)+cos(10π/16)+cos(14π/16) = 0 và 4 cột sau cũng bằng 0 ⇒ T(0,2) = 0.
+• v = 3: Tương tự S₃ = cos(3π/16)+cos(9π/16)+cos(15π/16)+cos(21π/16) ≈ −0,89998 ⇒ T(0,3) = −80√2·S₃ ≈ 101.82069.
+Kết luận: Kết quả: T(0,1) ≈ −289,96424;  T(0,2) = 0;  T(0,3) ≈ 101,82151.
+
+Câu (c) — Các hệ số bằng 0
+Bước 1. Giải thích vì sao T(u,v) = 0 với mọi u ≥ 1 và T(0,v) = 0 với mọi v chẵn khác 0.
+Giải thích: 1. Vì sao T(u,v) = 0 với mọi u ≥ 1: Trong khối ảnh P(x,y), cả 8 hàng đều giống hệt nhau nên P(x,y) = P(0,y) chỉ phụ thuộc vào chỉ số cột y mà không phụ thuộc vào chỉ số hàng x. Khi tách tổng kép theo x và theo y:
+  T(u,v) = (1/4)C(u)C(v) · [∑_{y=0..7} P(0,y)cos((2y+1)vπ/16)] · [∑_{x=0..7} cos((2x+1)uπ/16)].
+  Do tính trực giao của họ hàm cơ sở cosin rời rạc với hằng số 1, với mọi u ∈ {1, 2, …, 7} ta luôn có ∑_{x=0..7} cos((2x+1)uπ/16) = 0 (các hạng tử tại x và 7−x đối xứng hoặc triệt tiêu toàn phần), suy ra T(u,v) = 0 với mọi u ≥ 1.
+2. Vì sao T(0,v) = 0 với mọi v chẵn khác 0 (v ∈ {2, 4, 6}): Khi v = 2k là số chẵn dương, trên nửa trái y ∈ {0, 1, 2, 3} (có P = 30 là hằng số) và trên nửa phải y ∈ {4, 5, 6, 7} (có P = 110 là hằng số), các góc (2y+1)vπ/16 đối xứng bù nhau từng cặp (y = 0 triệt tiêu với y = 3, y = 1 triệt tiêu với y = 2; tương tự y = 4 với y = 7, y = 5 với y = 6) làm cả hai tổng trên 4 cột trái và 4 cột phải đều bằng 0, suy ra T(0,v) = 0.
+
+Câu (d) — Khôi phục chỉ bằng DC
+Bước 1. Khôi phục khối ảnh chỉ từ hệ số DC T(0,0) và tính sai số căn quân phương e_rms.
+Công thức: \hat P(x,y)=\frac{1}{4}C(0)C(0)T(0,0)=\frac{T(0,0)}{8},\quad e_{rms}=\sqrt{\frac1{64}\sum_{x=0}^7\sum_{y=0}^7\big(P(x,y)-\hat P(x,y)\big)^2}
+Thực hiện: • Khi chỉ giữ T(0,0) = 560 và đặt mọi hệ số AC bằng 0, mọi điểm ảnh khôi phục đều bằng:
+  P̂(x,y) = T(0,0) / 8 = 560 / 8 = 70 (đúng bằng độ sáng trung bình (30 + 110)/2 = 70 của cả khối).
+• Sai lệch tại 32 điểm nửa trái là |30 − 70| = 40; tại 32 điểm nửa phải là |110 − 70| = 40:
+  e_rms = √[(32·40² + 32·40²) / 64] = √(40²) = 40.
+Kết luận: Kết luận: Mỗi điểm ảnh khôi phục bằng 70 và sai số e_rms = 40. Nhận xét: Biến đổi DCT tập trung phần lớn năng lượng của khối ảnh vào hệ số DC (T(0,0) = 560) và một vài hệ số AC tần số thấp đầu tiên (T(0,1) ≈ −289,96, T(0,3) ≈ 101,82), giúp nén ảnh hiệu quả bằng cách lượng tử hóa thô các hệ số tần số cao.

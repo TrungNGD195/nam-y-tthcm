@@ -1,0 +1,73 @@
+Bài 6.T2. Huffman và mã cố định
+Đề nhắc ký hiệu C, D nhưng chưa gán chữ cho mẫu khối. Lời giải dùng chuỗi 4 bit nhận diện khối để tránh gán nhầm; hòa tần suất đổi mã nhưng không đổi tổng số bit tối ưu.
+
+Câu (a) — Mã hóa Huffman và tỷ lệ nén
+Bước 1. Chia ảnh thành các khối 2×2 và lập bảng tần suất, xác suất xuất hiện.
+Công thức: p_i=\frac{n_i}{N_b},\quad \sum_i n_i = N_b
+Thực hiện: • Ảnh kích thước 6 × 16 = 96 bit được chia thành N_b = (6/2) × (16/2) = 3 × 8 = 24 khối 2×2.
+• Mỗi khối 2×2 viết thành chuỗi 4 bit (hàng trên + hàng dưới). Đếm tần suất n_i và xác suất p_i = n_i / N_b cho từng mẫu khối:
+  • Khối 00/00 (0000): n = 4, p = 4/24 ≈ 0.16667;   Khối 01/01 (0101): n = 4, p = 4/24 ≈ 0.16667.
+  • Khối 10/01 (1001): n = 3, p = 3/24 ≈ 0.125;   Khối 10/10 (1010): n = 5, p = 5/24 ≈ 0.20833.
+  • Khối 11/00 (1100): n = 2, p = 2/24 ≈ 0.08333;   Khối 11/11 (1111): n = 6, p = 6/24 ≈ 0.25.
+Kết luận: Tổng số khối: ∑ n_i = 24 khối (gồm 6 mẫu khối 2×2 khác nhau).
+Ma trận các khối 2×2 của ảnh I (hàng trên/dưới và chuỗi 4 bit)
+1001	1111	1111	1111	0101	1010	0101	0101
+1111	0101	0000	0000	1111	1100	1010	1001
+1010	1100	1010	0000	1111	1001	0000	1010
+Bảng tần suất, xác suất và từ mã Huffman của các khối 2×2
+khối (2 hàng viết liền)	số lần	xác suất
+0000	4	0.16667
+0101	4	0.16667
+1001	3	0.125
+1010	5	0.20833
+1100	2	0.08333
+1111	6	0.25
+Bước 2. Xây dựng cây Huffman và thay từ mã vào từng khối để được ảnh mã hóa I_kq.
+Công thức: w_{\mathrm{cha}}=w_{\mathrm{trai}}+w_{\mathrm{phai}}
+Thực hiện: Ghép lần lượt 2 nút có tần suất nhỏ nhất (nhánh trái gán bit 0, nhánh phải gán bit 1):
+• N1: ghép (khối 1100, n=2) [nhánh 0] với (khối 1001, n=3) [nhánh 1] → tổng trọng số = 5.
+• N2: ghép (khối 0000, n=4) [nhánh 0] với (khối 0101, n=4) [nhánh 1] → tổng trọng số = 8.
+• N3: ghép (khối 1010, n=5) [nhánh 0] với (N1, n=5) [nhánh 1] → tổng trọng số = 10.
+• N4: ghép (khối 1111, n=6) [nhánh 0] với (N2, n=8) [nhánh 1] → tổng trọng số = 14.
+• N5: ghép (N3, n=10) [nhánh 0] với (N4, n=14) [nhánh 1] → tổng trọng số = 24.
+• Từ gốc N5 đọc xuống các lá, ta được bộ mã Huffman: 0000 (00/00) → 110 (3 bit),  0101 (01/01) → 111 (3 bit),  1001 (10/01) → 011 (3 bit),  1010 (10/10) → 00 (2 bit),  1100 (11/00) → 010 (3 bit),  1111 (11/11) → 10 (2 bit).
+Kết luận: Thay mỗi khối 2×2 trong ảnh bằng từ mã tương ứng thu được ma trận mã hóa I_kq dưới đây.
+Bảng các bước ghép nút tạo cây Huffman
+cây con trái	n trái	cây con phải	n phải	n cha
+1100	2	1001	3	5
+0000	4	0101	4	8
+1010	5	('1100', '1001')	5	10
+1111	6	('0000', '0101')	8	14
+('1010', ('1100', '1001'))	10	('1111', ('0000', '0101'))	14	24
+Bảng tần suất, xác suất và từ mã Huffman của các khối 2×2
+khối (2 hàng viết liền)	số lần	xác suất	mã
+0000	4	0.16667	110
+0101	4	0.16667	111
+1001	3	0.125	011
+1010	5	0.20833	00
+1100	2	0.08333	010
+1111	6	0.25	10
+Ma trận mã hóa I_kq theo hàng khối
+011	10	10	10	111	00	111	111
+10	111	110	110	10	010	00	011
+00	010	00	110	10	011	110	00
+Bước 3. Tính số bit trước/sau mã hóa và tỷ lệ nén CR của mã Huffman.
+Công thức: n_1=4N_b,\quad n_2=\sum_i n_i\ell_i,\quad C_R=\frac{n_1}{n_2}
+Thực hiện: • Số bit trước mã hóa: n₁ = 6 × 16 = 4 × 24 = 96 bit.
+• Số bit sau mã hóa Huffman: n₂ = ∑ n_i · ℓ_i = 4·3 + 4·3 + 3·3 + 5·2 + 2·3 + 6·2 = 61 bit.
+• Tỷ lệ nén: CR = n₁ / n₂ = 96 / 61 ≈ 1.57377.
+Kết luận: Mã hóa Huffman sử dụng n₂ = 61 bit (so với n₁ = 96 bit ban đầu), đạt tỷ lệ nén CR = 96/61 ≈ 1.57377.
+
+Câu (b) — Đổi nhánh hoặc hòa tần suất
+Bước 1. Giải thích ảnh hưởng của việc hoán đổi hai ký hiệu cùng tần suất (n = 4) hoặc đảo nhãn nhánh 0/1.
+Giải thích: 1. Bộ từ mã cụ thể có thay đổi: Khi đổi vị trí ghép giữa hai mẫu khối có cùng tần suất n = 4 (như khối 0101 và khối 1101) hoặc đổi nhãn nhánh trái/phải (0 ↔ 1) tại một nút trong cây Huffman, các từ mã nhị phân gán cho từng khối và chuỗi bit mã hóa cụ thể sẽ thay đổi (ví dụ bit 0 đảo thành bit 1 hoặc hai khối cùng tần suất đổi từ mã cho nhau).
+2. Tổng số bit sau mã hóa n₂ = 61 bit và tỷ lệ nén CR hoàn toàn KHÔNG thay đổi: Bởi vì hai ký hiệu có cùng tần suất n_i = 4 khi hoán đổi vị trí chỉ đổi chỗ giữa hai lá có độ sâu (hoặc đóng góp tổng n_i·ℓ_i) tương đương trên cây tối ưu, và việc đảo nhãn 0 ↔ 1 ở một nút không làm thay đổi độ dài ℓ_i của bất kỳ từ mã nào nên tổng n₂ = ∑ n_i·ℓ_i luôn giữ nguyên giá trị tối ưu 61 bit.
+
+Câu (c) — Mã độ dài cố định
+Bước 1. Tính số bit mỗi khối, dung lượng n₂ và tỷ lệ nén CR khi dùng mã độ dài cố định rồi so sánh.
+Công thức: b=\lceil\log_2 M\rceil,\quad n_{2,\text{co dinh}}=N_b\cdot b,\quad C_R=\frac{n_1}{n_{2,\text{co dinh}}}
+Thực hiện: • Ảnh có M = 6 mẫu khối 2×2 khác nhau ⇒ Mỗi khối cần ít nhất: b = ⌈log₂(6)⌉ = 3 bit/khối (vì 2² = 4 < 6 ≤ 2³ = 8).
+• Tổng số bit sau mã hóa cố định: n₂ = N_b × b = 24 × 3 = 72 bit.
+• Tỷ lệ nén của mã cố định: CR = n₁ / n₂ = 96 / 72 = 1.33333.
+Giải thích: Mã độ dài cố định gán cùng một số bit b như nhau cho tất cả các mẫu khối 2×2 xuất hiện trong ảnh.
+Kết luận: So sánh: Mã độ dài cố định cần b = 3 bit/khối, tốn n₂ = 72 bit (CR = 1.33333); trong khi mã Huffman ở câu (a) gán từ mã ngắn (2 bit) cho hai khối xuất hiện nhiều nhất (1111 và 1000) nên chỉ tốn n₂ = 61 bit (CR ≈ 1.57377), tiết kiệm hơn 11 bit.

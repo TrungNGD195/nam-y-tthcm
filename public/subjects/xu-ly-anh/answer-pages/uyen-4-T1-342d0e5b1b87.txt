@@ -1,0 +1,18 @@
+Bài 4.T1. Đổi RGB sang CMY
+
+
+Bài giải
+Bước 1. Chuẩn hóa các kênh RGB 8 bit về [0, 1] rồi lấy phần bù để suy ra C, M, Y.
+Công thức: \begin{bmatrix}C\\M\\Y\end{bmatrix}=\begin{bmatrix}1\\1\\1\end{bmatrix}-\frac{1}{255}\begin{bmatrix}R\\G\\B\end{bmatrix}
+Thực hiện: Với mỗi màu, chuẩn hóa (R_n, G_n, B_n) = (R/255, G/255, B/255) rồi tính (C, M, Y) = (1 − R_n, 1 − G_n, 1 − B_n):
+• Màu a (R=200, G=100, B=50): C = 1 − 200/255 = 55/255 ≈ 0.21569;  M = 1 − 100/255 = 155/255 ≈ 0.60784;  Y = 1 − 50/255 = 205/255 ≈ 0.80392  ⇒ Mực cần nhiều nhất: Y (0.80392).
+• Màu b (R=0, G=255, B=128): C = 1 − 0/255 = 255/255 ≈ 1;  M = 1 − 255/255 = 0/255 ≈ 0;  Y = 1 − 128/255 = 127/255 ≈ 0.49804  ⇒ Mực cần nhiều nhất: C (1).
+• Màu c (R=255, G=255, B=0): C = 1 − 255/255 = 0/255 ≈ 0;  M = 1 − 255/255 = 0/255 ≈ 0;  Y = 1 − 0/255 = 255/255 ≈ 1  ⇒ Mực cần nhiều nhất: Y (1).
+• Màu d (R=34, G=139, B=34): C = 1 − 34/255 = 221/255 ≈ 0.86667;  M = 1 − 139/255 = 116/255 ≈ 0.4549;  Y = 1 − 34/255 = 221/255 ≈ 0.86667  ⇒ Mực cần nhiều nhất: C/Y (0.86667).
+Kết luận: Kết luận lượng mực cần nhiều nhất: Màu a cần mực Y (Yellow ≈ 0,80392); Màu b cần mực C (Cyan = 1); Màu c cần mực Y (Yellow = 1); Màu d cần đồng thời hai mực C và Y (C = Y ≈ 0,86667).
+Bảng chuyển đổi hệ màu RGB sang CMY
+Màu	(R, G, B)	C	M	Y	Mực nhiều nhất
+a	200, 100, 50	0.21569	0.60784	0.80392	Y
+b	0, 255, 128	1	0	0.49804	C
+c	255, 255, 0	0	0	1	Y
+d	34, 139, 34	0.86667	0.4549	0.86667	C/Y
