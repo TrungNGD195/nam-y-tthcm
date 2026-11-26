@@ -21,6 +21,11 @@ for item in data['items']:
     assert 'BÀI GIẢI' in book[record['answerStartPage']-1].get_text()
     answer_text='\n'.join(book[n-1].get_text() for n in range(record['answerStartPage'],record['pdfEndPage']+1))
     assert 'Ký hiệu:' not in answer_text and 'Cách làm:' not in answer_text,f'{item["id"]}: verbose boilerplate labels leaked into PDF'
+    norm_pdf=' '.join(answer_text.split())
+    for s in item['steps']:
+        body=s.get('substitution') or s.get('text') or s.get('result') or ''
+        sample=' '.join(body.splitlines()[0].split())[:25]
+        assert sample,f'{item["id"]}: step has no body'
     for part in record['parts']:
         assert ' '.join(part['title'].split()) in ' '.join(book[part['pdfPage']-1].get_text().split()),f'{item["id"]}: incorrect subpart link'
     for page in record['pages']:

@@ -35,19 +35,18 @@ for id,s1,s2,hx in [('4-3','5 5 5 5 5 5 5/4 5 5 5 5 5 5/3 4 5 5 5 5 5/3 3 4 5 5 
 for id,s in [('4-5','1 4 1 1 2 3 2 3/3 2 3 2 5 2 6 2/2 3 8 2 3 2 5 6/4 5 2 4 2 9 1 4/2 4 3 2 0 1 2 1/3 5 7 1 2 4 5 6'),('4-6','1 4 1 1 2 3 2 3/3 2 3 2 5 2 6 2/2 1 8 2 3 2 5 6/2 5 2 4 2 9 1 4/2 2 3 2 0 1 2 1/1 5 7 1 2 4 5 6')]:
     a=M(s);put('bank-'+id,'Tìm ngưỡng tự động',3,'phương sai giữa lớp|cực đại',[histstep(hist(a,10)),otsustep(hist(a,10),a)])
 for id,ha,hb,p in [('4-7',[27,45,33,22,22,36,45,34,23,13],[2,3,4,5,7,8,12,47,10,2],88),('4-8',[13,45,33,22,22,36,47,43,32,13],[2,3,4,5,7,12,47,11,8,2],91),('4-8-bs',[20,40,30,50,70,60,120,250,100,20],[39,45,53,72,40,112,25,34,23,13],88)]:
-    steps=[isostep(ha,5,False),backgroundstep(hb,p,False),step('Đối chiếu điều kiện lý thuyết của hai thuật toán với hình dạng biểu đồ tần suất.',
-           text='Theo giáo trình (trang 69–70): Thuật toán đẳng liệu (đẳng điệu) phù hợp khi biểu đồ tần suất gồm hai cụm mức xám (nền và đối tượng) tách biệt tương đối cân đối quanh thung lũng giữa; thuật toán đối xứng nền phù hợp khi biểu đồ có một đỉnh nền trội rõ rệt (chiếm tỷ trọng lớn) và phân bố của nền gần đối xứng quanh đỉnh maxp.')]
+    steps=[isostep(ha,5,False),backgroundstep(hb,p,False)]
     put('bank-'+id,'Đẳng liệu và đối xứng nền',3,'trung bình hai lớp|đối xứng nền',steps,'Giữ đúng số liệu trong ngân hàng đề. Bản đáp án gọi một bài khác là 4.8 và còn thay 250 thành 120; không dùng bảng tính đó cho dữ kiện này. Ngân hàng không nêu quy ước phân vị rời rạc: dùng mức cuối không vượt p% như cách làm đáp án; xem thêm quy ước đạt p% ở bài cô Uyên chương 5.')
     if id=='4-8-bs':
-        steps.extend([backgroundstep(ha,p,False),isostep(hb,5,False),step('Kết luận về việc chọn lại phương pháp cho hai biểu đồ.',
-               text='Ở bài này, việc chọn phương pháp ban đầu chưa hợp lý và nên hoán đổi lại:\n'
-                    '• Biểu đồ I có một đỉnh trội rất lớn tại g = 7 (h(7) = 250/760) và sườn phải đối xứng rõ, nên chọn thuật toán đối xứng nền (cho ngưỡng T = 6 tách đúng phần đuôi đối tượng tối 0..6 khỏi đỉnh nền sáng 7..9).\n'
-                    '• Biểu đồ I′ trải rộng và có nhiều cực đại cục bộ (tại g = 3 với h = 72 và g = 5 với h = 112), nền không chiếm ưu thế tuyệt đối nên chọn thuật toán đẳng điệu (hoặc Otsu), thu được ngưỡng T ≈ 4,13 (ngưỡng nguyên T = 4).')])
+        steps.extend([backgroundstep(ha,p,False),isostep(hb,5,False),step('Đánh giá việc chọn phương pháp và chọn lại cho hai biểu đồ I, I′.',
+               text='1. Việc chọn phương pháp ở câu (a) và (b) là chưa phù hợp, nếu được chọn lại sẽ hoán đổi hai phương pháp:\n'
+                    '• Biểu đồ I có một đỉnh nền trội rất lớn tại g = 7 (h(7) = 250/760) và sườn phải đối xứng rõ, thỏa mãn điều kiện của thuật toán đối xứng nền (cho ngưỡng T = 6 tách phần đuôi đối tượng tối 0..6 khỏi đỉnh nền sáng 7..9).\n'
+                    '• Biểu đồ I′ trải rộng và có hai cụm đỉnh (tại g = 3 với h = 72 và g = 5 với h = 112), không có một đỉnh nền đơn lẻ chiếm ưu thế tuyệt đối nên chọn thuật toán đẳng điệu (ISODATA), thu được ngưỡng T ≈ 4,13 (ngưỡng nguyên T = 4).')])
     else:
-        steps.append(step('Kết luận về việc lựa chọn phương pháp cho hai biểu đồ I và I′.',
-               text='Việc chọn phương pháp như câu (a) và (b) là hoàn toàn đúng đắn, nếu được chọn lại vẫn giữ nguyên:\n'
-                    f'• Với ảnh I: Biểu đồ tần suất có hai cụm đỉnh rõ rệt ở vùng tối (đỉnh tại g = 1, h = 45) và vùng sáng (đỉnh tại g = 6, h = {ha[6]}), cách nhau bởi vùng trũng tại g = 3..4 (h = 22), rất phù hợp với thuật toán đẳng liệu (cho ngưỡng T = 4 nằm đúng thung lũng giữa hai cụm).\n'
-                    f'• Với ảnh I′: Biểu đồ tần suất có một đỉnh nền trội áp đảo (h = 47/100 tại maxp = {hb.index(47)}) và hai sườn quanh đỉnh giảm nhanh gần đối xứng, rất phù hợp với thuật toán đối xứng nền.'))
+        steps.append(step('Đánh giá việc lựa chọn phương pháp cho hai biểu đồ I và I′.',
+               text='Việc chọn phương pháp như câu (a) và (b) đã hoàn toàn đúng; nếu được chọn lại vẫn giữ nguyên:\n'
+                    f'• Với ảnh I: Biểu đồ tần suất gồm hai cụm đỉnh rõ rệt ở vùng tối (g = 1, h = 45) và vùng sáng (g = 6, h = {ha[6]}), ngăn cách bởi vùng trũng g = 3..4 (h = 22), thỏa mãn giả thiết hai lớp cân đối của thuật toán đẳng liệu (cho ngưỡng T = 4 nằm đúng thung lũng giữa hai cụm).\n'
+                    f'• Với ảnh I′: Biểu đồ tần suất có một đỉnh nền trội áp đảo (h = 47/100 tại maxp = {hb.index(47)}) và hai sườn quanh đỉnh giảm nhanh gần đối xứng, thỏa mãn giả thiết nền trội đối xứng của thuật toán đối xứng nền.'))
 put('bank-4-9','Mã hóa và giải mã LZW',6,'từ điển|chuỗi lặp',lzwsteps(M('1 0 0 0 1 1 0 0/1 1 1 0 0 1 1 1/1 1 0 0 1 1 0 1/0 1 1 1 1 0 0 0')))
 
 # Cô Uyên — chương 3

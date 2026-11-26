@@ -19,6 +19,8 @@ test('every exercise retains its leads, formulas, substitutions and results in t
         assert(fragment.includes(escapeHtml(step.formula)),item.id);
       }
       if(step.substitution)assert(fragment.includes('class="substitution"'),item.id);
+      if(step.text)assert(fragment.includes('class="explanation-text"'),item.id);
+      assert(fragment.includes('class="substitution"')||fragment.includes('class="explanation-text"')||fragment.includes('class="result"'),item.id);
       assert(!fragment.includes('katex-error'),item.id);
     }
     if(item.note)assert(html.includes(escapeHtml(item.note)),item.id);

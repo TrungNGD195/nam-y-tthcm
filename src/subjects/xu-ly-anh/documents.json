@@ -2,11 +2,11 @@
   "subjectId": "xu-ly-anh",
   "version": "2026.11.17.2",
   "dataVersion": "2026.11.17.2",
-  "renderFingerprint": "342d0e5b1b87",
+  "renderFingerprint": "3dc63eab656a",
   "book": {
-    "src": "subjects/xu-ly-anh/answer-pages/xu-ly-anh-67-bai-giai-342d0e5b1b87.pdf",
-    "pages": 234,
-    "sha256": "62458e2dd13475426e52175bc7ec220fbf4ed93267ba150d086ddb6ce2007458"
+    "src": "subjects/xu-ly-anh/answer-pages/xu-ly-anh-67-bai-giai-3dc63eab656a.pdf",
+    "pages": 242,
+    "sha256": "d3acee5a5e90fec8b18217b8d54bcafe494c0afcf69d290540f52ca99084826a"
   },
   "items": {
     "bank-3-1": {
@@ -14,10 +14,10 @@
       "pdfStartPage": 2,
       "pdfEndPage": 3,
       "answerStartPage": 3,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-1-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-1-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-1-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-1-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 3,
@@ -42,10 +42,10 @@
       "pdfStartPage": 4,
       "pdfEndPage": 5,
       "answerStartPage": 5,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-2-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-2-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-2-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-2-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 5,
@@ -70,17 +70,17 @@
       "pdfStartPage": 6,
       "pdfEndPage": 8,
       "answerStartPage": 7,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-3-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-3-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 7,
           "sha256": "6b62089e8ea66a234feb75dcd98629a294b9e4b1feaba3d43dd9443adf930754"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 8,
@@ -105,17 +105,17 @@
       "pdfStartPage": 9,
       "pdfEndPage": 11,
       "answerStartPage": 10,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-4-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-4-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 10,
           "sha256": "b19a7f67dcb6e3698b5128a1a5e2becc15e172c6f223e1683eec4a5d0462b8bf"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 11,
@@ -140,17 +140,17 @@
       "pdfStartPage": 12,
       "pdfEndPage": 14,
       "answerStartPage": 13,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-5-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-5-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 13,
           "sha256": "8eb37f5dbdbb33f605a7e9f25acd0c8e71b374cb62bd733e85351ae2eba79877"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 14,
@@ -175,24 +175,24 @@
       "pdfStartPage": 15,
       "pdfEndPage": 18,
       "answerStartPage": 16,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-6-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-6-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 16,
           "sha256": "756b9c7bbff4e23cbe4350e43874f0ef83fd4c9d66892a5b00951b2d2e98342b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 17,
           "sha256": "d4c1425c875e1389b163775577abe3c84c7f415fe504bfcde7ff5b740ac79c79"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 18,
@@ -217,24 +217,24 @@
       "pdfStartPage": 19,
       "pdfEndPage": 22,
       "answerStartPage": 20,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-7-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-7-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 20,
           "sha256": "9b4d751835378913230fcbd2e5e1fb4a37f8432d2fa3187a5dc5c1d94e7dd5cc"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 21,
           "sha256": "93e81150a3b20809da84be617d2fbeccf5c22a856377aec2b5a2d1a5f6eaa226"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 22,
@@ -259,24 +259,24 @@
       "pdfStartPage": 23,
       "pdfEndPage": 26,
       "answerStartPage": 24,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-8-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-8-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 24,
           "sha256": "2df5f9ee1a276a45b457f95082195c6e2717fafd91f1f1eb471c7a9db5f4a389"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 25,
           "sha256": "7b13812975577a112934032bfea8e9aeef59e1098d785a2ad83b786dbf3541a9"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 26,
@@ -306,24 +306,24 @@
       "pdfStartPage": 27,
       "pdfEndPage": 30,
       "answerStartPage": 28,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-9-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-9-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 28,
           "sha256": "b76dd732e9276d45e6facd45d51f71949242fd079b6c55335bee3ab4fb004611"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 29,
           "sha256": "fbe0b831f00c89855eb56c5154e2aa65d192240882c3206a3a9977c026b22db9"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 30,
@@ -353,17 +353,17 @@
       "pdfStartPage": 31,
       "pdfEndPage": 33,
       "answerStartPage": 32,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-10-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-10-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 32,
           "sha256": "9fb5ae53b57712a6cb2482507be937ba0f37c38f795337d10796605699f41d88"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 33,
@@ -388,24 +388,24 @@
       "pdfStartPage": 34,
       "pdfEndPage": 37,
       "answerStartPage": 35,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-11-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-11-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 35,
           "sha256": "48e7a423c043fc09b41e63859efb94c4def0b872d63a8501faa8b7230097ef4c"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 36,
           "sha256": "074fe19fe215dc6dfb41c0ecd1684f192e60d69af300c8d76e2b2a90ea023b70"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 37,
@@ -435,28 +435,28 @@
       "pdfStartPage": 38,
       "pdfEndPage": 41,
       "answerStartPage": 39,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-1-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-1-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 39,
           "sha256": "79993711e51909b30d56c4bf96626f230225387f0a2b945e4f5b20a43f8009ad"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 40,
           "sha256": "7e9526b4e74f3d55c60102d1a19b52307f132c8ada1d311bf9aa4140956efa89"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 41,
-          "sha256": "44b67c1cac0af1190ac613d331ce4d0e57922f1608c0bee5ab01b50ec0f68b29"
+          "sha256": "4cd68a07b9689ff03f1f16d2ef1fba746773806ba22be704fbd1b15883acb996"
         }
       ],
       "parts": [
@@ -482,28 +482,28 @@
       "pdfStartPage": 42,
       "pdfEndPage": 45,
       "answerStartPage": 43,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-2-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-2-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 43,
           "sha256": "464faa421c715bc5969b9aeb88babbdfff92c886281c6ccf9a38b3f9ce421a49"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 44,
           "sha256": "e97cd3deafeef085585bd4bfdd1021392a4aaf495c808618a952c31d179cb525"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 45,
-          "sha256": "61b63f049d3666c528e4bb7aa0e8980effa053f8d3c35eae0a550f8e1b86d983"
+          "sha256": "6229361ad8b2a1a2a52ba665f7d4f3efc00e79ca3127f77d19f1aaf09fe17012"
         }
       ],
       "parts": [
@@ -525,39 +525,39 @@
       ]
     },
     "bank-4-3": {
-      "contentHash": "40158caef05875364b38220a22f8750a2c388722592e7bfd81963e198b47ff00",
+      "contentHash": "99b355d821a7afd2df19b628884d3d0cce2c4418b6c84e03ee1b41d892b26ec7",
       "pdfStartPage": 46,
       "pdfEndPage": 50,
       "answerStartPage": 47,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-3-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-3-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 47,
           "sha256": "056dcd1307bf11fed79eacf06e09991db2e030b7c6aa30165d7f93b9150cff7c"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 48,
           "sha256": "744dd76863b7ce1cba580ce5194431713f8d38020feab16612b1e4ceeab1374b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 49,
           "sha256": "5baf423cab499b3b816ef850cae89c7cb32e2cb77048dacb63f5ce5dbb0a744d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-342d0e5b1b87-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-3dc63eab656a-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 50,
-          "sha256": "38d1cba9033a8380b7bfe0940d434d4c79aeaffd65f4dcb4a0c3f95244704c2c"
+          "sha256": "cf586b78b296107ba3290fad09cf29ebf635fa7adb5d507947ac72f55efe8e6a"
         }
       ],
       "parts": [
@@ -579,39 +579,39 @@
       ]
     },
     "bank-4-4": {
-      "contentHash": "db34a8abfe8b35aab732b354104ac7792010a2fff02b815b44e0eb367b8cace5",
+      "contentHash": "9c8ea755dc442e79550a153dd401005916c43c3746bce3da639b761531ab08af",
       "pdfStartPage": 51,
       "pdfEndPage": 55,
       "answerStartPage": 52,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-4-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-4-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 52,
           "sha256": "0b5f8ddf3a8c56ad0fb1478f2bb924767044410549f1e638cc2dda04ba6e9fe5"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 53,
           "sha256": "60d16c359887a2f1f88b1a005c9bec0f1c0e16f309001377cd822d5f4ba2789f"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 54,
           "sha256": "121cb23f333db7bb45043306383159ad1a40d6a49809cba68332aebc2a73a01b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-342d0e5b1b87-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-3dc63eab656a-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 55,
-          "sha256": "7301f9e7e111d48d9e8707d56b9db0996cf34906b17d1de20b7fbb7431dd87fd"
+          "sha256": "ef2122d1bece7f838d32db8c6b9f9dd1844a959b4f5cfe660ed478587959914b"
         }
       ],
       "parts": [
@@ -635,23 +635,30 @@
     "bank-4-5": {
       "contentHash": "893139b7f50cc625acf7844a6ded317a7c5c71f3535024becc322d39dfcd44d4",
       "pdfStartPage": 56,
-      "pdfEndPage": 58,
+      "pdfEndPage": 59,
       "answerStartPage": 57,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-5-342d0e5b1b87.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-5-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 57,
-          "sha256": "ad1c05d7ff1b27a8ba57906aba0275e48d84b357c109d82c984b6b21002908fb"
+          "sha256": "059011f4928bb20369c68967195b662e04f7117d59376ce1e1c0887fe623051c"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 58,
-          "sha256": "a3432839846b034f16251fda6c19434c7cfbe5171992178c1228bf3b2c1a3e13"
+          "sha256": "01483d237fe13f66c3131f3ea52baa511b441fbec5f4e6df9b44e877a2e40806"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-3dc63eab656a-p3.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 59,
+          "sha256": "27591e15c995ead2877fb434757648f8dce856d916899677089e3cd245dd0dc7"
         }
       ],
       "parts": [
@@ -669,2151 +676,2200 @@
     },
     "bank-4-6": {
       "contentHash": "df5c1e7e8f299fd385378096bfd9d20c6c9d06f707d51cd63dcfd1ba25d4ecf5",
-      "pdfStartPage": 59,
-      "pdfEndPage": 61,
-      "answerStartPage": 60,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-6-342d0e5b1b87.txt",
+      "pdfStartPage": 60,
+      "pdfEndPage": 63,
+      "answerStartPage": 61,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-6-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-342d0e5b1b87-p1.png",
-          "width": 1389,
-          "height": 1965,
-          "pdfPage": 60,
-          "sha256": "03ce92956856c980570756bfd8070944ba74e32109597d3bbdc1761dd7ba73ad"
-        },
-        {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 61,
-          "sha256": "7acecd4eb9799bddafd238e0df835885b4b9b0682296b996db6ecfe258c5193d"
+          "sha256": "203816d3479953bd1ea9d5a4db76de16b21391a570e9592ef90885223c4dc0e3"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-3dc63eab656a-p2.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 62,
+          "sha256": "3eb27cd1953959af443902884f44ccbea529eb32640a1aa94721ab81524d37d8"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-3dc63eab656a-p3.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 63,
+          "sha256": "7661db8107df29da02743ecdd13e20dfe806ce04e485be4c109cc6fd949eb822"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tìm ngưỡng và tách ảnh",
-          "pdfPage": 60,
+          "pdfPage": 61,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Khi có nhiều ngưỡng cực đại",
-          "pdfPage": 61,
+          "pdfPage": 62,
           "top": 0.616841
         }
       ]
     },
     "bank-4-7": {
-      "contentHash": "a427a55c91fb81a3a4744db7273cdcbb4b21f1b585b4779f87c26197568d66e7",
-      "pdfStartPage": 62,
-      "pdfEndPage": 64,
-      "answerStartPage": 63,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-7-342d0e5b1b87.txt",
+      "contentHash": "9bc7edae15ebdcdd0a35db2f21d0e697497528435706959d81ada2d404d504e5",
+      "pdfStartPage": 64,
+      "pdfEndPage": 66,
+      "answerStartPage": 65,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-7-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 63,
+          "pdfPage": 65,
           "sha256": "4cd8de237822bb840d8c328da2a09ad13a4caf8f7cffa7b90652affaf03f4b13"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 64,
-          "sha256": "82e852ac8081e2924fccd7f761fc9a087714490a459df53a3499f275ddb958ca"
+          "pdfPage": 66,
+          "sha256": "42c86a269ae20c2158eccbfeec7710e5896e3c218ce46570c6c1f868883d87e0"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Đẳng điệu cho ảnh I",
-          "pdfPage": 63,
+          "pdfPage": 65,
           "top": 0.19192
         },
         {
           "title": "Câu (b) — Đối xứng nền cho ảnh I′",
-          "pdfPage": 64,
+          "pdfPage": 66,
           "top": 0.044934
         },
         {
           "title": "Câu (c) — Đánh giá và chọn phương pháp",
-          "pdfPage": 64,
+          "pdfPage": 66,
           "top": 0.481437
         }
       ]
     },
     "bank-4-8": {
-      "contentHash": "3e603c7627c972cf09774cbddab4a72c9cb289ead7c1d96384292b455b2b6c0a",
-      "pdfStartPage": 65,
-      "pdfEndPage": 67,
-      "answerStartPage": 66,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-342d0e5b1b87.txt",
+      "contentHash": "9eccc6b47fc45c3a21b4355cdd8dfd7d9655546cc2ba78b86292f4fbfd4d7103",
+      "pdfStartPage": 67,
+      "pdfEndPage": 69,
+      "answerStartPage": 68,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 66,
+          "pdfPage": 68,
           "sha256": "85c4f2cc1140322b04135773d33e8e40a66ac611547bc7f4903b74dc4db3e3d8"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 67,
-          "sha256": "ed554322ca6910188fd95140933946d4c49dca52649cdf840d6996a281af04bd"
+          "pdfPage": 69,
+          "sha256": "ee63fd7c9d78ac52f80be443de9bc0c92cf489776cffca89b914db362ab3f43f"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Đẳng điệu cho ảnh I",
-          "pdfPage": 66,
+          "pdfPage": 68,
           "top": 0.19192
         },
         {
           "title": "Câu (b) — Đối xứng nền cho ảnh I′",
-          "pdfPage": 67,
+          "pdfPage": 69,
           "top": 0.044934
         },
         {
           "title": "Câu (c) — Đánh giá và chọn phương pháp",
-          "pdfPage": 67,
+          "pdfPage": 69,
           "top": 0.481437
         }
       ]
     },
     "bank-4-8-bs": {
-      "contentHash": "c1f82512b75224ef973e51b45d1b3ad8e3e8fd7a476f55fcbb2b267a2fb07e8a",
-      "pdfStartPage": 68,
-      "pdfEndPage": 71,
-      "answerStartPage": 69,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-342d0e5b1b87.txt",
+      "contentHash": "389627243d333ed0671a56a9ff429b1d801982af5a1f29614716abd794dc84ee",
+      "pdfStartPage": 70,
+      "pdfEndPage": 73,
+      "answerStartPage": 71,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-342d0e5b1b87-p1.png",
-          "width": 1389,
-          "height": 1965,
-          "pdfPage": 69,
-          "sha256": "4ccade0299b71256a4bd63680eeb23d3f5e451a34b103eb5e63992f972758010"
-        },
-        {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-342d0e5b1b87-p2.png",
-          "width": 1389,
-          "height": 1965,
-          "pdfPage": 70,
-          "sha256": "1369362a3aeea369636e1d5d34dae02c71e321aa31b6aa686be65fb2b8b55a53"
-        },
-        {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 71,
-          "sha256": "0e42013699efe416003554acb4cc3a901c0b2e704226aa9bd6acb44bbf7aecfe"
+          "sha256": "4ccade0299b71256a4bd63680eeb23d3f5e451a34b103eb5e63992f972758010"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-3dc63eab656a-p2.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 72,
+          "sha256": "608b59af5eeeb7fadef507ec26146cd3067e9d9aa407aa73acc7e2ea02c4aada"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-3dc63eab656a-p3.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 73,
+          "sha256": "756b6778377c8651f7f5a30f4fb94c1806d14b925ee66f0022ae63ae73029fa6"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Đẳng điệu cho ảnh I",
-          "pdfPage": 69,
+          "pdfPage": 71,
           "top": 0.19192
         },
         {
           "title": "Câu (b) — Đối xứng nền cho ảnh I′",
-          "pdfPage": 69,
+          "pdfPage": 71,
           "top": 0.764718
         },
         {
           "title": "Câu (c) — Đánh giá và chọn phương pháp",
-          "pdfPage": 70,
+          "pdfPage": 72,
           "top": 0.345141
         }
       ]
     },
     "bank-4-9": {
       "contentHash": "62e0dbfd0859b66390e844e8ce309afb0f10023c915f55bedf0a8004b4ab825d",
-      "pdfStartPage": 72,
-      "pdfEndPage": 74,
-      "answerStartPage": 73,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-9-342d0e5b1b87.txt",
+      "pdfStartPage": 74,
+      "pdfEndPage": 77,
+      "answerStartPage": 75,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-9-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 73,
-          "sha256": "7609d843fdd5211c95e7a001735f976bd60d416d557b9c2a7d4697ef4c1862a0"
+          "pdfPage": 75,
+          "sha256": "17edddd9af31d5562b4d4130c9ba4abfd1981b1124c622226dff51dd13f398c9"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 74,
-          "sha256": "9bde38a9a7e018e65a7e80f432ad93650b4a37a4e939aa64f3aa8620e154d910"
+          "pdfPage": 76,
+          "sha256": "f629b63989981568bc0781c1d622b76edf31e318cc73faf15d23199af3035da9"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-3dc63eab656a-p3.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 77,
+          "sha256": "e186121deedee339bac99271ddef718c9b1a154e107c46418a560a772e89dd57"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Mã hóa và giải mã",
-          "pdfPage": 73,
+          "pdfPage": 75,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Ý tưởng, hạn chế và xử lý",
-          "pdfPage": 74,
+          "pdfPage": 76,
           "top": 0.673854
         }
       ]
     },
     "uyen-3-T1": {
       "contentHash": "2502ac1eb32f88d9aa36830d4e32e3ded8308f0c152c1945a02d62cfa8abcbf9",
-      "pdfStartPage": 75,
-      "pdfEndPage": 77,
-      "answerStartPage": 76,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-342d0e5b1b87.txt",
+      "pdfStartPage": 78,
+      "pdfEndPage": 80,
+      "answerStartPage": 79,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 76,
+          "pdfPage": 79,
           "sha256": "c7cd20224cf2d6e9de0411fcfe824d0cbf5d665ab348c09939daa04895c0d873"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 77,
+          "pdfPage": 80,
           "sha256": "528623f44519c8cca5465d22223cd05e2c7ee3b73cf98538f39ea07caddbb43b"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Biểu đồ tần suất",
-          "pdfPage": 76,
+          "pdfPage": 79,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Biến đổi/làm trơn histogram",
-          "pdfPage": 76,
+          "pdfPage": 79,
           "top": 0.370084
         }
       ]
     },
     "uyen-3-T2": {
       "contentHash": "e6f85ce0e290f49de88b4ccd0a7c61d753b0c24e3e1c7d839bca0a93ee70dac7",
-      "pdfStartPage": 78,
-      "pdfEndPage": 80,
-      "answerStartPage": 79,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-342d0e5b1b87.txt",
+      "pdfStartPage": 81,
+      "pdfEndPage": 83,
+      "answerStartPage": 82,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 79,
-          "sha256": "ad90dc237fe01220a35ba32b22bceefe323e749f0aaea6084a90bbd21e2f61c4"
+          "pdfPage": 82,
+          "sha256": "11dd5d27eddb56ce0ae36902e69e6e86be1399d601477c08d98e84c6856f1067"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 80,
-          "sha256": "f9197b9fe7e9854d725489e0656f90131b628c64cf29409007e87352d4bf63d9"
+          "pdfPage": 83,
+          "sha256": "e37e6c0b6afdeda35defc10101ebae7f2922f26d28e46798281a043e4be224ad"
         }
       ],
       "parts": [
         {
           "title": "Phần 1 — Làm trơn biểu đồ tần suất với W = 3 và W = 5",
-          "pdfPage": 79,
+          "pdfPage": 82,
           "top": 0.086803
         },
         {
           "title": "Phần 2 — So sánh kết quả giữa W = 3 và W = 5",
-          "pdfPage": 79,
+          "pdfPage": 82,
           "top": 0.786097
         }
       ]
     },
     "uyen-3-T3": {
       "contentHash": "dc678943d59945b0b2291e00f78034d7c24ea2b79ebb326996b42751c58aaa0d",
-      "pdfStartPage": 81,
-      "pdfEndPage": 84,
-      "answerStartPage": 82,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-342d0e5b1b87.txt",
+      "pdfStartPage": 84,
+      "pdfEndPage": 87,
+      "answerStartPage": 85,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 82,
+          "pdfPage": 85,
           "sha256": "46a8ae6491d0f5e50542924222c6ab048500967e59ac7595b8641e7c05c4ba55"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 83,
+          "pdfPage": 86,
           "sha256": "13c7d07b0d54a6974bf90e00de92be5c0fa97ecfac635e56d7303a43ee176158"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 84,
-          "sha256": "24a5a155be6bfb3f2f2037ccc4afe2ed4cd2c57959b1ff44065e059dd13110dd"
+          "pdfPage": 87,
+          "sha256": "89f9bf7e8cafbb9daca1dca5947f5bb5ccf90d2046bbd6ce4a6cefeb53d60041"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Cân bằng theo giáo trình",
-          "pdfPage": 82,
+          "pdfPage": 85,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Cân bằng lý tưởng",
-          "pdfPage": 83,
+          "pdfPage": 86,
           "top": 0.12689
         },
         {
           "title": "Câu (c) — Công thức slide và so sánh",
-          "pdfPage": 83,
+          "pdfPage": 86,
           "top": 0.43066
         }
       ]
     },
     "uyen-3-T4": {
       "contentHash": "29c21d3a952d4bf06a29e4e7ffc8b1dd02c393a33b8d2d2882d4a129c557df83",
-      "pdfStartPage": 85,
-      "pdfEndPage": 87,
-      "answerStartPage": 86,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-342d0e5b1b87.txt",
+      "pdfStartPage": 88,
+      "pdfEndPage": 90,
+      "answerStartPage": 89,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 86,
+          "pdfPage": 89,
           "sha256": "ec1307535fd9f1945b583898d8813b43872e162c66360709c68a39ff1a4bdae8"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 87,
+          "pdfPage": 90,
           "sha256": "d947883e3816a3862fe9c636527a232b166a84763f8c7fdbde66ed423e98d57e"
         }
       ],
       "parts": [
         {
           "title": "Bài giải",
-          "pdfPage": 86,
+          "pdfPage": 89,
           "top": 0.086803
         }
       ]
     },
     "uyen-3-T5": {
       "contentHash": "601c22f579bb82abe666af2ddf10bb9cf6a5e17acd2d208a6527bb2866ea5f8a",
-      "pdfStartPage": 88,
-      "pdfEndPage": 91,
-      "answerStartPage": 89,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-342d0e5b1b87.txt",
+      "pdfStartPage": 91,
+      "pdfEndPage": 95,
+      "answerStartPage": 92,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 89,
-          "sha256": "983c5b74449080356e1406661d96d185043c547afe5c72ea5efaa85bdfc883f2"
+          "pdfPage": 92,
+          "sha256": "b7e2fa952928c9719acc5be23bb6429aaf2369385b3712b00af55e1c9ec486ac"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 90,
-          "sha256": "446d0c97ce0eafb2e0eaea827ce858d576eddc244efb726c292edc6063a70757"
+          "pdfPage": 93,
+          "sha256": "ab0fdc83e6fb61d4c7fb566d1bedab4fcb8ffdd7946f9ad1a48842d50bcee869"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 91,
-          "sha256": "716a208f2a8350becec26035516120193ef7987b2915905fd155b7f185159d48"
+          "pdfPage": 94,
+          "sha256": "acf7fdb4f8bb5af4b248bdb3d64478733d801828b993bed7a476fbd79cc33488"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-3dc63eab656a-p4.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 95,
+          "sha256": "f35b499b0c41d8c3718ac70deb2e99f2ceabf99a1c2172ee5bff814ba7d73e96"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tăng sáng",
-          "pdfPage": 89,
+          "pdfPage": 92,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Giảm sáng",
-          "pdfPage": 89,
+          "pdfPage": 92,
           "top": 0.395027
         },
         {
           "title": "Câu (c) — Âm bản",
-          "pdfPage": 89,
+          "pdfPage": 92,
           "top": 0.704142
         },
         {
           "title": "Câu (d) — Logarithm",
-          "pdfPage": 90,
+          "pdfPage": 93,
           "top": 0.166977
         },
         {
           "title": "Câu (e) — Hai giá trị gamma",
-          "pdfPage": 90,
+          "pdfPage": 93,
           "top": 0.493017
         },
         {
           "title": "Câu (f) — Kéo giãn và nhận xét",
-          "pdfPage": 91,
+          "pdfPage": 94,
           "top": 0.244478
         }
       ]
     },
     "uyen-3-T6": {
       "contentHash": "171fffe4422af5f2360fa2cf3a6df09855f207b63bf45ac0c3f8a843966788cc",
-      "pdfStartPage": 92,
-      "pdfEndPage": 94,
-      "answerStartPage": 93,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-342d0e5b1b87.txt",
+      "pdfStartPage": 96,
+      "pdfEndPage": 98,
+      "answerStartPage": 97,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 93,
+          "pdfPage": 97,
           "sha256": "4160400c9549a17925f1b6d99ec0dfd3a84645ada989b06a7561f029bbbf109b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 94,
+          "pdfPage": 98,
           "sha256": "adb7e8a4b6ea27f6281ed6f7b5a77c8ebdca6f6e791c3940a92bf4e9aca7728e"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tính tại tâm (2,2)",
-          "pdfPage": 93,
+          "pdfPage": 97,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Kết quả tại chín điểm trong",
-          "pdfPage": 93,
+          "pdfPage": 97,
           "top": 0.414625
         },
         {
           "title": "Câu (c) — Hai cách xử lý góc",
-          "pdfPage": 94,
+          "pdfPage": 98,
           "top": 0.187466
         }
       ]
     },
     "uyen-3-T7": {
       "contentHash": "fc1107a5a1747dcef5a1b08c77b44bb71a1530843c252ef9170ca5ed90305089",
-      "pdfStartPage": 95,
-      "pdfEndPage": 97,
-      "answerStartPage": 96,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-342d0e5b1b87.txt",
+      "pdfStartPage": 99,
+      "pdfEndPage": 101,
+      "answerStartPage": 100,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 96,
+          "pdfPage": 100,
           "sha256": "7e5af629865b4ba10dc13c00400a44c05fe11069d3e2a34cb0d14bf6f617c207"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 97,
-          "sha256": "3a6be07c28d5c6175e9e24dc64e0a131454c846e79743b567610cd0897a7212a"
+          "pdfPage": 101,
+          "sha256": "e26938591a11926d365ec7ce6c227f913e64eee5aea8fa6b9ee0da301f068042"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Lọc trung vị",
-          "pdfPage": 96,
+          "pdfPage": 100,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Lọc trung bình",
-          "pdfPage": 96,
+          "pdfPage": 100,
           "top": 0.583881
         },
         {
           "title": "Câu (c) — Đối chiếu ảnh gốc và chọn bộ lọc",
-          "pdfPage": 97,
+          "pdfPage": 101,
           "top": 0.221317
         }
       ]
     },
     "uyen-3-T8": {
       "contentHash": "2e24e746953cc3fb026ef23871a66913cfbd928ef2b7c3aaf33cf9cdf333b280",
-      "pdfStartPage": 98,
-      "pdfEndPage": 100,
-      "answerStartPage": 99,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-342d0e5b1b87.txt",
+      "pdfStartPage": 102,
+      "pdfEndPage": 104,
+      "answerStartPage": 103,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 99,
+          "pdfPage": 103,
           "sha256": "5c2a6ff5353f581d25dc1bdebc440e72e41a74bfc272db9aeba1c33a23aee1f3"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 100,
+          "pdfPage": 104,
           "sha256": "94b1a82727431b20b5e0756dd6ef1d22865826d890fcb2ce3d832472a1132183"
         }
       ],
       "parts": [
         {
           "title": "Bài giải",
-          "pdfPage": 99,
+          "pdfPage": 103,
           "top": 0.086803
         }
       ]
     },
     "uyen-3-T9": {
       "contentHash": "bec087addb89844624e3e5f572c0ea79caebfd927abddf6e43e05ab9030ae3e9",
-      "pdfStartPage": 101,
-      "pdfEndPage": 102,
-      "answerStartPage": 102,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-342d0e5b1b87.txt",
+      "pdfStartPage": 105,
+      "pdfEndPage": 107,
+      "answerStartPage": 106,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 102,
-          "sha256": "54d1c103e4a7e551fa763a940ab50f0475c64c26b448a6e3689886225d2e3088"
+          "pdfPage": 106,
+          "sha256": "a0d23221b41aecc393e387998301528e2eafae6549b62c2d8eec7579a3d89056"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-3dc63eab656a-p2.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 107,
+          "sha256": "18e152778910ec5097b623d98746f3206fc7eea2d2d6989a5d9681b822a163c5"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tính bảy bộ lọc",
-          "pdfPage": 102,
+          "pdfPage": 106,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Nhận diện nhiễu và chọn bộ lọc",
-          "pdfPage": 102,
+          "pdfPage": 106,
           "top": 0.752246
         }
       ]
     },
     "uyen-3-T10": {
       "contentHash": "6f646539c149403df4d75baa17445ddf5bc5fe25667cefb074cafdef405a0a2e",
-      "pdfStartPage": 103,
-      "pdfEndPage": 105,
-      "answerStartPage": 104,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-342d0e5b1b87.txt",
+      "pdfStartPage": 108,
+      "pdfEndPage": 110,
+      "answerStartPage": 109,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 104,
+          "pdfPage": 109,
           "sha256": "82867bd7d793968ef20aebfc78d46b197f7a204ced879dfd3d21fbdda604bc43"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 105,
-          "sha256": "5bcc175b82f18ca5e59ccd96cce3325220cb72f20f47459c1120e66e2a11cdbc"
+          "pdfPage": 110,
+          "sha256": "3e379ffe947027a0027214fced91106f463605d3bc147946aa7bdaee11d1ee30"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tìm ngưỡng và tách ảnh",
-          "pdfPage": 104,
+          "pdfPage": 109,
           "top": 0.152724
         },
         {
           "title": "Câu (b) — Khi có nhiều ngưỡng cực đại",
-          "pdfPage": 105,
+          "pdfPage": 110,
           "top": 0.272984
         }
       ]
     },
     "uyen-3-T11": {
       "contentHash": "efd312c8b91fabede0b6f610cc0f8cc57a8578cebf8ac900a2a703a6a49f7dc3",
-      "pdfStartPage": 106,
-      "pdfEndPage": 109,
-      "answerStartPage": 107,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-342d0e5b1b87.txt",
+      "pdfStartPage": 111,
+      "pdfEndPage": 114,
+      "answerStartPage": 112,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 107,
+          "pdfPage": 112,
           "sha256": "e66bc874d08223f30baf8ffed3b7cde6c885bb415f46dd053b2eb48574bf92a9"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 108,
+          "pdfPage": 113,
           "sha256": "32508d45f6a4303570e912c9ea0234a07146fcf54b5002dd8df5a41e08e741e3"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 109,
-          "sha256": "0bb195ad90bbccd4cccc68f892aaafa089d4a625e7f31c5ef1b24ba697b49bb4"
+          "pdfPage": 114,
+          "sha256": "ec601a43108d774a33db3baf7c37341b732353a8a2476b7368b2b3d44b9a945f"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Đẳng điệu ảnh A",
-          "pdfPage": 107,
+          "pdfPage": 112,
           "top": 0.152724
         },
         {
           "title": "Câu (b) — Đối xứng nền ảnh B",
-          "pdfPage": 107,
+          "pdfPage": 112,
           "top": 0.679199
         },
         {
           "title": "Câu (c) — Đổi chéo và nhận xét",
-          "pdfPage": 108,
+          "pdfPage": 113,
           "top": 0.226662
         }
       ]
     },
     "uyen-3-T12": {
       "contentHash": "2ac6580e388224973e60ab4536a93832551f9f80d1210cdee0d59fa9dcbc97db",
-      "pdfStartPage": 110,
-      "pdfEndPage": 111,
-      "answerStartPage": 111,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-342d0e5b1b87.txt",
+      "pdfStartPage": 115,
+      "pdfEndPage": 116,
+      "answerStartPage": 116,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 111,
+          "pdfPage": 116,
           "sha256": "d002686aa4d039ebfafe5e1d1c69ab2752e36d47849d1f60a9057e99ed0fb8f2"
         }
       ],
       "parts": [
         {
           "title": "Bài giải",
-          "pdfPage": 111,
+          "pdfPage": 116,
           "top": 0.086803
         }
       ]
     },
     "uyen-4-T1": {
       "contentHash": "742a53c2feaeb7aa785e40b3a8701c2eef37dc77e0c2b5e344257a976ff6ca36",
-      "pdfStartPage": 112,
-      "pdfEndPage": 113,
-      "answerStartPage": 113,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-342d0e5b1b87.txt",
+      "pdfStartPage": 117,
+      "pdfEndPage": 118,
+      "answerStartPage": 118,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 113,
+          "pdfPage": 118,
           "sha256": "25ecf52351d097aa27f7cde4ecc4ab3b526c35692dc61ac9c49ee96207f8b5c6"
         }
       ],
       "parts": [
         {
           "title": "Bài giải",
-          "pdfPage": 113,
+          "pdfPage": 118,
           "top": 0.086803
         }
       ]
     },
     "uyen-4-T2": {
       "contentHash": "3f9c17c0bef1523adcee15a69c3a0ffff734a134f342a25c82f8cde6339f904a",
-      "pdfStartPage": 114,
-      "pdfEndPage": 117,
-      "answerStartPage": 115,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-342d0e5b1b87.txt",
+      "pdfStartPage": 119,
+      "pdfEndPage": 122,
+      "answerStartPage": 120,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 115,
+          "pdfPage": 120,
           "sha256": "3fb1a44c7c475ca89bcf69b3dc644d164a63fd8e3e378649d89ca33bc85cc8a4"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 116,
+          "pdfPage": 121,
           "sha256": "af6a30ffbfcb0b53e29a4508e60e6112d3cf7be995240ccaff0837c602cb5f49"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 117,
+          "pdfPage": 122,
           "sha256": "de94f6d09a695b56252822cd9b6177b7b521fe8374597b188c465fa5d0734888"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Thực hiện khuếch tán lỗi",
-          "pdfPage": 115,
+          "pdfPage": 120,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Mục đích và so sánh",
-          "pdfPage": 116,
+          "pdfPage": 121,
           "top": 0.678308
         }
       ]
     },
     "uyen-4-T3": {
       "contentHash": "ba1bee8a384900754d9e81701215f3592c27bed8470d393f772728ed02110dbc",
-      "pdfStartPage": 118,
-      "pdfEndPage": 121,
-      "answerStartPage": 119,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-342d0e5b1b87.txt",
+      "pdfStartPage": 123,
+      "pdfEndPage": 126,
+      "answerStartPage": 124,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 119,
+          "pdfPage": 124,
           "sha256": "3cd89b45334b5d335be192807ce4c1a6fa629de2c3161d89ea93c6d5f7e4e1fa"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 120,
+          "pdfPage": 125,
           "sha256": "06a3cc318b6570923f29be51cb7d1086b20a1d2efe88ea6fc87ad4ed5c56fc6c"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 121,
+          "pdfPage": 126,
           "sha256": "70dfd2f3685637569707dec025d617e9350a2379e202bacc479c5db9df0621c0"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Thực hiện khuếch tán lỗi",
-          "pdfPage": 119,
+          "pdfPage": 124,
           "top": 0.172322
         },
         {
           "title": "Câu (b) — Mục đích và so sánh",
-          "pdfPage": 120,
+          "pdfPage": 125,
           "top": 0.755809
         }
       ]
     },
     "uyen-4-T4": {
       "contentHash": "28e572cdfc77cb7d31b11f83e4d3897d52ae1eb2b4eae47c1c728098741cc19e",
-      "pdfStartPage": 122,
-      "pdfEndPage": 125,
-      "answerStartPage": 123,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-342d0e5b1b87.txt",
+      "pdfStartPage": 127,
+      "pdfEndPage": 130,
+      "answerStartPage": 128,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 123,
+          "pdfPage": 128,
           "sha256": "a5062e44d06618a300b166e056b17600583c279577bd3991b04f28509c4a2b6d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 124,
+          "pdfPage": 129,
           "sha256": "fbeef3be75a25fd4eefdf837dc93ce15f675d5d25fc8f01fbbdd6221de05b7da"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 125,
+          "pdfPage": 130,
           "sha256": "5209496822e27b3893cce22732649c8d49a0b4bba97c0e65571fd2dcd7bf58b6"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Thực hiện khuếch tán lỗi",
-          "pdfPage": 123,
+          "pdfPage": 128,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Mục đích và so sánh",
-          "pdfPage": 124,
+          "pdfPage": 129,
           "top": 0.678308
         }
       ]
     },
     "uyen-5-T1": {
       "contentHash": "13bef3ff486d237bd6e207fc30e081c3e4f89f64bdb9d9e6c15bacf3bbda1394",
-      "pdfStartPage": 126,
-      "pdfEndPage": 129,
-      "answerStartPage": 127,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-342d0e5b1b87.txt",
+      "pdfStartPage": 131,
+      "pdfEndPage": 134,
+      "answerStartPage": 132,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 127,
+          "pdfPage": 132,
           "sha256": "e5197bd323870f0482757f229927722f345b53b96d3b572e326df2094135947b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 128,
+          "pdfPage": 133,
           "sha256": "b5dea66ba44e9991d81b59e87b811da269e32992682e10e2ba3a37a440b5bcb4"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 129,
-          "sha256": "d0227aabecce3a2576197072c508d9702183008cf00c913332697f806c43e0de"
+          "pdfPage": 134,
+          "sha256": "e962d651aafdda91c306bbbee020a70cf7ac707af6413039bb37598d306dff05"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Hai đáp ứng và ảnh I₁",
-          "pdfPage": 127,
+          "pdfPage": 132,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Đáp ứng Laplace I₂",
-          "pdfPage": 128,
+          "pdfPage": 133,
           "top": 0.648911
         },
         {
           "title": "Câu (c) — Từ đáp ứng đến ảnh biên",
-          "pdfPage": 129,
+          "pdfPage": 134,
           "top": 0.320198
         }
       ]
     },
     "uyen-5-T2": {
       "contentHash": "6668cf23114f7687a4d7dcd3061951ea808d971562ca6df71643b64d52e7a77f",
-      "pdfStartPage": 130,
-      "pdfEndPage": 133,
-      "answerStartPage": 131,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-342d0e5b1b87.txt",
+      "pdfStartPage": 135,
+      "pdfEndPage": 138,
+      "answerStartPage": 136,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 131,
+          "pdfPage": 136,
           "sha256": "0052cafa58216b966ddd204f5dec536ee34cdd67ca9a3af63e66ff9a9c58d535"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 132,
+          "pdfPage": 137,
           "sha256": "8a2ba1cd085de2fdbc3d2a4e237d2293d7b7f733ca24992a87b19dfb1fc9e48f"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 133,
-          "sha256": "f9be7763ebe5fe7e3e7967213e4501fe7430efe38d6639b5564e08fcf14ba7b3"
+          "pdfPage": 138,
+          "sha256": "1c726644529b2ecbf0196c55f83dc0120e4210db17fa64a9f9e3fb1254b97daa"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Hai đáp ứng và ảnh I₁",
-          "pdfPage": 131,
+          "pdfPage": 136,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Đáp ứng Laplace I₂",
-          "pdfPage": 132,
+          "pdfPage": 137,
           "top": 0.648911
         },
         {
           "title": "Câu (c) — Từ đáp ứng đến ảnh biên",
-          "pdfPage": 133,
+          "pdfPage": 138,
           "top": 0.264967
         }
       ]
     },
     "uyen-5-T3": {
-      "contentHash": "6a024e826d4ab207a4a81d3e7e5ffd7dd864650c7fe386bec79677fb6e72178a",
-      "pdfStartPage": 134,
-      "pdfEndPage": 137,
-      "answerStartPage": 135,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-342d0e5b1b87.txt",
+      "contentHash": "b16c4b64e8117d70d5b7de6247c64fa637eb963438736c10fa4f1c2b5abc8ce8",
+      "pdfStartPage": 139,
+      "pdfEndPage": 143,
+      "answerStartPage": 140,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 135,
-          "sha256": "f16c2f46b38cad0ae0687b7d6cec3b666bf927a8b4688dad0fbc6220dc7944e1"
+          "pdfPage": 140,
+          "sha256": "5f1bd9cbf14ddb1d52540d69c35686b870e2e110175b54b4e7ef3d926f9bef06"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 136,
-          "sha256": "5e1d1e7f985cdcf6980d5b84c2b2aa07e73e6ed34d4979c80e729f566f3f0f11"
+          "pdfPage": 141,
+          "sha256": "795ddaa911aae134a9d3fbbcc1dfdbb2e313f44f6a8a455709c59cbc12f0ce13"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 137,
-          "sha256": "315b2e12eb3ff31572143571c66fb3f212e9643e18769bed44485b925329b860"
+          "pdfPage": 142,
+          "sha256": "099a8572da0c103b5b343ec689c0f6d7824c8f423fba56aa347f6feb98e411f8"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-3dc63eab656a-p4.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 143,
+          "sha256": "42e2ed36e14e2ae961c52bd4c7dd24528bfed68d23d8df2e633e027eb6922b92"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Xử lý ảnh thứ nhất",
-          "pdfPage": 135,
+          "pdfPage": 140,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Xử lý ảnh thứ hai",
-          "pdfPage": 136,
+          "pdfPage": 141,
           "top": 0.406608
         },
         {
           "title": "Câu (c) — So sánh hai ảnh",
-          "pdfPage": 137,
+          "pdfPage": 142,
           "top": 0.700579
         }
       ]
     },
     "uyen-5-T4": {
       "contentHash": "26cf0b7c9e56f05a74203ed0f7eb0de21f5260487c8fde87dc847819b2b0f2e1",
-      "pdfStartPage": 138,
-      "pdfEndPage": 141,
-      "answerStartPage": 139,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-342d0e5b1b87.txt",
+      "pdfStartPage": 144,
+      "pdfEndPage": 147,
+      "answerStartPage": 145,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 139,
+          "pdfPage": 145,
           "sha256": "324bd75a9935aafd3206c74b1482d9a4dcf8af5b876ed92aba193e79e80940b1"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 140,
+          "pdfPage": 146,
           "sha256": "0b943a83959e7b2b99326e469bbf283fecb4159bd1b94a6a6445939a61cc63d2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 141,
+          "pdfPage": 147,
           "sha256": "b17248a95add61341005e675c1dc440d25ff7bd9781493cd72ead39dfeb24c94"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Ngưỡng ảnh đã cho",
-          "pdfPage": 139,
+          "pdfPage": 145,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Ví dụ nhiều ngưỡng cực đại",
-          "pdfPage": 140,
+          "pdfPage": 146,
           "top": 0.297927
         }
       ]
     },
     "uyen-5-T5": {
       "contentHash": "da45273508a9e960df0b50f0605d8f11426346ade421c833dd5fbaaac96acf7f",
-      "pdfStartPage": 142,
-      "pdfEndPage": 145,
-      "answerStartPage": 143,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-342d0e5b1b87.txt",
+      "pdfStartPage": 148,
+      "pdfEndPage": 151,
+      "answerStartPage": 149,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 143,
+          "pdfPage": 149,
           "sha256": "f70c3e68cfaf913cadd7dda158cbc142d98c4db96a610cf669825522acb27c41"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 144,
+          "pdfPage": 150,
           "sha256": "797c69465a2cdd25b3094b3e30b5acb6ba6955ef8b98edd8888263c795d54d40"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 145,
-          "sha256": "656759a72e8043c16a63cfacd4897f974c5da49cef9645384ca289779aab1f70"
+          "pdfPage": 151,
+          "sha256": "53d34e2ced03139031bef855a197938c81613296b4578f5694bd378f54255cdd"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Đẳng điệu ảnh A",
-          "pdfPage": 143,
+          "pdfPage": 149,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Đối xứng nền ảnh B",
-          "pdfPage": 143,
+          "pdfPage": 149,
           "top": 0.613278
         },
         {
           "title": "Câu (c) — Đổi chéo và nhận xét",
-          "pdfPage": 144,
+          "pdfPage": 150,
           "top": 0.172322
         }
       ]
     },
     "uyen-5-T6": {
       "contentHash": "2a479af128c2723e5699176033504093da1a55bf6fa318785827b96baf525ee3",
-      "pdfStartPage": 146,
-      "pdfEndPage": 148,
-      "answerStartPage": 147,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-342d0e5b1b87.txt",
+      "pdfStartPage": 152,
+      "pdfEndPage": 154,
+      "answerStartPage": 153,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 147,
+          "pdfPage": 153,
           "sha256": "1250c8d0f158dd3472c894a92b7bac23f9d605fd32d464dd516278e52b19c4e6"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 148,
-          "sha256": "6fa7467542483df1a984334bcd9af3ab660e6c0725cc5a221b0e33622348ff64"
+          "pdfPage": 154,
+          "sha256": "f2c4d9faa322c6652d8fbd4c8b5fffb2dbc5e6566874946f1226efdc98dc92ec"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Biểu đồ tần suất",
-          "pdfPage": 147,
+          "pdfPage": 153,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Biến đổi/làm trơn histogram",
-          "pdfPage": 147,
+          "pdfPage": 153,
           "top": 0.370084
         },
         {
           "title": "Câu (c) — Đếm và nhận xét các đỉnh",
-          "pdfPage": 148,
+          "pdfPage": 154,
           "top": 0.174994
         }
       ]
     },
     "uyen-5-T7": {
       "contentHash": "1d1f8477a2266df81b1e2380fca3738b0a239917e6ab2651a94a52127fabf9f0",
-      "pdfStartPage": 149,
-      "pdfEndPage": 150,
-      "answerStartPage": 150,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-342d0e5b1b87.txt",
+      "pdfStartPage": 155,
+      "pdfEndPage": 156,
+      "answerStartPage": 156,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 150,
+          "pdfPage": 156,
           "sha256": "97aac7acfc9e4c624ccece91d45745f4551bb799eb3e8bdf17e60deb7bb976ce"
         }
       ],
       "parts": [
         {
           "title": "Bài giải",
-          "pdfPage": 150,
+          "pdfPage": 156,
           "top": 0.086803
         }
       ]
     },
     "uyen-6-T1": {
       "contentHash": "1019ee9e2519ecb7c8da4b8fbdea4e3f26210d8f30651f522f65cfa58539d335",
-      "pdfStartPage": 151,
-      "pdfEndPage": 154,
-      "answerStartPage": 152,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-342d0e5b1b87.txt",
+      "pdfStartPage": 157,
+      "pdfEndPage": 160,
+      "answerStartPage": 158,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 152,
+          "pdfPage": 158,
           "sha256": "df63e2293d8f62c818583cd4dce210c25b91edaf170d5d8c8de8d599b225e262"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 153,
+          "pdfPage": 159,
           "sha256": "bdfbc65e2ca0666ad9fce0609ef010293af67d83e1fafaaafa5f385d65cb16f6"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 154,
+          "pdfPage": 160,
           "sha256": "86f102019d57717fa95e86ffb6f03ac76079f9fab4a3369d2884d2ff23a9e2c4"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tần suất khối",
-          "pdfPage": 152,
+          "pdfPage": 158,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Cây và bảng mã",
-          "pdfPage": 152,
+          "pdfPage": 158,
           "top": 0.664055
         },
         {
           "title": "Câu (c) — Ma trận mã",
-          "pdfPage": 153,
+          "pdfPage": 159,
           "top": 0.564283
         },
         {
           "title": "Câu (d) — Số bit và tỷ lệ nén",
-          "pdfPage": 153,
+          "pdfPage": 159,
           "top": 0.819949
         },
         {
           "title": "Câu (e) — Entropy và hiệu suất",
-          "pdfPage": 154,
+          "pdfPage": 160,
           "top": 0.207955
         }
       ]
     },
     "uyen-6-T2": {
       "contentHash": "9e5e18e42ddc0d1ab2ac77ce4612e89b2900277de1056fd3a7b58a831f28e38b",
-      "pdfStartPage": 155,
-      "pdfEndPage": 158,
-      "answerStartPage": 156,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-342d0e5b1b87.txt",
+      "pdfStartPage": 161,
+      "pdfEndPage": 164,
+      "answerStartPage": 162,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 156,
+          "pdfPage": 162,
           "sha256": "cdc214ddba41968ea4878e1c1530ade4b4b098cc29de39164dfd5667be6336ee"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 157,
+          "pdfPage": 163,
           "sha256": "01182b4f1e3bcc46e5820aca6c7a182df94dce053177a74aa12d08a1332cce8a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 158,
-          "sha256": "fb412d3080af4514cf353bd00eb4cf29d6dfa75c3c3606a21ab8832b483367b0"
+          "pdfPage": 164,
+          "sha256": "797a5e82f060a4bf17a92fc05653ea1d0cc3130824f43a2031d94a0da7b138c6"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Mã hóa Huffman và tỷ lệ nén",
-          "pdfPage": 156,
+          "pdfPage": 162,
           "top": 0.152724
         },
         {
           "title": "Câu (b) — Đổi nhánh hoặc hòa tần suất",
-          "pdfPage": 158,
+          "pdfPage": 164,
           "top": 0.044934
         },
         {
           "title": "Câu (c) — Mã độ dài cố định",
-          "pdfPage": 158,
-          "top": 0.146488
+          "pdfPage": 164,
+          "top": 0.34425
         }
       ]
     },
     "uyen-6-T3": {
       "contentHash": "66224f93dbce9b102caedbb2daaf6fd4bdee71a4f8431ee0f31df9c82da9030e",
-      "pdfStartPage": 159,
-      "pdfEndPage": 161,
-      "answerStartPage": 160,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-342d0e5b1b87.txt",
+      "pdfStartPage": 165,
+      "pdfEndPage": 167,
+      "answerStartPage": 166,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 160,
-          "sha256": "340bb754d98d925264a172adb84d5c8db1f47e669baa87275dfa4f65ea402126"
+          "pdfPage": 166,
+          "sha256": "d4a563e97753ae6ac716a278ede161b4941911e449263e34e0d3f996fd4aa053"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 161,
-          "sha256": "d4be615afa7d278ea9912541bf6e1463f0119c831b6bf754d72372fed16bf7c5"
+          "pdfPage": 167,
+          "sha256": "71d0fc98540ca1849aa5ce844c04c90aa281549e521f9e6a0f45a71dbcc70320"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tính tiền tố",
-          "pdfPage": 160,
+          "pdfPage": 166,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Giải mã và dựng ảnh",
-          "pdfPage": 160,
-          "top": 0.165195
+          "pdfPage": 166,
+          "top": 0.492126
         },
         {
           "title": "Câu (c) — Tỷ lệ nén",
-          "pdfPage": 160,
-          "top": 0.646238
+          "pdfPage": 167,
+          "top": 0.12689
         },
         {
           "title": "Câu (d) — Đảo bit và nhận xét",
-          "pdfPage": 161,
-          "top": 0.044934
+          "pdfPage": 167,
+          "top": 0.361176
         }
       ]
     },
     "uyen-6-T4": {
       "contentHash": "d6abf3e571d2697d2340075438015523582ffde0e172732e22797eb2d2144a70",
-      "pdfStartPage": 162,
-      "pdfEndPage": 165,
-      "answerStartPage": 163,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-342d0e5b1b87.txt",
+      "pdfStartPage": 168,
+      "pdfEndPage": 171,
+      "answerStartPage": 169,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 163,
+          "pdfPage": 169,
           "sha256": "52f035992fa93a512e0a138610605e4648c2160e719f9b4fc10b212965bd47fc"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 164,
+          "pdfPage": 170,
           "sha256": "e9f7315a8321a61c2ac9890c784084dccf889148adfc8021a0ebc9c148e38391"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 165,
-          "sha256": "56b0f73b3ce417ee8771f1b73059326f2fb69a33bde85b74ba132499518ca6b3"
+          "pdfPage": 171,
+          "sha256": "6af5bcbe260570d8db56a44730b73bbbb93cdaf375443a50e81a625476cd3621"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Mã hóa và giải mã",
-          "pdfPage": 163,
+          "pdfPage": 169,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Số bit và tỷ lệ nén",
-          "pdfPage": 164,
+          "pdfPage": 170,
           "top": 0.648911
         },
         {
           "title": "Câu (c) — Ý tưởng và hạn chế",
-          "pdfPage": 165,
+          "pdfPage": 171,
           "top": 0.044934
         }
       ]
     },
     "uyen-6-T5": {
       "contentHash": "ab3aaeaee980e46accb9e17f12917785b3ff800e3313e99f725f9f3579e4773d",
-      "pdfStartPage": 166,
-      "pdfEndPage": 169,
-      "answerStartPage": 167,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-342d0e5b1b87.txt",
+      "pdfStartPage": 172,
+      "pdfEndPage": 175,
+      "answerStartPage": 173,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 167,
+          "pdfPage": 173,
           "sha256": "6228390f395b213271bfbf81ce9178fe35b30aa67d04e8a69d18241bd03b266a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 168,
+          "pdfPage": 174,
           "sha256": "ef383089f875b674a2313f31a6e811b0ada9465e4507bf2593a4d2d0cc023a88"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 169,
+          "pdfPage": 175,
           "sha256": "ac2e14e1ce90b63ceaf9b34974d5c5c575b76ea742ff597410ee32e95efc7ba7"
         }
       ],
       "parts": [
         {
           "title": "Bài giải",
-          "pdfPage": 167,
+          "pdfPage": 173,
           "top": 0.086803
         }
       ]
     },
     "uyen-6-T6": {
       "contentHash": "ad84d9095af294bebd644d9c030a3b4d59a0dfef3b542d3cde6f4dfaf0259b45",
-      "pdfStartPage": 170,
-      "pdfEndPage": 172,
-      "answerStartPage": 171,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-342d0e5b1b87.txt",
+      "pdfStartPage": 176,
+      "pdfEndPage": 178,
+      "answerStartPage": 177,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 171,
+          "pdfPage": 177,
           "sha256": "d4e5d33736215e60d339b655aa4ec6a299e42ca544e71ebeb5554d017eacf240"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 172,
+          "pdfPage": 178,
           "sha256": "f75834e5ac552ca679d0fb94b0618202c8cc60a67608290633463aa9db51eeeb"
         }
       ],
       "parts": [
         {
           "title": "Bài giải",
-          "pdfPage": 171,
+          "pdfPage": 177,
           "top": 0.086803
         }
       ]
     },
     "uyen-6-T7": {
       "contentHash": "ee12c5ba06bf629e1fac0513b50dec6d32cb5b3a747b2f213bfa8c070504d56d",
-      "pdfStartPage": 173,
-      "pdfEndPage": 175,
-      "answerStartPage": 174,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-342d0e5b1b87.txt",
+      "pdfStartPage": 179,
+      "pdfEndPage": 181,
+      "answerStartPage": 180,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 174,
+          "pdfPage": 180,
           "sha256": "0a8db67d2acd8caa692bd9c1cbc45a9b584e4653daed4d2a2fb8ff9ba5fae96c"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 175,
+          "pdfPage": 181,
           "sha256": "7be5b7253a3906f6c0d1b84e47ed314fbcb5021be112a7957247226ae518a98a"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Loạt 0 trước bit 1",
-          "pdfPage": 174,
+          "pdfPage": 180,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Ký tự và số lần lặp",
-          "pdfPage": 174,
+          "pdfPage": 180,
           "top": 0.68009
         },
         {
           "title": "Câu (c) — Cặp giá trị–độ dài",
-          "pdfPage": 175,
+          "pdfPage": 181,
           "top": 0.150051
         }
       ]
     },
     "uyen-6-T8": {
       "contentHash": "9dd97eebfd8dfc1cee69e6c975414d47d8ee588db8b189ada1dee21a9ae7bc19",
-      "pdfStartPage": 176,
-      "pdfEndPage": 178,
-      "answerStartPage": 177,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-342d0e5b1b87.txt",
+      "pdfStartPage": 182,
+      "pdfEndPage": 184,
+      "answerStartPage": 183,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 177,
+          "pdfPage": 183,
           "sha256": "be07350a4f1e44c331d947aebaa500b225bfa86915aea414c56f7c3e2d5204a0"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 178,
-          "sha256": "c30a79d31223f6a5a83bed4224cde1ddc6fa235df1ea2e0499487e7a200192cc"
+          "pdfPage": 184,
+          "sha256": "cb2b1fcc984da7861a3941df2c4acda60b6740596e05b3d19c67aee5122f7080"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Hệ số DC T(0,0)",
-          "pdfPage": 177,
+          "pdfPage": 183,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Ba hệ số T(0,v)",
-          "pdfPage": 177,
+          "pdfPage": 183,
           "top": 0.378101
         },
         {
           "title": "Câu (c) — Các hệ số bằng 0",
-          "pdfPage": 178,
+          "pdfPage": 184,
           "top": 0.044934
         },
         {
           "title": "Câu (d) — Khôi phục chỉ bằng DC",
-          "pdfPage": 178,
-          "top": 0.124217
+          "pdfPage": 184,
+          "top": 0.411062
         }
       ]
     },
     "uyen-6-T9": {
       "contentHash": "7914ae5f63798288c9b542041d96672dcf8bddb265ea4acd15f04e6707eb3341",
-      "pdfStartPage": 179,
-      "pdfEndPage": 182,
-      "answerStartPage": 180,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-342d0e5b1b87.txt",
+      "pdfStartPage": 185,
+      "pdfEndPage": 188,
+      "answerStartPage": 186,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 180,
+          "pdfPage": 186,
           "sha256": "db1b23e93257a25d60bec2f6ef883ea6200f66396a568f86ac8e01ff98d4fc6a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 181,
+          "pdfPage": 187,
           "sha256": "66e9d0da0364863df1136f2f3192074f10370ab666af873399ea179db1239497"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 182,
+          "pdfPage": 188,
           "sha256": "06b91ca5765e6d0c1c7caa1a36cfff388993809bbbf4236bdbe4f6d10dec3cea"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Lượng tử hóa",
-          "pdfPage": 180,
+          "pdfPage": 186,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Đếm hệ số khác 0",
-          "pdfPage": 180,
+          "pdfPage": 186,
           "top": 0.673854
         },
         {
           "title": "Câu (c) — Vector zig-zag",
-          "pdfPage": 180,
+          "pdfPage": 186,
           "top": 0.804805
         },
         {
           "title": "Câu (d) — RLE các AC",
-          "pdfPage": 181,
+          "pdfPage": 187,
           "top": 0.135798
         },
         {
           "title": "Câu (e) — Giải lượng tử và sai số",
-          "pdfPage": 182,
+          "pdfPage": 188,
           "top": 0.044934
         }
       ]
     },
     "uyen-6-T10": {
       "contentHash": "20bb7b089283f173a68a5b2c67fbbd071583c4bf12d8b4fe72a21c056b7cd594",
-      "pdfStartPage": 183,
-      "pdfEndPage": 186,
-      "answerStartPage": 184,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-342d0e5b1b87.txt",
+      "pdfStartPage": 189,
+      "pdfEndPage": 192,
+      "answerStartPage": 190,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 184,
+          "pdfPage": 190,
           "sha256": "f4d32ac8dcac5c83dde39ec9aaca94e2de2c3162716302b1bd05a5284128524d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 185,
-          "sha256": "81a071baafd8543079ed28e067500017bc40294314574b663e50b370fcdd3c0d"
+          "pdfPage": 191,
+          "sha256": "93a887f15bf1c980b3f50e3c2582ae95b94ec21a3456f8afdb2666bac1bdadb4"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 186,
-          "sha256": "7b687e6b6d42666f5c54840c9f2433ef68b51e95f16409e5e8d9a5c2137a7b04"
+          "pdfPage": 192,
+          "sha256": "8b5ac37c026e0bd5aaf10e0f76d93cbf8bc27719d6eb6f71c7e59be370f26dc5"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Dãy DPCM",
-          "pdfPage": 184,
+          "pdfPage": 190,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — CAT, bit biên độ và tổng bit",
-          "pdfPage": 184,
+          "pdfPage": 190,
           "top": 0.310399
         },
         {
           "title": "Câu (c) — Khôi phục DC",
-          "pdfPage": 185,
+          "pdfPage": 191,
           "top": 0.375429
         },
         {
           "title": "Câu (d) — Vì sao DPCM giảm bit",
-          "pdfPage": 186,
-          "top": 0.044934
+          "pdfPage": 191,
+          "top": 0.762936
         },
         {
           "title": "Câu (e) — Mã hóa và giải mã AC",
-          "pdfPage": 186,
-          "top": 0.146488
+          "pdfPage": 192,
+          "top": 0.153614
         }
       ]
     },
     "uyen-6-T11": {
       "contentHash": "cf673ebc748c47c64ee311d1bcf5e028b658351a06e518b22811ba86fbe87311",
-      "pdfStartPage": 187,
-      "pdfEndPage": 191,
-      "answerStartPage": 188,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-342d0e5b1b87.txt",
+      "pdfStartPage": 193,
+      "pdfEndPage": 197,
+      "answerStartPage": 194,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 188,
+          "pdfPage": 194,
           "sha256": "ce0889b7ebac4b32375195979201ddb4d972b79cd04da2cf75a5b73fa068c2d3"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 189,
+          "pdfPage": 195,
           "sha256": "4d69475880c59d665a5165abef58629f94fab47034e4585106c754ef4c876a88"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 190,
+          "pdfPage": 196,
           "sha256": "e25c9216b74b83f72cb1709e62923eaa7f2499213f38b60f0baf289e4051f28e"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-342d0e5b1b87-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-3dc63eab656a-p4.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 191,
+          "pdfPage": 197,
           "sha256": "721927d390e78c03a0c20320b5136963540e5f31338aad5d0ba38cd976673087"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — DCT",
-          "pdfPage": 188,
+          "pdfPage": 194,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Lượng tử hóa",
-          "pdfPage": 188,
+          "pdfPage": 194,
           "top": 0.468965
         },
         {
           "title": "Câu (c) — Zig-zag",
-          "pdfPage": 188,
+          "pdfPage": 194,
           "top": 0.785207
         },
         {
           "title": "Câu (d) — Mã DC",
-          "pdfPage": 189,
+          "pdfPage": 195,
           "top": 0.10551
         },
         {
           "title": "Câu (e) — Mã AC và EOB",
-          "pdfPage": 189,
+          "pdfPage": 195,
           "top": 0.400372
         },
         {
           "title": "Câu (f) — Chuỗi bit toàn khối",
-          "pdfPage": 190,
+          "pdfPage": 196,
           "top": 0.044934
         },
         {
           "title": "Câu (g) — Giải nén và RMS",
-          "pdfPage": 190,
+          "pdfPage": 196,
           "top": 0.222208
         }
       ]
     },
     "uyen-6-T12": {
       "contentHash": "e186122746ab303613b7009025c3ca36bdcc3d1c617546011e0c7ab93e421fb6",
-      "pdfStartPage": 192,
-      "pdfEndPage": 194,
-      "answerStartPage": 193,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-342d0e5b1b87.txt",
+      "pdfStartPage": 198,
+      "pdfEndPage": 200,
+      "answerStartPage": 199,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 193,
+          "pdfPage": 199,
           "sha256": "a9da3d052096d12b8a65fb2638ebf7de994285b79b085007aa57d9b1d96684e0"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 194,
-          "sha256": "38973d012352191f5bf950f6d6b40e436d517a64b6b6b42e14a57710323bf661"
+          "pdfPage": 200,
+          "sha256": "e017239523b3f58ad8eff14d75e8665ad3bd7f70015e19744dc0616398a8afbf"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Sai số RMS",
-          "pdfPage": 193,
+          "pdfPage": 199,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Tỷ số SNR",
-          "pdfPage": 193,
+          "pdfPage": 199,
           "top": 0.538449
         },
         {
           "title": "Câu (c) — Chất lượng và tỷ lệ nén",
-          "pdfPage": 194,
+          "pdfPage": 200,
           "top": 0.044934
         }
       ]
     },
     "uyen-7-T1": {
       "contentHash": "ae7a12293ab6801959a45b5681b612a14d0712012149bf9121700b066a826bf4",
-      "pdfStartPage": 195,
-      "pdfEndPage": 197,
-      "answerStartPage": 196,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-342d0e5b1b87.txt",
+      "pdfStartPage": 201,
+      "pdfEndPage": 203,
+      "answerStartPage": 202,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 196,
+          "pdfPage": 202,
           "sha256": "3ceb8ec0e2000d553eab04dccdcacf755d3017ee6fb8eec5395589a922a10292"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 197,
-          "sha256": "b44f3c9142155a62360c0dbb47423d528f66750d699a14ff724608da71bdc715"
+          "pdfPage": 203,
+          "sha256": "ebbd7a0a97018bae96c0ab6136a07f7804a39939bef08b33dc8e3785d412cc0b"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Co và giãn ảnh",
-          "pdfPage": 196,
+          "pdfPage": 202,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Số điểm 1 và tác dụng",
-          "pdfPage": 197,
+          "pdfPage": 203,
           "top": 0.28991
         }
       ]
     },
     "uyen-7-T2": {
       "contentHash": "c2560da2e7e354978b0187bdd4b797b0d1e4148d3441444ea5428419b21e51df",
-      "pdfStartPage": 198,
-      "pdfEndPage": 201,
-      "answerStartPage": 199,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-342d0e5b1b87.txt",
+      "pdfStartPage": 204,
+      "pdfEndPage": 207,
+      "answerStartPage": 205,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 199,
+          "pdfPage": 205,
           "sha256": "c660ea11044f8cd51295dfe610fd97f624e518287ab2b203accd2bf3cb5e1ef7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 200,
+          "pdfPage": 206,
           "sha256": "64abc60c0f0c1c88f08ebac6b669e078ec07d453e30df4673b251def01e52994"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 201,
+          "pdfPage": 207,
           "sha256": "015dd9140a5a6e50efa5b16d50749831566bdd12bd3526240bcb57ba662a6dd4"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Co và giãn ảnh",
-          "pdfPage": 199,
+          "pdfPage": 205,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — SE phản xạ và giãn chuẩn",
-          "pdfPage": 200,
+          "pdfPage": 206,
           "top": 0.28991
         }
       ]
     },
     "uyen-7-T3": {
       "contentHash": "37d083db3a8826927a848e5794872da68724af774e0994a9f4babd2f00d54ae7",
-      "pdfStartPage": 202,
-      "pdfEndPage": 205,
-      "answerStartPage": 203,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-342d0e5b1b87.txt",
+      "pdfStartPage": 208,
+      "pdfEndPage": 211,
+      "answerStartPage": 209,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 203,
+          "pdfPage": 209,
           "sha256": "8609b76329f44838432f122f4ce1e21c15a22a8d4e88a02486861d7478e15e29"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 204,
+          "pdfPage": 210,
           "sha256": "8d123aa286776af4d6405f6e6f9fdec52ea13fbed445093690d38a711aa72be7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 205,
+          "pdfPage": 211,
           "sha256": "e1c5ad9318bed1e2aab30d3b67011d8d1f5629a96ba67dce77cc690c91139e0a"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Co với hai SE",
-          "pdfPage": 203,
+          "pdfPage": 209,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Giãn với SE chữ thập",
-          "pdfPage": 204,
+          "pdfPage": 210,
           "top": 0.28991
         },
         {
           "title": "Câu (c) — So sánh và chứng minh bao hàm",
-          "pdfPage": 204,
+          "pdfPage": 210,
           "top": 0.807477
         }
       ]
     },
     "uyen-7-T4": {
       "contentHash": "2ab98691d9755eab82def52a0487826239191e8aa91db6cf4f64c5743931821c",
-      "pdfStartPage": 206,
-      "pdfEndPage": 208,
-      "answerStartPage": 207,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-342d0e5b1b87.txt",
+      "pdfStartPage": 212,
+      "pdfEndPage": 214,
+      "answerStartPage": 213,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 207,
+          "pdfPage": 213,
           "sha256": "610466b7f8c5c243b918098e41d46bc8e4e7881ec984ec42541ac8df1c6cfc6e"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 208,
-          "sha256": "84a398d4916bc84a8a15e0cb712e0d48295709bf9dd02b7a2f51e7a3898b2792"
+          "pdfPage": 214,
+          "sha256": "b5a65ee716dcd58f2f72a785a6a7d82150c2e3eb65bc79947b4668aa9d87b813"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Co trung gian",
-          "pdfPage": 207,
+          "pdfPage": 213,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Mở ảnh",
-          "pdfPage": 207,
+          "pdfPage": 213,
           "top": 0.510834
         },
         {
           "title": "Câu (c) — Giải thích các chi tiết thay đổi",
-          "pdfPage": 208,
+          "pdfPage": 214,
           "top": 0.044934
         }
       ]
     },
     "uyen-7-T5": {
       "contentHash": "df436ac52e7d01c11f34cefbf02db6ba5c4a94360668ac2e64a58d49f6b57b02",
-      "pdfStartPage": 209,
-      "pdfEndPage": 211,
-      "answerStartPage": 210,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-342d0e5b1b87.txt",
+      "pdfStartPage": 215,
+      "pdfEndPage": 217,
+      "answerStartPage": 216,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 210,
+          "pdfPage": 216,
           "sha256": "59afe5ae3f77afbba388e03f1f1b07a8af6541f5eb65851b5fa6f279e330bac5"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 211,
-          "sha256": "f7ee9bc1021aac2a6be64eb8b47a732052ec46981fc11ba71be29e1f85f65de9"
+          "pdfPage": 217,
+          "sha256": "c52106aceea0fc14bca7907b2ffae27502159bf511e3620f9e76316bb1867085"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Giãn trung gian",
-          "pdfPage": 210,
+          "pdfPage": 216,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Đóng ảnh",
-          "pdfPage": 210,
+          "pdfPage": 216,
           "top": 0.485891
         },
         {
           "title": "Câu (c) — Giải thích các chi tiết thay đổi",
-          "pdfPage": 211,
+          "pdfPage": 217,
           "top": 0.044934
         }
       ]
     },
     "uyen-7-T6": {
       "contentHash": "fdb63cedf6f85984d75eede15fd490280f18e0f2910a8d9983164fd2dc1197d5",
-      "pdfStartPage": 212,
-      "pdfEndPage": 214,
-      "answerStartPage": 213,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-342d0e5b1b87.txt",
+      "pdfStartPage": 218,
+      "pdfEndPage": 221,
+      "answerStartPage": 219,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 213,
-          "sha256": "9115d0251c1ad1195d7219355a24dc9ef7c3bf66365df5eb2139cb8bc06732f3"
+          "pdfPage": 219,
+          "sha256": "0141d9462a46c9efb47a57372c3d5bb4fd2fee0de7a5e45606f318128368331b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 214,
-          "sha256": "f06d9633165d33bb5bf870263a35726c32b65f2e74575df89e63a719b38935f4"
+          "pdfPage": 220,
+          "sha256": "a65ad589cae537086455dabeee62f5166e3aba5d375591379d93ef30df06c0a8"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-3dc63eab656a-p3.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 221,
+          "sha256": "832e6efbfb684b07d6adf382b7bb94cf2c693acd515d4b64a31b9b4f67d7f135"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Tính mở và đóng",
-          "pdfPage": 213,
+          "pdfPage": 219,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Kiểm tra bao hàm",
-          "pdfPage": 214,
-          "top": 0.044934
+          "pdfPage": 219,
+          "top": 0.773626
         },
         {
           "title": "Câu (c) — Lặp lại và tính lũy đẳng",
-          "pdfPage": 214,
-          "top": 0.124217
+          "pdfPage": 220,
+          "top": 0.127781
         },
         {
           "title": "Câu (d) — Vì sao mất phần bên trái",
-          "pdfPage": 214,
-          "top": 0.672963
+          "pdfPage": 220,
+          "top": 0.676526
         }
       ]
     },
     "uyen-7-T7": {
       "contentHash": "977e10fad7f2a16d0060a92a54cdec1c4d0e112aad8829878863812d80efeb25",
-      "pdfStartPage": 215,
-      "pdfEndPage": 217,
-      "answerStartPage": 216,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-342d0e5b1b87.txt",
+      "pdfStartPage": 222,
+      "pdfEndPage": 224,
+      "answerStartPage": 223,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 216,
+          "pdfPage": 223,
           "sha256": "4550535d3c42d2a964a13b8b674e848195441df464335b90f3e1865352c5effb"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 217,
+          "pdfPage": 224,
           "sha256": "dabf8db8a9f2e5a226fc6bfc414a3c159573cbe60c1ace34926b552cda8f6d0c"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Ảnh co E",
-          "pdfPage": 216,
+          "pdfPage": 223,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Phần bù Eᶜ",
-          "pdfPage": 216,
+          "pdfPage": 223,
           "top": 0.538449
         },
         {
           "title": "Câu (c) — Biên trong và số điểm",
-          "pdfPage": 217,
+          "pdfPage": 224,
           "top": 0.044934
         }
       ]
     },
     "uyen-7-T8": {
       "contentHash": "837a5bddab38cfdde0d88a74e1cd9395fbcc9584f12d6c5da8fbacbf85aa75bd",
-      "pdfStartPage": 218,
-      "pdfEndPage": 219,
-      "answerStartPage": 219,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-342d0e5b1b87.txt",
+      "pdfStartPage": 225,
+      "pdfEndPage": 226,
+      "answerStartPage": 226,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 219,
-          "sha256": "e776ae792644653ec6168e904fb162542a099af6981b38646665617ce066eba3"
+          "pdfPage": 226,
+          "sha256": "bb60a2bbe62d57a056ef68cd5ce91414b2fba8707b382ba4699ff0b1bad940d0"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Hai đường biên",
-          "pdfPage": 219,
+          "pdfPage": 226,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Khác biệt và liên thông",
-          "pdfPage": 219,
+          "pdfPage": 226,
           "top": 0.558938
         }
       ]
     },
     "uyen-7-T9": {
       "contentHash": "b0c610edc66fa1ee88ce3f845f03b3adb3e83c72bb8741c1fa5518041e62cfe6",
-      "pdfStartPage": 220,
-      "pdfEndPage": 224,
-      "answerStartPage": 221,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-342d0e5b1b87.txt",
+      "pdfStartPage": 227,
+      "pdfEndPage": 231,
+      "answerStartPage": 228,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 221,
+          "pdfPage": 228,
           "sha256": "8ec81df3698a643938ba46721e180eaf1e3b922050844a0f7c3d059b8eb9610b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 222,
+          "pdfPage": 229,
           "sha256": "6a85e034a9996c7514ead90d66f6c6374f9587f873c559716805eded333f4be7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 223,
-          "sha256": "e657ea622bb610a41cb0b167c57068cc2f5c471cad7f8034b38b9fac7fe0eff4"
+          "pdfPage": 230,
+          "sha256": "1c4a3bd8a21dd2e31cbdc55e43b26204710ad5b69c53cb55a1745040ae8a448b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-342d0e5b1b87-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-3dc63eab656a-p4.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 224,
-          "sha256": "853f87c6545423cb746ef8f4ac12a285d00d3bf367e6a67fb00e94bc4dc115b3"
+          "pdfPage": 231,
+          "sha256": "cf944f205a35be30319268a8711ddfbeedc79e29e8ceb8dc0e825eeb05569f36"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Lặp lan hạt giống",
-          "pdfPage": 221,
+          "pdfPage": 228,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Hợp với đường biên",
-          "pdfPage": 222,
+          "pdfPage": 229,
           "top": 0.305945
         },
         {
           "title": "Câu (c) — Thay SE và chỉ ra chỗ rò",
-          "pdfPage": 222,
+          "pdfPage": 229,
           "top": 0.751355
         }
       ]
     },
     "uyen-7-T10": {
       "contentHash": "3fb71f6e56d34c48a3b16b09e3779d1a0e3d54cf77757c1923c99905366356b8",
-      "pdfStartPage": 225,
-      "pdfEndPage": 230,
-      "answerStartPage": 226,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-342d0e5b1b87.txt",
+      "pdfStartPage": 232,
+      "pdfEndPage": 237,
+      "answerStartPage": 233,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 226,
+          "pdfPage": 233,
           "sha256": "095b4e943bd8fdd4d24109f1cd0db503c7ca6cacff89b6daaeb298d67b2dd341"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 227,
+          "pdfPage": 234,
           "sha256": "2feeafbd0be289a6b4175c3d657bcf82de839491421c9ed8ddb501e2f1eff613"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 228,
+          "pdfPage": 235,
           "sha256": "1f5c504e99107ac4c17161f9860cbed77f3a96706bf6b6aafe6c8e8390020b31"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-342d0e5b1b87-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-3dc63eab656a-p4.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 229,
+          "pdfPage": 236,
           "sha256": "45c6886a0b7eff02cd5c45e0ea41310d0fa5e60d707268fca59790f109913902"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-342d0e5b1b87-p5.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-3dc63eab656a-p5.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 230,
+          "pdfPage": 237,
           "sha256": "9abd7e0fa4b7509bd280385d8a4a2e2aaf257507bf90f7923f03c88feab34410"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — Hai hạt giống",
-          "pdfPage": 226,
+          "pdfPage": 233,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — Một hạt giống",
-          "pdfPage": 227,
+          "pdfPage": 234,
           "top": 0.044934
         },
         {
           "title": "Câu (c) — Nền ngoài và cách tô toàn bộ",
-          "pdfPage": 228,
+          "pdfPage": 235,
           "top": 0.12689
         }
       ]
     },
     "uyen-7-T11": {
       "contentHash": "41d49647ba981aa5cc1d8e9d12e4de182cdde72a06d1dceb8078d25963110180",
-      "pdfStartPage": 231,
-      "pdfEndPage": 234,
-      "answerStartPage": 232,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-342d0e5b1b87.txt",
+      "pdfStartPage": 238,
+      "pdfEndPage": 242,
+      "answerStartPage": 239,
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-3dc63eab656a.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-342d0e5b1b87-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-3dc63eab656a-p1.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 232,
-          "sha256": "7d5107425e720b0c4a92d26f8123ea23cdce2e1c3b01c25aa3af564a7aed620c"
+          "pdfPage": 239,
+          "sha256": "11001d02c9fd9ba345ff6abf6a474f7095c4e15049343b9c5005ca1f6fb84507"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-342d0e5b1b87-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-3dc63eab656a-p2.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 233,
-          "sha256": "9a176c24c476cd0c69a022bc01f5cdd7650519c7b2b34a954ad6fa7a1175035f"
+          "pdfPage": 240,
+          "sha256": "e1f7a0c2a34b96d6f9ccf055c8e0efc5dc52fe482cfc6ce0d88f32756247c58a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-342d0e5b1b87-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-3dc63eab656a-p3.png",
           "width": 1389,
           "height": 1965,
-          "pdfPage": 234,
-          "sha256": "9e29f0a78e5150b9c87c9b5db52db5ce26b7a5635bf684f80fc0dab6bb555730"
+          "pdfPage": 241,
+          "sha256": "14cf0a0e0d5080f149f9b5da62f6c3fc8bc3d4ca46182ee79cff1abd1160a1e5"
+        },
+        {
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-3dc63eab656a-p4.png",
+          "width": 1389,
+          "height": 1965,
+          "pdfPage": 242,
+          "sha256": "c5d0fcfae97183a3b16dfd966200669ab55ab4c15de8a4e255df7511583c4ae2"
         }
       ],
       "parts": [
         {
           "title": "Câu (a) — SE vuông, hạt (2,2)",
-          "pdfPage": 232,
+          "pdfPage": 239,
           "top": 0.086803
         },
         {
           "title": "Câu (b) — SE chữ thập",
-          "pdfPage": 232,
+          "pdfPage": 239,
           "top": 0.747792
         },
         {
           "title": "Câu (c) — Hạt (2,7)",
-          "pdfPage": 233,
+          "pdfPage": 240,
           "top": 0.511725
         },
         {
           "title": "Câu (d) — Đếm thành phần",
-          "pdfPage": 234,
+          "pdfPage": 241,
           "top": 0.499253
         }
       ]

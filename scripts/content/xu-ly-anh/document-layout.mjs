@@ -67,11 +67,11 @@ export function exerciseHtml(item,sources,images){
     ${sections.map(group=>`<section class="answer-part"><h3 class="part-heading">${e(group.title)}</h3>${group.steps.map((s,i)=>{
       const idx=stepIndex++;
       const heading=group.steps.length>1?`<h4>Bước ${i+1}. ${text(s.lead)}</h4>`:`<p class="step-lead"><strong>${text(s.lead)}</strong></p>`;
-      const showResult=s.result&&s.result!==s.method&&(!s.blocks?.length||!isFillerResult(s.result));
+      const showResult=s.result&&s.result!==s.text&&(!s.blocks?.length||!isFillerResult(s.result));
       return `<section class="answer-step" data-step="${idx}">${heading}
       ${s.formula?`<div class="equation" data-tex="${e(s.formula)}">${math(s.formula)}</div>`:''}
       ${s.substitution?`<div class="substitution">${text(s.substitution)}</div>`:''}
-      ${s.text&&s.text!==s.method?`<div class="explanation-text">${text(s.text)}</div>`:''}
+      ${s.text?`<div class="explanation-text">${text(s.text)}</div>`:''}
       ${blocksHtml(s.blocks)}
       ${showResult?`<p class="result"><strong>⇒ Kết luận:</strong> ${text(s.result)}</p>`:''}</section>`;
     }).join('')}</section>`).join('')}

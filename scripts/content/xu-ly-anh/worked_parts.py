@@ -280,7 +280,7 @@ def organize(ident,original):
     elif ident in ['bank-4-1','bank-4-2','uyen-5-T1','uyen-5-T2']:
         add('Câu (a) — Hai đáp ứng và ảnh I₁',*edge_parts(s[0]));add('Câu (b) — Đáp ứng Laplace I₂',s[1]);add('Câu (c) — Từ đáp ứng đến ảnh biên',s[2])
     elif ident in ['bank-4-3','bank-4-4','uyen-5-T3']:
-        add('Câu (a) — Xử lý ảnh thứ nhất',*edge_parts(s[0]));add('Câu (b) — Xử lý ảnh thứ hai',*edge_parts(s[2]));add('Câu (c) — So sánh hai ảnh',s[4],s[1])
+        add('Câu (a) — Xử lý ảnh thứ nhất',*edge_parts(s[0]));add('Câu (b) — Xử lý ảnh thứ hai',*edge_parts(s[2]));add('Câu (c) — So sánh hai ảnh',s[4])
     elif ident in ['bank-4-5','bank-4-6','uyen-3-T10']:
         add('Câu (a) — Tìm ngưỡng và tách ảnh',*s)
         add('Câu (b) — Khi có nhiều ngưỡng cực đại',plain('Giải thích trường hợp có nhiều ngưỡng đạt cực đại và cách xử lý.',
