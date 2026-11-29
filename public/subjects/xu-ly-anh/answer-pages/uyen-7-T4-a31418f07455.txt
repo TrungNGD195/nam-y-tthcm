@@ -1,0 +1,37 @@
+Bài 7.T4. Mở ảnh: bỏ cầu hẹp và nhiễu
+
+
+Câu (a) — Co trung gian
+Bước 1. Thực hiện phép co E = A ⊖ B trên ảnh gốc A.
+Công thức: E(p)=\bigwedge_{b\in B}A(p+b)
+Thực hiện: • Bước 1 — Phép co E = A ⊖ B (SE vuông 3×3): Chỉ những vị trí có đủ khối 3×3 toàn 1 mới giữ giá trị 1 ⇒ chỉ còn 3 điểm 1 tại (3,3), (3,9), (4,9) (tâm khối trái (3,3) và hai tâm khối phải (3,9), (4,9)).
+Kết luận: Thu được ma trận A ⊖ B gồm 3 điểm ảnh bằng 1.
+Ảnh co trung gian A ⊖ B
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	1	0	0	0	0	0	1	0	0
+0	0	0	0	0	0	0	0	1	0	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+
+Câu (b) — Mở ảnh
+Bước 1. Thực hiện phép giãn trên ảnh co để được ảnh mở A ∘ B = (A ⊖ B) ⊕ B.
+Công thức: A\circ B=(A\ominus B)\oplus B
+Thực hiện: • Bước 2 — Phép giãn A ∘ B = E ⊕ B: Mỗi điểm 1 trong E mở rộng lại thành một khối vuông 3×3 ⇒ tạo lại khối trái 3×3 (9 điểm) và khối phải 4×3 (12 điểm), tổng cộng 21 điểm 1.
+Kết luận: Thu được ma trận ảnh mở A ∘ B gồm 21 điểm ảnh bằng 1.
+Ảnh mở A ∘ B = (A ⊖ B) ⊕ B
+0	0	0	0	0	0	0	0	0	0	0
+0	1	1	1	0	0	0	1	1	1	0
+0	1	1	1	0	0	0	1	1	1	0
+0	1	1	1	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+
+Câu (c) — Giải thích các chi tiết thay đổi
+Bước 1. Đối chiếu ảnh đầu vào A với ảnh kết quả và giải thích theo nguyên lý hình thái.
+Giải thích: • Điểm nhiễu đơn lẻ tại (6,2): Bị xóa hoàn toàn vì kích thước 1×1 nhỏ hơn SE 3×3 nên bị triệt tiêu ngay ở bước co.
+• Dải cầu nối hẹp rộng 1 điểm ảnh ở hàng 3 (cột 5, 6, 7): Bị cắt đứt và xóa bỏ vì bề cao chỉ có 1 pixel, không chứa lọt cửa sổ 3×3 ở bước co.
+• Hai điểm nhô lẻ ở đáy khối phải là (6,8) và (6,9) (chỉ rộng 2 cột): Không đủ bề rộng 3 cột cho SE 3×3 fit nên cũng bị cắt phẳng.
+• Tác dụng hình thái: Phép mở làm trơn biên ngoài, cắt đứt các cầu nối mảnh và xóa toàn bộ chi tiết/nhiễu nhỏ hơn phần tử cấu trúc (tổng số điểm 1 giảm từ 27 xuống 21).

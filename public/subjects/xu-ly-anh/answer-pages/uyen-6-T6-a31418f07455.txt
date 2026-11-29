@@ -1,0 +1,52 @@
+Bài 6.T6. LZW khối 1×3 và mã chưa có
+
+
+Bài giải
+Bước 1. Chuyển ảnh thành chuỗi ký hiệu và thực hiện mã hóa LZW.
+Công thức: \text{Neu }wc\notin D:\ \text{xuat }D[w],\quad D[wc]=\mathrm{next},\quad w=c
+Thực hiện: Chia mỗi hàng ảnh thành các khối 1×3 (đọc từ trái qua phải, từ trên xuống dưới):
+• Dãy khối nhị phân: 001 - 001 - 001 - 101 - 101 - 101 - 010 - 000 - 011 - 101 - 101 - 010.
+• Đổi sang ký hiệu số theo từ điển gốc (000 → 0, 001 → 1, 010 → 2, 011 → 3, 100 → 4, 101 → 5, 110 → 6, 111 → 7): 1, 1, 1, 5, 5, 5, 2, 0, 3, 5, 5, 2.
+• Từ điển gốc gồm 8 mục (0..7); các chuỗi ghép mới bắt đầu cấp mã từ 8.
+Kết luận: Dãy từ mã LZW xuất ra (8 mã): I_kq = 1 - 8 - 5 - 10 - 2 - 0 - 3 - 11.
+Bảng quá trình mã hóa LZW
+w đang xét	ký hiệu c đọc	mã xuất	mục từ điển mới
+(1,)	1	1	8: (1, 1)
+(1,)	1	—	—
+(1, 1)	5	8	9: (1, 1, 5)
+(5,)	5	5	10: (5, 5)
+(5,)	5	—	—
+(5, 5)	2	10	11: (5, 5, 2)
+(2,)	0	2	12: (2, 0)
+(0,)	3	0	13: (0, 3)
+(3,)	5	3	14: (3, 5)
+(5,)	5	—	—
+(5, 5)	2	—	—
+(5, 5, 2)	Kết thúc	11	—
+Bước 2. Giải mã dãy mã LZW và khôi phục lại ảnh gốc.
+Công thức: D[\mathrm{next}]=w+\operatorname{first}(\mathrm{entry})
+Thực hiện: • Nhận dãy mã: 1, 8, 5, 10, 2, 0, 3, 11.
+• Mã đầu tiên 1 tra từ điển gốc được (1,). Với mỗi mã tiếp theo, xuất chuỗi entry rồi thêm mục mới w + first(entry) vào từ điển. Lưu ý: Tại bước nhận mã 8 (chính là chỉ số mục từ điển kế tiếp chưa kịp tạo), bên nhận giải mã bằng quy tắc entry = w + first(w) = (1, 1).
+Kết luận: Chuỗi ký hiệu sau giải mã (1, 1, 1, 5, 5, 5, 2, 0, 3, 5, 5, 2) trùng khớp hoàn toàn với chuỗi gốc, ghép lại thu được đúng ma trận ảnh ban đầu.
+Bảng quá trình giải mã LZW
+mã đọc	chuỗi giải mã (entry)	mục từ điển mới
+1	(1,)	—
+8	(1, 1)	8: (1, 1) (mã chưa có: w + ký hiệu đầu của w)
+5	(5,)	9: (1, 1, 5)
+10	(5, 5)	10: (5, 5) (mã chưa có: w + ký hiệu đầu của w)
+2	(2,)	11: (5, 5, 2)
+0	(0,)	12: (2, 0)
+3	(3,)	13: (0, 3)
+11	(5, 5, 2)	14: (3, 5)
+Ảnh khôi phục sau giải mã
+0	0	1	0	0	1	0	0	1
+1	0	1	1	0	1	1	0	1
+0	1	0	0	0	0	0	1	1
+1	0	1	1	0	1	0	1	0
+Bước 3. Tính dung lượng trước/sau nén và tỷ lệ nén CR.
+Công thức: n_1=M\cdot N\cdot b_{\text{pixel}},\quad n_2=N_{\text{ma}}\cdot b_{\text{ma}},\quad C_R=\frac{n_1}{n_2}
+Thực hiện: • Dung lượng ảnh gốc: n₁ = 4 × 9 × 1 = 36 bit.
+• Dung lượng sau mã hóa (8 từ mã, mỗi từ mã 4 bit): n₂ = 8 × 4 = 32 bit.
+• Tỷ lệ nén: CR = n₁ / n₂ = 36 / 32 ≈ 1.125.
+• Nhận xét hiệu quả nén: Các chuỗi mức xám lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 128 bit xuống 90 bit (CR > 1).
+Kết luận: Kết quả: n₁ = 36 bit, n₂ = 32 bit, tỷ lệ nén CR ≈ 1.125.

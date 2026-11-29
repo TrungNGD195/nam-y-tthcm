@@ -1,0 +1,73 @@
+Bài 4.2. Nhân chập và đáp ứng biên
+Đề yêu cầu cộng hai đáp ứng: giữ phép cộng có dấu ở phần a. Để có độ lớn gradient cần |Gx|+|Gy|. Đề chỉ ghi tâm giữa, chưa nói biên: lời giải công bố đệm 0; phần trong không phụ thuộc cách đệm.
+
+Câu (a) — Hai đáp ứng và ảnh I₁
+Bước 1. Tính đáp ứng nhân chập theo hướng ngang Gx = I ⊗ Hx.
+Công thức: G_x(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_x(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hx tại từng vị trí (r,c) (đánh số từ 1, ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gx(1,1) = 0·1 + 0·(-1) + 0·2 + 2·(-2) + 0·1 + 2·(-1) = -6.
+• Tại (3,2): Gx(3,2) = 2·1 + 2·(-1) + 2·2 + 15·(-2) + 2·1 + 13·(-1) = -37.
+• Tại (3,3): Gx(3,3) = 2·1 + 2·(-1) + 2·2 + 15·(-2) + 2·1 + 12·(-1) = -36.
+Kết luận: Thu được ma trận đáp ứng theo hướng ngang I ⊗ Hx như trên.
+I ⊗ Hx
+-6	0	0	0	0	0	6
+-8	-13	-13	0	13	13	8
+-8	-37	-36	-3	36	40	8
+-8	-48	-46	-6	46	54	8
+-8	-37	-36	-3	36	40	8
+-8	-13	-13	0	13	13	8
+-6	0	0	0	0	0	6
+Bước 2. Tính đáp ứng nhân chập theo hướng dọc Gy = I ⊗ Hy.
+Công thức: G_y(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_y(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hy tại từng vị trí (r,c) (ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gy(1,1) = 0·1 + 0·2 + 0·1 + 0·(-1) + 2·(-2) + 2·(-1) = -6.
+• Tại (2,3): Gy(2,3) = 2·1 + 2·2 + 2·1 + 2·(-1) + 15·(-2) + 15·(-1) = -39.
+• Tại (3,3): Gy(3,3) = 2·1 + 2·2 + 2·1 + 2·(-1) + 13·(-2) + 12·(-1) = -32.
+Kết luận: Thu được ma trận đáp ứng theo hướng dọc I ⊗ Hy như trên.
+I ⊗ Hy
+-6	-8	-8	-8	-8	-8	-6
+0	-13	-39	-52	-39	-13	0
+0	-11	-32	-45	-38	-14	0
+0	0	0	0	0	0	0
+0	11	32	45	38	14	0
+0	13	39	52	39	13	0
+6	8	8	8	8	8	6
+Bước 3. Tổng hợp hai đáp ứng Gx và Gy theo đúng yêu cầu đề bài.
+Công thức: I_1(r,c)=G_x(r,c)+G_y(r,c)
+Thực hiện: Cộng đại số từng cặp phần tử cùng tọa độ của hai ma trận đáp ứng Gx và Gy:
+• Tại biên (1,1): I₁(1,1) = (-6) + (-6) = -12.
+• Tại (3,2): I₁(3,2) = (-37) + (-11) = -48.
+• Tại (3,3): I₁(3,3) = (-36) + (-32) = -68.
+Kết luận: Thu được ma trận tổng hợp đáp ứng đạo hàm bậc nhất như trên.
+I₁ = Gx + Gy (cộng có dấu theo đề)
+-12	-8	-8	-8	-8	-8	0
+-8	-26	-52	-52	-26	0	8
+-8	-48	-68	-48	-2	26	8
+-8	-48	-46	-6	46	54	8
+-8	-26	-4	42	74	54	8
+-8	0	26	52	52	26	8
+0	8	8	8	8	8	12
+
+Câu (b) — Đáp ứng Laplace I₂
+Bước 1. Nhân chập ảnh I với mặt nạ Laplace Hz để tính ảnh I₂.
+Công thức: I_2(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1} I(r+i,c+j)H_z(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Laplace Hz tại từng vị trí (r,c) (ngoài biên ảnh đệm 0):
+• Tại biên (1,1): I₂(1,1) = 0·(-1) + 0·(-1) + 2·4 + 2·(-1) + 2·(-1) = 4.
+• Tại (3,3): I₂(3,3) = 2·(-1) + 2·(-1) + 15·4 + 15·(-1) + 13·(-1) = 28.
+• Tại (4,4): I₂(4,4) = 15·(-1) + 13·(-1) + 12·4 + 16·(-1) + 15·(-1) = -11.
+Kết luận: Thu được ma trận đáp ứng bậc hai I₂ = I ⊗ Hz như trên.
+Ảnh I₂ = I ⊗ Hz
+4	2	2	2	2	2	4
+2	0	-13	-13	-13	0	2
+2	-13	28	16	25	-13	2
+2	-11	8	-11	20	-14	2
+2	-13	28	16	25	-13	2
+2	0	-13	-13	-13	0	2
+4	2	2	2	2	2	4
+
+Câu (c) — Từ đáp ứng đến ảnh biên
+Bước 1. Nhận xét I₁, I₂ và nêu các bước tiếp theo để thu được ảnh biên.
+Giải thích: • Nhận xét I₁ và I₂: Cả hai mới chỉ là ma trận đáp ứng đạo hàm (còn chứa giá trị âm, dải biên dày nhiều pixel và có đáp ứng giả tại viền ảnh do đệm 0), chưa phải là ảnh biên nhị phân hoàn chỉnh.
+• Bước 1 — Tính độ lớn gradient: Dùng G(r,c) = |Gx(r,c)| + |Gy(r,c)| để tránh Gx và Gy trái dấu tự triệt tiêu khi cộng đại số (ví dụ tại (3,3): |-36| + |-32| = 68).
+• Bước 2 — Phân ngưỡng (Thresholding): Chọn ngưỡng τ phù hợp (ví dụ τ = 20) để giữ các vị trí có G(r,c) ≥ 20 làm điểm biên (bằng 1) và nền (bằng 0); với Laplace I₂ thì tìm điểm đổi dấu qua 0 (zero-crossing) có độ chênh vượt ngưỡng.
+• Bước 3 — Làm mảnh và liên kết biên: Triệt tiêu phi cực đại (non-maximum suppression) và nối biên để thu được đường biên mảnh 1 pixel.

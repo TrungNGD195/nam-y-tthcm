@@ -1,0 +1,70 @@
+Bài 6.T9. Lượng tử hóa, zig-zag và RLE JPEG
+
+
+Câu (a) — Lượng tử hóa
+Bước 1. Chia từng hệ số DCT T(u,v) cho bước lượng tử Q(u,v) tương ứng và làm tròn tới số nguyên gần nhất.
+Công thức: T^{\prime}(u,v)=\operatorname{round}\!\left(\frac{T(u,v)}{Q(u,v)}\right)
+Thực hiện: Tính T′(u,v) = round(T(u,v)/Q(u,v)) cho toàn bộ 64 vị trí (các hệ số ở vùng tần số cao có |T(u,v)| < Q(u,v)/2 đều làm tròn về 0). Các vị trí khác 0 gồm:
+• T′(0,0) = round(425/16) = 27,  T′(0,1) = round(51/11) = 5,  T′(0,2) = round(33/10) = 3;
+• T′(0,3) = round(-42/16) = -3,  T′(0,4) = round(-25/24) = -1,  T′(1,0) = round(85/12) = 7;
+• T′(1,1) = round(-58/12) = -5,  T′(1,2) = round(37/14) = 3,  T′(1,3) = round(11/19) = 1;
+• T′(2,0) = round(38/14) = 3,  T′(2,1) = round(29/13) = 2,  T′(2,2) = round(-12/16) = -1;
+• T′(3,0) = round(29/14) = 2,  T′(3,1) = round(16/17) = 1,  T′(3,2) = round(-25/22) = -1;
+• T′(4,0) = round(15/18) = 1,  T′(4,1) = round(16/22) = 1,  T′(5,0) = round(-16/24) = -1.
+Kết luận: Thu được ma trận hệ số sau lượng tử hóa T′(u,v) kích thước 8×8 như trên.
+Ma trận hệ số sau lượng tử hóa T′(u,v)
+27	5	3	-3	-1	0	0	0
+7	-5	3	1	0	0	0	0
+3	2	-1	0	0	0	0	0
+2	1	-1	0	0	0	0	0
+1	1	0	0	0	0	0	0
+-1	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+
+Câu (b) — Đếm hệ số khác 0
+Bước 1. Đếm số lượng hệ số khác 0 trên ma trận T′(u,v) sau lượng tử hóa.
+Giải thích: • Tổng số hệ số của khối 8×8: 8 × 8 = 64 hệ số.
+• Số lượng hệ số khác 0 sau lượng tử hóa: Còn 18 hệ số khác 0 (gồm 1 hệ số DC là T′(0,0) = 27 và 17 hệ số AC tập trung ở góc tần số thấp phía trên–trái).
+• Số lượng hệ số bằng 0: Toàn bộ 64 − 18 = 46 hệ số AC ở vùng tần số cao đều bị làm tròn về 0.
+
+Câu (c) — Vector zig-zag
+Bước 1. Quét ma trận T′(u,v) theo đường chéo zig-zag thành vector 1×64.
+Thực hiện: • Vector 1×64 theo thứ tự quét chéo zig-zag (từ (0,0) đến (7,7)):
+  [27, 5, 7, 3, -5, 3, -3, 3, 2, 2, 1, 1, -1, 1, -1, 0, 0, 0, -1, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].
+Kết luận: Vector 1×64 sau khi quét zig-zag có phần tử đầu tiên là DC = 27, có 19 hệ số AC khác 0 nằm trong 28 vị trí đầu và 44 vị trí cuối cùng liên tiếp đều bằng 0.
+
+Câu (d) — RLE các AC
+Bước 1. Mã hóa loạt dài (RLE) cho 63 hệ số AC thành các cặp (skip, value).
+Công thức: \mathrm{RLE}_{AC}=(\mathrm{skip},\mathrm{value}),\quad \mathrm{EOB}=(0,0)
+Thực hiện: Duyệt 63 hệ số AC (từ phần tử thứ 2 đến phần tử thứ 64 của vector zig-zag ở câu c), đếm số lượng số 0 (skip) đứng ngay trước mỗi hệ số khác 0 (value) và kết thúc dãy 44 số 0 cuối bằng EOB = (0, 0).
+Kết luận: Dãy các cặp RLE của hệ số AC: [(0, 5), (0, 7), (0, 3), (0, -5), (0, 3), (0, -3), (0, 3), (0, 2), (0, 2), (0, 1), (0, 1), (0, -1), (0, 1), (0, -1), (3, -1), (0, 1), (0, -1), (0, 0)]. Trong đó cặp cuối (0, 0) là mã EOB (End of Block) báo hiệu toàn bộ các hệ số AC từ vị trí đó đến hết khối 8×8 đều bằng 0.
+Bảng mã hóa RLE các hệ số AC
+Thứ tự AC khác 0 / EOB	Số hệ số 0 đứng trước (skip)	Giá trị hệ số (value)	Cặp RLE (skip, value)
+1	0	5	(0, 5)
+2	0	7	(0, 7)
+3	0	3	(0, 3)
+4	0	-5	(0, -5)
+5	0	3	(0, 3)
+6	0	-3	(0, -3)
+7	0	3	(0, 3)
+8	0	2	(0, 2)
+9	0	2	(0, 2)
+10	0	1	(0, 1)
+11	0	1	(0, 1)
+12	0	-1	(0, -1)
+13	0	1	(0, 1)
+14	0	-1	(0, -1)
+15	3	-1	(3, -1)
+16	0	1	(0, 1)
+17	0	-1	(0, -1)
+18	0	Đuôi toàn 0	(0, 0) [EOB]
+
+Câu (e) — Giải lượng tử và sai số
+Bước 1. Giải lượng tử hóa T″ = T′ ⊙ Q và tính tổng bình phương sai số SSE cùng sai số căn quân phương e_rms.
+Công thức: T^{\prime\prime}(u,v)=T^{\prime}(u,v)\cdot Q(u,v),\quad SSE=\sum_{u=0}^7\sum_{v=0}^7\big(T(u,v)-T^{\prime\prime}(u,v)\big)^2,\quad e_{rms}=\sqrt{\frac{SSE}{64}}
+Thực hiện: • Tại hệ số DC (0,0): T″(0,0) = T′(0,0)·Q(0,0) = 27 · 16 = 432 (so với T(0,0) = 425, sai lệch 425 − 432 = −7).
+• Tại hệ số AC (0,1): T″(0,1) = T′(0,1)·Q(0,1) = 5 · 11 = 55 (so với T(0,1) = 51, sai lệch 51 − 55 = −4).
+• Cộng bình phương sai lệch (T(u,v) − T″(u,v))² trên toàn bộ 64 hệ số của khối 8×8: SSE = ∑ (T − T″)² = 6705.
+• Nhờ tính bảo toàn năng lượng (Parseval) của biến đổi DCT trực giao: e_rms = √(SSE / 64) = √(6705 / 64) ≈ 10.23551.
+Kết luận: Kết quả: T″(0,0) = 432 (lệch −7 so với 425), T″(0,1) = 55 (lệch −4 so với 51); tổng bình phương sai số toàn khối SSE = 6705 và sai số căn quân phương e_rms = √(6705/64) ≈ 10.23551.

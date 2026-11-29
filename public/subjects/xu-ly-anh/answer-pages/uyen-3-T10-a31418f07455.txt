@@ -1,0 +1,38 @@
+Bài 3.T10. Tìm ngưỡng tự động và tách ảnh
+Công thức f(g) trong PDF bị dàn trang dễ đọc nhầm. Dùng công thức giáo trình trang PDF 32: t/(N−t) nhân bình phương chênh trung bình, không chia cho bình phương đó.
+
+Câu (a) — Tìm ngưỡng và tách ảnh
+Bước 1. Tính t(g), m(g), hàm tiêu chuẩn f(g) và chọn ngưỡng cực đại θ.
+Công thức: t(g)=\sum_{i=0}^{g}h(i),\quad m(g)=\frac{\sum_{i=0}^{g}ih(i)}{t(g)},\quad f(g)=\frac{t(g)}{N-t(g)}[m(g)-\mu]^2
+Thực hiện: • Tổng số điểm ảnh: N = ∑ h(g) = 30; trung bình mức xám toàn ảnh: μ = m(7) = 93/30 ≈ 3.1.
+• Số điểm ảnh tích lũy t(g) = ∑_{i=0..g} h(i): t(0) = 3, t(1) = 11, t(2) = 16, t(3) = 18, t(4) = 21, t(5) = 22, t(6) = 26, t(7) = 30.
+• Trung bình tích lũy lớp ≤ g: m(0) = 0/3 ≈ 0, m(1) = 8/11 ≈ 0.72727, m(2) = 18/16 ≈ 1.125, m(3) = 24/18 ≈ 1.33333, m(4) = 36/21 ≈ 1.71429, m(5) = 41/22 ≈ 1.86364, m(6) = 65/26 ≈ 2.5.
+• Tính hàm tiêu chuẩn phương sai giữa hai lớp f(g) cho g = 0..6:
+  • f(0) = (3/27)·(0 − 3.1)² ≈ 1.06778;   f(1) = (11/19)·(0.72727 − 3.1)² ≈ 3.25938.
+  • f(2) = (16/14)·(1.125 − 3.1)² ≈ 4.45786;   f(3) = (18/12)·(1.33333 − 3.1)² ≈ 4.68167.
+  • f(4) = (21/9)·(1.71429 − 3.1)² ≈ 4.48048;   f(5) = (22/8)·(1.86364 − 3.1)² ≈ 4.20364.
+  • f(6) = (26/4)·(2.5 − 3.1)² ≈ 2.34.
+Kết luận: Hàm mục tiêu đạt cực đại tại g = 3 với f(3) ≈ 4.68167 ⇒ Vậy ngưỡng tự động tìm được là θ = 3.
+Bảng tính t(g), m(g) và hàm tiêu chuẩn Otsu f(g)
+g	h(g)	t(g)	m(g)	f(g)
+0	3	3	0	1.06778
+1	8	11	0.72727	3.25938
+2	5	16	1.125	4.45786
+3	2	18	1.33333	4.68167
+4	3	21	1.71429	4.48048
+5	1	22	1.86364	4.20364
+6	4	26	2.5	2.34
+7	4	30	3.1	Không xét: lớp >g rỗng
+Ảnh nhị phân sau tách ngưỡng (≤ 3 → 0, > 3 → 1)
+1	1	0	0	0	1
+1	0	0	0	1	0
+0	0	0	1	0	0
+0	0	0	1	0	1
+0	1	0	1	1	1
+
+Câu (b) — Khi có nhiều ngưỡng cực đại
+Bước 1. Giải thích trường hợp có nhiều ngưỡng đạt cực đại và cách xử lý.
+Giải thích: • Khả năng xuất hiện nhiều ngưỡng: Có thể tìm được nhiều ngưỡng khi hàm tiêu chuẩn phương sai giữa hai lớp f(g) cùng đạt giá trị cực đại lớn nhất tại nhiều mức xám g₁, g₂, …, g_k khác nhau (thường gặp khi giữa hai cụm mức xám có các mức tần suất bằng 0 hoặc biểu đồ có tính đối xứng).
+• Bước 1 xử lý: Liệt kê đầy đủ tập các nghiệm cùng đạt cực đại {g₁, …, g_k}.
+• Trường hợp lấy được trung bình: Nếu các ngưỡng cực đại đứng liền nhau (cùng tần suất tích lũy t(g) nên tạo cùng một phân hoạch ảnh nhị phân), hoặc nếu ngưỡng trung bình θ̄ = (g₁ + … + g_k)/k vẫn đạt giá trị cực đại f(⌊θ̄⌋) = f_max thì chọn ngưỡng trung bình θ̄.
+• Trường hợp không lấy trung bình: Nếu ngưỡng trung bình rơi vào một mức xám ở giữa có f(g) < f_max (như hai cực đại rời nhau bị ngăn bởi thung lũng), tuyệt đối không lấy trung bình mà phải chọn một trong các mức xám thực sự đạt cực đại f_max và nêu rõ quy ước chọn.

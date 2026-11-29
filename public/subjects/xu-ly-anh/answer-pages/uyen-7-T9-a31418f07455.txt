@@ -1,0 +1,102 @@
+Bài 7.T9. Làm đầy vùng và rò qua góc
+
+
+Câu (a) — Lặp lan hạt giống
+Bước 1. Lặp giãn có điều kiện trong miền phần bù Aᶜ để làm đầy vùng.
+Công thức: X_k=(X_{k-1}\oplus B)\cap A^c
+Thực hiện: Khởi tạo X₀ = [(3, 3)] (1 điểm) với SE chữ thập (4-liên thông):
+• k = 1: (3,4), (4,3) (tổng 3 điểm).
+• k = 2: (3,5), (4,4), (5,3) (tổng 6 điểm).
+• k = 3: (4,5) (tổng 7 điểm).
+• k = 4: (4,6), (5,5) (tổng 9 điểm).
+• k = 5: (5,6) (tổng 10 điểm).
+• k = 6: Không có điểm mới — dừng (tổng 10 điểm).
+Kết luận: Quá trình lặp dừng ở bước k = 6 khi X_6 = X_5 (tổng cộng 10 điểm 1 trong X_k).
+Ma trận phần bù Aᶜ
+1	1	1	1	1	1	1	1
+1	1	0	0	0	1	1	1
+1	0	1	1	1	0	0	1
+1	0	1	1	1	1	0	1
+1	0	1	0	1	1	0	1
+1	1	0	0	0	0	1	1
+1	1	1	1	1	1	1	1
+Bảng theo dõi các bước lan từ hạt giống
+Bước lặp k	Các điểm mới thêm vào X_k (hàng, cột)	Tổng số điểm 1 trong X_k
+1	(3,4), (4,3)	3
+2	(3,5), (4,4), (5,3)	6
+3	(4,5)	7
+4	(4,6), (5,5)	9
+5	(5,6)	10
+6	Không có điểm mới — dừng	10
+Ma trận X_k khi dừng
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	1	1	1	0	0	0
+0	0	1	1	1	1	0	0
+0	0	1	0	1	1	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+
+Câu (b) — Hợp với đường biên
+Bước 1. Lấy hợp (OR) của tập vùng trong X_k khi dừng với đường biên A để được ảnh làm đầy A′.
+Công thức: A'=X_k\cup A
+Thực hiện: Thực hiện phép hợp (OR từng điểm ảnh) giữa tập điểm bên trong X₄ (9 điểm 1) vừa tìm được ở câu (a) với ảnh đường biên A ban đầu (14 điểm 1).
+Kết luận: Thu được ảnh đối tượng đã làm đầy A′ = X₄ ∪ A gồm 14 + 9 = 23 điểm ảnh bằng 1 như trên.
+Kết quả làm đầy A′ = A ∪ X_k
+0	0	0	0	0	0	0	0
+0	0	1	1	1	0	0	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	1	1	1	1	1	1	0
+0	0	1	1	1	1	0	0
+0	0	0	0	0	0	0	0
+
+Câu (c) — Thay SE và chỉ ra chỗ rò
+Bước 1. Thay B bằng SE vuông 3×3 (8 hướng) và thực hiện lặp X_k = (X_{k−1} ⊕ B) ∩ Aᶜ.
+Công thức: X_k=(X_{k-1}\oplus B)\cap A^c
+Thực hiện: Khởi tạo X₀ = [(3, 3)] (1 điểm) với SE vuông 3×3 (8-liên thông):
+• k = 1: (2,2), (3,4), (4,3), (4,4) (tổng 5 điểm).
+• k = 2: (1,1), (1,2), (1,3), (2,1), (3,1), (3,5), (4,5), (5,3), (5,5) (tổng 14 điểm).
+• k = 3: (1,4), (2,6), (4,1), (4,6), (5,6), (6,2) (tổng 20 điểm).
+• k = 4: (1,5), (1,6), (1,7), (2,7), (5,1), (6,1), (6,7), (7,1), (7,2), (7,3) (tổng 30 điểm).
+• k = 5: (1,8), (2,8), (3,8), (5,8), (6,8), (7,4), (7,6), (7,7), (7,8) (tổng 39 điểm).
+• k = 6: (4,8), (7,5) (tổng 41 điểm).
+• k = 7: Không có điểm mới — dừng (tổng 41 điểm).
+Kết luận: Quá trình lặp dừng ở bước k = 7 khi X_7 = X_6 (tổng cộng 41 điểm 1 trong X_k).
+Ma trận phần bù Aᶜ
+1	1	1	1	1	1	1	1
+1	1	0	0	0	1	1	1
+1	0	1	1	1	0	0	1
+1	0	1	1	1	1	0	1
+1	0	1	0	1	1	0	1
+1	1	0	0	0	0	1	1
+1	1	1	1	1	1	1	1
+Bảng theo dõi các bước lan từ hạt giống
+Bước lặp k	Các điểm mới thêm vào X_k (hàng, cột)	Tổng số điểm 1 trong X_k
+1	(2,2), (3,4), (4,3), (4,4)	5
+2	(1,1), (1,2), (1,3), (2,1), (3,1), (3,5), (4,5), (5,3), (5,5)	14
+3	(1,4), (2,6), (4,1), (4,6), (5,6), (6,2)	20
+4	(1,5), (1,6), (1,7), (2,7), (5,1), (6,1), (6,7), (7,1), (7,2), (7,3)	30
+5	(1,8), (2,8), (3,8), (5,8), (6,8), (7,4), (7,6), (7,7), (7,8)	39
+6	(4,8), (7,5)	41
+7	Không có điểm mới — dừng	41
+Ma trận X_k khi dừng
+1	1	1	1	1	1	1	1
+1	1	0	0	0	1	1	1
+1	0	1	1	1	0	0	1
+1	0	1	1	1	1	0	1
+1	0	1	0	1	1	0	1
+1	1	0	0	0	0	1	1
+1	1	1	1	1	1	1	1
+Kết quả làm đầy A′ = A ∪ X_k
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1
+Bước 2. Chỉ ra vị trí rò rỉ đầu tiên và giải thích nguyên nhân.
+Giải thích: • Vị trí rò rỉ đầu tiên: Ngay ở bước lặp k = 1 khi dùng SE vuông 3×3, từ hạt giống X₀ = (3,3), phép giãn 8 hướng lan theo đường chéo trên–trái tới điểm (2,2) có A(2,2) = 0 (nên Aᶜ(2,2) = 1); do đó (2,2) được nhận vào X₁ — đây chính là điểm nền bên ngoài đầu tiên bị rò rỉ ra khỏi đường biên.
+• Nguyên nhân rò rỉ với SE vuông 3×3: Đường biên A tại góc trên–trái đi từ (3,2) lên (2,3) theo hướng chéo (biên 8-liên thông, không có điểm biên chắn tại góc (2,2)), nên SE vuông 3×3 (lan 8 hướng) xuyên thẳng qua khe chéo giữa (3,2) và (2,3) ra điểm ngoài (2,2) rồi tràn ra toàn bộ nền ngoài.
+• Đối chiếu với SE chữ thập: SE chữ thập chỉ lan theo 4 hướng ngang–dọc nên bị các điểm biên (2,3) và (3,2) chặn kín, giữ vùng tô nằm trọn bên trong đường biên.

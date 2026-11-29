@@ -1,0 +1,59 @@
+Bài 7.T3. So sánh SE chữ thập và vuông
+
+
+Câu (a) — Co với hai SE
+Bước 1. Tính ảnh co X ⊖ B₁ với phần tử cấu trúc chữ thập B₁.
+Công thức: E(p)=\bigwedge_{b\in B}X(p+b)
+Thực hiện: Các độ lệch (Δr, Δc) có giá trị 1 trong B tính từ tâm (0,0): [(-1, 0), (0, -1), (0, 0), (0, 1), (1, 0)] (ngoài biên ảnh quy ước bằng 0).
+• Tại các điểm viền như (1,1): cửa sổ B có ô rơi ra ngoài biên ảnh (quy ước bằng 0) nên không thỏa điều kiện Fit ⇒ X₁(1,1) = 0.
+• Chỉ những tâm (r,c) mà mọi ô bằng 1 của B đều nằm trên điểm 1 của X mới nhận giá trị 1 (12 vị trí): (3,3), (3,4), (3,5), (4,3), (4,4), (4,5), (4,6), (5,4), (5,5), (5,6), (6,5), (6,6).
+Kết luận: Thu được ma trận ảnh co X₁ = X ⊖ B gồm 12 điểm ảnh bằng 1 như trên.
+X₁ = X ⊖ B (phép co)
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	1	1	1	0	0	0
+0	0	1	1	1	1	0	0
+0	0	0	1	1	1	0	0
+0	0	0	0	1	1	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+Bước 2. Tính ảnh co X ⊖ B₂ với phần tử cấu trúc vuông B₂ (3×3).
+Công thức: E_2(p)=\bigwedge_{b\in B_2}X(p+b)
+Thực hiện: • So sánh số điểm 1: Ảnh co bằng chữ thập X ⊖ B₁ có 12 điểm 1 (tại (3,3), (3,4), (3,5), (4,3), (4,4), (4,5), (4,6), (5,4), (5,5), (5,6), (6,5), (6,6)), lớn hơn ảnh co bằng hình vuông X ⊖ B₂ chỉ có 6 điểm 1 (tại (3,3), (3,4), (4,4), (4,5), (5,5), (5,6); hai điểm (3,3) và (6,5) fit với B₁ nhưng thiếu góc chéo nên bị loại khi co bằng B₂).
+• Định nghĩa phép co: X ⊖ B = {p | (B)_p ⊆ X} (tập các vị trí tâm p mà khi dịch B tới p thì toàn bộ B nằm trọn trong X).
+• Chứng minh bao hàm: Vì B₁ ⊆ B₂ (cùng gốc tọa độ) nên tại mọi vị trí p ta có (B₁)_p ⊆ (B₂)_p; do đó với mọi p ∈ X ⊖ B₂, từ (B₂)_p ⊆ X suy ra (B₁)_p ⊆ (B₂)_p ⊆ X ⇒ p ∈ X ⊖ B₁.
+Kết luận: Thu được ma trận ảnh co X ⊖ B₂ gồm 4 điểm ảnh bằng 1 tại (3,4), (4,4), (4,5), (5,5).
+X ⊖ B₂ (co với SE vuông 3×3)
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	1	1	0	0	0	0
+0	0	0	1	1	0	0	0
+0	0	0	0	1	1	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0
+
+Câu (b) — Giãn với SE chữ thập
+Bước 1. Tính ảnh giãn X ⊕ B₁ với phần tử cấu trúc chữ thập B₁.
+Công thức: D_{hit}(p)=\bigvee_{b\in B}X(p+b)
+Thực hiện: Các độ lệch (Δr, Δc) có giá trị 1 trong B tính từ tâm (0,0): [(-1, 0), (0, -1), (0, 0), (0, 1), (1, 0)] (ngoài biên ảnh quy ước bằng 0).
+• Tại mỗi tâm (r,c), chỉ cần ít nhất một ô bằng 1 của B chạm vào điểm 1 của X thì X₂(r,c) = 1 (ví dụ tại (1,1) có X₂(1,1) = 0).
+• Chỉ có 15 vị trí mà toàn bộ các ô hoạt động của B đều rơi vào điểm 0 là nhận giá trị X₂ = 0: (1,1), (1,6), (1,7), (1,8), (2,7), (2,8), (3,8), (5,1), (6,1), (7,8), (8,1), (8,3), (8,4), (8,7), (8,8).
+Kết luận: Thu được ma trận ảnh giãn X₂ = X ⊕ B gồm 49 điểm ảnh bằng 1 (và 15 điểm bằng 0) như trên.
+X₂ = X ⊕ B (phép giãn theo hit B)
+0	1	1	1	1	0	0	0
+1	1	1	1	1	1	0	0
+1	1	1	1	1	1	1	0
+1	1	1	1	1	1	1	1
+0	1	1	1	1	1	1	1
+0	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	0
+0	1	0	0	1	1	0	0
+
+Câu (c) — So sánh và chứng minh bao hàm
+Bước 1. So sánh số điểm 1 của X ⊖ B₁ với X ⊖ B₂ và chứng minh tính chất bao hàm.
+Công thức: B_1\subseteq B_2\;\Longrightarrow\;X\ominus B_2\subseteq X\ominus B_1
+Thực hiện: • So sánh số điểm 1: Ảnh co bằng chữ thập X ⊖ B₁ có 12 điểm 1 (tại (3,3), (3,4), (3,5), (4,3), (4,4), (4,5), (4,6), (5,4), (5,5), (5,6), (6,5), (6,6)), lớn hơn ảnh co bằng hình vuông X ⊖ B₂ chỉ có 6 điểm 1 (tại (3,3), (3,4), (4,4), (4,5), (5,5), (5,6); hai điểm (3,3) và (6,5) fit với B₁ nhưng thiếu góc chéo nên bị loại khi co bằng B₂).
+• Định nghĩa phép co: X ⊖ B = {p | (B)_p ⊆ X} (tập các vị trí tâm p mà khi dịch B tới p thì toàn bộ B nằm trọn trong X).
+• Chứng minh bao hàm: Vì B₁ ⊆ B₂ (cùng gốc tọa độ) nên tại mọi vị trí p ta có (B₁)_p ⊆ (B₂)_p; do đó với mọi p ∈ X ⊖ B₂, từ (B₂)_p ⊆ X suy ra (B₁)_p ⊆ (B₂)_p ⊆ X ⇒ p ∈ X ⊖ B₁.
+Kết luận: Vậy X ⊖ B₂ ⊆ X ⊖ B₁ (phần tử cấu trúc càng lớn thì điều kiện fit càng chặt và ảnh sau khi co càng nhỏ).

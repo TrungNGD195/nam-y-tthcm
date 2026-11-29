@@ -28,9 +28,10 @@ for id,hx,hz in [('4-1',PREWITT,LAP8),('4-2',SOBEL,LAP4)]:
 for id,s1,s2,hx in [('4-3','5 5 5 5 5 5 5/4 5 5 5 5 5 5/3 4 5 5 5 5 5/3 3 4 5 5 5 5/3 3 3 4 4 4 4/3 3 3 3 3 3 3/3 3 3 3 3 3 3','5 5 5 5 5 5 5/14 5 5 5 5 5 5/3 14 5 5 5 5 5/3 3 14 5 5 5 5/3 3 3 14 14 14 14/3 3 3 3 3 3 3/3 3 3 3 3 3 3',PREWITT),('4-4','5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 4 4 4 4/5 4 4 3 3 3 3/4 3 3 3 3 3 3','5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 14 14 14 14/5 14 14 3 3 3 3/14 3 3 3 3 3 3',SOBEL)]:
     steps=edge_steps(M(s1),hx,transpose(hx),signed=True,name='I₁')+edge_steps(M(s2),hx,transpose(hx),signed=True,name='I₂')
     steps.append(step('So sánh hai ảnh kết quả I₁′ và I₂′.',
-                      text=('1. Ở ảnh I₁, vùng chuyển tiếp giữa mức 5 và mức 3 có mức xám trung gian là 4 nên độ chênh mức xám nhỏ, đáp ứng đạo hàm I₁′ quanh vùng biên biến thiên êm và có biên độ nhỏ.\n'
-                            '2. Ở ảnh I₂, dải chuyển tiếp được thay bằng mức xám đột biến 14 (lớn hơn hẳn cả hai miền 5 và 3), tạo ra độ dốc lớn hai phía của dải 14 làm xuất hiện các đáp ứng dương và âm biên độ lớn quanh dải đó trên I₂′.\n'
-                            '3. Nhận xét: Phép đạo hàm bậc nhất rất nhạy với các đỉnh sáng đột biến hoặc nhiễu; do đó cần làm trơn/khử nhiễu trước khi lấy đạo hàm, đồng thời dùng |Gx| + |Gy| thay vì cộng đại số Gx + Gy để tránh hai thành phần trái dấu tự triệt tiêu.')))
+                      text=('• Trên ảnh I₁: Vùng chuyển tiếp giữa mức 5 và mức 3 có mức xám trung gian là 4 nên độ chênh mức xám nhỏ, đáp ứng đạo hàm I₁′ quanh vùng biên biến thiên êm và có biên độ nhỏ.\n'
+                            '• Trên ảnh I₂: Dải chuyển tiếp được thay bằng mức xám đột biến 14 (lớn hơn hẳn cả hai miền 5 và 3), tạo ra độ dốc lớn hai phía của dải 14 làm xuất hiện các đáp ứng dương và âm biên độ lớn quanh dải đó trên I₂′.\n'
+                            '• Nhận xét về nhiễu: Phép đạo hàm bậc nhất rất nhạy với các đỉnh sáng đột biến hoặc nhiễu nên cần làm trơn/khử nhiễu trước khi lấy đạo hàm.\n'
+                            '• Nhận xét về tổng hợp biên: Cần dùng độ lớn |Gx| + |Gy| thay vì cộng đại số Gx + Gy để tránh hai thành phần đạo hàm trái dấu tự triệt tiêu.')))
     put('bank-'+id,'So sánh biên ảnh có dải sáng',5,'đạo hàm|nhiễu|triệt tiêu',steps)
 for id,s in [('4-5','1 4 1 1 2 3 2 3/3 2 3 2 5 2 6 2/2 3 8 2 3 2 5 6/4 5 2 4 2 9 1 4/2 4 3 2 0 1 2 1/3 5 7 1 2 4 5 6'),('4-6','1 4 1 1 2 3 2 3/3 2 3 2 5 2 6 2/2 1 8 2 3 2 5 6/2 5 2 4 2 9 1 4/2 2 3 2 0 1 2 1/1 5 7 1 2 4 5 6')]:
     a=M(s);put('bank-'+id,'Tìm ngưỡng tự động',3,'phương sai giữa lớp|cực đại',[histstep(hist(a,10)),otsustep(hist(a,10),a)])
@@ -39,14 +40,14 @@ for id,ha,hb,p in [('4-7',[27,45,33,22,22,36,45,34,23,13],[2,3,4,5,7,8,12,47,10,
     put('bank-'+id,'Đẳng liệu và đối xứng nền',3,'trung bình hai lớp|đối xứng nền',steps,'Giữ đúng số liệu trong ngân hàng đề. Bản đáp án gọi một bài khác là 4.8 và còn thay 250 thành 120; không dùng bảng tính đó cho dữ kiện này. Ngân hàng không nêu quy ước phân vị rời rạc: dùng mức cuối không vượt p% như cách làm đáp án; xem thêm quy ước đạt p% ở bài cô Uyên chương 5.')
     if id=='4-8-bs':
         steps.extend([backgroundstep(ha,p,False),isostep(hb,5,False),step('Đánh giá việc chọn phương pháp và chọn lại cho hai biểu đồ I, I′.',
-               text='1. Việc chọn phương pháp ở câu (a) và (b) là chưa phù hợp, nếu được chọn lại sẽ hoán đổi hai phương pháp:\n'
-                    '• Biểu đồ I có một đỉnh nền trội rất lớn tại g = 7 (h(7) = 250/760) và sườn phải đối xứng rõ, thỏa mãn điều kiện của thuật toán đối xứng nền (cho ngưỡng T = 6 tách phần đuôi đối tượng tối 0..6 khỏi đỉnh nền sáng 7..9).\n'
-                    '• Biểu đồ I′ trải rộng và có hai cụm đỉnh (tại g = 3 với h = 72 và g = 5 với h = 112), không có một đỉnh nền đơn lẻ chiếm ưu thế tuyệt đối nên chọn thuật toán đẳng điệu (ISODATA), thu được ngưỡng T ≈ 4,13 (ngưỡng nguyên T = 4).')])
+               text='• Đánh giá lựa chọn ban đầu: Việc chọn phương pháp ở câu (a) và (b) là chưa phù hợp; nếu được chọn lại sẽ hoán đổi hai phương pháp cho nhau.\n'
+                    '• Chọn lại cho biểu đồ I (dùng Đối xứng nền): Biểu đồ I có một đỉnh nền trội rất lớn tại g = 7 (h(7) = 250/760) và sườn phải đối xứng rõ, thỏa mãn điều kiện của thuật toán đối xứng nền (cho ngưỡng T = 6 tách phần đuôi đối tượng tối 0..6 khỏi đỉnh nền sáng 7..9).\n'
+                    '• Chọn lại cho biểu đồ I′ (dùng Đẳng điệu / ISODATA): Biểu đồ I′ trải rộng và có hai cụm đỉnh (tại g = 3 với h = 72 và g = 5 với h = 112), không có một đỉnh nền đơn lẻ chiếm ưu thế tuyệt đối nên phù hợp với thuật toán đẳng điệu (thu được ngưỡng T ≈ 4,13, ngưỡng nguyên T = 4).')])
     else:
         steps.append(step('Đánh giá việc lựa chọn phương pháp cho hai biểu đồ I và I′.',
-               text='Việc chọn phương pháp như câu (a) và (b) đã hoàn toàn đúng; nếu được chọn lại vẫn giữ nguyên:\n'
-                    f'• Với ảnh I: Biểu đồ tần suất gồm hai cụm đỉnh rõ rệt ở vùng tối (g = 1, h = 45) và vùng sáng (g = 6, h = {ha[6]}), ngăn cách bởi vùng trũng g = 3..4 (h = 22), thỏa mãn giả thiết hai lớp cân đối của thuật toán đẳng liệu (cho ngưỡng T = 4 nằm đúng thung lũng giữa hai cụm).\n'
-                    f'• Với ảnh I′: Biểu đồ tần suất có một đỉnh nền trội áp đảo (h = 47/100 tại maxp = {hb.index(47)}) và hai sườn quanh đỉnh giảm nhanh gần đối xứng, thỏa mãn giả thiết nền trội đối xứng của thuật toán đối xứng nền.'))
+               text='• Đánh giá lựa chọn ban đầu: Việc chọn phương pháp như câu (a) và (b) đã hoàn toàn phù hợp; nếu được chọn lại vẫn giữ nguyên.\n'
+                    f'• Với ảnh I (dùng Đẳng liệu): Biểu đồ tần suất gồm hai cụm đỉnh rõ rệt ở vùng tối (g = 1, h = 45) và vùng sáng (g = 6, h = {ha[6]}), ngăn cách bởi vùng trũng g = 3..4 (h = 22), thỏa mãn giả thiết hai lớp cân đối của thuật toán đẳng liệu (cho ngưỡng T = 4 nằm đúng thung lũng giữa hai cụm).\n'
+                    f'• Với ảnh I′ (dùng Đối xứng nền): Biểu đồ tần suất có một đỉnh nền trội áp đảo (h = 47/100 tại maxp = {hb.index(47)}) và hai sườn quanh đỉnh giảm nhanh gần đối xứng, thỏa mãn giả thiết nền trội đối xứng của thuật toán đối xứng nền.'))
 put('bank-4-9','Mã hóa và giải mã LZW',6,'từ điển|chuỗi lặp',lzwsteps(M('1 0 0 0 1 1 0 0/1 1 1 0 0 1 1 1/1 1 0 0 1 1 0 1/0 1 1 1 1 0 0 0')))
 
 # Cô Uyên — chương 3
@@ -54,8 +55,9 @@ A=M('3 9 9 3 3 2/3 2 8 7 8 2/3 8 3 7 0 4/1 4 1 9 4 7/0 1 7 7 6 4/3 9 4 2 0 4')
 put('uyen-3-T1','Histogram và hai phép biến đổi',3,'histogram|bảo toàn số pixel',[histstep(hist(A,10)),transformed(hist(A,10),lambda g:abs(g-5),r'|g-5|'),transformed(hist(A,10),lambda g:abs(2*g-7),r'|2g-7|')])
 H=[3,7,2,9,12,6,4,0,5,8]
 put('uyen-3-T2','Làm trơn biểu đồ tần suất',3,'cửa sổ|đệm 0',[smoothstep(H,3),smoothstep(H,5),step('So sánh kết quả làm trơn giữa W = 3 và W = 5.',
-    text='1. Mức độ làm trơn: Cửa sổ W = 5 lấy trung bình trên phạm vi 5 mức xám nên làm phẳng dao động mạnh hơn W = 3 (ví dụ đỉnh g = 4 giảm từ 12 xuống 9,0 với W = 3 và xuống 6,8 với W = 5; cực tiểu g = 2 tăng từ 2 lên 6,0 với W = 3 và lên 6,6 với W = 5).\n'
-         '2. Đánh đổi: W = 3 vừa khử được nhiễu cục bộ nhỏ vừa giữ rõ vị trí đỉnh/thung lũng chính; W = 5 làm trơn quá mạnh trên miền chỉ có 10 mức xám nên xóa mất thung lũng tại g = 2 và làm lệch biên do đệm h = 0 ở hai đầu.')])
+    text='• Mức độ làm trơn: Cửa sổ W = 5 lấy trung bình trên phạm vi 5 mức xám nên làm phẳng dao động mạnh hơn W = 3 (ví dụ đỉnh g = 4 giảm từ 12 xuống 9,0 với W = 3 và xuống 6,8 với W = 5; cực tiểu g = 2 tăng từ 2 lên 6,0 với W = 3 và lên 6,6 với W = 5).\n'
+         '• Ưu điểm của W = 3: Vừa khử được dao động nhiễu cục bộ nhỏ vừa giữ rõ vị trí đỉnh và thung lũng chính.\n'
+         '• Hạn chế của W = 5: Làm trơn quá mạnh trên miền chỉ có 10 mức xám nên xóa mất thung lũng tại g = 2 và làm lệch biên do đệm h = 0 ở hai đầu.')])
 A=M('2 5 1 5 2 2/4 2 2 0 3 2/2 3 2 2 1 2/1 2 3 2 2 5/5 3 2 2 1 5/2 1 3 3 3 4')
 put('uyen-3-T3','So sánh hai công thức cân bằng',3,'tích lũy|làm tròn',[equalstep(A,6),equalstep(A,6,True),step('So sánh hai công thức cân bằng tần suất.',
     text='• Công thức giáo trình f(g) = max{0, round(t(g)/TB) − 1} cho ánh xạ: 0 → 0, 1 → 0, 2 → 3, 3 → 4, 4 → 4, 5 → 5.\n'
@@ -113,16 +115,17 @@ put('uyen-3-T6','Lọc trung bình và lọc trọng số',3,'cửa sổ 3×3|đ
          r'g_{\text{đệm }0}(0,0)=\frac{I_{00}+I_{01}+I_{10}+I_{11}}9,\quad g_{\text{lặp rìa}}(0,0)=\frac{4I_{00}+2I_{01}+2I_{10}+I_{11}}9',
          f'Tại góc (0,0), 4 điểm trong ảnh nằm trong cửa sổ 3×3 là I(0,0)=10, I(0,1)=12, I(1,0)=11, I(1,1)=40:\n'
          f'• Cách 1 — Thêm điểm ảnh 0 (Zero-padding): 5 ô ngoài ảnh bằng 0 ⇒ g_0(0,0) = (0 + 0 + 0 + 0 + 10 + 12 + 0 + 11 + 40) / 9 = 73 / 9 ≈ {fmt(73/9)}.\n'
-         f'• Cách 2 — Lặp lại điểm ảnh rìa (Replicate): 3 ô góc ngoài lấy I(0,0)=10, ô trên phải lấy I(0,1)=12, ô trái dưới lấy I(1,0)=11 ⇒ g_lặp(0,0) = (4·10 + 2·12 + 2·11 + 40) / 9 = 126 / 9 = {fmt(replicate_corner)}.',
-         f'Nhận xét: Đệm 0 đưa 5 giá trị 0 vào cửa sổ nên kéo độ sáng tại (0,0) giảm xuống còn {fmt(73/9)} (gây hiệu ứng viền tối quanh biên ảnh); lặp lại điểm ảnh rìa giữ mức xám ({fmt(replicate_corner)}) phù hợp với vùng nền thực tế (10..12) quanh góc.')])
+         f'• Cách 2 — Lặp lại điểm ảnh rìa (Replicate): 3 ô góc ngoài lấy I(0,0)=10, ô trên phải lấy I(0,1)=12, ô trái dưới lấy I(1,0)=11 ⇒ g_lặp(0,0) = (4·10 + 2·12 + 2·11 + 40) / 9 = 126 / 9 = {fmt(replicate_corner)}.\n'
+         f'• Nhận xét đệm 0: Đưa 5 giá trị 0 vào cửa sổ nên kéo độ sáng tại (0,0) giảm mạnh xuống còn {fmt(73/9)} (gây hiệu ứng viền tối giả quanh biên ảnh).\n'
+         f'• Nhận xét lặp rìa: Giữ mức xám ({fmt(replicate_corner)}) phù hợp với vùng nền thực tế (10..12) quanh góc ảnh.',
+         f'Kết quả tại góc (0,0): đệm 0 cho g_0(0,0) = 73/9 ≈ {fmt(73/9)}; lặp lại điểm ảnh rìa cho g_lặp(0,0) = 126/9 = {fmt(replicate_corner)}.')])
 A=M('50 50 52 51 50/50 51 255 52 51/52 0 53 53 52/51 52 53 255 53/50 51 52 53 53');med=[[sorted(A[r+i][c+j] for i in range(-1,2) for j in range(-1,2))[4] for c in range(1,4)] for r in range(1,4)];avg=correlate(A,mean,True);truth=M('51 52 52/52 53 53/52 53 54');mae=lambda a:sum(abs(a[r][c]-truth[r][c]) for r in range(3) for c in range(3))/9
 put('uyen-3-T7','Lọc nhiễu muối tiêu',3,'trung vị|xung|giữ biên',[step('Thực hiện lọc trung vị và lọc trung bình trên 9 điểm trong (hàng 1..3, cột 1..3, đếm từ 0).',
     r'g_{med}=\operatorname{median}(W),\quad g_{avg}=\frac19\sum_{q\in W}I(q)',
     f'Tại điểm trong đầu (1,1), cửa sổ 3×3 có 9 mẫu [50, 50, 52, 50, 51, 255, 52, 0, 53]: trung vị = {med[0][0]}, trung bình = 563/9 ≈ {fmt(avg[0][0])}.',
-    f'1. Đối chiếu với 9 điểm trong của ảnh gốc chưa nhiễu:\n'
-    f'• Lọc trung vị cho kết quả [51, 52, 52; 52, 53, 53; 52, 53, 53], trùng khớp hoàn toàn 8/9 vị trí với ảnh gốc và chỉ lệch 1 đơn vị tại (3,3) (53 so với 54; sai số tuyệt đối trung bình MAE = 1/9 ≈ {fmt(mae(med))}).\n'
-    f'• Lọc trung bình bị các xung nhiễu 0 và 255 kéo lệch mạnh ở tất cả 9 điểm (ví dụ tại (2,2) vọt lên 1031/9 ≈ 114,55556 so với 53; MAE = {fmt(mae(avg))}).\n'
-    f'2. Kết luận: Với nhiễu muối tiêu (nhiễu xung 0 và 255), phải chọn bộ lọc trung vị vì khi sắp xếp tăng dần, các xung cực trị 0 và 255 bị đẩy về hai đầu dãy nên phần tử đứng giữa (thứ 5) hoàn toàn không bị ảnh hưởng.',
+    f'• Đối chiếu kết quả lọc trung vị với ảnh gốc: Cho ma trận [51, 52, 52; 52, 53, 53; 52, 53, 53], trùng khớp hoàn toàn 8/9 vị trí với ảnh gốc và chỉ lệch 1 đơn vị tại (3,3) (53 so với 54; sai số tuyệt đối trung bình MAE = 1/9 ≈ {fmt(mae(med))}).\n'
+    f'• Đối chiếu kết quả lọc trung bình với ảnh gốc: Bị các xung nhiễu 0 và 255 kéo lệch mạnh ở tất cả 9 điểm (ví dụ tại (2,2) vọt lên 1031/9 ≈ 114,55556 so với 53; MAE = {fmt(mae(avg))}).\n'
+    f'• Lựa chọn bộ lọc: Với nhiễu muối tiêu (nhiễu xung 0 và 255), phải chọn bộ lọc trung vị vì khi sắp xếp tăng dần, các xung cực trị 0 và 255 bị đẩy về hai đầu dãy nên phần tử đứng giữa (thứ 5) hoàn toàn không bị ảnh hưởng.',
     blocks=[matrix(truth,'9 điểm trong của ảnh gốc (không nhiễu)'),matrix(med,'Kết quả lọc trung vị 3×3'),matrix(avg,'Kết quả lọc trung bình 3×3')])])
 A=M('5 5 5 4 8/4 15 4 5 8/3 6 1 6 7/4 6 6 5 2/6 2 8 7 7');rows=[];result=[]
 for r in range(1,4):
@@ -135,10 +138,12 @@ t8_lines = ['Xét 9 điểm trong (hàng 2..4, cột 2..4 theo chỉ số từ 1
 for pos, x_val, nb_str, av_val, diff_val, y_val in rows:
     action = f'> 2 ⇒ Thay bằng {fmt(y_val)}' if diff_val > 2 else f'≤ 2 ⇒ Giữ nguyên {x_val}'
     t8_lines.append(f'• Tại {pos} (tâm = {x_val}): 3 giá trị gần nhất là {nb_str} ⇒ AV₃ = {fmt(av_val)}; |{x_val} − {fmt(av_val)}| = {fmt(diff_val)} {action}.')
+t8_lines.append('• Nhận xét các điểm thay đổi: Chỉ có 2 điểm bị thay là (2,2) (tâm 15 là xung sáng đột biến so với lân cận 4..6 nên |15 − 5,67| = 9,33 > 2, đổi thành 17/3 ≈ 5,66667) và (3,3) (tâm 1 là xung tối đột biến nên |1 − 3,33| = 2,33 > 2, đổi thành 10/3 ≈ 3,33333).')
+t8_lines.append('• Nhận xét các điểm giữ nguyên: 7 điểm trong còn lại đều nằm trong vùng nền ổn định nên có |I(p) − AV₃| ≤ 2 và được bảo toàn nguyên giá trị gốc.')
 put('uyen-3-T8','Trung bình k=3 gần nhất, θ=2',3,'k gần nhất|giữ tâm|ngưỡng',[step('Tính trung bình k = 3 giá trị gần tâm nhất và so sánh độ lệch với ngưỡng θ = 2.',
     r'AV_k=\frac1k\sum_{q\in K}I(q),\quad g(p)=\begin{cases}I(p)&|I(p)-AV_k|\le\theta\\AV_k&|I(p)-AV_k|>\theta\end{cases}',
     '\n'.join(t8_lines),
-    'Kết luận: Trong 9 điểm trong, chỉ có đúng 2 điểm bị thay đổi là (2,2) (tâm 15 đổi thành 17/3 ≈ 5,66667 vì 15 là điểm sáng đột biến so với lân cận 4..6 nên |15 − 5,67| = 9,33 > 2) và (3,3) (tâm 1 đổi thành 10/3 ≈ 3,33333 vì 1 là điểm tối đột biến nên |1 − 3,33| = 2,33 > 2). Bảy điểm còn lại đều có |I(p) − AV₃| ≤ 2 nên được giữ nguyên.',
+    'Trong 9 điểm trong, chỉ có 2 điểm nhiễu đột biến là (2,2) và (3,3) bị thay bằng AV₃, còn 7 điểm còn lại giữ nguyên mức xám gốc.',
     blocks=[table(['Vị trí (r,c)','Tâm I(p)','3 giá trị gần nhất','AV₃','|I(p) − AV₃|','Kết quả g(p)'],rows,'Bảng tính lọc trung bình k = 3 giá trị gần nhất (θ = 2)'),
             matrix(result,'Ảnh kết quả tại 9 điểm trong')])])
 values=[24,26,25,200,27,26,25,3,24];ordered=sorted(values);results=[sum(values)/9,math.prod(values)**(1/9),ordered[4],max(values),min(values),(max(values)+min(values))/2,sum(ordered[1:-1])/7]
@@ -154,20 +159,19 @@ t9_sub = '\n'.join([
 put('uyen-3-T9','So sánh bảy bộ lọc',3,'muối tiêu|trung vị|alpha-trimmed',[step('Tính đầu ra của 7 bộ lọc trên cửa sổ 3×3 đã cho.',
     r'\begin{gathered}\bar x=\frac{1}{9}\sum_{i=1}^9 x_i,\quad G=\left(\prod_{i=1}^9 x_i\right)^{1/9},\quad M=\operatorname{median}(x_i)\\ A_{d=2}=\frac{1}{7}\sum_{i=2}^{8}x_{(i)},\quad P=\frac{\max(x_i)+\min(x_i)}2\end{gathered}',
     t9_sub,
-    '1. Loại nhiễu: Trong cửa sổ có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).\n'
-    '2. Bộ lọc phù hợp: Lọc trung vị (M = 25) và lọc alpha-trimmed với d = 2 (A = 25,28571) là phù hợp nhất vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).\n'
-    '3. Bộ lọc không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu; trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (24,85) tuy gần nền do hai xung 3 và 200 tình cờ bù trừ nhân tính nhưng sẽ suy giảm nặng nếu có điểm nhiễu bằng 0.',
+    '• Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).\n'
+    '• Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).\n'
+    '• Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.\n'
+    '• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (24,85) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.',
     blocks=[table(['Bộ lọc không gian','Giá trị đầu ra'],list(zip(['Trung bình số học','Trung bình hình học','Trung vị (Median)','Max','Min','Điểm giữa (Midpoint)','Alpha-trimmed (d = 2)'],results)),'Bảng tổng hợp kết quả 7 bộ lọc')])])
 A=M('6 4 0 3 1 7/4 1 2 0 6 2/1 2 1 6 0 1/1 1 2 6 1 7/3 4 2 7 7 5')
 put('uyen-3-T10','Tìm ngưỡng tự động và tách ảnh',3,'trung bình lớp|cực đại',[otsustep(hist(A,8),A)],'Công thức f(g) trong PDF bị dàn trang dễ đọc nhầm. Dùng công thức giáo trình trang PDF 32: t/(N−t) nhân bình phương chênh trung bình, không chia cho bình phương đó.')
 HA=[30,55,40,12,6,10,35,50,28,10];HB=[8,12,20,35,80,160,90,40,15,5]
 put('uyen-3-T11','Đẳng điệu và đối xứng nền 92%',3,'trung bình hai lớp|phân vị',[isostep(HA,5),backgroundstep(HB,92,False),backgroundstep(HA,92,False),isostep(HB,5),step('Nhận xét việc chọn phương pháp và kết quả khi hoán đổi.',
-    text='1. Việc chọn phương pháp ở câu (a) và (b) là hoàn toàn đúng:\n'
-         '• Ảnh A có biểu đồ hai đỉnh rõ rệt (cụm tối quanh g = 1 với h = 55 và cụm sáng quanh g = 7 với h = 50, ngăn cách bởi thung lũng g = 4 với h = 6), thỏa mãn giả thiết hai lớp cân đối của thuật toán đẳng điệu (cho ngưỡng T = 4 đúng đáy thung lũng).\n'
-         '• Ảnh B có một đỉnh nền đơn trội mạnh tại maxp = 5 (h(5) = 160/465) và hai sườn giảm dần gần đối xứng, thỏa mãn giả thiết của thuật toán đối xứng nền (cho ngưỡng T = 3).\n'
-         '2. Khi hoán đổi hai phương pháp (như đã tính ở trên):\n'
-         '• Dùng đối xứng nền (92%) cho ảnh A: đỉnh maxp = 1 nằm lệch hẳn về phía tối, mức phân vị 92% rơi vào a = 7 khiến ngưỡng đối xứng ra T = 2·1 − 7 = −5 (nằm ngoài miền mức xám [0, 9], hoàn toàn vô nghĩa).\n'
-         '• Dùng đẳng điệu (t₀ = 5) cho ảnh B: vì B chỉ có 1 đỉnh đơn tại 5, thuật toán tự chia cắt đỉnh nền thành hai nửa và hội tụ về T = 5 (cắt ngay giữa đỉnh nền thay vì tách đối tượng khỏi nền).')],'Chương 3 quy định phân vị cuối không vượt p%; khác quy ước đầu tiên đạt p% của chương 5. Kết quả được tính theo từng đề, không trộn quy ước.')
+    text='• Với ảnh A (chọn Đẳng điệu ở câu a là đúng): Biểu đồ có hai đỉnh rõ rệt (cụm tối quanh g = 1 với h = 55 và cụm sáng quanh g = 7 với h = 50, ngăn cách bởi thung lũng g = 4 với h = 6), thỏa mãn giả thiết hai lớp cân đối và hội tụ về ngưỡng T = 4 đúng đáy thung lũng.\n'
+         '• Với ảnh B (chọn Đối xứng nền ở câu b là đúng): Biểu đồ có một đỉnh nền đơn trội mạnh tại maxp = 5 (h(5) = 160/465) và hai sườn giảm dần gần đối xứng, thỏa mãn giả thiết của thuật toán đối xứng nền (cho ngưỡng T = 3).\n'
+         '• Khi đổi sang dùng Đối xứng nền (92%) cho ảnh A: Đỉnh maxp = 1 nằm lệch hẳn về phía tối, mức phân vị 92% rơi vào a = 7 khiến ngưỡng đối xứng ra T = 2·1 − 7 = −5 (nằm ngoài miền mức xám [0, 9], hoàn toàn vô nghĩa).\n'
+         '• Khi đổi sang dùng Đẳng điệu (t₀ = 5) cho ảnh B: Vì B chỉ có 1 đỉnh đơn tại 5, thuật toán tự chia cắt đỉnh nền thành hai nửa và hội tụ về T = 5 (cắt ngay giữa đỉnh nền thay vì tách đối tượng khỏi nền).')],'Chương 3 quy định phân vị cuối không vượt p%; khác quy ước đầu tiên đạt p% của chương 5. Kết quả được tính theo từng đề, không trộn quy ước.')
 put('uyen-3-T12','Tìm ngưỡng tam giác',3,'đỉnh|đuôi dài|khoảng cách',[trianglestep([3,4,6,18,70,160,120,60,34,20,11,6,3,2])])
 
 # Cô Uyên — chương 4
@@ -197,20 +201,18 @@ A=M('3 3 3 3 3 3 3/3 3 3 12 13 12 3/3 3 3 13 11 12 3/3 3 3 12 12 13 3/3 3 3 3 3 
 put('uyen-5-T2','Sobel và Laplace 4 láng giềng',5,'gradient|Laplace',edge_steps(A,SOBEL,transpose(SOBEL),LAP4))
 A=M('40 60 60 60 60 60/20 40 60 60 60 60/20 20 40 60 60 60/20 20 20 40 60 60/20 20 20 20 40 60/20 20 20 20 20 40');B=[row[:] for row in A];B[2][3]=90;B[4][3]=5
 put('uyen-5-T3','Ảnh hưởng nhiễu lên đạo hàm',5,'gradient|khuếch đại nhiễu',edge_steps(A,PREWITT,transpose(PREWITT),name='S₁')+edge_steps(B,PREWITT,transpose(PREWITT),name='S₂')+[step('So sánh hai ảnh kết quả S₁′ và S₂′ và rút ra nhận xét.',
-    text='1. Sự khác nhau giữa S₁′ và S₂′: Hai điểm nhiễu tại (3,4) (tăng từ 60 lên 90, lệch +30) và (5,4) (giảm từ 20 xuống 5, lệch −15) làm thay đổi toàn bộ các cửa sổ 3×3 chứa chúng (vùng hàng 2..6, cột 3..5). Cụ thể:\n'
-         '• Xung quanh (3,4), đáp ứng S₂′ tăng vọt (ví dụ tại (2,3) tăng từ 40 lên 100; tại (3,3) từ 80 lên 110; tại (2,4) từ 0 lên 30, tạo biên giả trong vùng đồng nhất 60).\n'
-         '• Xung quanh (5,4), nhiễu âm làm sai lệch đáp ứng biên thật (ví dụ tại (5,3) từ 80 giảm còn 50; đồng thời tạo đáp ứng giả 30 tại (5,5) và (6,4)).\n'
-         '2. Nhận xét và cách khắc phục: Toán tử đạo hàm tính hiệu mức xám lân cận nên khuếch đại nhiễu rất mạnh (một điểm nhiễu gây sai lệch trên cả vùng 3×3 quanh nó). Cách khắc phục chuẩn là lọc làm trơn/khử nhiễu (như lọc Gaussian hoặc lọc trung vị) trước khi tính đạo hàm.')])
+    text='• Phạm vi ảnh hưởng của hai điểm nhiễu: Điểm nhiễu dương tại (3,4) (tăng từ 60 lên 90, lệch +30) và điểm nhiễu âm tại (5,4) (giảm từ 20 xuống 5, lệch −15) làm biến dạng toàn bộ các cửa sổ 3×3 chứa chúng (vùng hàng 2..6, cột 3..5).\n'
+         '• Xung quanh điểm nhiễu (3,4): Đáp ứng S₂′ tăng vọt (tại (2,3) tăng từ 40 lên 100; tại (3,3) từ 80 lên 110; tại (2,4) từ 0 lên 30, tạo điểm biên giả ngay trong vùng nền đồng nhất 60).\n'
+         '• Xung quanh điểm nhiễu (5,4): Nhiễu âm làm suy giảm biên thật (tại (5,3) từ 80 giảm còn 50) đồng thời tạo ra các đáp ứng biên giả bằng 30 tại (5,5) và (6,4).\n'
+         '• Nhận xét và cách khắc phục: Toán tử đạo hàm lấy hiệu mức xám lân cận nên khuếch đại nhiễu rất mạnh (1 điểm nhiễu làm hỏng cả lân cận 3×3); cách khắc phục chuẩn là lọc làm trơn/khử nhiễu (như lọc Gaussian hoặc lọc trung vị) trước khi tính đạo hàm.')])
 A=M('3 7 3 2 5 2 3 7/1 1 2 4 8 4 1 9/9 2 7 2 7 2 2 5/0 8 7 8 1 0 2 6/8 4 5 1 1 1 6 4/7 8 2 2 7 1 1 2')
 put('uyen-5-T4','Otsu và trường hợp nhiều ngưỡng',5,'phương sai giữa lớp|tập nghiệm',[otsustep(hist(A,10),A),otsustep([7,2,2,1,11,11,1,2,2,7])])
 HA=[6,15,19,9,4,3,8,21,12,3];HB=[4,9,5,3,2,4,48,17,6,2]
 put('uyen-5-T5','Đổi chéo hai phương pháp tìm ngưỡng',5,'đẳng điệu|đối xứng nền',[isostep(HA,2),backgroundstep(HB,95),backgroundstep(HA,90),isostep(HB,6),step('Đánh giá việc chọn phương pháp và phân tích kết quả đổi chéo.',
-    text='1. Việc chọn phương pháp ở câu (a) và (b) là hoàn toàn đúng:\n'
-         '• Ảnh I_A có biểu đồ tần suất hai đỉnh tách biệt rõ (cụm tối đỉnh tại g = 2 với h = 19 và cụm sáng đỉnh tại g = 7 với h = 21, thung lũng tại g = 4..5), thỏa mãn điều kiện của thuật toán đẳng điệu (hội tụ về ngưỡng T = 4 đúng đáy thung lũng).\n'
-         '• Ảnh I_B có một đỉnh nền trội áp đảo tại maxp = 6 (h(6) = 48/100) và phân bố quanh đỉnh gần đối xứng, phù hợp với thuật toán đối xứng nền (cho ngưỡng T = 5 tách đuôi đối tượng 0..5 khỏi nền 6..9).\n'
-         '2. Nhận xét khi áp dụng đổi chéo:\n'
-         '• Dùng đối xứng nền (p = 90%) cho I_A: đỉnh lớn nhất là maxp = 7 nhưng chỉ có h(7) = 21/100 (không phải một đỉnh nền trội đơn lẻ), dẫn tới mức phân vị a = 8 và ngưỡng T = 2·7 − 8 = 6 (cắt lệch hẳn vào trong cụm sáng 6..9).\n'
-         '• Dùng đẳng điệu (t₀ = 6) cho I_B: tuy hội tụ về T = 4 do đuôi trái 0..4 có trung bình nhỏ, nhưng về bản chất I_B không có hai cụm cân đối. Vì vậy nếu chọn lại, giữ nguyên Đẳng điệu cho I_A và Đối xứng nền cho I_B.')])
+    text='• Với ảnh I_A (chọn Đẳng điệu ở câu a là đúng): Biểu đồ tần suất có hai đỉnh tách biệt rõ (cụm tối đỉnh tại g = 2 với h = 19 và cụm sáng đỉnh tại g = 7 với h = 21, thung lũng tại g = 4..5), thỏa mãn điều kiện của thuật toán đẳng điệu và hội tụ về ngưỡng T = 4 đúng đáy thung lũng.\n'
+         '• Với ảnh I_B (chọn Đối xứng nền ở câu b là đúng): Biểu đồ có một đỉnh nền trội áp đảo tại maxp = 6 (h(6) = 48/100) và phân bố quanh đỉnh gần đối xứng, phù hợp với thuật toán đối xứng nền (cho ngưỡng T = 5 tách đuôi đối tượng 0..5 khỏi nền 6..9).\n'
+         '• Khi đổi sang dùng Đối xứng nền (p = 90%) cho I_A: Đỉnh lớn nhất là maxp = 7 nhưng chỉ có h(7) = 21/100 (không phải một đỉnh nền trội đơn lẻ), dẫn tới mức phân vị a = 8 và ngưỡng T = 2·7 − 8 = 6 (cắt lệch hẳn vào trong cụm sáng 6..9).\n'
+         '• Khi đổi sang dùng Đẳng điệu (t₀ = 6) cho I_B: Tuy hội tụ về T = 4 do đuôi trái 0..4 có trung bình nhỏ, nhưng về bản chất I_B không có hai cụm cân đối; vì vậy nếu chọn lại vẫn giữ nguyên Đẳng điệu cho I_A và Đối xứng nền cho I_B.')])
 A=M('3 4 1 8 3 3/8 6 1 8 1 2/4 8 3 1 8 5/3 9 6 8 2 6/2 0 3 1 0 7/3 9 1 8 8 9');H=hist(A,10)
 def peaks(h):
     # Strict interior local maxima; plateaus counted once if higher on both sides.
@@ -222,8 +224,8 @@ def peaks(h):
         i=j+1
     return out
 put('uyen-5-T6','Làm trơn và đếm cực đại',5,'trung bình trượt|đỉnh cục bộ',[histstep(H),smoothstep(H,3),smoothstep(H,5),step('Đếm số cực đại cục bộ (đỉnh) trước và sau khi làm trơn và nhận xét.',
-    text=f'Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên):\n'
-         f'• Trước khi làm trơn h(g) = [2, 6, 3, 7, 3, 1, 3, 1, 7, 3]: có {len(peaks(H))} đỉnh cục bộ tại g ∈ {peaks(H)} (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 7).\n'
+    text=f'• Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên).\n'
+         f'• Trước khi làm trơn h(g) = [2, 6, 3, 7, 3, 1, 3, 1, 7, 3]: Có {len(peaks(H))} đỉnh cục bộ tại g ∈ {peaks(H)} (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 7).\n'
          f'• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,33; 3,67; 2,33; 1,67; 3,67; 3,67; 3,33] (trước làm tròn: g = 2 có 16/3 và plateau g = 7..8 cùng bằng 11/3 > 5/3 và > 10/3) ⇒ giảm còn {len(peaks(smooth(H,3)))} đỉnh tại g ∈ {peaks(smooth(H,3))} (ứng với hai cụm mức xám chính của ảnh).\n'
          f'• Sau khi làm trơn với W = 5: h_s = [2,20; 4,20; 4,20; 4,00; 3,40; 3,00; 3,00; 3,00; 2,80; 2,20] (trước làm tròn: plateau g = 1..2 cùng bằng 21/5 = 4,20) ⇒ chỉ còn {len(peaks(smooth(H,5)))} đỉnh tại g ∈ {peaks(smooth(H,5))} (cửa sổ W = 5 quá rộng làm mất đỉnh thứ hai ở vùng sáng).\n'
          f'• Nhận xét: Làm trơn biểu đồ tần suất giúp loại bỏ các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng (với W = 3), giúp chọn ngưỡng phân vùng chính xác hơn; tuy nhiên nếu chọn W quá lớn (như W = 5) sẽ làm bẹt cả hai đỉnh thật thành một khối.')])
@@ -257,7 +259,7 @@ put('uyen-6-T3','Giải mã Huffman và ảnh hưởng lỗi bit',6,'mã tiền 
          f'  {seg_good} (phần bit dư: {rest or "không có"}).\n'
          f'• Thu được 12 ký hiệu xếp thành 2 hàng khối (mỗi hàng 6 khối 2×2):\n'
          f'  Hàng khối 1: {", ".join(syms[:6])};   Hàng khối 2: {", ".join(syms[6:])}.',
-         'Bảng mã đã cho {0, 10, 110, 1110, 1111} là mã tiền tố (prefix code) vì không có từ mã nào là phần đầu (tiền tố) của một từ mã khác; nhờ đó bộ giải mã có thể xác định duy nhất ranh giới từng từ mã ngay khi đọc từ trái sang phải mà không cần ký tự phân cách.',
+         'Giải mã được 12 ký hiệu khối 2×2 và khôi phục ma trận ảnh nhị phân I (4×12) như trên.',
          blocks=[matrix(reconstructed,'Ảnh nhị phân I (4×12) khôi phục được')]),
     step('Tính số bit trước mã hóa n₁, số bit sau mã hóa n₂ và tỷ lệ nén CR.',
          r'n_1=4\times 12,\quad n_2=\text{độ dài chuỗi bit},\quad C_R=\frac{n_1}{n_2}',
@@ -267,9 +269,9 @@ put('uyen-6-T3','Giải mã Huffman và ảnh hưởng lỗi bit',6,'mã tiền 
          f'Kết quả: n₁ = 48 bit, n₂ = {len(bits)} bit, tỷ lệ nén CR = {fmt(48/len(bits))}.'),
     step('Đảo bit thứ 5 của chuỗi nhận được, giải mã lại và nhận xét ảnh hưởng của lỗi bit.',
          text=f'• Chuỗi gốc có bit thứ 5 (đếm từ 1) là "{bits[4]}"; sau khi bị đảo thành "{bad[4]}", chuỗi lỗi là: {bad}.\n'
-              f'• Giải mã lại chuỗi lỗi từ trái sang phải:\n'
-              f'  {seg_bad} (dư: {badrest or "không"}).\n'
-              f'• Nhận xét: Chỉ 1 bit thứ 5 bị sai đã làm từ mã thứ 4 biến đổi từ 110 (C) thành 010 → tách thành 0 (A) và 10 (B), kéo theo dịch ranh giới các từ mã phía sau và làm tổng số khối giải được tăng từ {len(syms)} lên {len(badsyms)} khối (hiện tượng lan truyền lỗi và mất đồng bộ của mã độ dài thay đổi Huffman).')])
+              f'• Giải mã lại chuỗi lỗi từ trái sang phải: {seg_bad} (dư: {badrest or "không"}).\n'
+              f'• Cơ chế gây lệch ranh giới mã: Chỉ 1 bit thứ 5 bị sai đã làm từ mã thứ 4 biến đổi từ 110 (C) thành 010 → tách thành 0 (A) và 10 (B), kéo theo dịch toàn bộ ranh giới các từ mã phía sau.\n'
+              f'• Nhận xét: Với bộ mã có độ dài từ mã thay đổi như Huffman, lỗi đơn bit gây ra hiện tượng lan truyền lỗi và mất đồng bộ giải mã (làm tổng số khối giải được tăng từ {len(syms)} lên {len(badsyms)} khối).')])
 put('uyen-6-T4','LZW khối 1×2, từ mã 4 bit',6,'từ điển|tỷ lệ nén',lzwsteps(M('0 0 1 0 1 0 1 0/1 1 1 1 0 1 1 0/1 1 0 1 1 0 1 1/1 0 1 0 1 1 0 1'),2,4))
 put('uyen-6-T5','LZW ảnh xám, từ mã 9 bit',6,'từ điển gốc 256|chuỗi lặp',lzwsteps(M('25 25 25 25/80 80 25 25/80 80 25 25/25 25 80 80'),bits=9,gray=True))
 put('uyen-6-T6','LZW khối 1×3 và mã chưa có',6,'mã kế tiếp|w + first(w)',lzwsteps(M('0 0 1 0 0 1 0 0 1/1 0 1 1 0 1 1 0 1/0 1 0 0 0 0 0 1 1/1 0 1 1 0 1 0 1 0'),3,4))
@@ -296,17 +298,18 @@ put('uyen-6-T7','Ba quy ước RLC',6,'độ dài chạy|quy ước|nở dữ li
          r'C_R=\frac{\text{số ký tự gốc}}{\text{số ký tự sau mã}}',
          f'• Chuỗi gốc gồm n₁ = {len(chars)} ký tự, tách thành {len(char_runs)} loạt ký tự liên tiếp: '
          + ', '.join(f'{ch} lặp {cnt} lần → {ch}{cnt:02d}' for ch, cnt in char_runs) + '.\n'
-         f'• Chuỗi sau mã hóa: {encoded} (gồm n₂ = {len(encoded)} ký tự) ⇒ Tỷ lệ nén: CR = {len(chars)} / {len(encoded)} = {fmt(len(chars)/len(encoded))}.',
-         f'Chuỗi mã: {encoded} (CR = {len(chars)}/{len(encoded)} = {fmt(len(chars)/len(encoded))}).\n'
-         f'• Mục làm tăng chiều dài: Ký tự đơn lẻ "U" (1 ký tự) bị mã hóa thành "U01" (3 ký tự).\n'
-         f'• Với chuỗi xen kẽ ABABABAB (8 ký tự, mọi loạt đều dài 1): kết quả mã hóa là A01B01A01B01A01B01A01B01 (24 ký tự, CR = 8/24 = 1/3 < 1, dữ liệu phình gấp 3 lần).'),
+         f'• Chuỗi sau mã hóa: {encoded} (gồm n₂ = {len(encoded)} ký tự) ⇒ Tỷ lệ nén: CR = {len(chars)} / {len(encoded)} = {fmt(len(chars)/len(encoded))}.\n'
+         f'• Mục làm tăng chiều dài: Ký tự đơn lẻ "U" (1 ký tự) bị mã hóa thành "U01" (tốn 3 ký tự).\n'
+         f'• Với chuỗi xen kẽ ABABABAB (8 ký tự, mọi loạt đều dài 1): kết quả mã hóa là A01B01A01B01A01B01A01B01 (24 ký tự, CR = 8/24 = 1/3 < 1, dữ liệu phình gấp 3 lần).',
+         f'Chuỗi mã RLC: {encoded} (CR = {len(chars)}/{len(encoded)} ≈ {fmt(len(chars)/len(encoded))}).'),
     step('Mã hóa hàng ảnh 16 bit theo từng cặp (giá trị 1 bit, độ dài chạy 3 bit).',
          r'n_2=4N_{cặp},\quad C_R=\frac{16}{n_2}',
          f'• Chuỗi nhị phân n₁ = 16 bit ({short}) tách thành N_cặp = {len(short_runs)} loạt liên tiếp:\n'
          f'  ' + ',  '.join(f'({val}, {ln}) → {val}{format(ln, "03b")}' for val, ln in short_runs) + '.\n'
          f'• Chuỗi mã xuất ra: {short_bits} ⇒ Số bit sau mã hóa: n₂ = 4 × {len(short_runs)} = {4*len(short_runs)} bit.\n'
-         f'• Tỷ lệ nén: CR = n₁ / n₂ = 16 / {4*len(short_runs)} = {fmt(16/(4*len(short_runs)))}.',
-         f'Kết quả: n₁ = 16 bit, n₂ = {4*len(short_runs)} bit, CR = {fmt(16/(4*len(short_runs)))} < 1. Mã hóa này làm tăng kích thước dữ liệu (từ 16 bit lên 48 bit) vì dữ liệu thay đổi bit 0/1 liên tục khiến có tới 12 loạt ngắn (độ dài 1 hoặc 2 bit), trong khi mỗi loạt đều phải tốn cố định 4 bit để biểu diễn.')])
+         f'• Tỷ lệ nén: CR = n₁ / n₂ = 16 / {4*len(short_runs)} = {fmt(16/(4*len(short_runs)))} < 1.\n'
+         f'• Nhận xét: Mã hóa này làm tăng kích thước dữ liệu (từ 16 bit lên 48 bit) vì dữ liệu thay đổi bit 0/1 liên tục tạo tới 12 loạt ngắn (độ dài 1 hoặc 2 bit), trong khi mỗi loạt đều phải tốn cố định 4 bit để biểu diễn.',
+         f'Kết quả: n₁ = 16 bit, n₂ = {4*len(short_runs)} bit, tỷ lệ nén CR = {fmt(16/(4*len(short_runs)))} < 1 (dữ liệu bị nở gấp 3 lần).')])
 A=[([30]*4+[110]*4) for _ in range(8)];T=dct(A)
 put('uyen-6-T8','DCT khối hai vùng sáng',6,'DC|tần số thấp|năng lượng',[
     step('Áp dụng công thức biến đổi DCT chuẩn trực giao 2 chiều cho khối ảnh 8×8.',
@@ -323,9 +326,9 @@ put('uyen-6-T8','DCT khối hai vùng sáng',6,'DC|tần số thấp|năng lư�
          r'\hat P(x,y)=\frac{1}{4}C(0)C(0)T(0,0)=\frac{T(0,0)}{8},\quad e_{rms}=\sqrt{\frac1{64}\sum_{x=0}^7\sum_{y=0}^7\big(P(x,y)-\hat P(x,y)\big)^2}',
          f'• Khi chỉ giữ T(0,0) = 560 và đặt mọi hệ số AC bằng 0, mọi điểm ảnh khôi phục đều bằng:\n'
          f'  P̂(x,y) = T(0,0) / 8 = 560 / 8 = 70 (đúng bằng độ sáng trung bình (30 + 110)/2 = 70 của cả khối).\n'
-         f'• Sai lệch tại 32 điểm nửa trái là |30 − 70| = 40; tại 32 điểm nửa phải là |110 − 70| = 40:\n'
-         f'  e_rms = √[(32·40² + 32·40²) / 64] = √(40²) = 40.',
-         'Kết luận: Mỗi điểm ảnh khôi phục bằng 70 và sai số e_rms = 40. Nhận xét: Biến đổi DCT tập trung phần lớn năng lượng của khối ảnh vào hệ số DC (T(0,0) = 560) và một vài hệ số AC tần số thấp đầu tiên (T(0,1) ≈ −289,96, T(0,3) ≈ 101,82), giúp nén ảnh hiệu quả bằng cách lượng tử hóa thô các hệ số tần số cao.')])
+         f'• Sai lệch tại 32 điểm nửa trái là |30 − 70| = 40; tại 32 điểm nửa phải là |110 − 70| = 40 ⇒ e_rms = √[(32·40² + 32·40²) / 64] = √(40²) = 40.\n'
+         f'• Nhận xét tính tập trung năng lượng: Biến đổi DCT dồn phần lớn năng lượng của khối ảnh vào hệ số DC (T(0,0) = 560) và một vài hệ số AC tần số thấp đầu tiên (T(0,1) ≈ −289,96, T(0,3) ≈ 101,82), giúp nén ảnh hiệu quả bằng cách lượng tử hóa thô các hệ số tần số cao.',
+         'Kết quả: Mỗi điểm ảnh khôi phục bằng 70 và sai số căn quân phương là e_rms = 40.')])
 JT=M('425 51 33 -42 -25 14 -17 -6/85 -58 37 11 12 14 14 -7/38 29 -12 11 -14 10 10 9/29 16 -25 -12 -18 -15 13 5/15 16 7 17 -16 -7 -12 -6/-16 -15 17 13 -11 -8 -12 9/-15 14 -10 7 9 -10 -10 9/7 15 -14 -8 -8 -11 -10 -9')
 JQ=M('16 11 10 16 24 40 51 61/12 12 14 19 26 58 60 55/14 13 16 24 40 57 69 56/14 17 22 29 51 87 80 62/18 22 37 56 68 109 103 77/24 35 55 64 81 104 113 92/49 64 78 87 103 121 120 101/72 92 95 98 112 100 103 99')
 JOUT=[[rnd(x/q) for x,q in zip(rt,rq)] for rt,rq in zip(JT,JQ)];ZZ=zigzag(JOUT);JERR=sum((JT[i][j]-JOUT[i][j]*JQ[i][j])**2 for i in range(8) for j in range(8))
@@ -375,20 +378,14 @@ put('uyen-6-T10','DPCM hệ số DC và RLE hệ số AC',6,'hiệu DC|category|
          f'Dãy hệ số DC khôi phục được: {decdc}. Lý do DPCM giúp giảm số bit: Hệ số DC biểu thị độ sáng trung bình của từng khối 8×8; các khối kề nhau trong ảnh thường có độ sáng trung bình rất gần nhau nên hiệu d_i = DC_i − DC_{{i−1}} có biên độ nhỏ hơn nhiều so với bản thân DC_i, nhờ đó rơi vào các Category (CAT) thấp tốn ít bit biên độ và có từ mã Huffman ngắn hơn.'),
     step('Mã hóa và giải mã RLE cho vector 63 hệ số AC.',
          r'\mathrm{pair}=(\mathrm{skip},\mathrm{value}),\quad \mathrm{EOB}=(0,0)',
-         '1. Chiều mã hóa RLE vector 1×63 đề cho:\n'
-         '• Trước −2 (ở vị trí AC thứ 3) có 2 số 0 ⇒ cặp (2, −2).\n'
-         '• Trước 1 (ở vị trí AC thứ 8) có 4 số 0 ⇒ cặp (4, 1).\n'
-         '• Ngay sau 1 là 3 (không có số 0 xen giữa) ⇒ cặp (0, 3).\n'
-         '• Trước −1 (ở vị trí AC thứ 16) có 6 số 0 ⇒ cặp (6, −1).\n'
-         '• Trước 2 (ở vị trí AC thứ 18) có 1 số 0 ⇒ cặp (1, 2).\n'
-         '• Toàn bộ 45 hệ số AC còn lại đến cuối khối đều bằng 0 ⇒ kết thúc bằng EOB = (0, 0).\n'
-         '2. Chiều giải mã từ dãy cặp (0, 5), (1, −3), (3, 2), (0, −1), (0, 0) (lưu ý trong vector 1×64, chỉ số 0 là DC, các hệ số AC đánh chỉ số từ 1 đến 63):\n'
-         '• (0, 5): 0 số 0 rồi đến 5 ⇒ AC tại chỉ số 1 bằng 5.\n'
-         '• (1, −3): 1 số 0 (chỉ số 2 = 0) rồi đến −3 ⇒ AC tại chỉ số 3 bằng −3.\n'
-         '• (3, 2): 3 số 0 (chỉ số 4, 5, 6 = 0) rồi đến 2 ⇒ AC tại chỉ số 7 bằng 2.\n'
-         '• (0, −1): 0 số 0 rồi đến −1 ⇒ AC tại chỉ số 8 bằng −1.\n'
-         '• (0, 0) [EOB]: toàn bộ các hệ số AC từ chỉ số 9 đến 63 đều bằng 0.',
-         f'Kết quả mã hóa RLE: {acpairs(AC)}. Kết quả giải mã: Vector AC (63 phần tử) có 4 hệ số khác 0 nằm tại các chỉ số trong vector 1×64 (đánh số từ 0, với chỉ số 0 là DC) là: chỉ số 1 (giá trị 5), chỉ số 3 (giá trị −3), chỉ số 7 (giá trị 2), chỉ số 8 (giá trị −1); tất cả 59 vị trí AC còn lại đều bằng 0.')])
+         '• Chiều mã hóa RLE vector 1×63 đề cho: Trước −2 (vị trí AC thứ 3) có 2 số 0 ⇒ (2, −2); trước 1 (AC thứ 8) có 4 số 0 ⇒ (4, 1); ngay sau 1 là 3 (0 số 0) ⇒ (0, 3); trước −1 (AC thứ 16) có 6 số 0 ⇒ (6, −1); trước 2 (AC thứ 18) có 1 số 0 ⇒ (1, 2); 45 hệ số AC còn lại đến cuối khối bằng 0 ⇒ EOB = (0, 0).\n'
+         '• Chiều giải mã từ dãy cặp (0, 5), (1, −3), (3, 2), (0, −1), (0, 0) (trong vector 1×64, chỉ số 0 là DC, các hệ số AC đánh chỉ số từ 1 đến 63):\n'
+         '  • (0, 5): 0 số 0 rồi đến 5 ⇒ AC tại chỉ số 1 bằng 5.\n'
+         '  • (1, −3): 1 số 0 (chỉ số 2 = 0) rồi đến −3 ⇒ AC tại chỉ số 3 bằng −3.\n'
+         '  • (3, 2): 3 số 0 (chỉ số 4, 5, 6 = 0) rồi đến 2 ⇒ AC tại chỉ số 7 bằng 2.\n'
+         '  • (0, −1): 0 số 0 rồi đến −1 ⇒ AC tại chỉ số 8 bằng −1.\n'
+         '  • (0, 0) [EOB]: toàn bộ các hệ số AC từ chỉ số 9 đến 63 đều bằng 0.',
+         f'Kết quả mã hóa RLE: {acpairs(AC)}; kết quả giải mã có 4 hệ số AC khác 0 tại chỉ số 1 (= 5), chỉ số 3 (= −3), chỉ số 7 (= 2), chỉ số 8 (= −1), còn lại đều bằng 0.')])
 A=M('11 5/15 13');Q=M('2 10/3 2');D=dct(A);D=[[round(x,10) for x in row] for row in D];quant=[[rnd(D[i][j]/Q[i][j]) for j in range(2)] for i in range(2)];zz=zigzag(quant);delta=zz[0]-13;dcbit=DC_CODES[category(delta)]+amplitude(delta);pairs=acpairs(zz[1:]);AC_TABLE={(0,1):'00',(0,2):'01',(0,3):'100',(0,4):'1011',(0,5):'11010',(1,1):'1100',(1,2):'11011',(1,3):'1111001',(1,4):'111110110'};acbit='';acrows=[]
 for run,value in pairs:
     word='1010' if (run,value)==(0,0) else AC_TABLE[(run,category(value))]+amplitude(value)
@@ -451,8 +448,10 @@ put('uyen-6-T12','Đánh giá RMS và SNR sau nén',6,'sai số căn quân phư�
          f'• Đổi sang đơn vị decibel (dB): SNR_dB = 10 · log₁₀({energy} / {err}) ≈ {fmt(10*math.log10(energy/err))} dB.',
          f'Kết quả: SNR_ms = {energy}/{err} ≈ {fmt(energy/err)} (tương ứng SNR_dB ≈ {fmt(10*math.log10(energy/err))} dB; nếu tính tử số theo năng lượng ảnh gốc ∑ f² = {sum(x*x for row in F for x in row)} thì tỷ số là {sum(x*x for row in F for x in row)}/{err} ≈ {fmt(sum(x*x for row in F for x in row)/err)}).'),
     step('Đánh giá mối quan hệ giữa tỷ lệ nén CR và chất lượng ảnh cùng vai trò của đánh giá chủ quan.',
-         text='1. Ảnh có CR = 12 không phải lúc nào cũng tốt hơn ảnh có CR = 6: Trong nén có tổn thất, tỷ lệ nén càng cao (CR = 12) thì lượng thông tin bị lược bỏ càng nhiều và sai số khôi phục càng lớn; việc chọn CR = 12 hay CR = 6 phụ thuộc vào yêu cầu ứng dụng (ví dụ ảnh xem nhanh trên web ưu tiên CR cao để giảm dung lượng, trong khi ảnh y tế hoặc đo đạc kỹ thuật ưu tiên CR thấp để giữ độ chính xác chi tiết).\n'
-              '2. Cần kết hợp đánh giá chủ quan vì các chỉ số khách quan như e_rms và SNR_ms chỉ lấy trung bình năng lượng sai số toàn cục trên mọi điểm ảnh, không phản ánh được đặc trưng thị giác của mắt người (hai ảnh có cùng e_rms nhưng một ảnh bị sai lệch nhẹ phân bố đều trên nền sẽ dễ nhìn hơn nhiều so với ảnh có sai số tập trung làm hỏng biên, gây hiệu ứng ô vuông blocking hoặc làm mờ chi tiết quan trọng).')])
+         text='• Ảnh có CR = 12 không phải lúc nào cũng tốt hơn ảnh có CR = 6: Trong nén có tổn thất, tỷ lệ nén càng cao (CR = 12) thì lượng thông tin bị lược bỏ càng nhiều và sai số khôi phục càng lớn.\n'
+              '• Lựa chọn theo ứng dụng: Việc chọn CR = 12 hay CR = 6 phụ thuộc vào mục đích sử dụng (ảnh xem nhanh trên web ưu tiên CR cao để giảm dung lượng, trong khi ảnh y tế hoặc đo đạc kỹ thuật ưu tiên CR thấp để giữ độ chính xác chi tiết).\n'
+              '• Hạn chế của chỉ số khách quan: Các chỉ số e_rms và SNR_ms chỉ tính trung bình năng lượng sai số toàn cục trên mọi điểm ảnh, không phản ánh được đặc trưng cảm nhận của thị giác người.\n'
+              '• Vai trò của đánh giá chủ quan: Hai ảnh có cùng e_rms nhưng ảnh có sai số phân bố đều trên nền sẽ dễ nhìn hơn nhiều so với ảnh có sai số tập trung làm hỏng biên hoặc gây hiệu ứng ô vuông (blocking), nên bắt buộc phải kết hợp đánh giá chủ quan.')])
 
 # Cô Uyên — chương 7
 XA=M('1 1 0 0 0 0 1 1/1 1 1 0 0 1 1 1/0 1 1 1 0 1 1 0/0 0 1 1 1 1 0 0/0 0 1 1 1 1 1 0/1 0 0 1 1 1 1 0/1 1 0 0 0 1 1 1/1 1 1 0 0 0 1 1')
@@ -465,10 +464,10 @@ put('uyen-7-T3','So sánh SE chữ thập và vuông',7,'tập con|điều kiệ
     morphstep(XA,CROSS),
     step('Thực hiện phép co với phần tử cấu trúc vuông B₂ (3×3) và chứng minh tính chất bao hàm.',
          r'B_1\subseteq B_2\;\Longrightarrow\;X\ominus B_2\subseteq X\ominus B_1',
-         f'• Với B₂ vuông 3×3 (cả 9 ô đều bằng 1), điều kiện Fit đòi hỏi toàn bộ cửa sổ 3×3 quanh tâm (r,c) phải thuộc X. Các vị trí thỏa mãn gồm {count(e_sq)} điểm: {", ".join(coords_of(e_sq, 1))}.\n'
-         f'• So sánh với ảnh co bằng chữ thập B₁ ({count(e_cross)} điểm tại {", ".join(coords_of(e_cross, 1))}): mọi điểm bằng 1 của X ⊖ B₂ đều nằm trong X ⊖ B₁ (hai điểm (3,3) và (6,5) fit với B₁ nhưng thiếu góc chéo nên bị loại khi co bằng B₂).',
-         f'1. So sánh số điểm 1: X ⊖ B₁ (chữ thập) có {count(e_cross)} điểm 1, lớn hơn X ⊖ B₂ (vuông 3×3) chỉ có {count(e_sq)} điểm 1.\n'
-         f'2. Chứng minh: Theo định nghĩa phép co X ⊖ B = {{p | (B)_p ⊆ X}}. Nếu B₁ ⊆ B₂ (cùng gốc tọa độ) thì tại mọi vị trí p, ta có (B₁)_p ⊆ (B₂)_p. Do đó, với mọi p ∈ X ⊖ B₂, vì (B₂)_p ⊆ X nên suy ra (B₁)_p ⊆ (B₂)_p ⊆ X, tức là p ∈ X ⊖ B₁. Vậy X ⊖ B₂ ⊆ X ⊖ B₁ (phần tử cấu trúc càng lớn thì điều kiện fit càng chặt và ảnh sau khi co càng nhỏ).',
+         f'• So sánh số điểm 1: Ảnh co bằng chữ thập X ⊖ B₁ có {count(e_cross)} điểm 1 (tại {", ".join(coords_of(e_cross, 1))}), lớn hơn ảnh co bằng hình vuông X ⊖ B₂ chỉ có {count(e_sq)} điểm 1 (tại {", ".join(coords_of(e_sq, 1))}; hai điểm (3,3) và (6,5) fit với B₁ nhưng thiếu góc chéo nên bị loại khi co bằng B₂).\n'
+         f'• Định nghĩa phép co: X ⊖ B = {{p | (B)_p ⊆ X}} (tập các vị trí tâm p mà khi dịch B tới p thì toàn bộ B nằm trọn trong X).\n'
+         f'• Chứng minh bao hàm: Vì B₁ ⊆ B₂ (cùng gốc tọa độ) nên tại mọi vị trí p ta có (B₁)_p ⊆ (B₂)_p; do đó với mọi p ∈ X ⊖ B₂, từ (B₂)_p ⊆ X suy ra (B₁)_p ⊆ (B₂)_p ⊆ X ⇒ p ∈ X ⊖ B₁.',
+         f'Vậy X ⊖ B₂ ⊆ X ⊖ B₁ (phần tử cấu trúc càng lớn thì điều kiện fit càng chặt và ảnh sau khi co càng nhỏ).',
          blocks=[matrix(e_sq,'X ⊖ B₂ (co với SE vuông 3×3)')])])
 def openclose(a,b):
     e=morph(a,b);d=morph(a,b,'dilate');op=morph(e,b,'dilate');cl=morph(d,b)
@@ -478,19 +477,19 @@ put('uyen-7-T4','Mở ảnh: bỏ cầu hẹp và nhiễu',7,'co rồi giãn|c�
     r'A\circ B=(A\ominus B)\oplus B',
     f'• Bước 1 — Phép co E = A ⊖ B (SE vuông 3×3): Chỉ những vị trí có đủ khối 3×3 toàn 1 mới giữ giá trị 1 ⇒ chỉ còn {count(e)} điểm 1 tại {", ".join(coords_of(e, 1))} (tâm khối trái (3,3) và hai tâm khối phải (3,9), (4,9)).\n'
     f'• Bước 2 — Phép giãn A ∘ B = E ⊕ B: Mỗi điểm 1 trong E mở rộng lại thành một khối vuông 3×3 ⇒ tạo lại khối trái 3×3 (9 điểm) và khối phải 4×3 (12 điểm), tổng cộng {count(op)} điểm 1.',
-    f'Các thành phần của ảnh A bị loại bỏ sau phép mở A ∘ B (giảm từ {count(XA)} xuống {count(op)} điểm 1):\n'
-    f'1. Điểm nhiễu đơn lẻ tại (6,2): Bị xóa hoàn toàn vì kích thước 1×1 nhỏ hơn SE 3×3.\n'
-    f'2. Dải cầu nối hẹp rộng 1 điểm ảnh ở hàng 3 (các cột 5, 6, 7): Bị cắt đứt và xóa bỏ vì bề cao chỉ có 1 pixel, không chứa lọt cửa sổ 3×3 ở bước co.\n'
-    f'3. Hai điểm nhô lẻ ở đáy khối phải là (6,8) và (6,9) (chỉ rộng 2 cột): Không đủ bề rộng 3 cột cho SE 3×3 fit nên cũng bị làm phẳng. Đây chính là tác dụng đặc trưng của phép mở: làm trơn biên ngoài, cắt các cầu nối mảnh và xóa chi tiết/nhiễu nhỏ hơn phần tử cấu trúc.',
+    f'• Điểm nhiễu đơn lẻ tại (6,2): Bị xóa hoàn toàn vì kích thước 1×1 nhỏ hơn SE 3×3 nên bị triệt tiêu ngay ở bước co.\n'
+    f'• Dải cầu nối hẹp rộng 1 điểm ảnh ở hàng 3 (cột 5, 6, 7): Bị cắt đứt và xóa bỏ vì bề cao chỉ có 1 pixel, không chứa lọt cửa sổ 3×3 ở bước co.\n'
+    f'• Hai điểm nhô lẻ ở đáy khối phải là (6,8) và (6,9) (chỉ rộng 2 cột): Không đủ bề rộng 3 cột cho SE 3×3 fit nên cũng bị cắt phẳng.\n'
+    f'• Tác dụng hình thái: Phép mở làm trơn biên ngoài, cắt đứt các cầu nối mảnh và xóa toàn bộ chi tiết/nhiễu nhỏ hơn phần tử cấu trúc (tổng số điểm 1 giảm từ {count(XA)} xuống {count(op)}).',
     blocks=[matrix(e,'Ảnh co trung gian A ⊖ B'),matrix(op,'Ảnh mở A ∘ B = (A ⊖ B) ⊕ B')])])
 XA=M('0 0 0 0 0 0 0 0 0 0 0/0 1 1 1 1 0 1 1 1 0 0/0 1 0 1 1 0 1 1 1 0 0/0 1 1 1 1 0 1 1 1 1 0/0 1 1 1 1 0 1 1 1 1 0/0 0 0 0 0 0 0 0 0 0 0');e,d,op,cl=openclose(XA,CROSS)
 put('uyen-7-T5','Đóng ảnh: lấp lỗ và khe',7,'giãn rồi co|hình SE',[step('Thực hiện phép giãn A ⊕ B trước, sau đó co kết quả bằng cùng SE chữ thập để được ảnh đóng A • B.',
     r'A\bullet B=(A\oplus B)\ominus B',
     f'• Bước 1 — Phép giãn D = A ⊕ B (SE chữ thập): Từ {count(XA)} điểm 1 ban đầu, phép giãn mở rộng biên đối tượng ra 4 hướng thành {count(d)} điểm 1 (lấp kín lỗ (3,3) và toàn bộ khe dọc ở cột 6 trên các hàng 2..5).\n'
     f'• Bước 2 — Phép co A • B = D ⊖ B: Co ảnh D bằng SE chữ thập thu được ảnh đóng gồm {count(cl)} điểm 1 (cột 6 của ảnh đóng từ hàng 1 đến hàng 6 có giá trị: {[row[5] for row in cl]}).',
-    f'1. Lỗ nhỏ tại (3,3) bên trong khối trái: Được lấp đầy hoàn toàn (từ 0 thành {cl[2][2]}) vì sau bước giãn, cả (3,3) và 4 láng giềng chữ thập quanh nó đều bằng 1 nên được giữ nguyên sau bước co.\n'
-    f'2. Khe hẹp rộng 1 pixel ở cột 6 (ngăn giữa hai khối): Chỉ được lấp và nối liền ở các hàng trong (hàng 3 và hàng 4: giá trị bằng 1), còn ở hàng 2 và hàng 5 vẫn bằng 0.\n'
-    f'3. Giải thích: Ở bước giãn D = A ⊕ B, tại vị trí (1,6) và (6,6) (hàng viền trên và dưới của cột 6), cả điểm đó lẫn hai bên trái (1,5)/(6,5) và phải (1,7)/(6,7) trong A đều bằng 0 nên D(1,6) = D(6,6) = 0. Khi thực hiện bước co D ⊖ B, tại (2,6) nhánh trên của chữ thập chạm vào D(1,6) = 0 và tại (5,6) nhánh dưới chạm vào D(6,6) = 0 nên hai đầu khe bị co mất, chỉ giữ lại cầu nối ở hai hàng giữa (3,6) và (4,6).',
+    f'• Lỗ nhỏ tại (3,3) bên trong khối trái: Được lấp đầy hoàn toàn (từ 0 thành {cl[2][2]}) vì sau bước giãn, cả (3,3) và 4 láng giềng chữ thập quanh nó đều bằng 1 nên giữ nguyên giá trị 1 sau bước co.\n'
+    f'• Khe hẹp rộng 1 pixel ở cột 6 (ngăn giữa hai khối): Chỉ được lấp và nối liền ở các hàng trong (hàng 3 và hàng 4: giá trị bằng 1), còn ở hai đầu khe (hàng 2 và hàng 5) vẫn bằng 0.\n'
+    f'• Nguyên nhân tại hai đầu khe (2,6) và (5,6): Ở bước giãn D = A ⊕ B, hai điểm viền ngoài (1,6) và (6,6) có cả tâm lẫn hai bên trái/phải trong A đều bằng 0 nên D(1,6) = D(6,6) = 0; khi thực hiện bước co D ⊖ B, nhánh trên của chữ thập tại (2,6) chạm D(1,6) = 0 và nhánh dưới tại (5,6) chạm D(6,6) = 0 nên hai đầu khe bị co mất, chỉ giữ lại cầu nối ở hai hàng giữa (3,6) và (4,6).',
     blocks=[matrix(d,'Ảnh giãn trung gian A ⊕ B'),matrix(cl,'Ảnh đóng A • B = (A ⊕ B) ⊖ B')])])
 XA=M('0 0 0 0 0 0 0 0/0 1 1 1 0 0 1 0/0 1 1 1 1 1 1 0/0 1 1 0 1 1 1 0/0 1 1 1 1 1 1 0/0 0 0 0 1 1 1 0/0 0 0 0 0 0 0 0');e,d,op,cl=openclose(XA,SQUARE);op2=openclose(op,SQUARE)[2];cl2=openclose(cl,SQUARE)[3]
 assert op2==op and cl2==cl
@@ -499,7 +498,9 @@ put('uyen-7-T6','Mở/đóng, bao hàm và lũy đẳng',7,'bao hàm|lũy đẳn
     f'• Phép mở O = A ∘ B: Khi co A bằng SE vuông 3×3, chỉ có duy nhất 2 vị trí tâm là (4,6) và (5,6) có đủ cửa sổ 3×3 toàn 1 ⇒ A ⊖ B có {count(e)} điểm 1. Giãn lại A ⊖ B thu được O gồm khối 4×3 bên phải ({count(op)} điểm 1: hàng 3..6, cột 5..7).\n'
     f'• Phép đóng C = A • B: Giãn A bằng SE vuông 3×3 rồi co lại thu được C gồm {count(cl)} điểm 1 (lấp đầy lỗ (4,4) và các góc lõm (2,5), (2,6), (6,2), (6,3), (6,4)).\n'
     f'• Lặp lại lần 2: (A ∘ B) ∘ B có {count(op2)} điểm 1 (bằng hệt A ∘ B); (A • B) • B có {count(cl2)} điểm 1 (bằng hệt A • B).',
-    'Phần bên trái của đối tượng (cột 2..4, hàng 2..5) tuy có bề rộng 3 cột và chiều cao 4 hàng nhưng bên trong lại bị khuyết một lỗ bằng 0 tại vị trí (4,4). Mọi cửa sổ vuông 3×3 đặt trong vùng cột 2..4 (như tâm tại (3,3) hay (4,3)) đều phủ lên điểm khuyết (4,4) = 0 này nên không có bất kỳ vị trí nào trong phần bên trái thỏa mãn điều kiện fit ở bước co A ⊖ B; hệ quả là toàn bộ phần bên trái bị xóa sạch sau phép mở.',
+    '• Cấu trúc phần bên trái (cột 2..4, hàng 2..5): Tuy có bề rộng 3 cột và chiều cao 4 hàng nhưng bên trong lại bị khuyết một lỗ bằng 0 tại vị trí (4,4).\n'
+    '• Kiểm tra điều kiện Fit ở bước co A ⊖ B: Mọi cửa sổ vuông 3×3 đặt trong vùng cột 2..4 (như tâm tại (3,3) hay (4,3)) đều phủ lên điểm khuyết (4,4) = 0 nên không có bất kỳ vị trí tâm nào trong phần bên trái thỏa mãn cửa sổ 3×3 toàn 1.\n'
+    '• Hệ quả sau phép mở A ∘ B: Vì toàn bộ phần bên trái đã bị triệt tiêu về 0 ngay ở bước co A ⊖ B, bước giãn kế tiếp không thể phục hồi lại và làm phần bên trái bị xóa sạch.',
     blocks=[matrix(e,'Ảnh co trung gian A ⊖ B'),matrix(op,'Ảnh mở A ∘ B = (A ∘ B) ∘ B'),matrix(cl,'Ảnh đóng A • B = (A • B) • B')])])
 XA=M('1 1 1 1 0 0 1 1 1 1/1 1 1 1 0 0 1 1 1 1/1 1 1 1 1 1 1 1 1 1/1 1 1 1 1 1 1 1 1 0/1 1 1 1 1 1 1 1 1 0/0 1 1 1 1 1 1 1 0 0');e=morph(XA,SQUARE);boundary=binary(XA,e,lambda x,y:x and not y)
 put('uyen-7-T7','Tách biên bằng ảnh co và phần bù',7,'biên trong|phần bù',[step('Co ảnh A, lấy phần bù Eᶜ và giao với A để trích biên trong β(A).',
@@ -515,18 +516,18 @@ put('uyen-7-T8','Biên theo SE vuông và chữ thập',7,'biên trong|liên th�
     f'• Ảnh đối tượng A có {count(XA)} điểm 1.\n'
     f'• Với B₁ vuông 3×3: ảnh co A ⊖ B₁ chỉ giữ được {count(e1_t8)} điểm lõi tại {", ".join(coords_of(e1_t8, 1))} ⇒ Biên β₁(A) có {count(XA)} − {count(e1_t8)} = {count(b1)} điểm 1.\n'
     f'• Với B₂ chữ thập: điều kiện fit chỉ xét 4 láng giềng ngang–dọc nên giữ thêm 2 điểm góc trong là {", ".join(changes)} (A ⊖ B₂ có {count(e2_t8)} điểm tại {", ".join(coords_of(e2_t8, 1))}) ⇒ Biên β₂(A) có {count(XA)} − {count(e2_t8)} = {count(b2)} điểm 1.',
-    f'1. Sự khác nhau: Hai đường biên khác nhau tại đúng {len(changes)} điểm là {", ".join(changes)} (thuộc β₁(A) nhưng không thuộc β₂(A)).\n'
-    f'2. Tính liên thông:\n'
-    f'• Đường biên β₁(A) (dùng SE vuông 3×3, 8-láng giềng) tạo thành đường biên khép kín 4-liên thông (và do đó cũng là 8-liên thông) vì giữ lại cả hai điểm góc nối (3,5) và (4,3).\n'
-    f'• Đường biên β₂(A) (dùng SE chữ thập, 4-láng giềng) bị khuyết tại (3,5) và (4,3) nên các đoạn biên tại góc chỉ nối chéo với nhau (ví dụ (2,5) nối chéo với (3,6); (4,2) nối chéo với (5,3)): vì vậy β₂(A) chỉ là đường biên 8-liên thông (mảnh hơn nhưng bị đứt nếu xét theo 4-liên thông).',
+    f'• Vị trí khác nhau: Hai đường biên khác nhau tại đúng {len(changes)} điểm góc trong là {", ".join(changes)} (thuộc β₁(A) nhưng không thuộc β₂(A)).\n'
+    f'• Tính liên thông của β₁(A) (dùng SE vuông 3×3, 8-láng giềng): Tạo thành đường biên khép kín 4-liên thông (và do đó cũng là 8-liên thông) vì giữ lại cả hai điểm góc nối (3,5) và (4,3).\n'
+    f'• Tính liên thông của β₂(A) (dùng SE chữ thập, 4-láng giềng): Bị khuyết tại (3,5) và (4,3) nên các đoạn biên tại góc chỉ nối chéo với nhau ((2,5) nối chéo (3,6); (4,2) nối chéo (5,3)), vì vậy β₂(A) chỉ là đường biên 8-liên thông (mảnh hơn nhưng bị đứt nếu xét 4-liên thông).',
     blocks=[matrix(b1,'β₁(A) = A − (A ⊖ B₁) [SE vuông 3×3]'),matrix(b2,'β₂(A) = A − (A ⊖ B₂) [SE chữ thập]')])])
 XA=M('0 0 0 0 0 0 0 0/0 0 1 1 1 0 0 0/0 1 0 0 0 1 1 0/0 1 0 0 0 0 1 0/0 1 0 1 0 0 1 0/0 0 1 1 1 1 0 0/0 0 0 0 0 0 0 0');x4,tr4=grow(XA,[(3,3)],CROSS,True);x8,tr8=grow(XA,[(3,3)],SQUARE,True)
 put('uyen-7-T9','Làm đầy vùng và rò qua góc',7,'hạt giống|giao Aᶜ|4 hướng',[
     growstep(XA,[(3,3)],CROSS,True),
     growstep(XA,[(3,3)],SQUARE,True,'Thay B bằng SE vuông 3×3 (8 hướng) và thực hiện lặp X_k = (X_{k−1} ⊕ B) ∩ Aᶜ.'),
     step('Chỉ ra vị trí rò rỉ đầu tiên và giải thích nguyên nhân.',
-         text='• Vị trí rò rỉ đầu tiên: Ngay ở bước lặp k = 1 khi dùng SE vuông 3×3, từ hạt giống X₀ = (3,3), phép giãn 8 hướng lan theo đường chéo trên–trái tới điểm (2,2). Tại (2,2), giá trị trên ảnh biên gốc là A(2,2) = 0 (nên Aᶜ(2,2) = 1), do đó (2,2) được nhận vào X₁ — đây chính là điểm nền bên ngoài đầu tiên bị rò rỉ ra khỏi đường biên.\n'
-              '• Giải thích: Đường biên A tại góc trên–trái đi từ (3,2) lên (2,3) theo hướng chéo (biên 8-liên thông, không có điểm chắn tại (2,2)). SE vuông 3×3 cho phép lan theo đường chéo từ (3,3) xuyên thẳng qua khe chéo giữa (3,2) và (2,3) ra điểm ngoài (2,2), rồi từ đó tràn ra toàn bộ nền ngoài của ảnh. Ngược lại, SE chữ thập chỉ lan theo 4 hướng ngang–dọc nên bị các điểm biên (2,3) và (3,2) chặn kín, giữ vùng tô nằm trọn bên trong.')])
+         text='• Vị trí rò rỉ đầu tiên: Ngay ở bước lặp k = 1 khi dùng SE vuông 3×3, từ hạt giống X₀ = (3,3), phép giãn 8 hướng lan theo đường chéo trên–trái tới điểm (2,2) có A(2,2) = 0 (nên Aᶜ(2,2) = 1); do đó (2,2) được nhận vào X₁ — đây chính là điểm nền bên ngoài đầu tiên bị rò rỉ ra khỏi đường biên.\n'
+              '• Nguyên nhân rò rỉ với SE vuông 3×3: Đường biên A tại góc trên–trái đi từ (3,2) lên (2,3) theo hướng chéo (biên 8-liên thông, không có điểm biên chắn tại góc (2,2)), nên SE vuông 3×3 (lan 8 hướng) xuyên thẳng qua khe chéo giữa (3,2) và (2,3) ra điểm ngoài (2,2) rồi tràn ra toàn bộ nền ngoài.\n'
+              '• Đối chiếu với SE chữ thập: SE chữ thập chỉ lan theo 4 hướng ngang–dọc nên bị các điểm biên (2,3) và (3,2) chặn kín, giữ vùng tô nằm trọn bên trong đường biên.')])
 XA=M('0 0 0 0 0 0 0 0 0 0 0/0 1 1 1 1 0 0 0 0 0 0/0 1 0 0 1 0 0 1 1 1 0/0 1 0 0 1 0 1 0 0 0 1/0 1 1 1 1 0 1 0 0 0 1/0 0 0 0 0 0 0 1 1 1 0/0 0 0 0 0 0 0 0 0 0 0');outside,trace=grow(XA,[(1,1)],CROSS,True);allfilled=complement(outside)
 put('uyen-7-T10','Làm đầy đồng thời hai vùng',7,'mỗi vùng một hạt|nền ngoài',[
     growstep(XA,[(3,3),(4,9)],CROSS,True),
@@ -535,8 +536,9 @@ put('uyen-7-T10','Làm đầy đồng thời hai vùng',7,'mỗi vùng một h�
     step('Tận dụng kết quả lan nền ngoài X_k để làm đầy đồng thời mọi vùng kín bên trong.',
          r'A_{\text{đầy}}=\big(X_{\text{nền ngoài}}\big)^c',
          f'• Khi khởi tạo X₀ = (1,1) ở nền ngoài, tập X_k khi dừng (ở k = {trace[-1][0]}) chứa toàn bộ {count(outside)} điểm ảnh của miền nền bên ngoài bao quanh hai đối tượng (vì SE chữ thập không đi xuyên qua được hai đường biên kín 4-liên thông).\n'
-         f'• Lấy phần bù (đảo 0 ↔ 1) của tập nền ngoài X_k trong khung 7×11: mọi điểm nền ngoài trở thành 0, còn toàn bộ các đường biên và phần lỗ bên trong của cả hai đối tượng đều trở thành 1 (gồm 77 − {count(outside)} = {count(allfilled)} điểm 1).',
-         'Kết luận: Hoàn toàn có thể tận dụng kết quả này để tô đầy đồng thời mọi vùng kín mà không cần biết trước số lượng vùng hay tọa độ tâm bên trong mỗi vùng — chỉ cần cho lan từ các điểm biên khung thuộc nền ngoài để tìm toàn bộ tập nền ngoài X_ngoài, sau đó lấy phần bù A_đầy = (X_ngoài)ᶜ.',
+         f'• Lấy phần bù (đảo 0 ↔ 1) của tập nền ngoài X_k trong khung 7×11: mọi điểm nền ngoài trở thành 0, còn toàn bộ các đường biên và phần lỗ bên trong của cả hai đối tượng đều trở thành 1 (gồm 77 − {count(outside)} = {count(allfilled)} điểm 1).\n'
+         f'• Ưu điểm của phương pháp: Tô đầy đồng thời mọi vùng kín mà không cần biết trước số lượng vùng hay tọa độ hạt giống bên trong từng vùng (chỉ cần lan từ điểm rìa thuộc nền ngoài rồi lấy phần bù A_đầy = (X_nền ngoài)ᶜ).',
+         f'Thu được ảnh A_đầy = (X_nền ngoài)ᶜ gồm {count(allfilled)} điểm 1 làm đầy đồng thời cả hai vùng kín.',
          blocks=[matrix(allfilled,'Ảnh kết quả A_đầy = (X_nền ngoài)ᶜ tô đầy cả hai vùng')])])
 XA=M('0 0 0 0 0 0 0 0 0/0 1 1 0 0 0 1 1 0/0 1 0 0 0 0 0 1 0/0 0 1 1 0 0 1 1 0/0 0 0 0 0 1 0 0 0/0 1 1 0 0 1 1 0 0/0 0 0 0 0 0 0 0 0')
 def components(a,b):
@@ -549,17 +551,15 @@ put('uyen-7-T11','Trích thành phần liên thông 4 và 8',7,'giao A|liên th�
     growstep(XA,[(2,2)],CROSS),
     growstep(XA,[(2,7)],SQUARE),
     step('Đếm tổng số thành phần liên thông của toàn ảnh A theo liên thông 8 và liên thông 4.',
-         text=f'Quét toàn bộ {count(XA)} điểm ảnh bằng 1 của ảnh A:\n'
-              f'1. Theo liên thông 8 (dùng SE vuông 3×3): Toàn ảnh A có {components(XA,SQUARE)} thành phần liên thông gồm:\n'
-              f'• Thành phần 1 (nhóm trên–trái, 5 điểm): {(2,2), (2,3), (3,2), (4,3), (4,4)} (nối chéo từ (3,2) sang (4,3)).\n'
-              f'• Thành phần 2 (nhóm phải–dưới, 8 điểm): {(2,7), (2,8), (3,8), (4,7), (4,8), (5,6), (6,6), (6,7)} (nối chéo từ (4,7) sang (5,6)).\n'
-              f'• Thành phần 3 (nhóm dưới–trái, 2 điểm): {(6,2), (6,3)}.\n'
-              f'2. Theo liên thông 4 (dùng SE chữ thập): Toàn ảnh A có {components(XA,CROSS)} thành phần liên thông (vì hai chỗ tiếp xúc chéo (3,2)–(4,3) và (4,7)–(5,6) bị tách rời), cụ thể:\n'
-              f'• Thành phần 1 (3 điểm): {(2,2), (2,3), (3,2)};\n'
-              f'• Thành phần 2 (2 điểm): {(4,3), (4,4)};\n'
-              f'• Thành phần 3 (5 điểm): {(2,7), (2,8), (3,8), (4,7), (4,8)};\n'
-              f'• Thành phần 4 (3 điểm): {(5,6), (6,6), (6,7)};\n'
-              f'• Thành phần 5 (2 điểm): {(6,2), (6,3)}.')])
+         text=f'• Tổng số điểm đối tượng của ảnh A: {count(XA)} điểm ảnh bằng 1.\n'
+              f'• Theo liên thông 8 (dùng SE vuông 3×3): Toàn ảnh A có {components(XA,SQUARE)} thành phần liên thông:\n'
+              f'  • Thành phần 1 (nhóm trên–trái, 5 điểm): {(2,2), (2,3), (3,2), (4,3), (4,4)} (nối chéo từ (3,2) sang (4,3)).\n'
+              f'  • Thành phần 2 (nhóm phải–dưới, 8 điểm): {(2,7), (2,8), (3,8), (4,7), (4,8), (5,6), (6,6), (6,7)} (nối chéo từ (4,7) sang (5,6)).\n'
+              f'  • Thành phần 3 (nhóm dưới–trái, 2 điểm): {(6,2), (6,3)}.\n'
+              f'• Theo liên thông 4 (dùng SE chữ thập): Toàn ảnh A có {components(XA,CROSS)} thành phần liên thông (do hai vị trí tiếp xúc chéo (3,2)–(4,3) và (4,7)–(5,6) bị tách rời):\n'
+              f'  • Thành phần 1 (3 điểm): {(2,2), (2,3), (3,2)};   Thành phần 2 (2 điểm): {(4,3), (4,4)};\n'
+              f'  • Thành phần 3 (5 điểm): {(2,7), (2,8), (3,8), (4,7), (4,8)};   Thành phần 4 (3 điểm): {(5,6), (6,6), (6,7)};\n'
+              f'  • Thành phần 5 (2 điểm): {(6,2), (6,3)}.')])
 
 from worked_parts import apply as apply_worked_parts
 apply_worked_parts(SOLUTIONS)

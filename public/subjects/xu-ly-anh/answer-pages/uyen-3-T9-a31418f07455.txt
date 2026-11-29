@@ -1,0 +1,30 @@
+Bài 3.T9. So sánh bảy bộ lọc
+
+
+Câu (a) — Tính bảy bộ lọc
+Bước 1. Tính đầu ra của 7 bộ lọc trên cửa sổ 3×3 đã cho.
+Công thức: \begin{gathered}\bar x=\frac{1}{9}\sum_{i=1}^9 x_i,\quad G=\left(\prod_{i=1}^9 x_i\right)^{1/9},\quad M=\operatorname{median}(x_i)\\ A_{d=2}=\frac{1}{7}\sum_{i=2}^{8}x_{(i)},\quad P=\frac{\max(x_i)+\min(x_i)}2\end{gathered}
+Thực hiện: Sắp xếp 9 mẫu trong cửa sổ 3×3 theo thứ tự tăng dần: [3, 24, 24, 25, 25, 26, 26, 27, 200] (tổng ∑ x_i = 380, điểm tâm gốc = 27):
+• Trung bình số học: x̄ = (3 + 24 + 24 + 25 + 25 + 26 + 26 + 27 + 200) / 9 = 380 / 9 ≈ 42.22222.
+• Trung bình hình học: G = (3 · 24 · 24 · 25 · 25 · 26 · 26 · 27 · 200)^(1/9) ≈ 25.09166.
+• Trung vị (phần tử thứ 5 của dãy đã sắp xếp): M = x_(5) = 25.
+• Bộ lọc Max: max(x_i) = 200;   Bộ lọc Min: min(x_i) = 3.
+• Bộ lọc điểm giữa (Midpoint): P = (max + min) / 2 = (200 + 3) / 2 = 101.5.
+• Bộ lọc trung bình cắt tỉa alpha (d = 2, bỏ d/2 = 1 mẫu nhỏ nhất là 3 và 1 mẫu lớn nhất là 200): A_{d=2} = (24 + 24 + 25 + 25 + 26 + 26 + 27) / 7 = 177 / 7 ≈ 25.28571.
+Kết luận: Tổng hợp giá trị đầu ra của cả 7 bộ lọc không gian được trình bày trong bảng trên.
+Bảng tổng hợp kết quả 7 bộ lọc
+Bộ lọc không gian	Giá trị đầu ra
+Trung bình số học	42.22222
+Trung bình hình học	25.09166
+Trung vị (Median)	25
+Max	200
+Min	3
+Điểm giữa (Midpoint)	101.5
+Alpha-trimmed (d = 2)	25.28571
+
+Câu (b) — Nhận diện nhiễu và chọn bộ lọc
+Bước 1. Xác định loại nhiễu trong cửa sổ và đánh giá mức độ phù hợp của từng bộ lọc.
+Giải thích: • Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).
+• Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).
+• Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.
+• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (24,85) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.

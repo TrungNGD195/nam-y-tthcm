@@ -17,7 +17,7 @@
         "Các mô hình thông dụng"
       ],
       "promptHash": "4b0d92fd7093f3c28162a05a6f87aa3c15862ed779ff4c4d63e2491ca59ee535",
-      "answerHash": "7fc942a9cc607febd954f3c99a95b50989d1054772d656069d1fc828ad850e48"
+      "answerHash": "f07c2cff6189650811a30fff26f84358df3af30a60cab291c7855d304d846878"
     },
     {
       "id": "bank-1-2",
@@ -33,7 +33,7 @@
         "So sánh với RGB"
       ],
       "promptHash": "e65c99814a5a5b2349b0bb46b1acabc0507fbc3c4a28cc70c2368af909259fe4",
-      "answerHash": "17942e5a23a6f735f92c8a1428d3b8c2ec34d30100e1e7b0c8e2e9ae8eba5a9a"
+      "answerHash": "a788cc69afc11082f859e0661bc3a4c187b059c11f3942a9b087b6b6e3a59635"
     },
     {
       "id": "bank-1-3",
@@ -48,7 +48,7 @@
         "Ý nghĩa các chữ cái"
       ],
       "promptHash": "43138c8cc010e662de9ebb1276f6bb49a07800934d8e20d8ede910de1146c5e9",
-      "answerHash": "e550cec33adce3c7ec671cc7fc69a1ddf7a89cb5db2def04bbff90387e58deb5"
+      "answerHash": "a88b31ead48a7aefe45d2330391bec6bbef5a8ec4fee7dfc8f33dbf1474667b6"
     },
     {
       "id": "bank-1-4",
@@ -65,7 +65,7 @@
         "Trường hợp sử dụng"
       ],
       "promptHash": "723909d1dc4b564293d208467e37a3a4befcc666961d8e9a3c233db0b8e65623",
-      "answerHash": "e35d2c9075be63fd75aeda9f1b2505fa434415bac8d22dc0684169dfe6a0522b"
+      "answerHash": "602321b7ba0cd0b4a861a28a0559403232b8b00946160422899dec89a63a38d5"
     },
     {
       "id": "bank-1-5",
@@ -80,7 +80,7 @@
         "Ý tưởng cơ bản"
       ],
       "promptHash": "449b7fc622e74a5957c86d4ab870721816cb902f54fa4905e7028b7f8022a55b",
-      "answerHash": "b8045375e289cef7f9005d8dfbf4dc97d3f5e2680b957e15382611fe4776b767"
+      "answerHash": "3e8c585bf6c31a3bb42dc8392818296fc36dd87ea8cecbdbcdc77651bb83085c"
     },
     {
       "id": "bank-1-6",
@@ -97,7 +97,7 @@
         "Ưu điểm so với tách ngưỡng"
       ],
       "promptHash": "0148e104bc08acf5b4205f5196aa6ba182059b0cb13a7a3677280521752405b5",
-      "answerHash": "1eefb0dd167c113f03fc9414c8503672262b211599562cf5e9d276a370e8cdb4"
+      "answerHash": "b5a0389b3e042052758411b34df1f5fcea2f4f03f933ae898d86fe54fc4e31b7"
     },
     {
       "id": "bank-1-7",
@@ -113,7 +113,7 @@
         "Nhược điểm được khắc phục"
       ],
       "promptHash": "ab14ce54ccddda5939d6ea35ff0d5b2d259a31b0c45d9833de21f83e14e30474",
-      "answerHash": "53e075190af04c042f33cb74b8986bd0e2aca3f27d8aa16d6fda5ccb3a6dafb2"
+      "answerHash": "56823736495a905fa4e493468368f28d96b06bf9ad73ddf7064e03cd2bfac5c8"
     },
     {
       "id": "bank-1-8",
@@ -129,7 +129,7 @@
         "Công thức"
       ],
       "promptHash": "bcd9172962cfa049dcec86f6cf37b0e472440bb1e7398d8f47995ad7525f7765",
-      "answerHash": "ef7b5ca78690f57a69d256ef163bd9b607ac962e356d0d58f57b6cd4c52c4499"
+      "answerHash": "d6a85a860a4237affdd434656b283db2396a5599a33e32b0674f83a989289e6d"
     },
     {
       "id": "bank-1-9",
@@ -145,7 +145,7 @@
         "Ảnh cân bằng lý tưởng"
       ],
       "promptHash": "8cf64451ee99fc0a4ae3f6b6288b68f3058f56b72477ce82cec44f75090a1004",
-      "answerHash": "71392115b8c04adeb949daae6df98ccdfc7ed4aece6dc1b08ffce213c943e98f"
+      "answerHash": "32ad21fd59ad323d2d1208596c92a5eb3892d020cdb841bd97c35a7f8797a1f9"
     },
     {
       "id": "bank-1-10",
@@ -161,7 +161,7 @@
         "Xử lý biên ảnh"
       ],
       "promptHash": "163e5e22c26e921b601cecd3267499e49b58a8596fcabd2ffa5481c8c36afacd",
-      "answerHash": "bd59175a23f0a22d0fa888d96ef0adafd8d37575470d2883cb18422f5b19d1af"
+      "answerHash": "ba134d1620ba1abdc3444d13f2d3b50bc2956446213e6a0edcacfe4e74d710f4"
     },
     {
       "id": "bank-1-11",
@@ -179,7 +179,7 @@
         "Phát hiện trực tiếp và ví dụ"
       ],
       "promptHash": "6a85c275f87cead1188474bccba305f6204eb56c742855b93e33e2e063f47b26",
-      "answerHash": "476a8d1b96d68868cdccd9c80c9e14cd2b7dc827c4c495dedea28e1ca4f94e8c"
+      "answerHash": "2a8778cf7bf0596234655d5994904b79811d7050cd06fe25b6e1c56efc4ce885"
     },
     {
       "id": "bank-1-12",
@@ -193,7 +193,7 @@
         "Ví dụ"
       ],
       "promptHash": "da0219ae4e035d531a0c003c3f7d1c84eb77b6927b06880781c56bcaeb93c69e",
-      "answerHash": "05925b0e5683a5017ede347cbbb79ae0314e5a13e2b356098fc149ec62efaa53"
+      "answerHash": "32168e45492381f507d0695752f4c02513f85ad8ef712efeb8fb1d01d1a57137"
     },
     {
       "id": "bank-1-13",
@@ -206,7 +206,7 @@
         "Cách phân biệt"
       ],
       "promptHash": "246a5e039ab75b05e73b166b72e172ae8eb4662bea7cee2bb0a9f137ef41ef9e",
-      "answerHash": "9a3380029f12c806d4707db4453a38b7eb41ef41ed4543e6be311b19c364373f"
+      "answerHash": "0b54aa3451431b6d285647177e3a36dc56ccf19caa4d2e49f7fbfbdd9fdee83e"
     },
     {
       "id": "bank-1-14",
@@ -219,7 +219,7 @@
         "Khác với nén dữ liệu thông thường"
       ],
       "promptHash": "62151dc1cae647ce9182094a7e24dac91b9675599172e5a3f5134f6e918d0cbc",
-      "answerHash": "e3feb1e83702b2a6f084bc37cf7419858a1a39c6fc75e0bf2eb98efa18c8ff71"
+      "answerHash": "54b0c071288c5c16c14620ea7a1f30ab0053ac3cc2c2aca7e32ae7a45b71e1a9"
     },
     {
       "id": "bank-2-1",
@@ -234,7 +234,7 @@
         "Phối màu trừ"
       ],
       "promptHash": "bcac6559c0789cc2ce43a2163dd610ed136488bb011abffbdb337fe6c8cf7523",
-      "answerHash": "e6411a48acdc89e92884a666782c40009cfb3270c76221a100bf434e7d23a4c9"
+      "answerHash": "b59eb1d73657f6e62b210b0056b6a870be426e995c40781417012f444055aabe"
     },
     {
       "id": "bank-2-2",
@@ -251,7 +251,7 @@
         "Trường hợp ảnh 8 bit"
       ],
       "promptHash": "a65aaf8fdf1a8b75a7648602c41ddcbde30d52722d1939e8dcdade0f16db7a52",
-      "answerHash": "9ee34811a106e2631f9bbb4caff65b367f7f895732a2a55e8f57e282102aade4"
+      "answerHash": "279f2f5a5da64f67fa17dedc9d630b70403ae8114d55d6edfa22d4960ec74c15"
     },
     {
       "id": "bank-2-3",
@@ -267,7 +267,7 @@
         "Lý do raster vẫn cần thiết"
       ],
       "promptHash": "6a4a8f0d975a6ecdb95837f3d9a33ec4ee8a83d9c0852b4760d553886099cd10",
-      "answerHash": "93ff44c9ef87deefe7bb657b5bab8ab5831c8858f6ecddbd41ad89e5be16d3a7"
+      "answerHash": "702a1fcdba999976b8e4ad9d29e44dfe13054564a97a8b1f5d0a99f2dbeda37e"
     },
     {
       "id": "bank-2-4",
@@ -285,7 +285,7 @@
         "Biến thể có ngưỡng trong giáo trình"
       ],
       "promptHash": "7dfdc9f5e398fd032aa24a83af61b0ec8c663a91aa95d5c7723efe9fe328ebf4",
-      "answerHash": "31a03b914b9e439960d72160837613bfb93481d739ad34368f9b6c2e34a438d7"
+      "answerHash": "8de3e7ee9ab3fd8238fed481e67e7b3b6600885ef98754df862c88c9cb20ae8d"
     },
     {
       "id": "bank-2-5",
@@ -301,7 +301,7 @@
         "Độ lớn gradient"
       ],
       "promptHash": "0d7399a2a17fe57639131cd3f3c2370931b2a0d48085561d02a19b4cb81b9916",
-      "answerHash": "545b2ced53543eceea5cea21e1176883ff7cf025a45213cc82f515c6c1b150c2"
+      "answerHash": "1e98eba0f4259e91e07b68a14075f57f83c35b49a4e40eee4b37aab6ad3fbe98"
     },
     {
       "id": "bank-2-6",
@@ -320,7 +320,7 @@
         "Các bước tạo ảnh biên"
       ],
       "promptHash": "dbe20929a0026abd57288519760b096770c5c856646e58e198ef1bcc9a5e3ddd",
-      "answerHash": "348a93fdbb19e448a2a4b026a8f632484b741e22a4d69e181aa7bb80149f6562"
+      "answerHash": "cd9382f400ad806cff081148c2726e3382a9341235ef004d3989e4724eb43d84"
     },
     {
       "id": "bank-2-7",
@@ -335,7 +335,7 @@
         "Vai trò của những bước then chốt"
       ],
       "promptHash": "db67df67d9c3c55dee3ab4b3a9082d487d9480ec71e56b4a71e58034b8e9875a",
-      "answerHash": "0d4aecc1cf53f47b4c105032af0ca7a20dff3880595398951e4378e8a7aa177b"
+      "answerHash": "24a16393a2e91c964119dafd76e1735e58a578a124e5ac6fc2d7013e0366abae"
     },
     {
       "id": "bank-2-8",
@@ -351,7 +351,7 @@
         "Điều kiện cho kết quả tốt"
       ],
       "promptHash": "37e3fdc2b5b7cd5c1aacadca5cbfda3b8b6bff933dc923edc234f0b185a45b29",
-      "answerHash": "63f57c71f93ec01dd09c6d30fc919ccc502bcf79c1b97bf6b4c25cd99f16a3d0"
+      "answerHash": "8e9d69a9743f71bd2c2b366346ff8ef7cb6cd89d7464999fa2ec88b1ce4c7224"
     },
     {
       "id": "bank-2-9",
@@ -366,7 +366,7 @@
         "Trường hợp phù hợp và không phù hợp"
       ],
       "promptHash": "53e5357ea73cb15df58016a316f1204c60d55112d7231c1b6ddc60984ba6d7a9",
-      "answerHash": "8924c9a4e00eb99fb1e80fdbab13e11c63748a9a543d1623b694722b79bf246c"
+      "answerHash": "c5d4d1b10078f6f810ef64e3f5db0d7e3f09508a8159483c3219c25de95d234e"
     },
     {
       "id": "bank-2-10",
@@ -382,7 +382,7 @@
         "Yếu tố quyết định kết quả"
       ],
       "promptHash": "28be5a4efc6e9a06be0466e9d431705c51ba5de72d118df8ec4618e10909e183",
-      "answerHash": "efedc1f3a0553535a52ddd98773422fc8310f9266aff8ba5fbc97eb02b15d209"
+      "answerHash": "50a36ed2fc2e532666d09583a3fe83fab89341679336390b203b1adf384975e9"
     },
     {
       "id": "bank-2-11",
@@ -399,7 +399,7 @@
         "Yếu tố ảnh hưởng hiệu suất"
       ],
       "promptHash": "7c9ccfef51d052803ef085058db0c042ebc6302bee0b11b0ae7315d832dfdd01",
-      "answerHash": "160ef5954c8047659bf5404ae52b58feb83a16067de0eea73414f37e606f44cb"
+      "answerHash": "90d28ab794ef94eee1aa5fc3340f1b8fa23eec2efce02a922b583b3174d13c2e"
     },
     {
       "id": "bank-2-12",
@@ -415,7 +415,7 @@
         "Ý tưởng và các bước"
       ],
       "promptHash": "4accde18ac43ae3c6b0f660a879d14cf2fe7a59017c8fc45c4aa11e33ce11c4f",
-      "answerHash": "fe5b12442335d0062170f897f306eca49d6c224d9f97159194ffbb04cd738798"
+      "answerHash": "e40011bc5ebf2d5c87d6f02f6e1f04c54b69a409985fa9b3cbca00696225f70e"
     },
     {
       "id": "bank-2-13",
@@ -432,7 +432,7 @@
         "Hoạt động"
       ],
       "promptHash": "88e272ad6bd24545d3f8fc8ff097238dbf4559d2b12c5685d6a337eb78576f0d",
-      "answerHash": "246b9435d7f4bc4e6de1c7285386608c25202b2c0d8178cc1d6e3bfa61895b61"
+      "answerHash": "544725d191ba4f6849e782c5e434d4e3a3376b1b2a176fafa5661ee8fdce3a80"
     },
     {
       "id": "bank-2-14",
@@ -449,7 +449,7 @@
         "Khía cạnh mô phỏng não người"
       ],
       "promptHash": "9072f475200d22de3bb47e85977850feca9559d34185fa6885531667cfc395e4",
-      "answerHash": "fd78b967ccacbd7e500f25659d7ec00ee3b419df950726d88c9874b73b066932"
+      "answerHash": "c91cc4fd7477fa60cc99200e8ff1f033a3f1101e799e942963d24a7bcd2f9051"
     },
     {
       "id": "bank-2-15",
@@ -464,7 +464,7 @@
         "Ví dụ bằng số"
       ],
       "promptHash": "010c4e876cdc0d03013f823f1b9d571f6e727039161e6a225c82f81f9fec66b5",
-      "answerHash": "3e420715659abbb4e389ded2d4ad349a7f53c7fe788f904d91f81c207af89d85"
+      "answerHash": "bfea3acb8a465bef41cf9b84c273233b4cd868293f7c9d8048062d4e29b9f7a4"
     },
     {
       "id": "bank-2-16",
@@ -481,7 +481,7 @@
         "Trường hợp tính toán thực tế"
       ],
       "promptHash": "ce18efeab36f008530fa8ac4398bd0ca95fa3555f3d7bb5153eb6b094c31aa10",
-      "answerHash": "6c66aa2eb19f3ffb566b24f88bfa67fa0851b27ab5fba30a4bc13d77b0ff8821"
+      "answerHash": "39d85d60a3da926f9c32b796716193c4823a1a512ddbb633f9a4f4a3d5a55f1b"
     },
     {
       "id": "uyen-5-L1",
@@ -497,7 +497,7 @@
         "Các bước tạo ảnh biên"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "ee0797bad1a42e745cca0654fda8639a29d6b8f7944354ddcdf302fcaff2f6ca"
+      "answerHash": "1df6962f9ca9e1f022f270ec418e8ed0c5005f667458c70626d873ed191c9f96"
     },
     {
       "id": "uyen-5-L2",
@@ -510,7 +510,7 @@
         "Độ lớn gradient"
       ],
       "promptHash": "8d76e3082ce5bad342285591d259052a088d48d1d3a530ce98ca0c852f27a49f",
-      "answerHash": "bb326a71ece9fac9214ea6aebe75bfbae39a58e427172e64ebeb7de887a74427"
+      "answerHash": "e80bdf75d7a27df5aaac80059caf7958ba691a13cb26124fa6b9b83f0318e033"
     },
     {
       "id": "uyen-5-L3",
@@ -523,7 +523,7 @@
         "Tác dụng"
       ],
       "promptHash": "ee0b11e93088aa147efe0fae6c4dac4baed69a5296b023f9bc60133731db2171",
-      "answerHash": "cf905a646c86937ec08bc1601d99d6acb547c7c4989182421a25c102ad4c1877"
+      "answerHash": "c6c7db9871b733ba3935700a8f13fa9bae8c388669475266ea2361741da90903"
     },
     {
       "id": "uyen-5-L4",
@@ -538,7 +538,7 @@
         "Nhược điểm"
       ],
       "promptHash": "28fad04e69b4941ab4395c31290969a19709b47d8342e5aadcff73377c740261",
-      "answerHash": "5e5c7d126dff9f1ac5ec6b4abd401bc4b88c7ce83ba6c9f28b99a3a238520c39"
+      "answerHash": "4075eca8aed818938311fa62da70d3ce0f9eadcb8d538031056a4607fa14ac7d"
     },
     {
       "id": "uyen-5-L5",
@@ -551,7 +551,7 @@
         "Vai trò của những bước then chốt"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "0d4aecc1cf53f47b4c105032af0ca7a20dff3880595398951e4378e8a7aa177b"
+      "answerHash": "24a16393a2e91c964119dafd76e1735e58a578a124e5ac6fc2d7013e0366abae"
     },
     {
       "id": "uyen-5-L6",
@@ -565,7 +565,7 @@
         "Ảnh hưởng của W"
       ],
       "promptHash": "b34e15795ee265032009f20b358b695005699a83c5c25a12729034dc97256582",
-      "answerHash": "f690723675a0827ae5cd892d9bfce0111b94906315a5619d04828dceff6fbe8e"
+      "answerHash": "7ab99ae97bca5ef2408f6c52fda1967456e84894dcc1afff436f5a44d9a55613"
     },
     {
       "id": "uyen-5-L7",
@@ -579,7 +579,7 @@
         "ISODATA: các bước và điều kiện dừng"
       ],
       "promptHash": "8752cd4a75345497f23bafe81becd8c701244701974ec4da563bccf707e9ccc6",
-      "answerHash": "312ff16569d1b26f47faee2d293ca77c10f26a46fb9b0e4624aaf50749f83446"
+      "answerHash": "e74b5f4bb008efbc008da83326026a8e3756be39adbb7dbf262f516cae276cd4"
     },
     {
       "id": "uyen-5-L8",
@@ -595,7 +595,7 @@
         "Trường hợp phù hợp và không phù hợp"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "45ac1f5c962b529fbd79ff2c81f6862234bdaabfe4b0323e319e0f6c5cfb8190"
+      "answerHash": "9ecd8918f681bc970ae6a24d8b596fc616a4bffc8f0d75cf10389aa7634b6a4b"
     },
     {
       "id": "uyen-5-L9",
@@ -609,7 +609,7 @@
         "Yếu tố quyết định kết quả"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "efedc1f3a0553535a52ddd98773422fc8310f9266aff8ba5fbc97eb02b15d209"
+      "answerHash": "50a36ed2fc2e532666d09583a3fe83fab89341679336390b203b1adf384975e9"
     },
     {
       "id": "uyen-lt-1-1",
@@ -622,7 +622,7 @@
         "Các mô hình thông dụng"
       ],
       "promptHash": "a60c7055fb4b053b5899bfa9c9d366792b230afce48010ef3475a1cca70abd75",
-      "answerHash": "7fc942a9cc607febd954f3c99a95b50989d1054772d656069d1fc828ad850e48"
+      "answerHash": "f07c2cff6189650811a30fff26f84358df3af30a60cab291c7855d304d846878"
     },
     {
       "id": "uyen-lt-1-2",
@@ -635,7 +635,7 @@
         "So sánh với RGB"
       ],
       "promptHash": "65c6ab73df5dd49909ddf354ee531437dca4052ba081592a92ced8be22e2d691",
-      "answerHash": "17942e5a23a6f735f92c8a1428d3b8c2ec34d30100e1e7b0c8e2e9ae8eba5a9a"
+      "answerHash": "a788cc69afc11082f859e0661bc3a4c187b059c11f3942a9b087b6b6e3a59635"
     },
     {
       "id": "uyen-lt-1-3",
@@ -648,7 +648,7 @@
         "Ý nghĩa các chữ cái"
       ],
       "promptHash": "8083375a2dbb045480e6c6c7a9e28c74dd312f73a7f4d6dd55dbf4e796dc0e59",
-      "answerHash": "e550cec33adce3c7ec671cc7fc69a1ddf7a89cb5db2def04bbff90387e58deb5"
+      "answerHash": "a88b31ead48a7aefe45d2330391bec6bbef5a8ec4fee7dfc8f33dbf1474667b6"
     },
     {
       "id": "uyen-lt-1-4",
@@ -662,7 +662,7 @@
         "Trường hợp sử dụng"
       ],
       "promptHash": "5034f3ae74bcc893b6257202cda04c37c8485172f0b7a6f6e401b53a4dc8c70e",
-      "answerHash": "e35d2c9075be63fd75aeda9f1b2505fa434415bac8d22dc0684169dfe6a0522b"
+      "answerHash": "602321b7ba0cd0b4a861a28a0559403232b8b00946160422899dec89a63a38d5"
     },
     {
       "id": "uyen-lt-1-5",
@@ -675,7 +675,7 @@
         "Ý tưởng cơ bản"
       ],
       "promptHash": "e25c43449d5e53f4196a93659cc809e94632cacf867397a86148c4feeeb884fb",
-      "answerHash": "b8045375e289cef7f9005d8dfbf4dc97d3f5e2680b957e15382611fe4776b767"
+      "answerHash": "3e8c585bf6c31a3bb42dc8392818296fc36dd87ea8cecbdbcdc77651bb83085c"
     },
     {
       "id": "uyen-lt-1-6",
@@ -688,7 +688,7 @@
         "Ưu điểm so với tách ngưỡng"
       ],
       "promptHash": "7c8597bf61002d2e95ed95670bd2efad8fc0aaa066127621f30bef7c6921a39b",
-      "answerHash": "33452090f504544c0d43b52c389dbd654d6e14a6f275f954046ec35b4f3d4af8"
+      "answerHash": "85cf8555e6bc37a3779c5185fea3399e02d4385e48abc4136dcf316bbb096093"
     },
     {
       "id": "uyen-lt-1-7",
@@ -701,7 +701,7 @@
         "Nhược điểm được khắc phục"
       ],
       "promptHash": "db8b4724cdd889a0119b84be8db9843a455f445f5220194d8cbe8b67974bd97b",
-      "answerHash": "71fd408aa8e0e312d7effabbb2894b6ea038256c40791ffae76e3efa02d6bcdb"
+      "answerHash": "4c875c764dd07d5d4a0348596dd337ad91f3e139316f541360affda18ed1821d"
     },
     {
       "id": "uyen-lt-1-8",
@@ -714,7 +714,7 @@
         "Công thức"
       ],
       "promptHash": "def8354ff31c920fbbe1d7c00572bf719da2752d20d689f5e91400b2d92a384c",
-      "answerHash": "ef7b5ca78690f57a69d256ef163bd9b607ac962e356d0d58f57b6cd4c52c4499"
+      "answerHash": "d6a85a860a4237affdd434656b283db2396a5599a33e32b0674f83a989289e6d"
     },
     {
       "id": "uyen-lt-1-9",
@@ -727,7 +727,7 @@
         "Công thức trong giáo trình"
       ],
       "promptHash": "b32228df8c0adb416092b6691fd529980b9f79c317b7d0aaf3ddcb69a72ba29f",
-      "answerHash": "54dbed697e41a5525f0dbd26c2e912ee9acb89ce7087f4669b0e953273de157c"
+      "answerHash": "0e1b81d2c0ef7848b148c70d5c946eda17b60ea10c72177df6df5665e14ce46c"
     },
     {
       "id": "uyen-lt-1-10",
@@ -739,7 +739,7 @@
         "Loại toán tử và ý tưởng"
       ],
       "promptHash": "14f624e627b52e8e48dc5da0cc57da3cf649bfadd6a7c01527887923ad680877",
-      "answerHash": "0d100200f59c9b0112fd8ca03fd9d3d06e71d4353f05ad706fd73a0cd1390240"
+      "answerHash": "305ac4e3c3aea43038dfef66b0d5968d5d9c5ee0bb96074c6a55728e26db701a"
     },
     {
       "id": "uyen-lt-1-11",
@@ -752,7 +752,7 @@
         "Mô hình rời rạc"
       ],
       "promptHash": "502242da464cc36619818ae22a093599cdd143294b9cb1357676819de17946b3",
-      "answerHash": "eaf3a6bc6a4badc7e34359120c2bffc44541347dbfc247276891d00fc575c33a"
+      "answerHash": "6e6254ce5f6722c5b37bd49aed197d5f7ad5a5a23efd01a1f372a900ba39fab7"
     },
     {
       "id": "uyen-lt-1-12",
@@ -765,7 +765,7 @@
         "Phát hiện trực tiếp và ví dụ"
       ],
       "promptHash": "bad919ab395e2272a2107c2064d38f7c147707541766993a2e53b9ccf8708ba1",
-      "answerHash": "fd2814da9a35b70974bfdb0fee04920d13862fc48e9662a50007af53c23b06c2"
+      "answerHash": "e8cfea6cc2374d16deafa3c91c076d63ba5a651f62336b273c97736517572d5a"
     },
     {
       "id": "uyen-lt-2-1",
@@ -778,7 +778,7 @@
         "Bề mặt phản xạ"
       ],
       "promptHash": "c73ccca898dbd288870b1a161198169af627ef34d153610fed901409b232887d",
-      "answerHash": "d6af53224f2f9eb0747f668e5bca3e192b3431ea57e0d0fba5fefa281b76e114"
+      "answerHash": "33ccc4ce4abdac4a4eca06408d9a87a37489a94da5a09a5f09f459d80db5cc09"
     },
     {
       "id": "uyen-lt-2-2",
@@ -791,7 +791,7 @@
         "Trường hợp ảnh 8 bit"
       ],
       "promptHash": "146ad359609c5aaf79ff1cfe33ec6a5632305d6afd962e9789a459526e1ee52b",
-      "answerHash": "62ffb897115529c13706882471b0c9b895b0f94711ff13ed4b1ef2b6316fa9c2"
+      "answerHash": "cb6f6c23b7e91c8d46b5bdc6cf954688b60234d7dedc0226765faac0cdfee708"
     },
     {
       "id": "uyen-lt-2-3",
@@ -804,7 +804,7 @@
         "Lý do raster vẫn cần thiết"
       ],
       "promptHash": "51c2eb434e03ac97f2e2039886ac3b8a0df668b6d9d63a72ffc9a55b4b13d367",
-      "answerHash": "60fa10c533cc95cb9c19fc7ce30ac4ad83b0814d72ee290dbc94bef7fe1f5f4b"
+      "answerHash": "08ed71c44e69ac9f37cd42961769e193d64c903213cf66443b22819cb4b1ec23"
     },
     {
       "id": "uyen-lt-2-4",
@@ -819,7 +819,7 @@
         "Biến thể có ngưỡng trong giáo trình"
       ],
       "promptHash": "6ee4bd85f3226d926f87b0ff082ec97a456c171352cb269c6a98ccd8e9215cce",
-      "answerHash": "31a03b914b9e439960d72160837613bfb93481d739ad34368f9b6c2e34a438d7"
+      "answerHash": "8de3e7ee9ab3fd8238fed481e67e7b3b6600885ef98754df862c88c9cb20ae8d"
     },
     {
       "id": "uyen-lt-2-5",
@@ -832,7 +832,7 @@
         "Mặt nạ sai phân ngang"
       ],
       "promptHash": "e551dc6838b42b22fa4fa27971d59b40a82a971ccd29c1ceeb7465a0a5845d5a",
-      "answerHash": "a4228ce92f1ab6b59ff9cca65ed82a532560dcad9a575332ef9fc85352f2bd01"
+      "answerHash": "9349a54e3c07e0219380ba9ee5e3d6a1d48a13d44d90abffae163876acf74a44"
     },
     {
       "id": "uyen-lt-2-6",
@@ -847,7 +847,7 @@
         "Các bước tạo ảnh biên"
       ],
       "promptHash": "95dceac28d9a4f26e02488fe9aad0d7d01de29341ca00b82a2b443d3dbb177df",
-      "answerHash": "a68caf6f7c05d53893e4d1bc12d4291b57bcaacce688f8037077b804514c89e8"
+      "answerHash": "cedff6eef0e531018cec1ce774e38f598b017e9c04ac9cc5124cada93683a9b9"
     },
     {
       "id": "uyen-lt-2-7",
@@ -860,7 +860,7 @@
         "Vai trò của những bước then chốt"
       ],
       "promptHash": "82b1fb4bc7c5832737475f6c35e44f7de2562fff0782f4c0243b47ea09d8d426",
-      "answerHash": "0d4aecc1cf53f47b4c105032af0ca7a20dff3880595398951e4378e8a7aa177b"
+      "answerHash": "24a16393a2e91c964119dafd76e1735e58a578a124e5ac6fc2d7013e0366abae"
     },
     {
       "id": "uyen-lt-2-8",
@@ -874,7 +874,7 @@
         "Điều kiện cho kết quả tốt"
       ],
       "promptHash": "5860c50d44fc47a626b4779834f67e80a21b0edd76839640c1f37f497da7ea18",
-      "answerHash": "63f57c71f93ec01dd09c6d30fc919ccc502bcf79c1b97bf6b4c25cd99f16a3d0"
+      "answerHash": "8e9d69a9743f71bd2c2b366346ff8ef7cb6cd89d7464999fa2ec88b1ce4c7224"
     },
     {
       "id": "uyen-lt-2-9",
@@ -887,7 +887,7 @@
         "Trường hợp phù hợp và không phù hợp"
       ],
       "promptHash": "6043682f0fb698de44d9bb34b37a597a822bb489fffd65ccf343f5a1eb1f1622",
-      "answerHash": "8924c9a4e00eb99fb1e80fdbab13e11c63748a9a543d1623b694722b79bf246c"
+      "answerHash": "c5d4d1b10078f6f810ef64e3f5db0d7e3f09508a8159483c3219c25de95d234e"
     },
     {
       "id": "uyen-lt-2-10",
@@ -901,7 +901,7 @@
         "Yếu tố quyết định kết quả"
       ],
       "promptHash": "7e538eb81c14b09b6f3f448d348b6fe917694f68197f7e39da53c04bb7d067ee",
-      "answerHash": "efedc1f3a0553535a52ddd98773422fc8310f9266aff8ba5fbc97eb02b15d209"
+      "answerHash": "50a36ed2fc2e532666d09583a3fe83fab89341679336390b203b1adf384975e9"
     },
     {
       "id": "uyen-lt-2-11",
@@ -915,7 +915,7 @@
         "Yếu tố ảnh hưởng hiệu suất"
       ],
       "promptHash": "62828e261f393898c16f29decc293afe06f4e082583f5dcc13e50026d7760cf4",
-      "answerHash": "160ef5954c8047659bf5404ae52b58feb83a16067de0eea73414f37e606f44cb"
+      "answerHash": "90d28ab794ef94eee1aa5fc3340f1b8fa23eec2efce02a922b583b3174d13c2e"
     },
     {
       "id": "uyen-lt-2-12",
@@ -928,7 +928,7 @@
         "Ý tưởng và các bước"
       ],
       "promptHash": "d2fc8b6edcb2381cb6687f8eb227fe3576c2ccb0103b9cee304abccab4923872",
-      "answerHash": "fe5b12442335d0062170f897f306eca49d6c224d9f97159194ffbb04cd738798"
+      "answerHash": "e40011bc5ebf2d5c87d6f02f6e1f04c54b69a409985fa9b3cbca00696225f70e"
     },
     {
       "id": "uyen-lt-2-13",
@@ -942,7 +942,7 @@
         "Hoạt động"
       ],
       "promptHash": "23b74b0204fd1cb56fc4a2fbb994f6f4bae75673385863edf30f7647584d1f07",
-      "answerHash": "246b9435d7f4bc4e6de1c7285386608c25202b2c0d8178cc1d6e3bfa61895b61"
+      "answerHash": "544725d191ba4f6849e782c5e434d4e3a3376b1b2a176fafa5661ee8fdce3a80"
     },
     {
       "id": "uyen-lt-2-14",
@@ -956,7 +956,7 @@
         "Khía cạnh mô phỏng não người"
       ],
       "promptHash": "33bfdb771e3455fd997bf08e006003f6ea1ce72baba204be00f2dcd0edcd0cdf",
-      "answerHash": "fd78b967ccacbd7e500f25659d7ec00ee3b419df950726d88c9874b73b066932"
+      "answerHash": "c91cc4fd7477fa60cc99200e8ff1f033a3f1101e799e942963d24a7bcd2f9051"
     },
     {
       "id": "uyen-lt-2-15",
@@ -969,7 +969,7 @@
         "Ví dụ bằng số"
       ],
       "promptHash": "49c43d4b2f6b715f9c90b616e07ffa13f44efeeb147acefd914c1c845c49f06e",
-      "answerHash": "3e420715659abbb4e389ded2d4ad349a7f53c7fe788f904d91f81c207af89d85"
+      "answerHash": "bfea3acb8a465bef41cf9b84c273233b4cd868293f7c9d8048062d4e29b9f7a4"
     },
     {
       "id": "uyen-lt-2-16",
@@ -983,7 +983,7 @@
         "Trường hợp tính toán thực tế"
       ],
       "promptHash": "6f7414536c4ccf27d871f7fe7b5fbfd74fcb758261d47047d43463bbe4fb5a96",
-      "answerHash": "6c66aa2eb19f3ffb566b24f88bfa67fa0851b27ab5fba30a4bc13d77b0ff8821"
+      "answerHash": "39d85d60a3da926f9c32b796716193c4823a1a512ddbb633f9a4f4a3d5a55f1b"
     },
     {
       "id": "uyen-3-L1",
@@ -995,7 +995,7 @@
         "Ba biến đổi mức xám cơ bản"
       ],
       "promptHash": "2dcde6120d4f8dceb36586a344b20a5ad2e60fe3249c30c80e3afeb575e1317e",
-      "answerHash": "6a87f70831e8947d3d7fd6a61ee5d96cb4c60e669e899db4482132649b27b886"
+      "answerHash": "93760dc563940e852726f67e35dc96f09b7533708d1cb8213d1c5f03e88b4b71"
     },
     {
       "id": "uyen-3-L2",
@@ -1007,7 +1007,7 @@
         "Ảnh cân bằng lý tưởng"
       ],
       "promptHash": "224de906d774d3951517641966dc45db15650191bc57d64de897d147a9b81053",
-      "answerHash": "c96a903f62636a982c4e92b347bd327b12014afe903134a792bf8ccc59644a63"
+      "answerHash": "d76337b53a4778cc09fd168b0e286d37e721e6659600655ec74139ded3a47986"
     },
     {
       "id": "uyen-3-L3",
@@ -1019,7 +1019,7 @@
         "Xử lý biên ảnh"
       ],
       "promptHash": "fba11f6599ddc64c5c53d650e5899e2625116183e0556f0f7c6c9a1af94c2b63",
-      "answerHash": "8408ce567c91c5b3cfedf322fddcae3baabd008452e4b9e82f408b473e9a7af0"
+      "answerHash": "00a46a03935c0e9b8ad400c2dc0bdb919968314aa31f528b7e789c211606f9b4"
     },
     {
       "id": "uyen-3-L4",
@@ -1032,7 +1032,7 @@
         "Các loại nhiễu thường gặp"
       ],
       "promptHash": "0b578d01ac229995fe8a832c20cb49a7bbeefa77f2670a52e5d960daf76d54c1",
-      "answerHash": "883397ad68510deed42b48efb86a97ebd9ef4d70976931d76b8ad54d8a2032fa"
+      "answerHash": "53d5bc9e433e84ee88548531974cc0e4550e510b0d80ad809c267dd4828207db"
     },
     {
       "id": "uyen-3-L5",
@@ -1047,7 +1047,7 @@
         "Biến thể có ngưỡng trong giáo trình"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "31a03b914b9e439960d72160837613bfb93481d739ad34368f9b6c2e34a438d7"
+      "answerHash": "8de3e7ee9ab3fd8238fed481e67e7b3b6600885ef98754df862c88c9cb20ae8d"
     },
     {
       "id": "uyen-3-L6",
@@ -1060,7 +1060,7 @@
         "Ảnh hưởng của tỷ lệ tích lũy"
       ],
       "promptHash": "3ebe3e7ef247d01968253d7e68885d362a0fd3701f0a1d3dda70a994d6d1b6be",
-      "answerHash": "658c71ac9fb014461b3fc04eb71e3835087f4250912863bb9faa9ddb4f128aec"
+      "answerHash": "99357703194d96580203f4de79ced0a22d8cca97d3ad3a8182fcb634f5c79229"
     },
     {
       "id": "uyen-3-L7",
@@ -1073,7 +1073,7 @@
         "Trường hợp phù hợp và không phù hợp"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "8924c9a4e00eb99fb1e80fdbab13e11c63748a9a543d1623b694722b79bf246c"
+      "answerHash": "c5d4d1b10078f6f810ef64e3f5db0d7e3f09508a8159483c3219c25de95d234e"
     },
     {
       "id": "uyen-3-L8",
@@ -1086,7 +1086,7 @@
         "Đẳng điệu ISODATA"
       ],
       "promptHash": "3b68e3761064519649bc72156604c078371a0a96c1ca7a9d2ad6c3a7492374ff",
-      "answerHash": "87997a95b6f5284981262817b0193a57080d75345c186947c8d3d578aded5a5a"
+      "answerHash": "8fd7b3ea5273bbb485049b73b164b55a2069e5163e23123e3f41dec7e4ed3f7b"
     },
     {
       "id": "uyen-3-L9",
@@ -1103,7 +1103,7 @@
         "Điểm giữa và trung bình cắt tỉa"
       ],
       "promptHash": "a0daebdbd6084a14f145f49a817557a870f630cf068b6bc8098a77db65d23ce8",
-      "answerHash": "1079ae4eb8110be4bbb6279b9ed8c3934167de512c7e8eeeae7129479d51895b"
+      "answerHash": "7a3c3b7f6c9b456e4b21501671628c8a916b922e1ea841d76c13dee7ff74f4df"
     },
     {
       "id": "uyen-4-L1",
@@ -1115,7 +1115,7 @@
         "Hai ví dụ phối màu"
       ],
       "promptHash": "0d116e7f85396f073b97ba21bceab82b9a169fd3770bbee8a532cfc665d42500",
-      "answerHash": "59252868cca56b6e3ffe2ee2e1fe969834d8603cce9fe99ba34dd5b6bfde1715"
+      "answerHash": "28b996b13054ba531465182a583c65184548b4b8c031ef94d2e53bcd1421688a"
     },
     {
       "id": "uyen-4-L2",
@@ -1127,7 +1127,7 @@
         "Ứng dụng chọn và hiệu chỉnh màu"
       ],
       "promptHash": "ef8e16d3b4a8487f73f8905d885915a750ce0cf14122110985ee712a6f06032c",
-      "answerHash": "bf8e7acd28f6542c4296ade43142ab82fc3c072fc9c87d06cbeea4f90ec14c6d"
+      "answerHash": "c3a8ddaf812e55bf91e17b0e5b9bf72fd9b3d4e18088299cb5e16e0fdbd6d161"
     },
     {
       "id": "uyen-4-L3",
@@ -1139,7 +1139,7 @@
         "Vì sao thêm K"
       ],
       "promptHash": "95be68843d9a5fb8b414ef4d355c53561a856d01b6555e1eb02227ce40065102",
-      "answerHash": "b019af887bb381c35d61cc60377c8b36455cc1436e6c8ee8c47cc5572e9e0bfa"
+      "answerHash": "e63199cd82f710761c9b1f06456c57aa884473d4fd3dd1e86af19a1f3d2a4908"
     },
     {
       "id": "uyen-4-L4",
@@ -1152,7 +1152,7 @@
         "Ý nghĩa các chữ cái"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "e550cec33adce3c7ec671cc7fc69a1ddf7a89cb5db2def04bbff90387e58deb5"
+      "answerHash": "a88b31ead48a7aefe45d2330391bec6bbef5a8ec4fee7dfc8f33dbf1474667b6"
     },
     {
       "id": "uyen-4-L5",
@@ -1166,7 +1166,7 @@
         "Trường hợp sử dụng"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "e35d2c9075be63fd75aeda9f1b2505fa434415bac8d22dc0684169dfe6a0522b"
+      "answerHash": "602321b7ba0cd0b4a861a28a0559403232b8b00946160422899dec89a63a38d5"
     },
     {
       "id": "uyen-4-L6",
@@ -1179,7 +1179,7 @@
         "Ý tưởng cơ bản"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "b8045375e289cef7f9005d8dfbf4dc97d3f5e2680b957e15382611fe4776b767"
+      "answerHash": "3e8c585bf6c31a3bb42dc8392818296fc36dd87ea8cecbdbcdc77651bb83085c"
     },
     {
       "id": "uyen-4-L7",
@@ -1193,7 +1193,7 @@
         "Nhược điểm được khắc phục"
       ],
       "promptHash": "308ec13f5acb7e1aaa4fe60571120e1868b3edc3ec9159793c64edbcd0e28e0f",
-      "answerHash": "53e075190af04c042f33cb74b8986bd0e2aca3f27d8aa16d6fda5ccb3a6dafb2"
+      "answerHash": "56823736495a905fa4e493468368f28d96b06bf9ad73ddf7064e03cd2bfac5c8"
     },
     {
       "id": "uyen-4-L8",
@@ -1205,7 +1205,7 @@
         "(d) Sai — khuếch tán lỗi không giữ nguyên số mức xám"
       ],
       "promptHash": "6957bcc8ae9234f447140e8405549033f9d726ed186614c69701372c29a489e5",
-      "answerHash": "9f3e12b9a9e4e50634b68573c310e52f2246ada93efd9ddbc37dd0657ce01f5d"
+      "answerHash": "6e61306f80d65d18f6b99085ccd3f386043e419e8a0f26894565c31c6b6f6512"
     },
     {
       "id": "uyen-7-L1",
@@ -1219,7 +1219,7 @@
         "Quan hệ giữa fit và hit"
       ],
       "promptHash": "05e82fda9e06b57d52c75f4042d0b2ddf3f3ac45386a093c5f9bcb9f77682178",
-      "answerHash": "ce028fb6c59c8a0333f8150e6d33ab0a6c78abff17eafc5523605fa4588cf6b5"
+      "answerHash": "1ec8238255212195b5129b13d5f366ab9c0ebae01d0ac9fe6fa2a64cfc34a91d"
     },
     {
       "id": "uyen-7-L2",
@@ -1234,7 +1234,7 @@
         "Ảnh hưởng của SE"
       ],
       "promptHash": "5ce1181442bb7f810e131b553b850f05f2ae8eeb95fb0dc19920501169878ca9",
-      "answerHash": "9348dfa45c085be932206e1f061b391f870adacc2cab0b2deddd3afe7a184e2f"
+      "answerHash": "89c5bc0ddb1853d896a883c8ecf9e07bf6eb0993b6751df37ac596ad71e49b2c"
     },
     {
       "id": "uyen-7-L3",
@@ -1249,7 +1249,7 @@
         "Quan hệ bao hàm"
       ],
       "promptHash": "5c121f0a9ffba75786f6eac9c162df3f99b2ebb6662cf583fff677cb865d4743",
-      "answerHash": "8fd9fa2a078977e0e5c88a00f097ffd595d4348c20a51a45e1c6788971b593c5"
+      "answerHash": "d2a0d9e3fb52787027f957af46fc2e3054590618ac36fb8f687e74ac4f810802"
     },
     {
       "id": "uyen-7-L4",
@@ -1262,7 +1262,7 @@
         "Chọn SE và thứ tự"
       ],
       "promptHash": "81e9596f62018decc5dfbd34a676c26b16c69a2bee2d2153226bcb62ff909898",
-      "answerHash": "ea56bff1b7b4d1dc444f6f18d44cf9c76bb0f4e324867f695dfbf9ee4da65a98"
+      "answerHash": "824f3b7740f8d3433f785dd15fec14416bfe7bf9ab0186171b8ab9c5b766d535"
     },
     {
       "id": "uyen-7-L5",
@@ -1276,7 +1276,7 @@
         "Các lệnh MATLAB"
       ],
       "promptHash": "9581fb59328fdf7860d5f3b718363e02113a8e1291ccdf488a4ed7a82e3657fe",
-      "answerHash": "0942379a1de4141976279a234f0b725907da2ea8cc3d81f583d841f0499270e6"
+      "answerHash": "0dbeccaf2b2f365b4ed27f0889ad853e3214a740edb8ef2c5ffd6f2ddb077d61"
     },
     {
       "id": "uyen-7-L6",
@@ -1291,7 +1291,7 @@
         "Chọn SE và hạn chế"
       ],
       "promptHash": "56f82787df0bdebc2353aee9a8efe676fce18fcc51d95c60a57797d47e8d6589",
-      "answerHash": "e3588b1ad157e6490f348dda16bb0623a9cedd03596a40897bc7a9a8994ae743"
+      "answerHash": "9dd10e21e855911db78435518fb8fafbb82e7cbf0f9badce0e8f7850c0c08cd6"
     },
     {
       "id": "uyen-7-L7",
@@ -1305,7 +1305,7 @@
         "SE và ứng dụng"
       ],
       "promptHash": "b6dedf69cd0b08b1bd9a8489194c9adf525b8c62ec7e5d271b9eb780c88a46b9",
-      "answerHash": "4f7b39a8cdb6208abc8378b355e8fc0a18cff0ff634a0d0a09f1a8aa97b1a02b"
+      "answerHash": "bcff36258df3be4bc853246e89b8cd2ad7fddb95dd52edb7abda946415b5d944"
     },
     {
       "id": "uyen-7-L8",
@@ -1320,7 +1320,7 @@
         "(f) Đúng — đối ngẫu co và giãn"
       ],
       "promptHash": "7c236904e0ab703aa38aadf4644b3b882ffdd2dd52bfb1d0312407dbf793253c",
-      "answerHash": "749889498e15aed861d36a70299684508feec8f070017988cf444809bf0c68b8"
+      "answerHash": "1513f77373128600bb98cbf4887dd91e491fda5d5acf9244f07cbdff6488a7c6"
     },
     {
       "id": "uyen-6-L1",
@@ -1332,7 +1332,7 @@
         "Ví dụ bằng số"
       ],
       "promptHash": "81e4d0af76f48fb294680b376bcc873eaf6c6d7b9702e03e7576e5ab443bf954",
-      "answerHash": "307a8e001a542139942d3b349ba66c551a2b5257979ef98809d5ee1ecafd644f"
+      "answerHash": "750f0da7bdc0c22bd6fb575501350e45b539e38ecfe5becd15155734c2ecc034"
     },
     {
       "id": "uyen-6-L2",
@@ -1344,7 +1344,7 @@
         "Trường hợp tính toán thực tế"
       ],
       "promptHash": "613835940a5fc34287403981d51ec0d34beec21d425fc1b7ecafff13a7e4e63b",
-      "answerHash": "8b0642defec7cdde615b0135d129401c5bd430aca40186cbb9f304ae34da895b"
+      "answerHash": "a49f02454c0ba7478e3ad384b755318d44a7d41ad7996a834db26486efeb6c71"
     },
     {
       "id": "uyen-6-L3",
@@ -1358,7 +1358,7 @@
         "So sánh với Huffman"
       ],
       "promptHash": "8a175dd65d3bc88961802bb46dcaa5ad807b0eb5cdd4d285615f7241992a6df9",
-      "answerHash": "d34863cf6a69ec9b3a176c0f49ec273f3aa6b969a0d0358800ba84049b3ddaaa"
+      "answerHash": "663a357f535a99c9caca8b376e50f7fbfbdb9b80e4b809c02a78679932d05291"
     },
     {
       "id": "uyen-6-L4",
@@ -1372,7 +1372,7 @@
         "Ba kiểu dư thừa"
       ],
       "promptHash": "27771b47645b4bc96784c5c9294def6a1b15dc2218be3b06d1411d2c15a9f776",
-      "answerHash": "1e5a1a9c1974de55e537f50472bd8388e7e76cafb63e5c6ab5148d4f93ffa4d3"
+      "answerHash": "f074d475cb28182e889a3a173990388875de109a6b5ec39c58b4efe19a726391"
     },
     {
       "id": "uyen-6-L5",
@@ -1387,7 +1387,7 @@
         "Ảnh hưởng của lỗi bit"
       ],
       "promptHash": "3db1c4e4d9430fbdba7370bb560d72dda464d2c3bc717a5e851e0b50ee7ddf99",
-      "answerHash": "ae5d06ceeddd183a578e3994c8b3b0123453809b6c4d95abce90336c1fd1cc7f"
+      "answerHash": "5cdad0f9abe2e7305e4194a095feed45c309e5e310f5f8fa789c105ded6efe82"
     },
     {
       "id": "uyen-6-L6",
@@ -1402,7 +1402,7 @@
         "Hai công thức khách quan"
       ],
       "promptHash": "dcdfb14714713a6d346847aeb23da2f9b5e092d701b2a42bbcbd476b5dafdf81",
-      "answerHash": "a9ffa4dc1a91c05d21a67b9585b9f919c068a0748654293b86a6636e4d2c9e74"
+      "answerHash": "cfead4efbf367225d374f5e5bc3d189ac7253e2a10649c028b56afacd4c3aaa1"
     },
     {
       "id": "uyen-6-L7",
@@ -1415,7 +1415,7 @@
         "Chức năng từng khối"
       ],
       "promptHash": "bac1305d3c2b7e450e4c5acf0b4934e47bcd547f369b9a2479cf07fa8697d780",
-      "answerHash": "42a8b21f622778c0f421a682c7d9c4b5fa3bafd4e1d27057cf4c1f7a24cc6a63"
+      "answerHash": "bdef48634d51dcf04441e155b62ae04584de3ecfc02a7035772b1319c986ddec"
     },
     {
       "id": "uyen-6-L8",
@@ -1430,7 +1430,7 @@
         "DC dùng DPCM, AC dùng RLE"
       ],
       "promptHash": "9b2f6086d5588d8bd4239c2decc214235faf8402e4bf48799978ed58bdebcc35",
-      "answerHash": "1ca0c54920f70d8386495fdea2633ee33d515d71f52fd250d7f12712c75c44c4"
+      "answerHash": "21be8facc3ccf5903d4cc1455e1557d85779b5469ee276856e4037cdf4741703"
     },
     {
       "id": "uyen-6-L9",
@@ -1444,7 +1444,7 @@
         "(e) Đúng với bảng lượng tử JPEG thường dùng"
       ],
       "promptHash": "cfec45b18357727aed95d954a1390a2f7c0d47da032c95e38f4980fb5158b7e4",
-      "answerHash": "af658692ca11317e3483a9a7b83396984775e06c480a1e42bbb088c2ef1ed552"
+      "answerHash": "e41ddb04fa700789e7555f4a64dbc634477704984c624541ec289001306440b0"
     }
   ]
 }

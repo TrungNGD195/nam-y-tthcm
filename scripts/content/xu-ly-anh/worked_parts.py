@@ -255,10 +255,9 @@ def diffuse_parts(s, ident=''):
         formula=r'\bar I=\frac1N\sum_{r,c}I(r,c)',
         symbols='I(r,c) là mức xám tại điểm (r,c); N là tổng số điểm ảnh; Ī là độ sáng trung bình trên toàn ảnh (điểm đen = 0, điểm trắng = 255).',
         method='Tách ngưỡng trực tiếp từng điểm ảnh của ảnh gốc với cùng ngưỡng θ (không truyền sai số), đếm số điểm trắng (255) và tính độ sáng trung bình Ī của hai ảnh nhị phân để đối chiếu với ảnh gốc.',
-        substitution='1. Mục đích và ưu điểm của kỹ thuật khuếch tán lỗi:\n'
-                     '• Mục đích: Dùng để biểu diễn ảnh đa mức xám (0..255) sang ảnh nhị phân chỉ có hai mức (0 và 255) phục vụ in ấn hoặc hiển thị hai mức mà vẫn giữ được cảm nhận chi tiết và sắc độ xám.\n'
-                     '• Ưu điểm hơn tách ngưỡng thông thường: Bằng cách cộng dồn sai số lượng tử hóa sang các điểm ảnh kế tiếp, tổng (và trung bình) độ sáng trên từng vùng lân cận cũng như toàn ảnh được bảo toàn sát với ảnh gốc hơn.\n'
-                     '2. Đối chiếu số liệu trên bài toán:\n• ' + s['result'] + extra_row2,
+        substitution='• Mục đích của khuếch tán lỗi: Biểu diễn ảnh đa mức xám (0..255) sang ảnh nhị phân chỉ có hai mức (0 và 255) phục vụ in ấn hoặc hiển thị hai mức mà vẫn giữ được cảm nhận chi tiết và sắc độ xám.\n'
+                     '• Ưu điểm hơn tách ngưỡng thông thường: Nhờ cộng dồn sai số lượng tử hóa sang các điểm ảnh kế tiếp, mật độ điểm trắng và độ sáng trung bình trên từng vùng lân cận cũng như toàn ảnh được bảo toàn sát với ảnh gốc hơn.\n'
+                     '• ' + s['result'] + extra_row2,
         result='Ảnh khuếch tán lỗi phân bố mật độ điểm trắng (255) hợp lý hơn và giữ độ sáng trung bình toàn ảnh sát với ảnh gốc hơn so với tách ngưỡng thông thường.',
         blocks=[b[1]]
     )
@@ -284,19 +283,18 @@ def organize(ident,original):
     elif ident in ['bank-4-5','bank-4-6','uyen-3-T10']:
         add('Câu (a) — Tìm ngưỡng và tách ảnh',*s)
         add('Câu (b) — Khi có nhiều ngưỡng cực đại',plain('Giải thích trường hợp có nhiều ngưỡng đạt cực đại và cách xử lý.',
-          '1. Có thể tìm được nhiều ngưỡng không? Có — khi hàm tiêu chuẩn phương sai giữa hai lớp f(g) cùng đạt giá trị cực đại lớn nhất tại nhiều mức xám g₁, g₂, …, g_k khác nhau (thường gặp khi giữa hai cụm mức xám có các mức tần suất bằng 0 hoặc biểu đồ có tính đối xứng đặc biệt).\n'
-          '2. Cách xử lý theo lý thuyết:\n'
-          '• Giữ đầy đủ tập các nghiệm đạt cực đại {g₁, …, g_k}.\n'
-          '• Nếu các ngưỡng cực đại đứng liền nhau (hoặc có cùng tần suất tích lũy t(g) nên tạo ra cùng một phân hoạch ảnh nhị phân), hoặc nếu ngưỡng trung bình θ̄ = (g₁ + … + g_k)/k vẫn đạt giá trị cực đại f(⌊θ̄⌋) = f_max thì chọn ngưỡng trung bình θ̄.\n'
-          '• Nếu ngưỡng trung bình rơi vào một mức xám ở giữa có f(g) < f_max (như trường hợp hai cực đại rời nhau bị ngăn bởi thung lũng), tuyệt đối không lấy trung bình mà phải chọn một trong các mức xám thực sự đạt cực đại f_max và nêu rõ quy ước chọn.'))
+          '• Khả năng xuất hiện nhiều ngưỡng: Có thể tìm được nhiều ngưỡng khi hàm tiêu chuẩn phương sai giữa hai lớp f(g) cùng đạt giá trị cực đại lớn nhất tại nhiều mức xám g₁, g₂, …, g_k khác nhau (thường gặp khi giữa hai cụm mức xám có các mức tần suất bằng 0 hoặc biểu đồ có tính đối xứng).\n'
+          '• Bước 1 xử lý: Liệt kê đầy đủ tập các nghiệm cùng đạt cực đại {g₁, …, g_k}.\n'
+          '• Trường hợp lấy được trung bình: Nếu các ngưỡng cực đại đứng liền nhau (cùng tần suất tích lũy t(g) nên tạo cùng một phân hoạch ảnh nhị phân), hoặc nếu ngưỡng trung bình θ̄ = (g₁ + … + g_k)/k vẫn đạt giá trị cực đại f(⌊θ̄⌋) = f_max thì chọn ngưỡng trung bình θ̄.\n'
+          '• Trường hợp không lấy trung bình: Nếu ngưỡng trung bình rơi vào một mức xám ở giữa có f(g) < f_max (như hai cực đại rời nhau bị ngăn bởi thung lũng), tuyệt đối không lấy trung bình mà phải chọn một trong các mức xám thực sự đạt cực đại f_max và nêu rõ quy ước chọn.'))
     elif ident in ['bank-4-7','bank-4-8','bank-4-8-bs']:
         add('Câu (a) — Đẳng điệu cho ảnh I',s[0]);add('Câu (b) — Đối xứng nền cho ảnh I′',s[1]);add('Câu (c) — Đánh giá và chọn phương pháp',*s[2:])
     elif ident=='bank-4-9':
         add('Câu (a) — Mã hóa và giải mã',*s);add('Câu (b) — Ý tưởng, hạn chế và xử lý',plain('Nêu ý tưởng cơ bản, hạn chế và giải pháp của thuật toán mã hóa LZW.',
-          '1. Ý tưởng cơ bản của mã hóa LZW: Xây dựng từ điển thích nghi (adaptive dictionary) ngay trong quá trình đọc dữ liệu để thay thế các chuỗi ký hiệu lặp lại bằng một mã số mục lục ngắn hơn. Nhờ bộ giải mã ở phía nhận cũng tự động xây dựng lại chính xác cùng bộ từ điển đó từ luồng mã nhận được, bên gửi hoàn toàn không cần truyền bảng từ điển kèm theo dữ liệu.\n'
-          '2. Vấn đề (hạn chế) của LZW và cách giải quyết:\n'
-          '• Tràn bộ từ điển khi dữ liệu dài: Số lượng chuỗi mới tăng liên tục làm đầy bộ nhớ từ điển và đòi hỏi từ mã dài hơn. Cách giải quyết: Khi từ điển đạt kích thước tối đa (ví dụ 4096 mục với mã 12 bit), hai phía thống nhất hoặc đóng băng từ điển (ngừng thêm mục mới), hoặc phát mã xóa (CLEAR code) để khởi tạo lại từ điển từ đầu, hoặc loại bỏ các mục ít dùng nhất (LRU).\n'
-          '• Hiện tượng nở dữ liệu trên ảnh nhỏ/ít lặp: Khi dữ liệu quá ngắn hoặc quá ngẫu nhiên, các chuỗi lặp chưa kịp xuất hiện mà mỗi từ mã lại dùng nhiều bit hơn ký hiệu gốc nên dung lượng sau mã hóa có thể lớn hơn ban đầu.'))
+          '• Ý tưởng cơ bản của LZW: Xây dựng từ điển thích nghi (adaptive dictionary) ngay trong quá trình đọc dữ liệu để thay thế các chuỗi ký hiệu lặp lại bằng một mã số mục lục ngắn hơn.\n'
+          '• Không cần truyền từ điển: Bộ giải mã ở phía nhận tự động xây dựng lại chính xác cùng bộ từ điển đó từ luồng mã nhận được, nên bên gửi không cần truyền bảng từ điển kèm theo dữ liệu.\n'
+          '• Hạn chế tràn bộ từ điển và cách giải quyết: Khi dữ liệu dài, số lượng chuỗi mới tăng liên tục làm đầy bộ nhớ từ điển và đòi hỏi từ mã dài hơn; giải quyết bằng cách giới hạn kích thước từ điển tối đa (ví dụ 4096 mục với mã 12 bit), sau đó đóng băng từ điển (ngừng thêm mục mới), phát mã xóa (CLEAR) để khởi tạo lại từ đầu, hoặc xóa mục ít dùng nhất (LRU).\n'
+          '• Hạn chế nở dữ liệu trên ảnh nhỏ/ít lặp: Khi dữ liệu quá ngắn hoặc ngẫu nhiên, các chuỗi lặp chưa kịp xuất hiện mà mỗi từ mã lại dùng nhiều bit hơn ký hiệu gốc nên dung lượng sau mã hóa có thể lớn hơn ban đầu.'))
     elif ident=='uyen-3-T5':
         for title,indices in [('a',[0]),('b',[1]),('c',[2]),('d',[3]),('e',[4,5]),('f',[6,7])]:
             add(f'Câu ({title}) — '+{'a':'Tăng sáng','b':'Giảm sáng','c':'Âm bản','d':'Logarithm','e':'Hai giá trị gamma','f':'Kéo giãn và nhận xét'}[title],*[s[i] for i in indices])
@@ -345,11 +343,12 @@ def organize(ident,original):
         add('Câu (a) — Ngưỡng ảnh đã cho',s[0])
         b_step = deepcopy(s[1])
         b_step['lead'] = 'Áp dụng thuật toán Otsu cho biểu đồ đối xứng có nhiều cực đại và nêu nguyên tắc xử lý.'
-        b_step['result'] = ('1. Trường hợp tìm được nhiều ngưỡng: Xảy ra khi hàm tiêu chuẩn f(g) đạt giá trị lớn nhất tại nhiều mức xám khác nhau. Nguyên tắc chung là chỉ được lấy trung bình các ngưỡng cực đại nếu mức trung bình đó vẫn giữ nguyên phân hoạch tối ưu (đạt cùng giá trị f_max).\n'
-                            '2. Nhận xét trên biểu đồ h(g) = [7, 2, 2, 1, 11, 11, 1, 2, 2, 7] (N = 46, μ = 4,5):\n'
-                            '• Hàm f(g) đạt cực đại tại hai mức rời nhau là g = 3 và g = 5 với f(3) = f(5) = 200/21 ≈ 9,52381.\n'
-                            '• Tại mức nằm giữa là g = 4: t(4) = 23 = N/2 và m(4) = 4,5 = μ nên f(4) = 0 (thấp nhất, hoàn toàn không tối ưu vì hai đỉnh lớn 11 tại g = 4 và g = 5 bị cắt đôi làm hai lớp có cùng trung bình 4,5).\n'
-                            '• Vì vậy ở bài này không được lấy trung bình (3 + 5)/2 = 4, mà phải chọn một trong hai ngưỡng thực sự đạt cực đại là θ = 3 hoặc θ = 5.')
+        b_step['substitution'] += (
+            '\n• Nguyên tắc khi có nhiều ngưỡng cực đại: Chỉ được lấy trung bình cộng các ngưỡng cực đại nếu mức trung bình đó vẫn giữ nguyên phân hoạch tối ưu (đạt cùng giá trị f_max).\n'
+            '• Phân tích cực đại trên biểu đồ h(g) = [7, 2, 2, 1, 11, 11, 1, 2, 2, 7] (N = 46, μ = 4,5): Hàm f(g) đạt cực đại tại hai mức rời nhau là g = 3 và g = 5 với f(3) = f(5) = 200/21 ≈ 9,52381.\n'
+            '• Phân tích tại mức trung bình g = (3 + 5)/2 = 4: Có t(4) = 23 = N/2 và m(4) = 4,5 = μ nên f(4) = 0 (thấp nhất, hoàn toàn không tối ưu vì hai đỉnh lớn 11 tại g = 4 và g = 5 bị cắt đôi làm hai lớp có cùng trung bình 4,5).'
+        )
+        b_step['result'] = 'Hàm f(g) đạt cực đại tại hai mức rời nhau g = 3 và g = 5 (f ≈ 9,52381), trong khi mức giữa g = 4 có f(4) = 0 không tối ưu ⇒ Tuyệt đối không lấy trung bình mà chọn một nghiệm cực đại θ = 3 (hoặc θ = 5).'
         add('Câu (b) — Ví dụ nhiều ngưỡng cực đại',b_step)
     elif ident in ['bank-3-10','bank-3-11','uyen-7-T1','uyen-7-T2']:
         parts=morph_parts(s[0]);prefix='Câu (a)' if ident.startswith('uyen') else 'Phép tính'
@@ -392,10 +391,10 @@ def organize(ident,original):
                  result='Thu được ma trận ảnh mở O = A ∘ B (12 điểm 1) và ảnh đóng C = A • B (24 điểm 1) như trên.'))
         add('Câu (b) — Kiểm tra bao hàm',
             plain('Kiểm tra trực tiếp quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B trên từng điểm ảnh.',
-                  'Đối chiếu tọa độ các điểm bằng 1 trên ba ma trận O = A ∘ B (12 điểm 1), A (21 điểm 1) và C = A • B (24 điểm 1):\n'
-                  '• Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A ⇒ A ∘ B ⊆ A.\n'
-                  '• Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng chỉ bổ sung thêm 3 điểm 1 tại lỗ (4,4) và hai góc lõm (2,5), (2,6)) ⇒ A ⊆ A • B.\n'
-                  '• Vậy quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được.'))
+                  '• Số lượng điểm ảnh bằng 1 trên ba ma trận: ảnh mở O = A ∘ B có 12 điểm 1, ảnh gốc A có 21 điểm 1 và ảnh đóng C = A • B có 24 điểm 1.\n'
+                  '• Kiểm tra A ∘ B ⊆ A: Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A.\n'
+                  '• Kiểm tra A ⊆ A • B: Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng chỉ bổ sung thêm 3 điểm 1 tại lỗ (4,4) và hai góc lõm (2,5), (2,6)).\n'
+                  '• Kết luận: Quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được.'))
         add('Câu (c) — Lặp lại và tính lũy đẳng',
             take(s[0],lead='Tính (A ∘ B) ∘ B và (A • B) • B, so sánh với câu (a) và rút ra tính chất.',
                  formula=r'(A\circ B)\circ B=A\circ B,\quad (A\bullet B)\bullet B=A\bullet B',
@@ -440,13 +439,16 @@ def organize(ident,original):
     elif ident=='uyen-7-T10':
         add('Câu (a) — Hai hạt giống',s[0])
         b_step = deepcopy(s[1])
-        b_step['result'] = ('Khi X₀ chỉ có 1 điểm (3,3) nằm trong vùng bên trái, quá trình lặp dừng ở k = 2 và chỉ làm đầy được duy nhất vùng kín bên trái (4 điểm bên trong, hợp với biên thành 28 điểm 1), còn vùng kín bên phải hoàn toàn không được tô.\n'
-                            '• Nhận xét: Mỗi điểm hạt giống chỉ lan được trong miền liên thông chứa nó; do đó nếu ảnh có m vùng khép kín tách rời nhau thì phải chọn ít nhất m điểm bắt đầu X₀ (mỗi vùng kín ít nhất 1 hạt giống).')
+        b_step['substitution'] += (
+            '\n• Phạm vi được tô khi X₀ = {(3,3)}: Quá trình lặp dừng ở k = 2 và chỉ làm đầy được duy nhất vùng kín bên trái (4 điểm bên trong, hợp với biên thành 28 điểm 1), còn vùng kín bên phải hoàn toàn không được tô.\n'
+            '• Số điểm hạt giống tối thiểu: Vì mỗi hạt giống chỉ lan được trong miền liên thông chứa nó, nếu ảnh có m vùng khép kín tách rời nhau thì phải chọn ít nhất m điểm bắt đầu X₀ (mỗi vùng kín ít nhất 1 hạt giống).'
+        )
+        b_step['result'] = 'Khi X₀ chỉ có 1 điểm (3,3), chỉ vùng kín bên trái được làm đầy; tổng quát với m vùng khép kín tách rời cần tối thiểu m điểm hạt giống.'
         add('Câu (b) — Một hạt giống',b_step)
         add('Câu (c) — Nền ngoài và cách tô toàn bộ',*s[2:])
     elif ident=='uyen-7-T11':
         s_b = deepcopy(s[1])
-        s_b['result'] += '\n• Giải thích sự khác nhau so với câu (a): Tại góc (3,2) và (4,3), hai điểm ảnh bằng 1 chỉ tiếp xúc chéo với nhau (8-liên thông nhưng không 4-liên thông). Khi dùng B vuông 3×3 (8 hướng) ở câu (a), vết lan đi qua được cặp điểm chéo (3,2) → (4,3) để lấy trọn 5 điểm; khi dùng B chữ thập (4 hướng) ở câu (b), vết lan bị chặn lại tại (3,2) nên chỉ trích được 3 điểm {(2,2), (2,3), (3,2)}.'
+        s_b['substitution'] += '\n• Giải thích sự khác nhau so với câu (a): Tại góc (3,2) và (4,3), hai điểm ảnh bằng 1 chỉ tiếp xúc chéo với nhau (8-liên thông nhưng không 4-liên thông); khi dùng B vuông 3×3 (8 hướng) ở câu (a) vết lan đi qua được cặp điểm chéo (3,2) → (4,3) để lấy trọn 5 điểm, còn khi dùng B chữ thập (4 hướng) ở câu (b) vết lan bị chặn lại tại (3,2) nên chỉ trích được 3 điểm {(2,2), (2,3), (3,2)}.'
         for l,title,v in zip('abcd',['SE vuông, hạt (2,2)','SE chữ thập','Hạt (2,7)','Đếm thành phần'],[s[0], s_b, s[2], s[3]]):add(f'Câu ({l}) — {title}',v)
     elif ident in ['bank-3-8','bank-3-9']:
         rows = s[0]['blocks'][1]['rows']; nb = sum(r[1] for r in rows); n1 = 4*nb; n2 = sum(r[1]*len(r[3]) for r in rows)
@@ -484,7 +486,8 @@ def finish_other(ident,s):
             result='Từ bảng ghép nút cây Huffman (nhánh trái = 0, nhánh phải = 1), ta thu được bảng từ mã Huffman tối ưu cho 8 mẫu khối 2×2 như trên.',
             blocks=[s[1]['blocks'][0],s[0]['blocks'][1]]))
         add('Câu (c) — Ma trận mã',plain('Thay từng khối 2×2 trong ảnh bằng từ mã Huffman tương ứng để viết ma trận mã hóa I_kq.',
-          'Mỗi phần tử tại hàng r, cột c (r ∈ {1..3}, c ∈ {1..10}) của ma trận I_kq là chuỗi bit từ mã Huffman của khối 2×2 tại đúng vị trí đó trong ảnh gốc I.',
+          '• Quy tắc ánh xạ: Mỗi phần tử tại hàng r, cột c (r ∈ {1..3}, c ∈ {1..10}) của ma trận I_kq là chuỗi bit từ mã Huffman của khối 2×2 tại đúng vị trí đó trong ảnh gốc I.\n'
+          '• Đối chiếu với bảng mã ở câu (b): Khối 0000 thay bằng "0", khối 0011 thay bằng "100", khối 1111 thay bằng "111", ..., thu được ma trận mã hóa 3×10 dưới đây.',
           method='Đối chiếu từng khối 2×2 trên ma trận chia khối ở câu (a) với bảng mã Huffman ở câu (b) để ghi từ mã vào đúng tọa độ khối (ví dụ khối '+str(rows[0][0])+' thay bằng từ mã "'+str(rows[0][3])+'").',
           blocks=s[1]['blocks'][1:]))
         bit_terms = ' + '.join(f'{r[1]}·{len(r[3])}' for r in rows)
@@ -519,33 +522,34 @@ def finish_other(ident,s):
                               f'• Tỷ lệ nén: CR = n₁ / n₂ = {n1} / {n2_huff} ≈ {n1/n2_huff:.5f}.',
                  result=f'Mã hóa Huffman sử dụng n₂ = {n2_huff} bit (so với n₁ = {n1} bit ban đầu), đạt tỷ lệ nén CR = {n1}/{n2_huff} ≈ {n1/n2_huff:.5f}.'))
         add('Câu (b) — Đổi nhánh hoặc hòa tần suất',plain('Giải thích ảnh hưởng của việc hoán đổi hai ký hiệu cùng tần suất (n = 4) hoặc đảo nhãn nhánh 0/1.',
-            '1. Bộ từ mã cụ thể có thay đổi: Khi đổi vị trí ghép giữa hai mẫu khối có cùng tần suất n = 4 (như khối 0101 và khối 1101) hoặc đổi nhãn nhánh trái/phải (0 ↔ 1) tại một nút trong cây Huffman, các từ mã nhị phân gán cho từng khối và chuỗi bit mã hóa cụ thể sẽ thay đổi (ví dụ bit 0 đảo thành bit 1 hoặc hai khối cùng tần suất đổi từ mã cho nhau).\n'
-            f'2. Tổng số bit sau mã hóa n₂ = {n2_huff} bit và tỷ lệ nén CR hoàn toàn KHÔNG thay đổi: Bởi vì hai ký hiệu có cùng tần suất n_i = 4 khi hoán đổi vị trí chỉ đổi chỗ giữa hai lá có độ sâu (hoặc đóng góp tổng n_i·ℓ_i) tương đương trên cây tối ưu, và việc đảo nhãn 0 ↔ 1 ở một nút không làm thay đổi độ dài ℓ_i của bất kỳ từ mã nào nên tổng n₂ = ∑ n_i·ℓ_i luôn giữ nguyên giá trị tối ưu {n2_huff} bit.'))
-        add('Câu (c) — Mã độ dài cố định',plain('Tính số bit mỗi khối, dung lượng n₂ và tỷ lệ nén CR khi dùng mã độ dài cố định rồi so sánh.',
-          'Mã độ dài cố định gán cùng một số bit b như nhau cho tất cả các mẫu khối 2×2 xuất hiện trong ảnh.',
+            '• Bộ từ mã cụ thể có thay đổi: Khi đổi thứ tự ghép giữa hai mẫu khối có cùng tần suất n = 4 (như khối 0101 và khối 1101) hoặc đảo nhãn nhánh trái/phải (0 ↔ 1) tại một nút, các từ mã nhị phân gán cho từng khối và chuỗi bit mã hóa cụ thể sẽ thay đổi.\n'
+            f'• Tổng số bit sau mã hóa n₂ = {n2_huff} bit và tỷ lệ nén CR hoàn toàn KHÔNG thay đổi: Hai ký hiệu có cùng tần suất n_i = 4 khi hoán đổi vị trí chỉ đổi chỗ giữa hai lá có độ sâu (hoặc đóng góp tổng n_i·ℓ_i) tương đương trên cây tối ưu.\n'
+            f'• Bảo toàn độ dài mã: Việc đảo nhãn 0 ↔ 1 ở bất kỳ nút nào trên cây không làm thay đổi độ dài ℓ_i của các từ mã nên tổng số bit n₂ = ∑ n_i·ℓ_i luôn giữ nguyên giá trị tối ưu {n2_huff} bit.'))
+        add('Câu (c) — Mã độ dài cố định',dict(
+          lead='Tính số bit mỗi khối, dung lượng n₂ và tỷ lệ nén CR khi dùng mã độ dài cố định rồi so sánh.',
           formula=r'b=\lceil\log_2 M\rceil,\quad n_{2,\text{cố định}}=N_b\cdot b,\quad C_R=\frac{n_1}{n_{2,\text{cố định}}}',
           symbols='M là số mẫu khối 2×2 khác nhau xuất hiện trong ảnh; b là số bit cố định cho mỗi khối; N_b là tổng số khối 2×2; n₁, n₂ là tổng số bit trước và sau mã hóa.',
           method='Tìm số nguyên nhỏ nhất b thỏa 2^b ≥ M (tức b = ⌈log₂ M⌉), nhân b với tổng số khối N_b để có n₂ rồi tính CR = n₁/n₂ và đối chiếu với câu (a).',
           substitution=f'• Ảnh có M = {m} mẫu khối 2×2 khác nhau ⇒ Mỗi khối cần ít nhất: b = ⌈log₂({m})⌉ = {fixed} bit/khối (vì 2² = 4 < {m} ≤ 2³ = 8).\n'
                        f'• Tổng số bit sau mã hóa cố định: n₂ = N_b × b = {nb} × {fixed} = {n2} bit.\n'
-                       f'• Tỷ lệ nén của mã cố định: CR = n₁ / n₂ = {n1} / {n2} = {n1/n2:.5f}.',
-          result=f'So sánh: Mã độ dài cố định cần b = {fixed} bit/khối, tốn n₂ = {n2} bit (CR = {n1/n2:.5f}); trong khi mã Huffman ở câu (a) gán từ mã ngắn (2 bit) cho hai khối xuất hiện nhiều nhất (1111 và 1000) nên chỉ tốn n₂ = {n2_huff} bit (CR ≈ {n1/n2_huff:.5f}), tiết kiệm hơn {n2 - n2_huff} bit.'))
+                       f'• Tỷ lệ nén của mã cố định: CR = n₁ / n₂ = {n1} / {n2} = {n1/n2:.5f}.\n'
+                       f'• So sánh với mã Huffman ở câu (a): Mã cố định gán đều {fixed} bit cho mọi khối nên tốn {n2} bit, trong khi mã Huffman gán từ mã ngắn (2 bit) cho hai khối xuất hiện nhiều nhất (1111 và 1000) nên chỉ tốn {n2_huff} bit (tiết kiệm được {n2 - n2_huff} bit).',
+          result=f'Mã độ dài cố định cần b = {fixed} bit/khối, n₂ = {n2} bit, CR ≈ {n1/n2:.5f} (kém hiệu quả hơn mã Huffman có n₂ = {n2_huff} bit, CR ≈ {n1/n2_huff:.5f}).'))
     elif ident=='uyen-6-T3':
         add('Câu (a) — Tính tiền tố',plain('Chứng minh bảng mã đã cho là mã tiền tố và giải thích khả năng giải mã tức thời.',
-            '1. Chứng minh mã tiền tố: Xét 5 từ mã trong bảng: A = "0", B = "10", C = "110", D = "1110", E = "1111".\n'
+            '• Xét 5 từ mã trong bảng: A = "0", B = "10", C = "110", D = "1110", E = "1111".\n'
             '• Từ mã của A ("0") bắt đầu bằng bit 0, trong khi cả 4 từ mã B, C, D, E đều bắt đầu bằng bit 1 ⇒ "0" không là tiền tố của bất kỳ từ mã nào khác.\n'
             '• Từ mã của B ("10") có bit thứ hai là 0, trong khi C, D, E đều có hai bit đầu là "11" ⇒ "10" không là tiền tố của C, D, E.\n'
-            '• Từ mã của C ("110") có bit thứ ba là 0, trong khi D và E đều có ba bit đầu là "111" ⇒ "110" không là tiền tố của D, E.\n'
-            '• Hai từ mã D ("1110") và E ("1111") cùng có độ dài 4 bit và khác nhau ở bit thứ tư ⇒ không từ mã nào là tiền tố của từ mã nào. Vậy đây là bộ mã tiền tố (prefix code).\n'
-            '2. Giải thích khả năng giải mã tức thời: Vì không có từ mã nào là phần đầu của từ mã khác (mỗi từ mã ứng với một nút lá riêng biệt trên cây nhị phân), khi đọc từng bit từ trái sang phải, ngay tại thời điểm chuỗi bit vừa đọc khớp với một từ mã trong bảng, bộ giải mã chắc chắn 100% đó là ký hiệu cần xuất mà không cần đọc thử các bit tiếp theo.'))
+            '• Từ mã của C ("110") có bit thứ ba là 0, trong khi D và E đều có ba bit đầu là "111" ⇒ "110" không là tiền tố của D, E; hai từ mã D ("1110") và E ("1111") cùng dài 4 bit và khác nhau ở bit cuối ⇒ Vậy đây là bộ mã tiền tố (prefix code).\n'
+            '• Khả năng giải mã tức thời: Vì không có từ mã nào là phần đầu của từ mã khác (mỗi từ mã ứng với một nút lá riêng biệt trên cây nhị phân), khi đọc từng bit từ trái sang phải, hễ chuỗi bit khớp với một từ mã thì bộ giải mã xuất ngay ký hiệu đó mà không cần đọc thử các bit tiếp theo.'))
         add('Câu (b) — Giải mã và dựng ảnh',s[0]);add('Câu (c) — Tỷ lệ nén',s[1]);add('Câu (d) — Đảo bit và nhận xét',s[2])
     elif ident=='uyen-6-T4':
         add('Câu (a) — Mã hóa và giải mã',*s[:2]);add('Câu (b) — Số bit và tỷ lệ nén',s[2])
         add('Câu (c) — Ý tưởng và hạn chế',plain('Nêu ý tưởng cơ bản của mã hóa LZW, vấn đề phát sinh và cách giải quyết.',
-            '1. Ý tưởng cơ bản của LZW: LZW là phương pháp nén từ điển thích nghi — tự động ghi nhớ các chuỗi ký hiệu vừa gặp vào từ điển với mã số mới để khi gặp lại chuỗi đó (hoặc chuỗi dài hơn) sẽ thay thế cả chuỗi bằng một mã số duy nhất. Phía giải mã tự tái tạo lại đúng từ điển đó theo cùng quy tắc từ các mã nhận được nên không cần truyền từ điển trên đường truyền.\n'
-            '2. Vấn đề của LZW và cách giải quyết:\n'
-            '• Tràn bộ nhớ từ điển: Khi nén dữ liệu lớn, số mục từ điển tăng không ngừng dẫn đến đầy bộ nhớ hoặc làm tăng số bit của mỗi từ mã. Cách giải quyết: Giới hạn kích thước từ điển tối đa (ví dụ 2¹² = 4096 mục); khi đầy, hai phía cùng đồng bộ đóng băng từ điển (không thêm mục mới) hoặc phát mã xóa (CLEAR) để khởi tạo lại từ điển mới.\n'
-            '• Trường hợp đặc biệt khi giải mã gặp mã số bằng đúng chỉ số mục sắp tạo (mã chưa có trong từ điển phía nhận, dạng chuỗi KwKwK): Giải quyết bằng quy tắc chuẩn entry = w + first(w) (nối chuỗi vừa giải mã bước trước với ký hiệu đầu tiên của chính nó).'))
+            '• Ý tưởng cơ bản của LZW: Là phương pháp nén từ điển thích nghi — tự động ghi nhớ các chuỗi ký hiệu vừa gặp vào từ điển với mã số mới để khi gặp lại chuỗi đó sẽ thay thế cả chuỗi bằng một mã số duy nhất.\n'
+            '• Tự tái tạo từ điển ở phía nhận: Bộ giải mã tự dựng lại đúng từ điển đó theo cùng quy tắc từ luồng mã nhận được nên không cần truyền bảng từ điển trên đường truyền.\n'
+            '• Vấn đề tràn bộ nhớ từ điển và cách giải quyết: Khi nén dữ liệu lớn, số mục từ điển tăng liên tục gây đầy bộ nhớ hoặc làm tăng số bit mỗi từ mã; giải quyết bằng cách giới hạn kích thước từ điển tối đa (ví dụ 2¹² = 4096 mục), khi đầy thì đóng băng từ điển hoặc phát mã xóa (CLEAR) để khởi tạo lại.\n'
+            '• Vấn đề gặp mã chưa có trong từ điển khi giải mã (dạng chuỗi KwKwK): Khi mã nhận được bằng đúng chỉ số mục từ điển kế tiếp sắp tạo, bộ giải mã khôi phục chính xác bằng quy tắc chuẩn entry = w + first(w).'))
     elif ident=='uyen-6-T7':
         encoded,decoded=s[0]['result'].split(' Giải mã ',1)
         add('Câu (a) — Loạt 0 trước bit 1',take(s[0],result=encoded),plain('Giải mã chuỗi mã RLC 0110 0000 1100 0011 0001 1001 theo cùng quy ước.',
@@ -566,15 +570,16 @@ def finish_other(ident,s):
             substitution='\n'.join(s[0]['substitution'].splitlines()[2:]) + '\n' + s[0]['result'].split(' Các hàng')[0],
             result='Kết quả: T(0,1) ≈ −289,96424;  T(0,2) = 0;  T(0,3) ≈ 101,82151.'))
         add('Câu (c) — Các hệ số bằng 0',plain('Giải thích vì sao T(u,v) = 0 với mọi u ≥ 1 và T(0,v) = 0 với mọi v chẵn khác 0.',
-            '1. Vì sao T(u,v) = 0 với mọi u ≥ 1: Trong khối ảnh P(x,y), cả 8 hàng đều giống hệt nhau nên P(x,y) = P(0,y) chỉ phụ thuộc vào chỉ số cột y mà không phụ thuộc vào chỉ số hàng x. Khi tách tổng kép theo x và theo y:\n'
-            '  T(u,v) = (1/4)C(u)C(v) · [∑_{y=0..7} P(0,y)cos((2y+1)vπ/16)] · [∑_{x=0..7} cos((2x+1)uπ/16)].\n'
-            '  Do tính trực giao của họ hàm cơ sở cosin rời rạc với hằng số 1, với mọi u ∈ {1, 2, …, 7} ta luôn có ∑_{x=0..7} cos((2x+1)uπ/16) = 0 (các hạng tử tại x và 7−x đối xứng hoặc triệt tiêu toàn phần), suy ra T(u,v) = 0 với mọi u ≥ 1.\n'
-            '2. Vì sao T(0,v) = 0 với mọi v chẵn khác 0 (v ∈ {2, 4, 6}): Khi v = 2k là số chẵn dương, trên nửa trái y ∈ {0, 1, 2, 3} (có P = 30 là hằng số) và trên nửa phải y ∈ {4, 5, 6, 7} (có P = 110 là hằng số), các góc (2y+1)vπ/16 đối xứng bù nhau từng cặp (y = 0 triệt tiêu với y = 3, y = 1 triệt tiêu với y = 2; tương tự y = 4 với y = 7, y = 5 với y = 6) làm cả hai tổng trên 4 cột trái và 4 cột phải đều bằng 0, suy ra T(0,v) = 0.'))
+            '• Đặc trưng của khối ảnh P(x,y): Cả 8 hàng của P đều giống hệt nhau nên P(x,y) = P(0,y) chỉ phụ thuộc vào chỉ số cột y mà không phụ thuộc vào chỉ số hàng x.\n'
+            '• Vì sao T(u,v) = 0 với mọi u ≥ 1: Khi tách tổng kép theo x và theo y, ta có T(u,v) = (1/4)C(u)C(v) · [∑_{y=0..7} P(0,y)cos((2y+1)vπ/16)] · [∑_{x=0..7} cos((2x+1)uπ/16)]; do tính trực giao của hàm cơ sở cosin rời rạc, với mọi u ∈ {1..7} tổng theo x luôn bằng ∑_{x=0..7} cos((2x+1)uπ/16) = 0 ⇒ T(u,v) = 0.\n'
+            '• Vì sao T(0,v) = 0 với mọi v chẵn khác 0 (v ∈ {2, 4, 6}): Trên nửa trái y ∈ {0..3} (P = 30 không đổi) và nửa phải y ∈ {4..7} (P = 110 không đổi), khi v chẵn dương thì các hạng tử cos((2y+1)vπ/16) đối xứng trái dấu và tự triệt tiêu từng cặp (y = 0 với y = 3, y = 1 với y = 2; tương tự y = 4 với y = 7, y = 5 với y = 6) làm cả hai tổng 4 cột đầu và 4 cột sau đều bằng 0 ⇒ T(0,v) = 0.'))
         add('Câu (d) — Khôi phục chỉ bằng DC',s[1])
     elif ident=='uyen-6-T9':
         add('Câu (a) — Lượng tử hóa',take(s[0],result='Thu được ma trận hệ số sau lượng tử hóa T′(u,v) kích thước 8×8 như trên.'))
         add('Câu (b) — Đếm hệ số khác 0',plain('Đếm số lượng hệ số khác 0 trên ma trận T′(u,v) sau lượng tử hóa.',
-            s[0]['result'],
+            '• Tổng số hệ số của khối 8×8: 8 × 8 = 64 hệ số.\n'
+            '• Số lượng hệ số khác 0 sau lượng tử hóa: Còn 18 hệ số khác 0 (gồm 1 hệ số DC là T′(0,0) = 27 và 17 hệ số AC tập trung ở góc tần số thấp phía trên–trái).\n'
+            '• Số lượng hệ số bằng 0: Toàn bộ 64 − 18 = 46 hệ số AC ở vùng tần số cao đều bị làm tròn về 0.',
             method='Duyệt toàn bộ 64 phần tử của ma trận T′(u,v) ở câu (a) sau khi đã làm tròn về số nguyên để đếm tổng số vị trí có giá trị khác 0 (bao gồm cả hệ số DC và các hệ số AC).'))
         add('Câu (c) — Vector zig-zag',take(s[1],
             lead='Quét ma trận T′(u,v) theo đường chéo zig-zag thành vector 1×64.',
@@ -605,8 +610,7 @@ def finish_other(ident,s):
         add('Câu (a) — DCT',s[0])
         add('Câu (b) — Lượng tử hóa',take(s[1],result='Thu được ma trận hệ số sau lượng tử hóa I_Q = [[11, 0], [−2, 1]] như trên.'))
         add('Câu (c) — Zig-zag',plain('Quét ma trận I_Q theo thứ tự zig-zag thành vector 1×4.',
-            'Quét ma trận 2×2 I_Q = [[11, 0], [−2, 1]] theo thứ tự đường chéo zig-zag:\n'
-            '• Vị trí (0,0) = 11  →  (0,1) = 0  →  (1,0) = −2  →  (1,1) = 1.\n'
+            '• Thứ tự quét đường chéo zig-zag trên khối 2×2 I_Q = [[11, 0], [−2, 1]]: đi qua (0,0) = 11 → (0,1) = 0 → (1,0) = −2 → (1,1) = 1.\n'
             '• Kết quả vector 1×4: [11, 0, −2, 1] (trong đó phần tử đầu tiên 11 là hệ số DC, ba phần tử sau [0, −2, 1] là các hệ số AC).',
             method='Đọc 4 phần tử của ma trận I_Q (2×2) lần lượt theo đúng thứ tự quét chéo zig-zag: (0,0) → (0,1) → (1,0) → (1,1).'))
         add('Câu (d) — Mã DC',s[2])

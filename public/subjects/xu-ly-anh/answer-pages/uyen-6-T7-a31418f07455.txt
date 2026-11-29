@@ -1,0 +1,36 @@
+Bài 6.T7. Ba quy ước RLC
+
+
+Câu (a) — Loạt 0 trước bit 1
+Bước 1. Đếm số bit 0 liên tiếp trước mỗi bit 1 (và dãy 0 cuối chuỗi), mã hóa mỗi số bằng 4 bit.
+Công thức: n_2=4N_{run},\quad C_R=\frac{n_1}{n_2}
+Thực hiện: • Chuỗi gốc có n₁ = 50 bit, gồm 7 bit 1 chia chuỗi thành N_run = 8 đoạn bit 0 (kể cả đoạn 0 cuối):
+  Số lượng bit 0 của từng đoạn: [9, 3, 0, 13, 5, 0, 2, 11].
+• Đổi từng số đếm sang nhị phân 4 bit: 9 → 1001, 3 → 0011, 0 → 0000, 13 → 1101, 5 → 0101, 0 → 0000, 2 → 0010, 11 → 1011.
+• Chuỗi mã RLC thu được: 1001 0011 0000 1101 0101 0000 0010 1011 ⇒ Dung lượng sau mã: n₂ = 4 × 8 = 32 bit; Tỷ lệ nén: CR = 50 / 32 = 1.5625.
+Kết luận: Chuỗi mã: 1001 0011 0000 1101 0101 0000 0010 1011 (n₁ = 50 bit, n₂ = 32 bit, CR = 1.5625).
+Bước 2. Giải mã chuỗi mã RLC 0110 0000 1100 0011 0001 1001 theo cùng quy ước.
+Giải thích: • Đổi từng từ mã 4 bit sang số nguyên thập phân chỉ số lượng bit 0 liên tiếp:
+  0110₂ = 6;   0000₂ = 0;   1100₂ = 12;   0011₂ = 3;   0001₂ = 1;   1001₂ = 9.
+• Theo quy ước của đề, 5 nhóm đầu tiên mỗi nhóm biểu diễn k bit 0 đứng trước một bit 1, còn nhóm thứ 6 (1001₂ = 9) là đoạn bit 0 nằm ở cuối chuỗi:
+  (6 bit 0 + "1") + (0 bit 0 + "1") + (12 bit 0 + "1") + (3 bit 0 + "1") + (1 bit 0 + "1") + (9 bit 0 cuối).
+• Kết quả giải mã chuỗi 0110 0000 1100 0011 0001 1001: đổi các nhóm 4 bit ra số lượng bit 0 là [6, 0, 12, 3, 1, 9], ghép bit 1 sau 5 nhóm đầu và giữ 9 bit 0 ở nhóm cuối ⇒ 000000110000000000001000101000000000 (36 bit).
+
+Câu (b) — Ký tự và số lần lặp
+Bước 1. Mã hóa chuỗi ký tự theo dạng "ký tự + 2 chữ số thập phân chỉ độ dài chạy".
+Công thức: C_R=\frac{\text{so ky tu goc}}{\text{so ky tu sau ma}}
+Thực hiện: • Chuỗi gốc gồm n₁ = 41 ký tự, tách thành 5 loạt ký tự liên tiếp: K lặp 11 lần → K11, U lặp 1 lần → U01, E lặp 18 lần → E18, N lặp 7 lần → N07, D lặp 4 lần → D04.
+• Chuỗi sau mã hóa: K11U01E18N07D04 (gồm n₂ = 15 ký tự) ⇒ Tỷ lệ nén: CR = 41 / 15 = 2.73333.
+• Mục làm tăng chiều dài: Ký tự đơn lẻ "U" (1 ký tự) bị mã hóa thành "U01" (tốn 3 ký tự).
+• Với chuỗi xen kẽ ABABABAB (8 ký tự, mọi loạt đều dài 1): kết quả mã hóa là A01B01A01B01A01B01A01B01 (24 ký tự, CR = 8/24 = 1/3 < 1, dữ liệu phình gấp 3 lần).
+Kết luận: Chuỗi mã RLC: K11U01E18N07D04 (CR = 41/15 ≈ 2.73333).
+
+Câu (c) — Cặp giá trị–độ dài
+Bước 1. Mã hóa hàng ảnh 16 bit theo từng cặp (giá trị 1 bit, độ dài chạy 3 bit).
+Công thức: n_2=4N_{cap},\quad C_R=\frac{16}{n_2}
+Thực hiện: • Chuỗi nhị phân n₁ = 16 bit (1011001010110100) tách thành N_cặp = 12 loạt liên tiếp:
+  (1, 1) → 1001,  (0, 1) → 0001,  (1, 2) → 1010,  (0, 2) → 0010,  (1, 1) → 1001,  (0, 1) → 0001,  (1, 1) → 1001,  (0, 1) → 0001,  (1, 2) → 1010,  (0, 1) → 0001,  (1, 1) → 1001,  (0, 2) → 0010.
+• Chuỗi mã xuất ra: 1001 0001 1010 0010 1001 0001 1001 0001 1010 0001 1001 0010 ⇒ Số bit sau mã hóa: n₂ = 4 × 12 = 48 bit.
+• Tỷ lệ nén: CR = n₁ / n₂ = 16 / 48 = 0.33333 < 1.
+• Nhận xét: Mã hóa này làm tăng kích thước dữ liệu (từ 16 bit lên 48 bit) vì dữ liệu thay đổi bit 0/1 liên tục tạo tới 12 loạt ngắn (độ dài 1 hoặc 2 bit), trong khi mỗi loạt đều phải tốn cố định 4 bit để biểu diễn.
+Kết luận: Kết quả: n₁ = 16 bit, n₂ = 48 bit, tỷ lệ nén CR = 0.33333 < 1 (dữ liệu bị nở gấp 3 lần).

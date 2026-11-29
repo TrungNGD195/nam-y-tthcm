@@ -220,11 +220,10 @@ def edge_steps(a,hx,hy,hz=None,signed=False,name='I'):
                           blocks=[matrix(lap,'Ảnh I₂ = I ⊗ Hz')]))
     sample_abs = abs(gx[2][2]) + abs(gy[2][2])
     steps.append(step('Nhận xét I₁, I₂ và nêu các bước tiếp theo để thu được ảnh biên.',
-                      text=(f'1. I₁ và I₂ chưa phải là ảnh biên hoàn chỉnh mà mới là các ma trận đáp ứng đạo hàm (còn chứa giá trị âm, biên dày nhiều pixel và có đáp ứng giả tại viền ảnh do đệm 0).\n'
-                            f'2. Các bước cần thực hiện tiếp để có ảnh biên rõ ràng:\n'
-                            f'• Lấy độ lớn gradient G(r,c) = |Gx(r,c)| + |Gy(r,c)| (tránh hiện tượng Gx và Gy trái dấu tự triệt tiêu khi cộng đại số; ví dụ tại (3,3): |{gx[2][2]}| + |{gy[2][2]}| = {sample_abs}).\n'
-                            f'• Phân ngưỡng (Thresholding) với ngưỡng τ phù hợp (ví dụ chọn τ = 20: các vị trí có G(r,c) ≥ 20 quanh vùng mức xám cao được giữ làm điểm biên bằng 1, nền bằng 0; với Laplace I₂ thì tìm điểm đổi dấu zero-crossing có độ chênh vượt ngưỡng).\n'
-                            f'• Làm mảnh biên (non-maximum suppression) và liên kết biên để thu được đường biên mảnh 1 pixel.')))
+                      text=(f'• Nhận xét I₁ và I₂: Cả hai mới chỉ là ma trận đáp ứng đạo hàm (còn chứa giá trị âm, dải biên dày nhiều pixel và có đáp ứng giả tại viền ảnh do đệm 0), chưa phải là ảnh biên nhị phân hoàn chỉnh.\n'
+                            f'• Bước 1 — Tính độ lớn gradient: Dùng G(r,c) = |Gx(r,c)| + |Gy(r,c)| để tránh Gx và Gy trái dấu tự triệt tiêu khi cộng đại số (ví dụ tại (3,3): |{gx[2][2]}| + |{gy[2][2]}| = {sample_abs}).\n'
+                            f'• Bước 2 — Phân ngưỡng (Thresholding): Chọn ngưỡng τ phù hợp (ví dụ τ = 20) để giữ các vị trí có G(r,c) ≥ 20 làm điểm biên (bằng 1) và nền (bằng 0); với Laplace I₂ thì tìm điểm đổi dấu qua 0 (zero-crossing) có độ chênh vượt ngưỡng.\n'
+                            f'• Bước 3 — Làm mảnh và liên kết biên: Triệt tiêu phi cực đại (non-maximum suppression) và nối biên để thu được đường biên mảnh 1 pixel.')))
     return steps
 
 def otsu(h):
@@ -377,9 +376,10 @@ def morphstep(a,b,standard_extra=False):
     offs = offsets(b)
     e_ones = coords_of(e, 1)
     d_zeros = coords_of(d, 0)
-    text=(f'Số điểm ảnh bằng 1: ảnh gốc X có {count(a)} điểm; ảnh co X₁ có {count(e)} điểm (tại {", ".join(e_ones) or "không có"}); '
-          f'ảnh giãn X₂ có {count(d)} điểm (chỉ còn {len(d_zeros)} vị trí bằng 0 tại {", ".join(d_zeros) or "không có"}). '
-          f'Phép co làm thu hẹp đối tượng và xóa chi tiết nhỏ; phép giãn làm mở rộng đối tượng và lấp khe hẹp.')
+    text=(f'• Số điểm ảnh bằng 1: ảnh gốc X có {count(a)} điểm; ảnh co X₁ = X ⊖ B giảm còn {count(e)} điểm (tại {", ".join(e_ones) or "không có"}); '
+          f'ảnh giãn X₂ = X ⊕ B tăng lên {count(d)} điểm (chỉ còn {len(d_zeros)} vị trí bằng 0 tại {", ".join(d_zeros) or "không có"}).\n'
+          f'• Tác dụng của phép co (Erosion): Làm thu hẹp kích thước đối tượng, bóc lớp biên ngoài và xóa bỏ các chi tiết/nhánh nhỏ hơn phần tử cấu trúc.\n'
+          f'• Tác dụng của phép giãn (Dilation): Làm mở rộng kích thước đối tượng, lấp đầy các lỗ nhỏ và nối liền các khe hẹp.')
     if standard_extra:
         ds=morph(a,b,'dilate',True);br=[row[::-1] for row in b[::-1]]
         changes=[f'({i+1},{j+1})' for i in range(len(a)) for j in range(len(a[0])) if d[i][j]!=ds[i][j]]
@@ -540,13 +540,16 @@ def lzwsteps(a,unit=2,bits=None,gray=False):
     if bits:
         n1=len(a)*len(a[0])*(8 if gray else 1);n2=len(codes)*bits
         assert max(codes)<2**bits
+        lzw_comment = ('Trên mẫu ảnh kích thước rất nhỏ này, từ điển mới đang trong giai đoạn khởi tạo nên n₂ > n₁ (CR < 1, dữ liệu nở ra); LZW chỉ phát huy hiệu quả nén cao khi dữ liệu đủ lớn và có nhiều mẫu chuỗi lặp lại dài.'
+                       if n2>n1 else
+                       'Các chuỗi mức xám lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 128 bit xuống 90 bit (CR > 1).')
         steps.append(step('Tính dung lượng trước/sau nén và tỷ lệ nén CR.',
                           r'n_1=M\cdot N\cdot b_{\text{pixel}},\quad n_2=N_{\text{mã}}\cdot b_{\text{mã}},\quad C_R=\frac{n_1}{n_2}',
                           f'• Dung lượng ảnh gốc: n₁ = {len(a)} × {len(a[0])} × {8 if gray else 1} = {n1} bit.\n'
                           f'• Dung lượng sau mã hóa ({len(codes)} từ mã, mỗi từ mã {bits} bit): n₂ = {len(codes)} × {bits} = {n2} bit.\n'
-                          f'• Tỷ lệ nén: CR = n₁ / n₂ = {n1} / {n2} ≈ {fmt(n1/n2)}.',
-                          f'Kết quả: n₁ = {n1} bit, n₂ = {n2} bit, CR ≈ {fmt(n1/n2)}. '
-                          + ('Trên mẫu ảnh kích thước rất nhỏ này, từ điển mới đang trong giai đoạn khởi tạo nên n₂ > n₁ (CR < 1, dữ liệu nở ra); LZW chỉ phát huy hiệu quả nén cao khi dữ liệu đủ lớn và có nhiều mẫu chuỗi lặp lại dài.' if n2>n1 else 'Các chuỗi lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu (CR > 1).')))
+                          f'• Tỷ lệ nén: CR = n₁ / n₂ = {n1} / {n2} ≈ {fmt(n1/n2)}.\n'
+                          f'• Nhận xét hiệu quả nén: {lzw_comment}',
+                          f'Kết quả: n₁ = {n1} bit, n₂ = {n2} bit, tỷ lệ nén CR ≈ {fmt(n1/n2)}.'))
     return steps
 
 def zigzag(a):

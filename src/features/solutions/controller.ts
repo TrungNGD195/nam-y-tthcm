@@ -62,11 +62,15 @@ export function mountSolutions(subject: Subject, data: Solutions): {render:()=>v
     if(!focus)return '';
     return `<aside class="theory-focus"><strong>${focus.mode==='reference'?'Nội dung đã hỏi · Ôn tại câu trước':'Chỉ hỏi phần mới'}</strong><p>${focus.mode==='reference'?'Các ý đã có ở những câu sau. Chọn câu tương ứng để ôn lại.':'Các ý đã hỏi được lược khỏi đề này; các vế mới được giữ lại.'}</p><ul>${focus.previous.map(previous=>`<li>${link(href('bai/'+previous.id),'Câu '+esc(itemMap.get(previous.id)!.code),'text-link')} — ${esc(previous.covered)}</li>`).join('')}</ul></aside><details class="theory-source-original"><summary>Đề gốc trong tài liệu</summary><p>${esc(focus.sourcePrompt)}</p></details>`;
   }
+  function theoryPointsHtml(text:string,keywords:string[]):string {
+    const items=text.split('\n').map(line=>line.replace(/^[•\-]\s*/,'').trim()).filter(Boolean);
+    return `<ul class="theory-points">${items.map(line=>`<li>${emphasize(line,keywords)}</li>`).join('')}</ul>`;
+  }
   function solutionHtml(item:SolvedItem):string {
     if(item.kind==='exercise')return documentHtml(item);
     const parts=theoryParts(item);
     return `<section class="worked-answer theory-answer" id="worked-answer" tabindex="-1" aria-label="Câu trả lời lý thuyết"><div class="answer-heading"><span class="eyebrow">LÝ THUYẾT</span><h2>Câu trả lời</h2></div>
-      <div class="theory-response">${item.steps.map(s=>{const part=parts.find(p=>s.lead.startsWith(`(${p.label})`));return `<section class="theory-answer-part">${part?`<blockquote class="theory-statement"><strong>Đề (${part.label}):</strong> ${esc(part.text)}</blockquote>`:''}<h3>${esc(s.lead)}</h3><p>${emphasize(s.text??'',item.keywords)}</p>${s.formula?renderBlocks([{type:'formula',tex:s.formula}]):''}${renderBlocks(s.blocks)}</section>`;}).join('')}</div>
+      <div class="theory-response">${item.steps.map(s=>{const part=parts.find(p=>s.lead.startsWith(`(${p.label})`));return `<section class="theory-answer-part">${part?`<blockquote class="theory-statement"><strong>Đề (${part.label}):</strong> ${esc(part.text)}</blockquote>`:''}<h3>${esc(s.lead)}</h3>${theoryPointsHtml(s.text??'',item.keywords)}${s.formula?renderBlocks([{type:'formula',tex:s.formula}]):''}${renderBlocks(s.blocks)}</section>`;}).join('')}</div>
       <div class="recall-keywords">${icon('spark')}<strong>Keyword cần nhớ:</strong> ${item.keywords.map(k=>`<mark>${esc(k)}</mark>`).join(' ')}</div>
       <p class="self-check-note">Đối chiếu câu trả lời trước khi tự đánh dấu Cần ôn hoặc Đã nắm.</p></section>`;
   }

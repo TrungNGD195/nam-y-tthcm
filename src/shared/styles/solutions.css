@@ -21,6 +21,8 @@
 .theory-answer-part:first-child{padding-top:0}
 .theory-answer-part h3{font-size:1.1875rem;line-height:1.6;margin:0 0 9px}
 .theory-answer-part p{margin:0 0 12px;line-height:1.9}
+.theory-points{margin:0 0 12px;padding-left:22px;line-height:1.85}
+.theory-points li+li{margin-top:6px}
 .theory-answer-part .formula-block{margin:14px 0;padding:12px;background:#edf0e8;border:1px solid #dce3d5;border-radius:8px;font-size:1.125rem}
 .theory-answer-part pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.7}
 .theory-answer .recall-keywords{margin-top:22px}

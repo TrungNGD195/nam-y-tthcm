@@ -1,0 +1,162 @@
+Bài 7.T10. Làm đầy đồng thời hai vùng
+
+
+Câu (a) — Hai hạt giống
+Bước 1. Lặp giãn có điều kiện trong miền phần bù Aᶜ để làm đầy vùng.
+Công thức: X_k=(X_{k-1}\oplus B)\cap A^c
+Thực hiện: Khởi tạo X₀ = [(3, 3), (4, 9)] (2 điểm) với SE chữ thập (4-liên thông):
+• k = 1: (3,4), (4,3), (4,8), (4,10), (5,9) (tổng 7 điểm).
+• k = 2: (4,4), (5,8), (5,10) (tổng 10 điểm).
+• k = 3: Không có điểm mới — dừng (tổng 10 điểm).
+Kết luận: Quá trình lặp dừng ở bước k = 3 khi X_3 = X_2 (tổng cộng 10 điểm 1 trong X_k).
+Ma trận phần bù Aᶜ
+1	1	1	1	1	1	1	1	1	1	1
+1	0	0	0	0	1	1	1	1	1	1
+1	0	1	1	0	1	1	0	0	0	1
+1	0	1	1	0	1	0	1	1	1	0
+1	0	0	0	0	1	0	1	1	1	0
+1	1	1	1	1	1	1	0	0	0	1
+1	1	1	1	1	1	1	1	1	1	1
+Bảng theo dõi các bước lan từ hạt giống
+Bước lặp k	Các điểm mới thêm vào X_k (hàng, cột)	Tổng số điểm 1 trong X_k
+1	(3,4), (4,3), (4,8), (4,10), (5,9)	7
+2	(4,4), (5,8), (5,10)	10
+3	Không có điểm mới — dừng	10
+Ma trận X_k khi dừng
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	1	1	0	0	0	0	0	0	0
+0	0	1	1	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+Kết quả làm đầy A′ = A ∪ X_k
+0	0	0	0	0	0	0	0	0	0	0
+0	1	1	1	1	0	0	0	0	0	0
+0	1	1	1	1	0	0	1	1	1	0
+0	1	1	1	1	0	1	1	1	1	1
+0	1	1	1	1	0	1	1	1	1	1
+0	0	0	0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0	0	0	0
+
+Câu (b) — Một hạt giống
+Bước 1. Thực hiện làm đầy khi X₀ chỉ gồm 1 điểm hạt giống (3,3) ở vùng bên trái.
+Công thức: X_k=(X_{k-1}\oplus B)\cap A^c
+Thực hiện: Khởi tạo X₀ = [(3, 3)] (1 điểm) với SE chữ thập (4-liên thông):
+• k = 1: (3,4), (4,3) (tổng 3 điểm).
+• k = 2: (4,4) (tổng 4 điểm).
+• k = 3: Không có điểm mới — dừng (tổng 4 điểm).
+• Phạm vi được tô khi X₀ = {(3,3)}: Quá trình lặp dừng ở k = 2 và chỉ làm đầy được duy nhất vùng kín bên trái (4 điểm bên trong, hợp với biên thành 28 điểm 1), còn vùng kín bên phải hoàn toàn không được tô.
+• Số điểm hạt giống tối thiểu: Vì mỗi hạt giống chỉ lan được trong miền liên thông chứa nó, nếu ảnh có m vùng khép kín tách rời nhau thì phải chọn ít nhất m điểm bắt đầu X₀ (mỗi vùng kín ít nhất 1 hạt giống).
+Kết luận: Khi X₀ chỉ có 1 điểm (3,3), chỉ vùng kín bên trái được làm đầy; tổng quát với m vùng khép kín tách rời cần tối thiểu m điểm hạt giống.
+Ma trận phần bù Aᶜ
+1	1	1	1	1	1	1	1	1	1	1
+1	0	0	0	0	1	1	1	1	1	1
+1	0	1	1	0	1	1	0	0	0	1
+1	0	1	1	0	1	0	1	1	1	0
+1	0	0	0	0	1	0	1	1	1	0
+1	1	1	1	1	1	1	0	0	0	1
+1	1	1	1	1	1	1	1	1	1	1
+Bảng theo dõi các bước lan từ hạt giống
+Bước lặp k	Các điểm mới thêm vào X_k (hàng, cột)	Tổng số điểm 1 trong X_k
+1	(3,4), (4,3)	3
+2	(4,4)	4
+3	Không có điểm mới — dừng	4
+Ma trận X_k khi dừng
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	1	1	0	0	0	0	0	0	0
+0	0	1	1	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+0	0	0	0	0	0	0	0	0	0	0
+Kết quả làm đầy A′ = A ∪ X_k
+0	0	0	0	0	0	0	0	0	0	0
+0	1	1	1	1	0	0	0	0	0	0
+0	1	1	1	1	0	0	1	1	1	0
+0	1	1	1	1	0	1	0	0	0	1
+0	1	1	1	1	0	1	0	0	0	1
+0	0	0	0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0	0	0	0
+
+Câu (c) — Nền ngoài và cách tô toàn bộ
+Bước 1. Thực hiện lặp khi chọn X₀ = (1,1) nằm ở nền bên ngoài.
+Công thức: X_k=(X_{k-1}\oplus B)\cap A^c
+Thực hiện: Khởi tạo X₀ = [(1, 1)] (1 điểm) với SE chữ thập (4-liên thông):
+• k = 1: (1,2), (2,1) (tổng 3 điểm).
+• k = 2: (1,3), (3,1) (tổng 5 điểm).
+• k = 3: (1,4), (4,1) (tổng 7 điểm).
+• k = 4: (1,5), (5,1) (tổng 9 điểm).
+• k = 5: (1,6), (6,1) (tổng 11 điểm).
+• k = 6: (1,7), (2,6), (6,2), (7,1) (tổng 15 điểm).
+• k = 7: (1,8), (2,7), (3,6), (6,3), (7,2) (tổng 20 điểm).
+• k = 8: (1,9), (2,8), (3,7), (4,6), (6,4), (7,3) (tổng 26 điểm).
+• k = 9: (1,10), (2,9), (5,6), (6,5), (7,4) (tổng 31 điểm).
+• k = 10: (1,11), (2,10), (6,6), (7,5) (tổng 35 điểm).
+• k = 11: (2,11), (6,7), (7,6) (tổng 38 điểm).
+• k = 12: (3,11), (7,7) (tổng 40 điểm).
+• k = 13: (7,8) (tổng 41 điểm).
+• k = 14: (7,9) (tổng 42 điểm).
+• k = 15: (7,10) (tổng 43 điểm).
+• k = 16: (7,11) (tổng 44 điểm).
+• k = 17: (6,11) (tổng 45 điểm).
+• k = 18: Không có điểm mới — dừng (tổng 45 điểm).
+Kết luận: Quá trình lặp dừng ở bước k = 18 khi X_18 = X_17 (tổng cộng 45 điểm 1 trong X_k).
+Ma trận phần bù Aᶜ
+1	1	1	1	1	1	1	1	1	1	1
+1	0	0	0	0	1	1	1	1	1	1
+1	0	1	1	0	1	1	0	0	0	1
+1	0	1	1	0	1	0	1	1	1	0
+1	0	0	0	0	1	0	1	1	1	0
+1	1	1	1	1	1	1	0	0	0	1
+1	1	1	1	1	1	1	1	1	1	1
+Bảng theo dõi các bước lan từ hạt giống
+Bước lặp k	Các điểm mới thêm vào X_k (hàng, cột)	Tổng số điểm 1 trong X_k
+1	(1,2), (2,1)	3
+2	(1,3), (3,1)	5
+3	(1,4), (4,1)	7
+4	(1,5), (5,1)	9
+5	(1,6), (6,1)	11
+6	(1,7), (2,6), (6,2), (7,1)	15
+7	(1,8), (2,7), (3,6), (6,3), (7,2)	20
+8	(1,9), (2,8), (3,7), (4,6), (6,4), (7,3)	26
+9	(1,10), (2,9), (5,6), (6,5), (7,4)	31
+10	(1,11), (2,10), (6,6), (7,5)	35
+11	(2,11), (6,7), (7,6)	38
+12	(3,11), (7,7)	40
+13	(7,8)	41
+14	(7,9)	42
+15	(7,10)	43
+16	(7,11)	44
+17	(6,11)	45
+18	Không có điểm mới — dừng	45
+Ma trận X_k khi dừng
+1	1	1	1	1	1	1	1	1	1	1
+1	0	0	0	0	1	1	1	1	1	1
+1	0	0	0	0	1	1	0	0	0	1
+1	0	0	0	0	1	0	0	0	0	0
+1	0	0	0	0	1	0	0	0	0	0
+1	1	1	1	1	1	1	0	0	0	1
+1	1	1	1	1	1	1	1	1	1	1
+Kết quả làm đầy A′ = A ∪ X_k
+1	1	1	1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1	1	1	1
+1	1	0	0	1	1	1	1	1	1	1
+1	1	0	0	1	1	1	0	0	0	1
+1	1	1	1	1	1	1	0	0	0	1
+1	1	1	1	1	1	1	1	1	1	1
+1	1	1	1	1	1	1	1	1	1	1
+Bước 2. Tận dụng kết quả lan nền ngoài X_k để làm đầy đồng thời mọi vùng kín bên trong.
+Công thức: A_{\text{day}}=\big(X_{\text{nen ngoai}}\big)^c
+Thực hiện: • Khi khởi tạo X₀ = (1,1) ở nền ngoài, tập X_k khi dừng (ở k = 18) chứa toàn bộ 45 điểm ảnh của miền nền bên ngoài bao quanh hai đối tượng (vì SE chữ thập không đi xuyên qua được hai đường biên kín 4-liên thông).
+• Lấy phần bù (đảo 0 ↔ 1) của tập nền ngoài X_k trong khung 7×11: mọi điểm nền ngoài trở thành 0, còn toàn bộ các đường biên và phần lỗ bên trong của cả hai đối tượng đều trở thành 1 (gồm 77 − 45 = 32 điểm 1).
+• Ưu điểm của phương pháp: Tô đầy đồng thời mọi vùng kín mà không cần biết trước số lượng vùng hay tọa độ hạt giống bên trong từng vùng (chỉ cần lan từ điểm rìa thuộc nền ngoài rồi lấy phần bù A_đầy = (X_nền ngoài)ᶜ).
+Kết luận: Thu được ảnh A_đầy = (X_nền ngoài)ᶜ gồm 32 điểm 1 làm đầy đồng thời cả hai vùng kín.
+Ảnh kết quả A_đầy = (X_nền ngoài)ᶜ tô đầy cả hai vùng
+0	0	0	0	0	0	0	0	0	0	0
+0	1	1	1	1	0	0	0	0	0	0
+0	1	1	1	1	0	0	1	1	1	0
+0	1	1	1	1	0	1	1	1	1	1
+0	1	1	1	1	0	1	1	1	1	1
+0	0	0	0	0	0	0	1	1	1	0
+0	0	0	0	0	0	0	0	0	0	0

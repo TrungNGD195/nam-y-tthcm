@@ -12,7 +12,8 @@ test('theory renders complete responses, corrected formulas, true-false reasons 
     await expect(page.locator('.theory-answer h2')).toHaveText('Câu trả lời');
     await expect(page.locator('.theory-answer-part')).toHaveCount(item.steps.length);
     for(let n=0;n<item.steps.length;n++){
-      await expect(page.locator('.theory-answer-part>p').nth(n)).toHaveText(item.steps[n].text);
+      const expected=item.steps[n].text.split('\n').map((line:string)=>line.replace(/^[•\-]\s*/,'').trim()).filter(Boolean);
+      await expect(page.locator('.theory-answer-part').nth(n).locator('.theory-points li')).toHaveText(expected);
     }
     await expect(page.locator('.theory-answer .solution-step,.katex-error')).toHaveCount(0);
     await expect(page.locator('.recall-keywords mark').first()).toBeVisible();

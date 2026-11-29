@@ -1,0 +1,60 @@
+Bài 4.6. Tìm ngưỡng tự động
+
+
+Câu (a) — Tìm ngưỡng và tách ảnh
+Bước 1. Tính biểu đồ tần suất h(g) của ảnh I.
+Công thức: h(g)=\#\{(r,c):I(r,c)=g\},\quad N=\sum_{g=0}^{L-1} h(g)
+Thực hiện: Đếm số điểm ảnh tại từng mức xám g ∈ {0..9} trên ma trận ảnh I:
+• h(0) = 1, h(1) = 9, h(2) = 17, h(3) = 6, h(4) = 4, h(5) = 5, h(6) = 3, h(7) = 1, h(8) = 1, h(9) = 1.
+• Kiểm tra tổng số điểm ảnh: N = 1 + 9 + 17 + 6 + 4 + 5 + 3 + 1 + 1 + 1 = 48.
+Kết luận: Biểu đồ tần suất h(g) gồm 10 mức xám với tổng N = 48 điểm ảnh.
+
+g	h(g)
+0	1
+1	9
+2	17
+3	6
+4	4
+5	5
+6	3
+7	1
+8	1
+9	1
+Bước 2. Tính t(g), m(g), hàm tiêu chuẩn f(g) và chọn ngưỡng cực đại θ.
+Công thức: t(g)=\sum_{i=0}^{g}h(i),\quad m(g)=\frac{\sum_{i=0}^{g}ih(i)}{t(g)},\quad f(g)=\frac{t(g)}{N-t(g)}[m(g)-\mu]^2
+Thực hiện: • Tổng số điểm ảnh: N = ∑ h(g) = 48; trung bình mức xám toàn ảnh: μ = m(9) = 144/48 ≈ 3.
+• Số điểm ảnh tích lũy t(g) = ∑_{i=0..g} h(i): t(0) = 1, t(1) = 10, t(2) = 27, t(3) = 33, t(4) = 37, t(5) = 42, t(6) = 45, t(7) = 46, t(8) = 47, t(9) = 48.
+• Trung bình tích lũy lớp ≤ g: m(0) = 0/1 ≈ 0, m(1) = 9/10 ≈ 0.9, m(2) = 43/27 ≈ 1.59259, m(3) = 61/33 ≈ 1.84848, m(4) = 77/37 ≈ 2.08108, m(5) = 102/42 ≈ 2.42857, m(6) = 120/45 ≈ 2.66667, m(7) = 127/46 ≈ 2.76087, m(8) = 135/47 ≈ 2.87234.
+• Tính hàm tiêu chuẩn phương sai giữa hai lớp f(g) cho g = 0..8:
+  • f(0) = (1/47)·(0 − 3)² ≈ 0.19149;   f(1) = (10/38)·(0.9 − 3)² ≈ 1.16053.
+  • f(2) = (27/21)·(1.59259 − 3)² ≈ 2.54674;   f(3) = (33/15)·(1.84848 − 3)² ≈ 2.91717.
+  • f(4) = (37/11)·(2.08108 − 3)² ≈ 2.84029;   f(5) = (42/6)·(2.42857 − 3)² ≈ 2.28571.
+  • f(6) = (45/3)·(2.66667 − 3)² ≈ 1.66667;   f(7) = (46/2)·(2.76087 − 3)² ≈ 1.31522.
+  • f(8) = (47/1)·(2.87234 − 3)² ≈ 0.76596.
+Kết luận: Hàm mục tiêu đạt cực đại tại g = 3 với f(3) ≈ 2.91717 ⇒ Vậy ngưỡng tự động tìm được là θ = 3.
+Bảng tính t(g), m(g) và hàm tiêu chuẩn Otsu f(g)
+g	h(g)	t(g)	m(g)	f(g)
+0	1	1	0	0.19149
+1	9	10	0.9	1.16053
+2	17	27	1.59259	2.54674
+3	6	33	1.84848	2.91717
+4	4	37	2.08108	2.84029
+5	5	42	2.42857	2.28571
+6	3	45	2.66667	1.66667
+7	1	46	2.76087	1.31522
+8	1	47	2.87234	0.76596
+9	1	48	3	Không xét: lớp >g rỗng
+Ảnh nhị phân sau tách ngưỡng (≤ 3 → 0, > 3 → 1)
+0	1	0	0	0	0	0	0
+0	0	0	0	1	0	1	0
+0	0	1	0	0	0	1	1
+0	1	0	1	0	1	0	1
+0	0	0	0	0	0	0	0
+0	1	1	0	0	1	1	1
+
+Câu (b) — Khi có nhiều ngưỡng cực đại
+Bước 1. Giải thích trường hợp có nhiều ngưỡng đạt cực đại và cách xử lý.
+Giải thích: • Khả năng xuất hiện nhiều ngưỡng: Có thể tìm được nhiều ngưỡng khi hàm tiêu chuẩn phương sai giữa hai lớp f(g) cùng đạt giá trị cực đại lớn nhất tại nhiều mức xám g₁, g₂, …, g_k khác nhau (thường gặp khi giữa hai cụm mức xám có các mức tần suất bằng 0 hoặc biểu đồ có tính đối xứng).
+• Bước 1 xử lý: Liệt kê đầy đủ tập các nghiệm cùng đạt cực đại {g₁, …, g_k}.
+• Trường hợp lấy được trung bình: Nếu các ngưỡng cực đại đứng liền nhau (cùng tần suất tích lũy t(g) nên tạo cùng một phân hoạch ảnh nhị phân), hoặc nếu ngưỡng trung bình θ̄ = (g₁ + … + g_k)/k vẫn đạt giá trị cực đại f(⌊θ̄⌋) = f_max thì chọn ngưỡng trung bình θ̄.
+• Trường hợp không lấy trung bình: Nếu ngưỡng trung bình rơi vào một mức xám ở giữa có f(g) < f_max (như hai cực đại rời nhau bị ngăn bởi thung lũng), tuyệt đối không lấy trung bình mà phải chọn một trong các mức xám thực sự đạt cực đại f_max và nêu rõ quy ước chọn.
