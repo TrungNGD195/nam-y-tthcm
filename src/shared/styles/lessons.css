@@ -1,7 +1,7 @@
 .lesson-guide{padding:20px 24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
 .lesson-guide h2{font-size:1.4375rem;margin:6px 0 8px;line-height:1.4}
 .lesson-guide>p{font-size:1rem;line-height:1.65;color:var(--muted);margin:0}
-.lesson-split{display:grid;grid-template-columns:238px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.lesson-split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:16px}
 .lesson-sidebar{position:sticky;top:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
 .lesson-sidebar-title{font-size:.8125rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;color:var(--muted);padding:4px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .lesson-toc{display:flex;flex-direction:column;gap:5px;margin:0}
