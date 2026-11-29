@@ -1,6 +1,6 @@
 # Báo cáo nội dung
 
-**506 câu chuẩn** trên web; 92 câu thuộc chuyên đề con số. Đề mẫu vẫn đủ 20 câu.
+**506 câu chuẩn** trên web; 90 câu thuộc chuyên đề con số. Đề mẫu vẫn đủ 20 câu.
 
 Đã gộp thêm 117 bản hỏi trùng ý trong 96 nhóm, từ 623 xuống 506 câu. Quyết định có hash đề/lựa chọn tại `duplicate-decisions.json`; giữ nguyên snapshot và đáp án đối chiếu từng mục nguồn.
 

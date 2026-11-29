@@ -125,3 +125,20 @@ test('retrying a result subset retains the exact original IDs even after later a
   p.activeSession=createSession(selected,{kind:'review',count:3,title:'Ôn lại',questionIds:ids},'practice');
   assert.deepEqual(parseProgress(p,qmap,bank.version).activeSession?.deck.questionIds,ids);
 });
+
+test('wrong-answer reports persist across reloads, remap aliases, and drop when question revision changes', () => {
+  const alias=bank.questionAliases![0];
+  const canonical=qmap.get(alias.toId)!;
+  const fixedQ=qmap.get('quiz-g7-09')!;
+  const p=emptyProgress(bank.version);
+  p.reports={
+    [q.id]:{revision:q.revision,suggestedOptionId:q.options.find(o=>o.id!==q.correctOptionId)!.id,note:'Cần đối chiếu giáo trình 2019',at:1000},
+    [alias.fromId]:{revision:alias.revision,suggestedOptionId:null,note:'Báo từ ID cũ',at:2000},
+    [fixedQ.id]:{revision:fixedQ.revision-1,suggestedOptionId:'c',note:'Báo lỗi cũ trước khi sửa',at:3000},
+  };
+  const loaded=parseProgress(JSON.parse(JSON.stringify(p)),qmap,bank.version,'tthcm',bank.questionAliases);
+  assert.equal(loaded.reports?.[q.id]?.note,'Cần đối chiếu giáo trình 2019');
+  assert.equal(loaded.reports?.[canonical.id]?.note,'Báo từ ID cũ');
+  assert.equal(loaded.reports?.[alias.fromId],undefined);
+  assert.equal(loaded.reports?.[fixedQ.id],undefined);
+});

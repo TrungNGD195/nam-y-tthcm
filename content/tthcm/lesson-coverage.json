@@ -2,7 +2,7 @@
   "version": "2026.11.15.1",
   "questionBankVersion": "2026.11.14.dedup.1",
   "policy": "Xét toàn bộ câu chuẩn; gom ý theo chương của ngân hàng, đối chiếu giáo trình và nguồn đã xác minh. Không đổi chương hoặc đáp án để khớp bài học.",
-  "questionsHash": "eddb39513c368a5b0085ca32f9893c4feefa3c819fdae929ea92502968cbfeb1",
+  "questionsHash": "54596468acab95a01dfa0701908a7d37d0cbec956febc256d1e8c7c316aed5b6",
   "questionCount": 506,
   "conceptCount": 213,
   "sectionCount": 45,
@@ -604,7 +604,7 @@
       "chapter": 5,
       "conceptId": "unity-conditions",
       "sectionId": "c5-luc-luong",
-      "questionHash": "bffe743a9e5bed9ea817ff7f51c6bd97ef38507958cd503c4dd451f15a8df30b",
+      "questionHash": "fac3e12fa5a3194a068774257bde1db4ca57ab68afde653b80145ca02d38915b",
       "answerText": "Phải quy tụ những người cùng chung trình độ, nhận thức"
     },
     {
@@ -612,7 +612,7 @@
       "chapter": 5,
       "conceptId": "unity-conditions",
       "sectionId": "c5-luc-luong",
-      "questionHash": "b89282e250305fa1434123dbb43fdb894bee6bb45dc58f83ee4a32cc216b3b2c",
+      "questionHash": "b59494348ea3137df32704d429970bb81aea0d11a45e8f0706860d922d418f0a",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -868,7 +868,7 @@
       "chapter": 2,
       "conceptId": "classes",
       "sectionId": "c2-thuc-tien",
-      "questionHash": "97b6e47a274142070cc2004d0b617bc3c0528d9aadccb42509ce198f12a88b51",
+      "questionHash": "40cfc34051977f31da1f55491e942679b697faffef8343e4b94d71a78c636cb7",
       "answerText": "Xuất hiện 3 giai cấp mới: Công nhân, Tư sản, tiểu tư sản"
     },
     {
@@ -1052,7 +1052,7 @@
       "chapter": 2,
       "conceptId": "return1941",
       "sectionId": "c2-1930-1969",
-      "questionHash": "4500bc7808c246a9e9939920ab80288862577c15faf6490e7e8ed47919e4f2f2",
+      "questionHash": "1d9e0576779dd5e510d7c44c09699a1cacb498c3a75268dd225678ad57a31cfe",
       "answerText": "1/1941"
     },
     {
@@ -1196,7 +1196,7 @@
       "chapter": 4,
       "conceptId": "three-relations",
       "sectionId": "c4-dao-duc",
-      "questionHash": "642920521dcad6b20d2b92db54cd4106bd739c7c4d7b4776f2ce8b43e9658c87",
+      "questionHash": "8543facac053d29cc65ec4abf2f736c785ac9951ffa55035ffdf929b6464a440",
       "answerText": "Đối với tổ chức"
     },
     {
@@ -1276,7 +1276,7 @@
       "chapter": 5,
       "conceptId": "unity-conditions",
       "sectionId": "c5-luc-luong",
-      "questionHash": "c8e1bab66bc840bdcc1007cddadf52d14ee8530ce40405c4d41fac6ab05d467a",
+      "questionHash": "ccf2f87045c347eb0178e7691700e9de2d30e1e8fc1d2e6891512cda2e530e05",
       "answerText": "Kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết của dân tộc"
     },
     {
@@ -1308,7 +1308,7 @@
       "chapter": 5,
       "conceptId": "unity-conditions",
       "sectionId": "c5-luc-luong",
-      "questionHash": "7906fe374b78f35c249c1a5b8b5c2219e4bbbd6d35a8bbaaae643f4de29f0da9",
+      "questionHash": "9a2769125bc1605e099f6d33039b54634585a186cef99cee7aef9ebb08d43f0a",
       "answerText": "Dân tộc"
     },
     {
@@ -1316,8 +1316,8 @@
       "chapter": 5,
       "conceptId": "unity-conditions",
       "sectionId": "c5-luc-luong",
-      "questionHash": "3bb1af30c8c0de6437ce42d65a6d3ba10a4a7158f537625b80e28b769bb53bee",
-      "answerText": "3"
+      "questionHash": "392c659fac1fd88ba02fe406fb3cc0b941d25c14a9d75f4fd7d0a5825a002bc1",
+      "answerText": "4"
     },
     {
       "questionId": "quiz-g7-10",
@@ -1348,8 +1348,8 @@
       "chapter": 6,
       "conceptId": "ethics-standards",
       "sectionId": "c6-chuan-muc",
-      "questionHash": "59501e55e363c0f9c0e8a8d91b09a8b60600fde3b069d8a7444f39856c6ab6ea",
-      "answerText": "Trung với nước, hiếu với dân"
+      "questionHash": "3fbecfee53fe05ec9932a20490f5f66b630a1aa7a593e8e9f6d21fb1d1dd805e",
+      "answerText": "Thương yêu con người, sống có tình có nghĩa"
     },
     {
       "questionId": "quiz-g8-11",
@@ -1476,7 +1476,7 @@
       "chapter": 3,
       "conceptId": "human-motivation",
       "sectionId": "c3-dong-luc",
-      "questionHash": "a545a1ebf53d184225fa4f85ad91a2e4e16b577e9346d649fa0ec24766c88cfd",
+      "questionHash": "bea4ceabf5b9df2fbe700f2337e7694e3188812854e91e38ac7484ae6161ac62",
       "answerText": "Huy động các nguồn lực sẵn có trong dân."
     },
     {
@@ -1524,7 +1524,7 @@
       "chapter": 3,
       "conceptId": "national-first",
       "sectionId": "c3-doc-lap",
-      "questionHash": "5a20e5fd0e878f9010f31104e00a9bde3da39b5ebf0594665f3557d7566d2e2e",
+      "questionHash": "e07820d58ad16f7f3239c6224f36e917fab1d7818a42c9db767fa9aeeca203cb",
       "answerText": "Chúng ta phải đoàn kết lại đánh đổ bọn đế quốc và bọn Việt gian bán nước đặng cứu giống nòi ra khỏi nước sôi lửa bỏng."
     },
     {
@@ -1548,8 +1548,8 @@
       "chapter": 2,
       "conceptId": "theoretical",
       "sectionId": "c2-mac-lenin",
-      "questionHash": "665c40a2caca89578d3aa21090d71f344aac121da30fa4b147af39133dd00653",
-      "answerText": "Tất cả phương án trên"
+      "questionHash": "79d3899772ee8a3d03c40ab2d6b7e562f42428e1c08034a4d419c8305c4224c4",
+      "answerText": "Cả ba phương án còn lại"
     },
     {
       "questionId": "azota-e9lwce-003",
@@ -1572,7 +1572,7 @@
       "chapter": 2,
       "conceptId": "eastern",
       "sectionId": "c2-truyen-thong",
-      "questionHash": "cc44204f6521fd948ee731ba93a2a72d8f69f65460aad5521014db43b850c6a9",
+      "questionHash": "7ac97e8f314d3e62e7b919bd4e7b22d730d8312d6a98869a2eb4646f0b99871b",
       "answerText": "Nho giáo và Phật giáo"
     },
     {
@@ -1652,7 +1652,7 @@
       "chapter": 1,
       "conceptId": "definition-full",
       "sectionId": "c1-khai-niem",
-      "questionHash": "0b6708db292973e5ff6f43e90557bb4a573cb0818dd2da1eb4668c4d02364bd4",
+      "questionHash": "332c19a3f04a012aede7defd098d9ee7cc2091eb97cbc195f7701a1c9fe47d3f",
       "answerText": "Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta"
     },
     {
@@ -1676,7 +1676,7 @@
       "chapter": 2,
       "conceptId": "demands1919",
       "sectionId": "c2-1911-1920",
-      "questionHash": "16fee180c82d81fb0157ff19ea8fcf613269bf528327208874aeaca0c15d6d05",
+      "questionHash": "387211ad584b0b1e1e521c107421a222bc48ee150fa6b034d8c449afbe011984",
       "answerText": "Đòi quyền tự do, dân chủ tối thiểu cho nhân dân"
     },
     {
@@ -1684,7 +1684,7 @@
       "chapter": 1,
       "conceptId": "congress7",
       "sectionId": "c1-dai-hoi",
-      "questionHash": "ca67605832e7effe24d7b1965a1c6ac2030535dd3f72e8cd525965c4b5113656",
+      "questionHash": "78aeb692f4c1eaa4c9edd7b2ea4ac4b88b4fe4cf4b573931e16ace2dec2af709",
       "answerText": "Từ năm 1991"
     },
     {
@@ -1716,7 +1716,7 @@
       "chapter": 2,
       "conceptId": "patriotism",
       "sectionId": "c2-truyen-thong",
-      "questionHash": "b833e2b91e4f012e10ed74f8b21a26732d16f9d78e8797b0bc508a885a758f84",
+      "questionHash": "6c94830bda706fade9afb3cf6c13ee5b72d82da184a167fd275872ac99e73a79",
       "answerText": "Giá trị truyền thống của dân tộc"
     },
     {
@@ -1780,7 +1780,7 @@
       "chapter": 2,
       "conceptId": "uk-years",
       "sectionId": "c2-1911-1920",
-      "questionHash": "faa17fae01c1fb479decb8c91aa1c83b805a955c5974f2f92802d617f5530c6c",
+      "questionHash": "1651085fac56849a2ea5673a273d99b1a91c3cfa183236e3f1f83b9f745c3b67",
       "answerText": "1913-1917"
     },
     {
@@ -1828,7 +1828,7 @@
       "chapter": 2,
       "conceptId": "west",
       "sectionId": "c2-mac-lenin",
-      "questionHash": "51df72e17d5f4ac1b425e127dd7b6a8df797d90bb32eba729ee265c9ca3dc3c9",
+      "questionHash": "0c5510a594ebaf5348f916a02dad720b9d284a80b89b4f4909314621d52d3bf8",
       "answerText": "Triết học Hy Lạp cổ đại"
     },
     {
@@ -1836,8 +1836,8 @@
       "chapter": 2,
       "conceptId": "jobs",
       "sectionId": "c2-1911-1920",
-      "questionHash": "e338418495e2204489e45eaa6e14816fc5b5dd464147817714cfc4bf5a5dcc6a",
-      "answerText": "Tất cả các công việc trên"
+      "questionHash": "fb2be435fed05355326af91d931b961697c4dec90df71cbb7a3357ac3bebcfcf",
+      "answerText": "Cả ba phương án còn lại"
     },
     {
       "questionId": "azota-e9lwce-047",
@@ -1876,7 +1876,7 @@
       "chapter": 2,
       "conceptId": "departure",
       "sectionId": "c2-1911-1920",
-      "questionHash": "54602a8469743dfe572cb531cbd7331d3a1d14c64664a2b9d22a08ca10128e8a",
+      "questionHash": "c41ad90f1fe622dce1f92f0d01a83c4b52c32341e2e9c14227db9e53778a9ba1",
       "answerText": "Tháng 6/1911"
     },
     {
@@ -1916,7 +1916,7 @@
       "chapter": 2,
       "conceptId": "west",
       "sectionId": "c2-mac-lenin",
-      "questionHash": "072c2e6438459d72b1d551c71ca27508944191ed6bf1b1a1b36cb8c424d1b75d",
+      "questionHash": "deced329cfae2c594fcdde8087b3d9bd49395f530baab6ae25af04cbb0da9709",
       "answerText": "Ở nước Anh, Nguyễn Ái Quốc đã tiếp nhận được lý tưởng tự do, bình đẳng, bác ái và tư tưởng dân chủ của các nhà khai sáng Anh"
     },
     {
@@ -1932,7 +1932,7 @@
       "chapter": 1,
       "conceptId": "foundation",
       "sectionId": "c1-gia-tri",
-      "questionHash": "5ebc3e440b8b14b6f0a1ae0569f711f96ec9c338a204fe7776d3e86c04d522e8",
+      "questionHash": "efcebdabdf2a287287af001fd3cd9fdcb483b30275dad94e01bc82ee8b08b14c",
       "answerText": "Cùng với chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh là nền tảng tư tưởng và kim chỉ nam cho hành động cách mạng của Đảng ta"
     },
     {
@@ -1988,7 +1988,7 @@
       "chapter": 3,
       "conceptId": "economy",
       "sectionId": "c3-cnxh",
-      "questionHash": "eb2f96a9ec2265977ee2148e680eeb3ff68ec33a8bc0266d1c4281aaeb6ba1d0",
+      "questionHash": "92977fd21b148b524ccabfbf559182fdf749a435554c7a15765f705335651b41",
       "answerText": "Kinh tế"
     },
     {
@@ -2012,7 +2012,7 @@
       "chapter": 3,
       "conceptId": "obstacles",
       "sectionId": "c3-dong-luc",
-      "questionHash": "b935d47234550587d550d3552593a84654ff0a4c9fb5069f67d774a33a0de28d",
+      "questionHash": "b02d23ab637e5c99facf4837f3b1d015e937b09acfe9fe8d436d805b314a1178",
       "answerText": "Đế quốc, thực dân và tay sai của chúng cùng với nghèo nàn, lạc hậu và chủ nghĩa cá nhân dưới mọi hình thức"
     },
     {
@@ -2068,7 +2068,7 @@
       "chapter": 3,
       "conceptId": "chess-strategy",
       "sectionId": "c3-bao-luc",
-      "questionHash": "9ae0beb577ae15bd0c3680735f909bb259b2ea08f75168fe13c9c4109946a858",
+      "questionHash": "1b812ca86d2466034aa76ee9cf92ec9d690502e880638b6047d82ac9de6307e3",
       "answerText": "Chiến lược, chiến thuật cách mạng"
     },
     {
@@ -2108,7 +2108,7 @@
       "chapter": 3,
       "conceptId": "forces-all",
       "sectionId": "c3-giai-phong",
-      "questionHash": "46a54b76c1bdf28ec992ffa9b9d48fac36876e35c25db6fb6643a1d7b9807dbd",
+      "questionHash": "523e819bb310ef07d2b2f01e2bbb5bd5bb74d5bf87552235864e7763ac6ef51b",
       "answerText": "Toàn dân tộc"
     },
     {
@@ -2132,8 +2132,8 @@
       "chapter": 3,
       "conceptId": "transition",
       "sectionId": "c3-qua-do",
-      "questionHash": "55771f576d9aeb02ded471108e37ca2238b0836978b1275b926b0fafc0d65111",
-      "answerText": "Từ nước nông nghiệp lạc hậu tiến thẳng lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa"
+      "questionHash": "8975aed6051edc992f69f1354410b29c6843ec76467705c68eecccc8b0e41a1f",
+      "answerText": "Cả ba phương án còn lại"
     },
     {
       "questionId": "azota-rnaeqk-024",
@@ -2156,7 +2156,7 @@
       "chapter": 3,
       "conceptId": "happiness-science",
       "sectionId": "c3-cnxh",
-      "questionHash": "70f4a86d940b3ae2cce3737b83b91ef8911061b22d5c7a5ba9c8fbcbca21408d",
+      "questionHash": "8b49f81d2e1cb6ecb3e30f327481290020bb06b68af7b53d3556d3d3dbc124d7",
       "answerText": "Hạnh phúc vô tận"
     },
     {
@@ -2164,7 +2164,7 @@
       "chapter": 3,
       "conceptId": "economy",
       "sectionId": "c3-cnxh",
-      "questionHash": "523356bb6f67efe527d1642bd25322a921d19bc9fc9193de0d2bbaa4986383f5",
+      "questionHash": "f60db3c17e2aff707ef3f259a8ead6a3e108fbbf45ed2a138b241ada5cc6e6f5",
       "answerText": "Sở hữu xã hội về tư liệu sản xuất"
     },
     {
@@ -2276,7 +2276,7 @@
       "chapter": 3,
       "conceptId": "independence",
       "sectionId": "c3-doc-lap",
-      "questionHash": "ea889deac14b2fe89bc49f2cb547b72a62ec959f1a3e449a451d3e322a78d674",
+      "questionHash": "431797944c0dfa7652b96970c53358390d5c6191e0a2121b42b4c28b8adb18d0",
       "answerText": "Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm"
     },
     {
@@ -2364,8 +2364,8 @@
       "chapter": 3,
       "conceptId": "transition",
       "sectionId": "c3-qua-do",
-      "questionHash": "90185dd8eae57aa77d026a23e6a9fb9638549be6223aa50844ee3a5e17d721a0",
-      "answerText": "Từ một nước thuộc địa nửa phong kiến, bỏ qua chế độ tư bản chủ nghĩa tiến lên chủ nghĩa xã hội"
+      "questionHash": "966fa248a9d499e67daff90750d633a1939e099f25e1ce0c69ed727a822eb3e0",
+      "answerText": "Từ một nước thuộc địa nửa phong kiến, nông nghiệp lạc hậu sau khi giành độc lập dân tộc đi lên chủ nghĩa xã hội"
     },
     {
       "questionId": "azota-rnaeqk-064",
@@ -2396,7 +2396,7 @@
       "chapter": 2,
       "conceptId": "lenin-path",
       "sectionId": "c2-mac-lenin",
-      "questionHash": "1cc49877058e52eb92ada4409d754a6dd3e709775359b4ab60b5146c3e066b38",
+      "questionHash": "90c4dde7a396c25afbfafbaa673f0f33545bb4e8f37813c304114c7bda77d296",
       "answerText": "Lênin đã giải phóng cho dân tộc mình"
     },
     {
@@ -2476,7 +2476,7 @@
       "chapter": 3,
       "conceptId": "national-before-class",
       "sectionId": "c3-doc-lap",
-      "questionHash": "11279af82b0059cd087f7b565637714bb92f004d805b0afdfe47dc6f41fb9b06",
+      "questionHash": "8c3c8f9e3dd658afd1bc69c60c8631e390f13a8aabfca1189e843104ffc96ce4",
       "answerText": "Đối với phương Đông, trong đó có Việt Nam, giải phóng giai cấp là nhiệm vụ trên hết, trước hết"
     },
     {
@@ -2572,8 +2572,8 @@
       "chapter": 3,
       "conceptId": "vo-san",
       "sectionId": "c3-giai-phong",
-      "questionHash": "19e68d04653583201a511ecc756283efe920e24cf3e43f641a9032930725c0ed",
-      "answerText": "Chỉ dừng ở tư sản dân quyền cách mạng và thổ địa cách mạng"
+      "questionHash": "e43774e50717675c163a2b8a3ebb0f2ae210cd1c5626679d3cf58b4016c9447b",
+      "answerText": "Muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường tư sản dân quyền cách mạng và thổ địa cách mạng"
     },
     {
       "questionId": "azota-rnaeqk-098",
@@ -2596,8 +2596,8 @@
       "chapter": 3,
       "conceptId": "forces-combined",
       "sectionId": "c3-giai-phong",
-      "questionHash": "e1179b4d2972e9f60e10a5fec01d7ba118197de25626acc09db5b2feee14555f",
-      "answerText": "Tất cả các lực lượng trên"
+      "questionHash": "cf75d4c77568d089ad786356a051c2c5b26edd9db3d9dd5c5e2f5f582545d0fc",
+      "answerText": "Cả ba phương án còn lại"
     },
     {
       "questionId": "azota-rnaeqk-102",
@@ -2620,7 +2620,7 @@
       "chapter": 3,
       "conceptId": "transition-tasks",
       "sectionId": "c3-qua-do",
-      "questionHash": "070aef848d71b9cdfd443929ec780135deeaf6d176f79802a60361ad5f999d39",
+      "questionHash": "9041a501a94d40c46dcc928d2a8f58f77d79b1cf4fff8a0a4266a3b62df8dd35",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -2636,7 +2636,7 @@
       "chapter": 2,
       "conceptId": "party-founder",
       "sectionId": "c2-1920-1930",
-      "questionHash": "03b88dc62fcbb9f8e8ff1439ca8af9c8edaf1da177830cc5a1657f8374084972",
+      "questionHash": "7cdda9985e649ba111ba9cdce5b640ad1911476488704ba8155db8650a67152e",
       "answerText": "Đảng cộng sản Việt Nam"
     },
     {
@@ -2668,7 +2668,7 @@
       "chapter": 6,
       "conceptId": "human-role",
       "sectionId": "c6-con-nguoi",
-      "questionHash": "4d9a02c1a3f515b6e94122ccd53831f1b3f9ffcd9ccd2086ba2d954363367aff",
+      "questionHash": "2a35d51f5ec4507766e69666ff829f9cc1b74914af8be99348a8f05baedf3551",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -2708,8 +2708,8 @@
       "chapter": 2,
       "conceptId": "history-poem",
       "sectionId": "c2-1930-1969",
-      "questionHash": "529c778744cb8b92455749244ff4f7a24191dc2ad4080c0181847636ab79a85d",
-      "answerText": "Khuyên dân phải học sử dân tộc"
+      "questionHash": "3b749114476e119e004480fad1a7334b0a83216277a84c5938874e351caeff60",
+      "answerText": "Cả ba phương án còn lại"
     },
     {
       "questionId": "azota-rnaeqk-128",
@@ -2732,7 +2732,7 @@
       "chapter": 3,
       "conceptId": "van-phuc",
       "sectionId": "c3-su-kien",
-      "questionHash": "49bd5ddf50157da0ad7a2f7692bcbf150ad9679700704beb56e848d58776482a",
+      "questionHash": "4e6b3c067330ad1baec781d8ea039bb03e0319546c196920fea422f05a919d06",
       "answerText": "Không chịu mất nước"
     },
     {
@@ -2788,7 +2788,7 @@
       "chapter": 2,
       "conceptId": "leech",
       "sectionId": "c2-1920-1930",
-      "questionHash": "17d451764275d22a1aa502eaf6fb88ead4ee980b5da7f0e94ca986bb3e6bcdd7",
+      "questionHash": "fc802fb2ed85700e1cf86388b33dd46016ed217ad22987f527673c91451cd244",
       "answerText": "Bản án chế độ thực dân pháp"
     },
     {
@@ -2820,8 +2820,8 @@
       "chapter": 3,
       "conceptId": "transition",
       "sectionId": "c3-qua-do",
-      "questionHash": "c97d91f42bc8983d1ac9d20137dcda4e7953feb9f3f0a624ce7355873253edc4",
-      "answerText": "Cải biến sâu sắc nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ"
+      "questionHash": "564d00c23c80a78681f80e9a616a4b2b7a9980753eb0416512fd51a2f716fe2c",
+      "answerText": "Dần dần, khó khăn, phức tạp, lâu dài"
     },
     {
       "questionId": "azota-rnaeqk-147",
@@ -2836,7 +2836,7 @@
       "chapter": 3,
       "conceptId": "national-socialism",
       "sectionId": "c3-quan-he",
-      "questionHash": "7bf412ff3c11603c915d4e21ebb1e6db33bf83e22a9a885a582845757732ee18",
+      "questionHash": "eeb4ce574080294457f02df34d25fe50ff9dd00c24627fb27618722d46506e60",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -2932,7 +2932,7 @@
       "chapter": 1,
       "conceptId": "foundation",
       "sectionId": "c1-gia-tri",
-      "questionHash": "a8d338bd36d9924312a1a13d3a94161b175c4b885087430f72d295d965265c2d",
+      "questionHash": "de80612bfe5b1bd47ceace4ea718cc7eb372a3e606489b90f195a163ad4797e2",
       "answerText": "Là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng ta"
     },
     {
@@ -3388,7 +3388,7 @@
       "chapter": 3,
       "conceptId": "nationalism",
       "sectionId": "c3-doc-lap",
-      "questionHash": "14a3d31ccc68d2ebcc7ab8acafec890a7e76be8fbe4414019f44bafcebfb89d0",
+      "questionHash": "4a0b682c13a3d9038f432fa188dbf31df66b09a43fcb91e3ba8ad93629c71b16",
       "answerText": "Báo cáo Bắc kỳ, trung kỳ, Nam kỳ"
     },
     {
@@ -3636,7 +3636,7 @@
       "chapter": 6,
       "conceptId": "ethics-principles",
       "sectionId": "c6-nguyen-tac",
-      "questionHash": "00a7ad3a7651e9ddcc2ae8428e76ed687190334183f4253a5880b1f8442aa15a",
+      "questionHash": "3694ef7dad3c04bb1b85adf5666384478546becab86eb912a00e3fe498bb630a",
       "answerText": "Tạo thành phong trào quần chúng rộng rãi"
     },
     {
@@ -3700,7 +3700,7 @@
       "chapter": 6,
       "conceptId": "ethics-standards",
       "sectionId": "c6-chuan-muc",
-      "questionHash": "1b71782c4d38db3f144a1e2ea88cb6f6fe393cc5f7ec59f6fd57672d008daec6",
+      "questionHash": "f71cffc89fa5ff330af2b41ee690c1742962831cd124b39f11537eb25042bc05",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -3788,8 +3788,8 @@
       "chapter": 4,
       "conceptId": "criticism",
       "sectionId": "c4-nguyen-tac",
-      "questionHash": "67c7cacbd296db8676ea68b92ae097fe5cbdb5e146fbc44309392a7cad1e0c92",
-      "answerText": "Cách thức tự phê bình và phê bình"
+      "questionHash": "b6bf99d30bc4af17de4f0b431a12380f525ddd0ff5c982937a83855f612cd459",
+      "answerText": "Cả ba phương án còn lại"
     },
     {
       "questionId": "azota-3eggrt-031",
@@ -3860,7 +3860,7 @@
       "chapter": 4,
       "conceptId": "lenin-party",
       "sectionId": "c4-dao-duc",
-      "questionHash": "609809d27a7bb17eea7635a48d96cd3cfd03cd5ebfc0a79084eb8ec1673b0e50",
+      "questionHash": "a29d7448d3b477057f9a387c5eea830826475c8446f4eeed10585ebc8727bceb",
       "answerText": "V.I. Lênin"
     },
     {
@@ -3916,8 +3916,8 @@
       "chapter": 6,
       "conceptId": "human-nature",
       "sectionId": "c6-con-nguoi",
-      "questionHash": "e03143beaa886c2422f4c4894864375fff28612a05a8cfcc84ae84b0d599f905",
-      "answerText": "Sự thống nhất cả hai mặt tự nhiên và xã hội"
+      "questionHash": "57d680954e9b80eea3ebbebe04b9deeced8c421c3a584febd5fc498a243ce0db",
+      "answerText": "Tổng hợp các quan hệ xã hội từ rộng đến hẹp"
     },
     {
       "questionId": "azota-3eggrt-053",
@@ -3948,7 +3948,7 @@
       "chapter": 6,
       "conceptId": "highest-ethics",
       "sectionId": "c6-chuan-muc",
-      "questionHash": "2f03fb6419f7d2233ea3b526e0ee7914903632d9a34dde79792fcd1166f3c8a7",
+      "questionHash": "8f5da5892ce3cd8e462e2b1a8f74e219176ef7562001eecde4ae926184a3bf52",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -3956,7 +3956,7 @@
       "chapter": 6,
       "conceptId": "lifelong",
       "sectionId": "c6-nguyen-tac",
-      "questionHash": "9a13c33134aa91eb9db1bb8258ca4d07000471edcefd1e561dcb41d8ff50a42a",
+      "questionHash": "055710d3743814d2e2031d26daae0c2af01b9bfbd704ad274b387afb558eede6",
       "answerText": "Mọi hoạt động thực tiễn, mọi mối quan hệ xã hội"
     },
     {
@@ -3980,7 +3980,7 @@
       "chapter": 4,
       "conceptId": "three-relations",
       "sectionId": "c4-dao-duc",
-      "questionHash": "4309e03baf1d83f24ea0706e96c801c09c380dce6757c9a256ca0815ebbb7c1c",
+      "questionHash": "5c21d9ffd0083ed233fbf914935c40b6e4a9b7b330f8fcbae37d4b0290317c7b",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -3988,7 +3988,7 @@
       "chapter": 6,
       "conceptId": "ethics-root",
       "sectionId": "c6-dao-duc",
-      "questionHash": "d0e22e97b4f7819606f237c55f8a4a75c9be3e567ddbbb9cf184de5ca8417088",
+      "questionHash": "959b185524ccc65a19e602e4180eae3fa1dc06ca00d0fbdc071ed5aa3246c35e",
       "answerText": "Cả ba phương án còn lại"
     },
     {
@@ -4036,7 +4036,7 @@
       "chapter": 6,
       "conceptId": "ethics-standards",
       "sectionId": "c6-chuan-muc",
-      "questionHash": "7511bb188fc2a48bdec37766dad747b05e41aca17b649ebce3309a2934223d67",
+      "questionHash": "f3af4679a4e382f302b1e3a6f65de9ad78e829fc759379e99b1e2e19a11f7c16",
       "answerText": "Lập trường giai cấp công nhân"
     },
     {
@@ -4052,7 +4052,7 @@
       "chapter": 4,
       "conceptId": "constitutional",
       "sectionId": "c4-phap-quyen",
-      "questionHash": "f1378d1ba53db0abaf1c736d3b972b4c7602e649f7f1f3239d49406fb0f72939",
+      "questionHash": "2c209cc542e5568aa854662c30c30f3b1e223b4def9ede769d2c1c3fced8965a",
       "answerText": "Là Nhà nước được xây dựng trên cơ sở bản hiến pháp dân chủ thể theo ý nguyện của nhân dân"
     },
     {

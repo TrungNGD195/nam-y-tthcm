@@ -1,4 +1,4 @@
-import type { Bank, Progress, Question, RecordEntry, Session, SessionItem } from './types.ts';
+import type { Bank, Progress, Question, QuestionReport, RecordEntry, Session, SessionItem } from './types.ts';
 
 export const LEGACY_STORAGE_KEY = 'nam-y:progress:v1';
 export const storageKey = (subjectId: string): string => `nam-y:progress:v2:${subjectId}`;
@@ -64,6 +64,17 @@ export function parseProgress(input: unknown, questions: Map<string, Question>, 
   next.activeSession = sanitizeSession(input.activeSession, questions, 'active');
   next.lastResult = sanitizeSession(input.lastResult, questions, 'finished');
   next.history = input.history.filter(object).filter(h => typeof h.id === 'string' && typeof h.title === 'string' && h.title.length <= 200 && time(h.at) && integer(h.total) && integer(h.correct) && integer(h.assisted) && h.correct <= h.total && h.assisted <= h.correct && ['practice','exam'].includes(String(h.mode))).slice(0, 50).map(h => ({ id: String(h.id).slice(0,120), title: String(h.title), at: h.at as number, total: h.total as number, correct: h.correct as number, assisted: h.assisted as number, mode: h.mode as 'practice' | 'exam',...(typeof h.paperKey==='string'&&h.paperKey.length<120?{paperKey:h.paperKey}:{}) }));
+  if (object(input.reports)) {
+    const reports: Record<string, QuestionReport> = {};
+    for (const [id, raw] of Object.entries(input.reports)) {
+      const alias = questions.has(id) ? undefined : remap.get(id), q = questions.get(alias?.toId ?? id);
+      if (!q || !object(raw) || raw.revision !== (alias?.revision ?? q.revision) || !time(raw.at)) continue;
+      const suggested = raw.suggestedOptionId === null ? null : typeof raw.suggestedOptionId === 'string' && q.options.some(o => o.id === raw.suggestedOptionId) ? raw.suggestedOptionId : null;
+      const note = typeof raw.note === 'string' ? raw.note.trim().slice(0, 1000) : '';
+      reports[q.id] = { revision: q.revision, suggestedOptionId: suggested, note, at: raw.at as number };
+    }
+    if (Object.keys(reports).length) next.reports = reports;
+  }
   return next;
 }
 

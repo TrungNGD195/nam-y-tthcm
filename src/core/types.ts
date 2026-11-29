@@ -62,7 +62,11 @@ export type Session = {
   items: SessionItem[]; cursor: number; startedAt: number; deadline: number | null; finishedAt: number | null;
 };
 export type HistoryEntry = { id: string; title: string; at: number; total: number; correct: number; assisted: number; mode: 'practice' | 'exam';paperKey?:string };
+export type QuestionReport = {
+  revision: number; suggestedOptionId: string | null; note: string; at: number;
+};
 export type Progress = {
   schemaVersion: 2; subjectId: string; bankVersion: string; records: Record<string, RecordEntry>;
   activeSession: Session | null; lastResult: Session | null; history: HistoryEntry[];
+  reports?: Record<string, QuestionReport>;
 };

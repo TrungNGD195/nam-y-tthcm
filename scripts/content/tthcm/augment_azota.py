@@ -21,7 +21,7 @@ def all_independent(text):
     letters=re.fullmatch(r'(?:ca|tatca)?([abcd])([abcd])(?:va)?([abcd])(?:deu)?(dung|sai)?',simple)
     if letters and len(set(letters.group(1,2,3)))==3:
         return 'Cả ba phương án còn lại'+(' đều sai' if letters.group(4)=='sai' else '')
-    if re.fullmatch(r'(?:ca|tatca)(?:3|ba|abc|cac)(?:dap(?:an)?|phuongan|y)?(?:tren|conlai)?(?:deu)?(?:dung|sai)?',simple):
+    if re.fullmatch(r'(?:ca|tatca)(?:3|ba|abc|cac)?(?:dap(?:an)?|phuongan|y|congviec|lucluong)(?:tren|conlai)?(?:deu)?(?:dung|sai)?',simple):
         return 'Cả ba phương án còn lại' + (' đều sai' if simple.endswith('sai') else '')
     return text
 
@@ -115,6 +115,8 @@ def augment(root, bank):
                     option['text']=text
                     if 'Chuẩn hóa lựa chọn tổng hợp' not in q['editorialNote']:
                         q['editorialNote']=' '.join(filter(None,[q['editorialNote'],'Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.']))
+            if ident in {'azota-rnaeqk-063','azota-3eggrt-052','azota-3eggrt-029','azota-rnaeqk-126','azota-rnaeqk-146','azota-rnaeqk-023','azota-rnaeqk-013','azota-rnaeqk-020','azota-rnaeqk-097','azota-rnaeqk-106','azota-e9lwce-002','azota-e9lwce-005','azota-e9lwce-017','azota-e9lwce-023','azota-e9lwce-046','azota-e9lwce-057','azota-e9lwce-067','azota-rnaeqk-100','azota-ela4jq-013','azota-n6fnzo-004'}:
+                q['revision']=2
             q['shufflePolicy']='fixed' if any(has_letter_ref(o['text']) for o in q['options']) else 'safe'
             q['tags']=number_tags(q)
             audit['chapter']=q['chapter']

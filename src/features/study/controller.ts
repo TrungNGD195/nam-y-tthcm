@@ -76,6 +76,47 @@ dialog.addEventListener('close', () => { if (returnFocus?.isConnected) returnFoc
 
 const countSeen = () => Object.values(progress.records).filter(r => r.seen > 0).length;
 const reviewQuestions = () => bank.questions.filter(q => needsReview(progress.records[q.id]));
+const reportedQuestions = () => bank.questions.filter(q => !!progress.reports?.[q.id]);
+function reportNoticeHtml(q: Question): string {
+  const rep = progress.reports?.[q.id];
+  if (!rep) return '';
+  const suggested = rep.suggestedOptionId ? q.options.find(o => o.id === rep.suggestedOptionId)?.text : null;
+  const sysAns = q.options.find(o => o.id === q.correctOptionId)?.text ?? '';
+  return `<aside class="report-notice" role="note" aria-label="Cảnh báo đáp án đã báo sai"><div class="report-notice-head"><strong>${icon('info')} Đã đánh dấu nghi sai đáp án</strong><div class="row wrap">${button('open-report','Sửa báo cáo','btn small',`data-id="${esc(q.id)}"`)}${button('remove-report','Gỡ báo sai','btn small ghost',`data-id="${esc(q.id)}"`)}</div></div><p><strong>Đáp án hệ thống:</strong> ${esc(sysAns)}</p><p><strong>Đáp án bạn ghi nhận:</strong> ${suggested ? esc(suggested) : 'Đề hoặc các phương án có lỗi / cần kiểm tra lại'}</p>${rep.note ? `<p><strong>Ghi chú của bạn:</strong> ${esc(rep.note)}</p>` : ''}</aside>`;
+}
+function githubReportUrl(qs: Question[]): string {
+  const title = qs.length === 1 ? `[Báo đáp án sai - ${subject.shortName}] Câu ${qs[0].id}: ${qs[0].prompt.slice(0, 60)}` : `[Báo đáp án sai - ${subject.shortName}] ${qs.length} câu cần kiểm tra đáp án`;
+  const body = qs.map(q => {
+    const rep = progress.reports?.[q.id];
+    const sys = q.options.find(o => o.id === q.correctOptionId)?.text ?? '';
+    const sug = rep?.suggestedOptionId ? q.options.find(o => o.id === rep.suggestedOptionId)?.text : 'Đề hoặc phương án có vấn đề';
+    return `### Câu \`${q.id}\` (Chương ${q.chapter})\n- **Đề:** ${q.prompt}\n- **Các phương án:**\n${q.options.map(o => `  - (${o.id.toUpperCase()}) ${o.text}${o.id === q.correctOptionId ? ' *(Đáp án hệ thống)*' : ''}`).join('\n')}\n- **Đáp án hệ thống hiện tại:** ${sys}\n- **Đáp án đề xuất sửa:** ${sug}\n- **Ghi chú / căn cứ:** ${rep?.note || '(Không có ghi chú)'}`;
+  }).join('\n\n---\n\n');
+  return `https://github.com/TrungNGD195/nam-y-tthcm/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+function openReportDialog(q: Question): void {
+  const existing = progress.reports?.[q.id];
+  const sysAns = q.options.find(o => o.id === q.correctOptionId)?.text ?? '';
+  const selectedSug = existing ? existing.suggestedOptionId : (q.options.find(o => o.id !== q.correctOptionId)?.id ?? null);
+  const body = `<div class="report-form"><div class="report-prompt-preview"><strong>Câu ${esc(q.id)} · Chương ${q.chapter}:</strong> ${esc(q.prompt)}<br><span class="small muted">Đáp án hệ thống đang chấm: <strong>${esc(sysAns)}</strong></span></div>
+    <div><span class="field-label">Phương án bạn cho là đúng:</span><div class="report-options">${q.options.map(o => `<label class="report-option"><input type="radio" name="report-suggested" value="${esc(o.id)}" ${selectedSug === o.id ? 'checked' : ''}><span><strong>(${esc(o.id.toUpperCase())})</strong> ${esc(o.text)}${o.id === q.correctOptionId ? ' <small class="muted">(đáp án hiện tại)</small>' : ''}</span></label>`).join('')}<label class="report-option"><input type="radio" name="report-suggested" value="" ${selectedSug === null ? 'checked' : ''}><span>Đề câu hỏi hoặc các phương án bị trùng / thiếu dữ kiện</span></label></div></div>
+    <div><label for="report-note" class="field-label">Ghi chú hoặc căn cứ giáo trình (tùy chọn):</label><textarea id="report-note" class="report-textarea" placeholder="Ví dụ: Theo Giáo trình 2019 trang 97 có 4 điều kiện, hoặc đáp án đúng phải là...">${esc(existing?.note ?? '')}</textarea></div>
+    <p class="small muted" style="margin:0">Sau khi lưu, câu hỏi này sẽ luôn hiển thị cảnh báo đỏ và đáp án bạn ghi nhận mỗi khi gặp lại trên web.</p></div>`;
+  const actions = `${existing ? button('remove-report','Gỡ báo sai','btn ghost',`data-id="${esc(q.id)}"`) : ''}${button('close-dialog','Đóng','btn ghost')}${button('github-report','Lưu & gửi lên GitHub','btn',`data-id="${esc(q.id)}"`)}${button('save-report','Lưu đánh dấu sai','btn primary',`data-id="${esc(q.id)}"`)}`;
+  dialog.classList.add('report-dialog-dialog');
+  openDialog('Báo đáp án sai', body, actions);
+}
+function reportedSectionHtml(): string {
+  const list = reportedQuestions();
+  if (!list.length) return '';
+  return `<section class="panel reported-panel" aria-label="Danh sách câu đã báo đáp án sai"><div class="row between wrap"><div><span class="eyebrow">CẢNH BÁO ĐÁP ÁN</span><h2 style="margin:0">Câu bạn đã báo đáp án sai (${list.length})</h2><p class="small muted" style="margin:4px 0 0">Những câu này sẽ luôn hiện cảnh báo đỏ và đáp án bạn ghi nhận khi làm bài.</p></div><div class="row wrap">${button('practice-reported',`Xem lại ${list.length} câu này`,'btn small')}${button('copy-reports','Sao chép báo cáo','btn small')}<a class="btn small" href="${esc(githubReportUrl(list))}" target="_blank" rel="noopener noreferrer">Gửi tất cả lên GitHub</a></div></div>
+    <div class="reported-list">${list.map(q => {
+      const rep = progress.reports![q.id];
+      const sys = q.options.find(o => o.id === q.correctOptionId)?.text ?? '';
+      const sug = rep.suggestedOptionId ? q.options.find(o => o.id === rep.suggestedOptionId)?.text : 'Đề hoặc phương án có lỗi';
+      return `<article class="reported-item" data-reported-question="${esc(q.id)}"><div class="grow"><div class="row wrap">${pill('CHƯƠNG ' + q.chapter)}${pill('ĐÃ BÁO ĐÁP ÁN SAI','red')}<small class="muted">${esc(q.id)}</small></div><p><strong>${promptText(q.prompt)}</strong></p><p class="small muted">Đáp án hệ thống: <strong>${esc(sys)}</strong> · Bạn ghi nhận: <strong style="color:#742f33">${esc(sug)}</strong>${rep.note ? ` · Ghi chú: <em>${esc(rep.note)}</em>` : ''}</p></div><div class="row wrap">${button('open-report','Sửa','btn small',`data-id="${esc(q.id)}"`)}${button('remove-report','Gỡ','btn small ghost',`data-id="${esc(q.id)}"`)}</div></article>`;
+    }).join('')}</div></section>`;
+}
 const chapterQuestions = (n: number, numbers = true) => bank.questions.filter(q => q.chapter === n && (numbers || !isSpecial(q)));
 const conceptQuestions = (c: Concept) => bank.questions.filter(q => q.conceptId === c.id);
 function conceptDone(c: Concept, chapter?:number): boolean {
@@ -216,10 +257,11 @@ function comprehensivePage(): string {
 }
 function reviewPage(): string {
   const qs = reviewQuestions();
-  if (!qs.length) return `${pageIntro('ÔN LẠI','Những câu cần thêm một lần nhớ','Câu sai, bỏ qua, dùng gợi ý và câu bạn đánh dấu sẽ xuất hiện ở đây.')}<div class="empty-state">${icon('leaf')}<h2>Chưa có câu cần ôn</h2><p>Bắt đầu một lượt luyện. Khi có câu chưa chắc, Nắm ý sẽ giúp bạn tìm lại để ôn.</p>${link('#/','Chọn chương để học '+icon('arrow'))}</div>`;
-  return `${pageIntro('ÔN LẠI','Thêm một lần, nhớ chắc hơn',`${qs.length} câu sai, bỏ qua, dùng gợi ý hoặc được bạn đánh dấu.`)}<div class="chapter-layout"><section class="review-list">${qs.map(q=>{
-    const r=progress.records[q.id];
-    return `<article class="review-item"><span class="chapter-index">0${q.chapter}</span><div class="grow"><small>CHƯƠNG ${q.chapter} · ${esc(q.topic)}</small><p>${promptText(q.prompt)}</p><div class="row wrap">${pill(r.lastOutcome==='assisted'?'Đã dùng gợi ý':r.lastOutcome==='skipped'?'Đã bỏ qua':r.lastOutcome==='incorrect'?'Cần luyện lại':'Đã đánh dấu','orange')}${r.bookmarked?pill('Đánh dấu'):''}</div></div>${button('bookmark',icon('flag'),'icon-button '+(r.bookmarked?'bookmark active':''),`data-id="${q.id}" aria-label="${r.bookmarked?'Bỏ đánh dấu':'Đánh dấu'} câu này" aria-pressed="${r.bookmarked}"`)}</article>`;
+  const reportedHtml = reportedSectionHtml();
+  if (!qs.length) return `${pageIntro('ÔN LẠI','Những câu cần thêm một lần nhớ','Câu sai, bỏ qua, dùng gợi ý và câu bạn đánh dấu sẽ xuất hiện ở đây.')}${reportedHtml}<div class="empty-state">${icon('leaf')}<h2>Chưa có câu cần ôn</h2><p>Bắt đầu một lượt luyện. Khi có câu chưa chắc, Nắm ý sẽ giúp bạn tìm lại để ôn.</p>${link('#/','Chọn chương để học '+icon('arrow'))}</div>`;
+  return `${pageIntro('ÔN LẠI','Thêm một lần, nhớ chắc hơn',`${qs.length} câu sai, bỏ qua, dùng gợi ý hoặc được bạn đánh dấu.`)}${reportedHtml}<div class="chapter-layout"><section class="review-list">${qs.map(q=>{
+    const r=progress.records[q.id], rep=progress.reports?.[q.id];
+    return `<article class="review-item"><span class="chapter-index">0${q.chapter}</span><div class="grow"><small>CHƯƠNG ${q.chapter} · ${esc(q.topic)}</small><p>${promptText(q.prompt)}</p><div class="row wrap">${pill(r.lastOutcome==='assisted'?'Đã dùng gợi ý':r.lastOutcome==='skipped'?'Đã bỏ qua':r.lastOutcome==='incorrect'?'Cần luyện lại':'Đã đánh dấu','orange')}${r.bookmarked?pill('Đánh dấu'):''}${rep?pill('Đã báo đáp án sai','red'):''}</div></div><div class="row">${button('open-report',rep?'Đã báo sai':'Báo sai','btn small ghost report-btn '+(rep?'active':''),`data-id="${q.id}" title="Báo đáp án sai cho câu này"`)}${button('bookmark',icon('flag'),'icon-button '+(r.bookmarked?'bookmark active':''),`data-id="${q.id}" aria-label="${r.bookmarked?'Bỏ đánh dấu':'Đánh dấu'} câu này" aria-pressed="${r.bookmarked}"`)}</div></article>`;
   }).join('')}</section>${setupPanel('review')}</div>`;
 }
 function keywordsPage(): string {
@@ -237,7 +279,8 @@ function keywordsPage(): string {
 
 function feedback(q: Question, item: Session['items'][number]): string {
   const correct=item.selectedOptionId===q.correctOptionId;
-  return `<section class="feedback ${correct?'':'wrong'}" aria-live="polite"><div class="feedback-title">${icon(correct?'check':'info')}${correct?(item.usedHint?'Đúng với gợi ý — thử nhớ lại ở lượt sau':'Chính xác. Chốt lại ý này nhé!'):item.selectedOptionId===null?'Chưa trả lời — cùng chốt kiến thức':'Chưa đúng. Nhớ điểm phân biệt này.'}</div><p class="correct-answer"><strong>Đáp án:</strong> ${esc(q.options.find(o=>o.id===q.correctOptionId)!.text)}</p><p>${emphasize(q.explanation,q.keywords)}</p>${renderBlocks(q.explanationBlocks)}<div class="keywords">${q.keywords.map(k=>`<span class="keyword-chip">${esc(k)}</span>`).join('')}</div>${q.confusionNote?`<div class="confusion"><strong>Dễ nhầm:</strong> ${esc(q.confusionNote)}</div>`:''}${sourceDetails(q,bank.sources)}</section>`;
+  const rep=progress.reports?.[q.id];
+  return `<section class="feedback ${correct?'':'wrong'}" aria-live="polite"><div class="feedback-title">${icon(correct?'check':'info')}${correct?(item.usedHint?'Đúng với gợi ý — thử nhớ lại ở lượt sau':'Chính xác. Chốt lại ý này nhé!'):item.selectedOptionId===null?'Chưa trả lời — cùng chốt kiến thức':'Chưa đúng. Nhớ điểm phân biệt này.'}</div><p class="correct-answer"><strong>Đáp án:</strong> ${esc(q.options.find(o=>o.id===q.correctOptionId)!.text)}</p><p>${emphasize(q.explanation,q.keywords)}</p>${renderBlocks(q.explanationBlocks)}<div class="keywords">${q.keywords.map(k=>`<span class="keyword-chip">${esc(k)}</span>`).join('')}</div>${q.confusionNote?`<div class="confusion"><strong>Dễ nhầm:</strong> ${esc(q.confusionNote)}</div>`:''}<div class="feedback-foot">${sourceDetails(q,bank.sources)}${button('open-report',`${icon('info')} ${rep?'Đã báo đáp án sai · Xem/sửa':'Báo đáp án sai'}`,'btn small report-btn '+(rep?'active':''),`data-id="${q.id}"`)}</div></section>`;
 }
 function quizPage(): string {
   const s=progress.activeSession;
@@ -246,9 +289,11 @@ function quizPage(): string {
   const answered=s.items.filter(i=>s.mode==='practice'?i.checked:i.selectedOptionId!==null).length;
   const showAnswer=(s.mode==='practice'||s.examFeedback==='immediate')&&item.checked;
   const record=progress.records[q.id];
+  const rep=progress.reports?.[q.id];
   return `<div class="quiz-header"><div><div class="eyebrow">${s.examFeedback==='immediate'?'LUYỆN ĐỀ':s.mode==='practice'?'LUYỆN TẬP':'THI THỬ'} · ${esc(s.deck.title)}</div><h1>Từng câu một, vững từng ý.</h1><div class="quiz-top-meta">${s.examFeedback==='immediate'?'Chọn đáp án để xem ngay lời giải và keyword':s.mode==='practice'?'Lời giải hiện sau khi kiểm tra':'Đáp án được giữ kín đến khi nộp bài'} · ${s.items.length} câu</div></div>${button('save-exit','Lưu và thoát','btn')}</div>
     <div class="question-progress"><div class="progress-caption"><span>Đã trả lời ${answered}/${s.items.length}</span><span>${s.mode==='exam'&&s.deadline?`<span id="timer" class="quiz-timer" aria-label="Thời gian còn lại">${durationText(s.deadline-Date.now())}</span>`:`Câu ${s.cursor+1}/${s.items.length}`}</span></div>${progressBar(answered/s.items.length*100,'Tiến độ lượt làm')}</div>
-    <div class="quiz-layout"><section class="panel question-card" data-quiz><div class="question-head"><div class="row wrap">${pill('CHƯƠNG '+q.chapter)}${q.tags.map(tag=>subject.collections.flatMap(c=>c.filters).find(f=>f.tag===tag)?.label).filter(Boolean).map(label=>pill(label!,'orange')).join('')}${q.originType==='converted'?pill('ĐÃ BIÊN TẬP'):''}</div>${button('bookmark',icon('flag'),'icon-button bookmark '+(record?.bookmarked?'active':''),`data-id="${q.id}" aria-label="${record?.bookmarked?'Bỏ đánh dấu':'Đánh dấu'} câu này" aria-pressed="${!!record?.bookmarked}"`)}</div>
+    <div class="quiz-layout"><section class="panel question-card" data-quiz><div class="question-head"><div class="row wrap">${pill('CHƯƠNG '+q.chapter)}${q.tags.map(tag=>subject.collections.flatMap(c=>c.filters).find(f=>f.tag===tag)?.label).filter(Boolean).map(label=>pill(label!,'orange')).join('')}${q.originType==='converted'?pill('ĐÃ BIÊN TẬP'):''}${rep?pill('ĐÃ BÁO ĐÁP ÁN SAI','red'):''}</div><div class="row">${button('open-report',`${icon('info')} ${rep?'Đã báo sai':'Báo đáp án sai'}`,'btn small report-btn '+(rep?'active':''),`data-id="${q.id}" aria-pressed="${!!rep}"`)}${button('bookmark',icon('flag'),'icon-button bookmark '+(record?.bookmarked?'active':''),`data-id="${q.id}" aria-label="${record?.bookmarked?'Bỏ đánh dấu':'Đánh dấu'} câu này" aria-pressed="${!!record?.bookmarked}"`)}</div></div>
+    ${reportNoticeHtml(q)}
     <h2 id="question-prompt" tabindex="-1">${promptText(q.prompt)}</h2>${renderBlocks(q.blocks)}<div class="options" role="radiogroup" aria-labelledby="question-prompt">${item.optionOrder.map((id,index)=>{
       const o=q.options.find(x=>x.id===id)!; const selected=item.selectedOptionId===id; const right=showAnswer&&id===q.correctOptionId;const wrong=showAnswer&&selected&&!right;
       return `<button type="button" data-action="choose" data-option="${id}" data-focus="option-${id}" class="option ${selected?'selected':''} ${right?'correct':''} ${wrong?'incorrect':''}" role="radio" aria-checked="${selected}" ${showAnswer?'disabled':''}><span class="option-letter">${String.fromCharCode(65+index)}</span><span class="option-text">${esc(o.text)}${renderBlocks(o.blocks)}</span>${right||wrong?icon(right?'check':'x','result-icon'):''}</button>`;
@@ -259,7 +304,8 @@ function quizPage(): string {
     <aside class="panel question-nav"><h3>Các câu trong lượt</h3><div class="question-grid">${s.items.map((i,index)=>{
       const correct=i.checked&&i.selectedOptionId===qmap.get(i.questionId)?.correctOptionId;
       const state=i.checked?(correct?'right':'wrong'):i.selectedOptionId!==null?'answered':'';
-      return `<button class="question-num ${state} ${index===s.cursor?'current':''} ${progress.records[i.questionId]?.bookmarked?'flagged':''}" data-action="jump" data-index="${index}" aria-label="Câu ${index+1}${i.checked?(correct?', đúng':', cần ôn'):i.selectedOptionId?', đã chọn':', chưa làm'}" ${index===s.cursor?'aria-current="step"':''}>${index+1}</button>`;
+      const isReported=!!progress.reports?.[i.questionId];
+      return `<button class="question-num ${state} ${index===s.cursor?'current':''} ${progress.records[i.questionId]?.bookmarked?'flagged':''} ${isReported?'reported':''}" data-action="jump" data-index="${index}" aria-label="Câu ${index+1}${i.checked?(correct?', đúng':', cần ôn'):i.selectedOptionId?', đã chọn':', chưa làm'}${isReported?', đã báo đáp án sai':''}" ${index===s.cursor?'aria-current="step"':''}>${index+1}</button>`;
     }).join('')}</div><div class="nav-legend"><span></span> Đã trả lời<br><span class="empty-dot"></span> Chưa làm</div>${button('finish',s.mode==='exam'?'Nộp bài':'Kết thúc lượt','btn full small','style="margin-top:20px"')}<p class="setup-note">${s.mode==='exam'&&s.examFeedback!=='immediate'?'Kiểm tra lại trước khi nộp.':'Bạn có thể quay lại xem câu đã chấm.'}</p></aside></div>`;
 }
 function resultPage(): string {
@@ -271,12 +317,13 @@ function resultPage(): string {
   return `<div class="eyebrow">KẾT QUẢ · ${esc(s.deck.title)}</div><section class="panel result-hero"><div class="score-ring" style="--score:${score.correct/score.total*100}%"><div class="score-ring-inner"><strong>${(score.correct/score.total*10).toLocaleString('vi-VN',{maximumFractionDigits:1})}</strong><span>trên 10 điểm</span></div></div><div class="result-copy"><h1>${score.correct===score.total?'Một lượt làm rất vững!':'Bạn đã biết mình cần ôn gì.'}</h1><p>${score.correct===score.total?'Tiếp tục thử bộ khác và tự nhớ lại ở lượt sau.':'Xem lại keyword ở những câu chưa chắc, rồi thử thêm một lần.'}</p><div class="result-bits"><span><strong>${score.correct}/${score.total}</strong> câu đúng</span><span><strong>${score.incorrect}</strong> sai</span><span><strong>${score.skipped}</strong> bỏ qua</span><span><strong>${score.assisted}</strong> đúng có gợi ý</span><span>${icon('clock')} ${durationText((s.finishedAt??Date.now())-s.startedAt)}</span></div></div></section>
     <div class="result-actions">${todo.length?button('retry-review',`${icon('refresh')} Luyện ${todo.length} câu cần ôn`):pill('Không có câu cần ôn trong lượt này','green')}${button('retry',`${icon('refresh')} Luyện lại bộ này`,'btn')}${s.deck.kind==='comprehensive'?link('#/de-tong-hop','Chọn đề tổng hợp khác','btn'):''}${link('#/','Về tổng quan','btn ghost')}</div>
     <div class="filter-bar"><div class="tabs" role="tablist" aria-label="Lọc kết quả">${[['all','Tất cả'],['wrong','Sai & bỏ qua'],['hint','Dùng gợi ý']].map(([value,label])=>`<button class="tab" role="tab" aria-selected="${resultFilter===value}" data-action="result-filter" data-value="${value}">${label}</button>`).join('')}</div></div>
-    ${items.length?items.map((i)=>{const q=qmap.get(i.questionId)!,correct=i.selectedOptionId===q.correctOptionId;const sourceIndex=s.items.indexOf(i)+1;return `<details class="result-item ${correct?'':'failed'}"><summary>${icon(correct?'check':'info')}<span class="grow"><span class="small muted">CÂU ${sourceIndex} · CHƯƠNG ${q.chapter}</span><br>${promptText(q.prompt)}</span>${icon('chevron')}</summary><div class="result-item-content">${!correct?`<p class="chosen-answer">Bạn chọn: ${i.selectedOptionId?esc(q.options.find(o=>o.id===i.selectedOptionId)?.text):'Chưa trả lời'}</p>`:''}${feedback(q,i)}</div></details>`}).join(''):`<div class="empty-state">${icon('check')}<h2>Không có câu trong nhóm này</h2><p>Chọn bộ lọc khác để xem lại các ý đã học.</p></div>`}`;
+    ${items.length?items.map((i)=>{const q=qmap.get(i.questionId)!,correct=i.selectedOptionId===q.correctOptionId,rep=progress.reports?.[q.id];const sourceIndex=s.items.indexOf(i)+1;return `<details class="result-item ${correct?'':'failed'}"><summary>${icon(correct?'check':'info')}<span class="grow"><span class="small muted">CÂU ${sourceIndex} · CHƯƠNG ${q.chapter}</span>${rep?` ${pill('ĐÃ BÁO ĐÁP ÁN SAI','red')}`:''}<br>${promptText(q.prompt)}</span>${icon('chevron')}</summary><div class="result-item-content">${reportNoticeHtml(q)}${!correct?`<p class="chosen-answer">Bạn chọn: ${i.selectedOptionId?esc(q.options.find(o=>o.id===i.selectedOptionId)?.text):'Chưa trả lời'}</p>`:''}${feedback(q,i)}</div></details>`}).join(''):`<div class="empty-state">${icon('check')}<h2>Không có câu trong nhóm này</h2><p>Chọn bộ lọc khác để xem lại các ý đã học.</p></div>`}`;
 }
 function sourcesPage(): string {
   const pending=bank.audit.filter(a=>a.status==='pending'||a.status==='disputed');
   return `${pageIntro('NỘI DUNG CÓ CĂN CỨ','Nguồn rõ ràng. Tiến độ của riêng bạn.','Câu hỏi bám ngân hàng trong môn, giải thích ngắn và có nơi để đối chiếu.')}
     <p class="sources-summary">Bản hiện tại có <strong>${bank.questions.length} câu chuẩn</strong> từ ${bank.audit.length} mục ngân hàng chính. Những mục thiếu đáp án hợp lệ hoặc còn mâu thuẫn được giữ riêng, không dùng để chấm điểm. Phần căn cứ trong lời giải là diễn giải nội dung tài liệu, không phải trích dẫn nguyên văn.</p>
+    ${reportedSectionHtml()}
     <div class="source-grid">${bank.sources.filter(s=>s.kind==='bank'||s.kind==='theory').map(s=>`<article class="source-card"><h3>${icon('book')} ${sourceName(s)}</h3><p>${s.locatorLabel==='mục'?'Nguồn trực tuyến':`${s.pages} ${s.locatorLabel==='câu'?'câu':'trang PDF'}`} · ${s.kind==='bank'?'Nguồn câu hỏi':'Căn cứ kiến thức'}</p></article>`).join('')}</div>
     <div class="section-head"><h2>Độ phủ ngân hàng chính</h2><p>Đếm mục nguồn, không nhân đôi câu trùng</p></div><div class="audit-table-wrap"><table><thead><tr><th>Nguồn</th><th>Tổng mục</th><th>Đưa vào</th><th>Gộp trùng</th><th>Chờ kiểm tra</th></tr></thead><tbody>${bank.sources.filter(s=>s.kind==='bank').map(s=>s.id).map(id=>{const items=bank.audit.filter(a=>a.sourceId===id);return `<tr><td>${esc(bank.sources.find(s=>s.id===id)?.shortTitle)}</td><td>${items.length}</td><td>${items.filter(a=>a.status==='published').length}</td><td>${items.filter(a=>a.status==='merged').length}</td><td>${items.filter(a=>a.status==='pending'||a.status==='disputed').length}</td></tr>`}).join('')}</tbody></table></div>
     <details class="panel" style="margin-top:18px"><summary style="cursor:pointer;font-size:1rem;font-weight:600">${pending.length} mục chưa dùng để chấm — xem lý do</summary>${pending.map(a=>{const source=bank.sources.find(s=>s.id===a.sourceId);return `<div class="audit-pending"><strong>${sourceName(source)} · ${sourceLocation(source,a.pdfPage)} · chương ${a.chapter}${source?.locatorLabel==='câu'?'':` · câu ${a.number}`}</strong><br>${esc(a.reason)}</div>`;}).join('')}</details>
@@ -384,7 +431,35 @@ document.addEventListener('click',event=>{
       const deck:Deck={kind:kind==='numbers'?'collection':kind,tags:kind==='numbers'?collection()?.tags:subject.collections.flatMap(c=>c.tags),chapter,count:kind==='mixed'||kind==='sample'?examSize:count,includeNumbers,tag:numberTag,order,title};
       begin(deck,kind==='sample'||kind==='mixed'?'exam':'practice');break;
     }
-    case 'close-dialog':dialog.close();pendingStart=null;break;
+    case 'close-dialog':dialog.classList.remove('report-dialog-dialog');dialog.close();pendingStart=null;break;
+    case 'open-report':{
+      const q=qmap.get(target.dataset.id??'');if(q)openReportDialog(q);break;
+    }
+    case 'save-report':case 'github-report':{
+      const q=qmap.get(target.dataset.id??'');if(!q)break;
+      const radio=dialog.querySelector<HTMLInputElement>('input[name="report-suggested"]:checked');
+      const suggested=radio&&radio.value&&q.options.some(o=>o.id===radio.value)?radio.value:null;
+      const note=dialog.querySelector<HTMLTextAreaElement>('#report-note')?.value.trim().slice(0,1000)??'';
+      progress.reports={...(progress.reports??{}),[q.id]:{revision:q.revision,suggestedOptionId:suggested,note,at:Date.now()}};
+      persist();dialog.classList.remove('report-dialog-dialog');dialog.close();render();
+      if(action==='github-report')window.open(githubReportUrl([q]),'_blank','noopener,noreferrer');
+      toast('Đã lưu đánh dấu đáp án sai. Câu này sẽ luôn hiện cảnh báo khi bạn gặp lại.');break;
+    }
+    case 'remove-report':{
+      const q=qmap.get(target.dataset.id??'');if(!q||!progress.reports?.[q.id])break;
+      delete progress.reports[q.id];if(!Object.keys(progress.reports).length)delete progress.reports;
+      persist();if(dialog.open){dialog.classList.remove('report-dialog-dialog');dialog.close();}render();
+      toast('Đã gỡ đánh dấu đáp án sai cho câu này.');break;
+    }
+    case 'practice-reported':{
+      const qs=reportedQuestions();if(!qs.length)break;
+      begin({kind:'review',count:qs.length,title:'Câu đã báo đáp án sai',questionIds:qs.map(q=>q.id)},'practice',0,qs);break;
+    }
+    case 'copy-reports':{
+      const qs=reportedQuestions();if(!qs.length)break;
+      const text=qs.map(q=>{const rep=progress.reports![q.id];const sys=q.options.find(o=>o.id===q.correctOptionId)?.text??'';const sug=rep.suggestedOptionId?q.options.find(o=>o.id===rep.suggestedOptionId)?.text:'Đề/phương án có lỗi';return `[${q.id} - Ch${q.chapter}] ${q.prompt}\n- Đáp án hệ thống: ${sys}\n- Đáp án đề xuất: ${sug}${rep.note?`\n- Ghi chú: ${rep.note}`:''}`;}).join('\n\n');
+      void navigator.clipboard?.writeText(text).then(()=>toast('Đã sao chép danh sách câu báo đáp án sai vào bộ nhớ tạm.')).catch(()=>toast('Trình duyệt chưa cho sao chép tự động.'));break;
+    }
     case 'resume':dialog.close();pendingStart=null;go('#/lam-bai');break;
     case 'replace-session':{
       if(!pendingStart)break;const next=pendingStart;pendingStart=null;progress.activeSession=null;dialog.close();begin(next.deck,next.mode,next.minutes,next.specific);break;

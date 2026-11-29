@@ -121,6 +121,33 @@ test('blocked localStorage still permits a full practice interaction',async({pag
   await expect(page.locator('.continue-banner')).toBeVisible();
 });
 
+test('wrong-answer report flags question, persists on reload, appears in review/sources, and can be removed',async({page})=>{
+  await page.goto('/#/mon/tthcm/chuong/1');
+  await page.locator('[data-action=start]').click();
+  await expect(page).toHaveURL(/lam-bai/);
+  const qid=(await readProgress(page)).activeSession.items[0].questionId;
+  const q=qmap.get(qid)!;
+  const alt=q.options.find((o:any)=>o.id!==q.correctOptionId)!;
+  await page.locator('[data-action=open-report]').first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.locator(`input[name=report-suggested][value="${alt.id}"]`).check();
+  await page.locator('#report-note').fill('Kiểm tra lại theo giáo trình 2019');
+  await page.locator('[data-action=save-report]').click();
+  await expect(page.locator('.report-notice')).toBeVisible();
+  await expect(page.locator('.report-notice')).toContainText('Kiểm tra lại theo giáo trình 2019');
+  await expect(page.locator('.question-head')).toContainText('ĐÃ BÁO ĐÁP ÁN SAI');
+  await page.reload();
+  await expect(page.locator('.report-notice')).toBeVisible();
+  await page.goto('/#/mon/tthcm/can-on');
+  await expect(page.locator('.reported-panel')).toBeVisible();
+  await expect(page.locator('.reported-item')).toHaveCount(1);
+  await page.goto('/#/mon/tthcm/nguon');
+  await expect(page.locator('.reported-item')).toHaveCount(1);
+  await page.locator('[data-action=remove-report]').click();
+  await expect(page.locator('.reported-panel')).toHaveCount(0);
+  expect((await readProgress(page)).reports?.[qid]).toBeUndefined();
+});
+
 for(const viewport of [{width:1366,height:768},{width:1920,height:1080},{width:390,height:844},{width:683,height:384}]){
   test(`layout and navigation at ${viewport.width}×${viewport.height}`,async({page})=>{
     await page.setViewportSize(viewport);await page.goto('/#/mon/tthcm/');

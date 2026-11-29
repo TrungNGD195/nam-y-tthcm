@@ -48,7 +48,20 @@ test('known source mistakes are corrected with original evidence retained',()=>{
   assert(bank.questions.every(q=>q.options.filter(o=>o.id===q.correctOptionId).length===1));
   // A, B và C was self-referential after Azota shuffled it into option B.
   assert.equal(review('azota-3eggrt-015').answerText,'Cả ba phương án còn lại');
-  assert(!bank.questions.some(q=>q.options.some(o=>/^A, B và C$/.test(o.text))));
+  assert(!bank.questions.some(q=>q.options.some(o=>/^A, B và C$|^Tất cả (?:các )?(?:phương án|công việc|lực lượng) trên$/i.test(o.text))));
+  // Verify audited answer-key fixes and no duplicate options within any question.
+  const ans=(id:string)=>{const q=qmap.get(id)!;return q.options.find(o=>o.id===q.correctOptionId)!.text;};
+  assert.equal(ans('quiz-g7-09'),'4');
+  assert.equal(ans('quiz-g8-07'),'Thương yêu con người, sống có tình có nghĩa');
+  assert.equal(ans('azota-rnaeqk-063'),'Từ một nước thuộc địa nửa phong kiến, nông nghiệp lạc hậu sau khi giành độc lập dân tộc đi lên chủ nghĩa xã hội');
+  assert.equal(ans('azota-3eggrt-052'),'Tổng hợp các quan hệ xã hội từ rộng đến hẹp');
+  assert.equal(ans('azota-3eggrt-029'),'Cả ba phương án còn lại');
+  assert.equal(ans('azota-rnaeqk-126'),'Cả ba phương án còn lại');
+  assert.equal(ans('azota-rnaeqk-146'),'Dần dần, khó khăn, phức tạp, lâu dài');
+  for(const q of bank.questions){
+    const texts=q.options.map(o=>norm(o.text));
+    assert.equal(new Set(texts).size,texts.length,`Duplicate options in ${q.id}`);
+  }
   for(const id of ['azota-e9lwce-003','azota-e9lwce-071'])assert(qmap.get(review(id).questionId)!.tags.includes('date'));
 });
 

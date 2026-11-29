@@ -2887,21 +2887,21 @@
     {
       "id": "unity-conditions",
       "chapter": 5,
-      "title": "Ba điều kiện đoàn kết",
-      "summary": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
+      "title": "Bốn điều kiện đoàn kết",
+      "summary": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
       "keywords": [
-        "truyền thống",
+        "lợi ích chung",
         "khoan dung, độ lượng",
         "niềm tin vào nhân dân"
       ],
-      "confusionNote": "",
+      "confusionNote": "Giáo trình 2019 và đề quiz cô Khánh tính 4 điều kiện; một số tài liệu bài giảng cũ gộp điều kiện đầu tiên vào nguyên tắc nên nêu 3 điều kiện.",
       "core": true,
       "references": [
         {
           "sourceId": "ptit",
           "pdfPage": 113,
-          "section": "Ba điều kiện đoàn kết",
-          "evidence": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
+          "section": "Bốn điều kiện đoàn kết",
+          "evidence": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
         }
       ]
     },
@@ -10763,7 +10763,7 @@
       "id": "lms-g5-02",
       "revision": 1,
       "chapter": 5,
-      "topic": "Ba điều kiện đoàn kết",
+      "topic": "Bốn điều kiện đoàn kết",
       "conceptId": "unity-conditions",
       "tags": [],
       "prompt": "Đâu không phải là điều kiện để xây dựng khối đại đoàn kết toàn dân tộc theo tư tưởng của Hồ Chí Minh?",
@@ -10788,13 +10788,13 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Đại đoàn kết không đòi mọi người cùng trình độ, nhận thức. Điều kiện cần nhớ là truyền thống yêu nước, lòng khoan dung và niềm tin vào nhân dân.",
+      "explanation": "Đại đoàn kết không đòi mọi người cùng trình độ, nhận thức. Bốn điều kiện cần nhớ theo Giáo trình 2019 là lấy lợi ích chung làm điểm quy tụ, kế thừa truyền thống yêu nước, có lòng khoan dung và có niềm tin vào nhân dân.",
       "keywords": [
-        "truyền thống",
+        "lợi ích chung",
         "khoan dung, độ lượng",
         "niềm tin vào nhân dân"
       ],
-      "confusionNote": "",
+      "confusionNote": "Giáo trình 2019 và đề quiz cô Khánh tính 4 điều kiện; một số tài liệu bài giảng cũ gộp điều kiện đầu tiên vào nguyên tắc nên nêu 3 điều kiện.",
       "sources": [
         {
           "sourceId": "lms",
@@ -10813,8 +10813,8 @@
         {
           "sourceId": "ptit",
           "pdfPage": 113,
-          "section": "Ba điều kiện đoàn kết",
-          "evidence": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
+          "section": "Bốn điều kiện đoàn kết",
+          "evidence": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
         }
       ],
       "editorialNote": "",
@@ -10824,7 +10824,7 @@
       "id": "lms-g5-03",
       "revision": 1,
       "chapter": 5,
-      "topic": "Ba điều kiện đoàn kết",
+      "topic": "Bốn điều kiện đoàn kết",
       "conceptId": "unity-conditions",
       "tags": [],
       "prompt": "Đâu là những luận điểm của Hồ Chí Minh về điều kiện để xây dựng khối đại đoàn kết toàn dân tộc?",
@@ -10849,13 +10849,13 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
+      "explanation": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
       "keywords": [
-        "truyền thống",
+        "lợi ích chung",
         "khoan dung, độ lượng",
         "niềm tin vào nhân dân"
       ],
-      "confusionNote": "",
+      "confusionNote": "Giáo trình 2019 và đề quiz cô Khánh tính 4 điều kiện; một số tài liệu bài giảng cũ gộp điều kiện đầu tiên vào nguyên tắc nên nêu 3 điều kiện.",
       "sources": [
         {
           "sourceId": "lms",
@@ -10874,8 +10874,8 @@
         {
           "sourceId": "ptit",
           "pdfPage": 113,
-          "section": "Ba điều kiện đoàn kết",
-          "evidence": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
+          "section": "Bốn điều kiện đoàn kết",
+          "evidence": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
         }
       ],
       "editorialNote": "Chuẩn hóa phương án tổng hợp để việc đảo vị trí không đổi nghĩa. Gộp các bản hỏi trùng ý đã đối chiếu; giữ đầy đủ nguồn gốc.",
@@ -12796,7 +12796,7 @@
     },
     {
       "id": "quiz-g3-03",
-      "revision": 1,
+      "revision": 2,
       "chapter": 2,
       "topic": "Giai cấp và mâu thuẫn",
       "conceptId": "classes",
@@ -12809,11 +12809,11 @@
         },
         {
           "id": "b",
-          "text": "Xuất hiện 3 giai cấp mới: Nông dân, nông dân, địa chủ"
+          "text": "Xuất hiện 3 giai cấp mới: Công nhân, nông dân, địa chủ"
         },
         {
           "id": "c",
-          "text": "Xuất hiện 3 giai cấp mới: Nông dân, nông dân, tiểu tư sảc"
+          "text": "Xuất hiện 3 giai cấp mới: Địa chủ, nông dân, tiểu tư sản"
         },
         {
           "id": "d",
@@ -12823,7 +12823,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Xã hội thuộc địa có năm giai cấp: địa chủ, nông dân, công nhân, tư sản, tiểu tư sản. Có hai mâu thuẫn cơ bản: dân tộc với thực dân Pháp và nông dân với địa chủ phong kiến.",
+      "explanation": "Đầu thế kỷ XX, xã hội Việt Nam phân hóa gồm 2 giai cấp cũ (địa chủ, nông dân) và xuất hiện 3 giai cấp, tầng lớp mới là công nhân, tư sản và tiểu tư sản (tổng cộng 5 giai cấp, tầng lớp).",
       "keywords": [
         "5 giai cấp",
         "2 mâu thuẫn",
@@ -12852,7 +12852,7 @@
           "evidence": "Xã hội thuộc địa có năm giai cấp: địa chủ, nông dân, công nhân, tư sản, tiểu tư sản. Có hai mâu thuẫn cơ bản: dân tộc với thực dân Pháp và nông dân với địa chủ phong kiến."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Sửa lỗi đánh máy lặp từ \"Nông dân, nông dân\" và \"tiểu tư sảc\" trong phương án nhiễu của nguồn.",
       "reviewStatus": "verified"
     },
     {
@@ -14116,14 +14116,14 @@
     },
     {
       "id": "quiz-g4-17",
-      "revision": 1,
+      "revision": 2,
       "chapter": 2,
       "topic": "Trở về nước — 1941",
       "conceptId": "return1941",
       "tags": [
         "date"
       ],
-      "prompt": "Sau thời gian dài tìm được cứu nước, Hồ Chí Minh trở về nước trực tiếp lãnh đạo cách mạng, vào thời gian nào?",
+      "prompt": "Sau thời gian dài tìm đường cứu nước, Nguyễn Ái Quốc đã trở về Tổ quốc vào năm nào?",
       "options": [
         {
           "id": "a",
@@ -14167,7 +14167,7 @@
           "evidence": "Hồ Chí Minh trở về nước trực tiếp lãnh đạo cách mạng cuối tháng 1/1941; tháng 5/1941 chủ trì Hội nghị Trung ương VIII."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Sửa lỗi đánh máy \"tìm được cứu nước\" thành \"tìm đường cứu nước\".",
       "reviewStatus": "verified"
     },
     {
@@ -15135,7 +15135,7 @@
       "topic": "Ba quan hệ đạo đức",
       "conceptId": "three-relations",
       "tags": [],
-      "prompt": "Ý nào không thuộc danh mục ba quan hệ đối với mình, người và việc khi bàn về đạo đức?",
+      "prompt": "Khi bàn về xây dựng đạo đức mới, Hồ Chí Minh xem xét đạo đức trong ba mối quan hệ chính của con người; mối quan hệ nào sau đây KHÔNG nằm trong ba mối quan hệ đó?",
       "options": [
         {
           "id": "a",
@@ -15186,7 +15186,7 @@
           "evidence": "Đạo đức được xem xét trong ba quan hệ: đối với mình, đối với người và đối với việc."
         }
       ],
-      "editorialNote": "Hỏi danh mục, không khẳng định Hồ Chí Minh chưa từng bàn đạo đức trong tổ chức.",
+      "editorialNote": "Hỏi danh mục ba mối quan hệ mà không tiết lộ trước đáp án trong câu hỏi.",
       "reviewStatus": "verified"
     },
     {
@@ -15705,7 +15705,7 @@
       "id": "quiz-g7-01",
       "revision": 2,
       "chapter": 5,
-      "topic": "Ba điều kiện đoàn kết",
+      "topic": "Bốn điều kiện đoàn kết",
       "conceptId": "unity-conditions",
       "tags": [],
       "prompt": "Điều kiện đại đoàn kết nào nhấn mạnh việc kế thừa các giá trị lịch sử, văn hóa của dân tộc?",
@@ -15730,13 +15730,13 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
+      "explanation": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
       "keywords": [
-        "truyền thống",
+        "lợi ích chung",
         "khoan dung, độ lượng",
         "niềm tin vào nhân dân"
       ],
-      "confusionNote": "",
+      "confusionNote": "Giáo trình 2019 và đề quiz cô Khánh tính 4 điều kiện; một số tài liệu bài giảng cũ gộp điều kiện đầu tiên vào nguyên tắc nên nêu 3 điều kiện.",
       "sources": [
         {
           "sourceId": "quiz",
@@ -15749,8 +15749,8 @@
         {
           "sourceId": "ptit",
           "pdfPage": 113,
-          "section": "Ba điều kiện đoàn kết",
-          "evidence": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
+          "section": "Bốn điều kiện đoàn kết",
+          "evidence": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
         }
       ],
       "editorialNote": "Khoan dung, rộng lượng cũng đúng; làm rõ ý hỏi thay vì chấm chúng thành sai.",
@@ -15926,7 +15926,7 @@
       "id": "quiz-g7-08",
       "revision": 1,
       "chapter": 5,
-      "topic": "Ba điều kiện đoàn kết",
+      "topic": "Bốn điều kiện đoàn kết",
       "conceptId": "unity-conditions",
       "tags": [],
       "prompt": "Điền từ: Một điều kiện xây dựng đại đoàn kết toàn dân tộc là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết của...",
@@ -15951,13 +15951,13 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
+      "explanation": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
       "keywords": [
-        "truyền thống",
+        "lợi ích chung",
         "khoan dung, độ lượng",
         "niềm tin vào nhân dân"
       ],
-      "confusionNote": "",
+      "confusionNote": "Giáo trình 2019 và đề quiz cô Khánh tính 4 điều kiện; một số tài liệu bài giảng cũ gộp điều kiện đầu tiên vào nguyên tắc nên nêu 3 điều kiện.",
       "sources": [
         {
           "sourceId": "quiz",
@@ -15970,8 +15970,8 @@
         {
           "sourceId": "ptit",
           "pdfPage": 113,
-          "section": "Ba điều kiện đoàn kết",
-          "evidence": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
+          "section": "Bốn điều kiện đoàn kết",
+          "evidence": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
         }
       ],
       "editorialNote": "Chuyển từ câu trả lời ngắn; bổ sung lựa chọn nhiễu trong phạm vi môn học.",
@@ -15979,9 +15979,9 @@
     },
     {
       "id": "quiz-g7-09",
-      "revision": 1,
+      "revision": 2,
       "chapter": 5,
-      "topic": "Ba điều kiện đoàn kết",
+      "topic": "Bốn điều kiện đoàn kết",
       "conceptId": "unity-conditions",
       "tags": [
         "count"
@@ -16005,16 +16005,16 @@
           "text": "1"
         }
       ],
-      "correctOptionId": "c",
+      "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân.",
+      "explanation": "Theo Giáo trình 2019 (trang 97) và đáp án chuẩn của đề Quiz cô Khánh, có 4 điều kiện để xây dựng khối đại đoàn kết toàn dân tộc: (1) Lấy lợi ích chung làm điểm quy tụ, tôn trọng các lợi ích khác biệt chính đáng; (2) Kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; (3) Có lòng khoan dung, độ lượng với con người; (4) Có niềm tin vào nhân dân.",
       "keywords": [
-        "truyền thống",
+        "lợi ích chung",
         "khoan dung, độ lượng",
         "niềm tin vào nhân dân"
       ],
-      "confusionNote": "",
+      "confusionNote": "Giáo trình 2019 và đề quiz cô Khánh tính 4 điều kiện; một số tài liệu bài giảng cũ gộp điều kiện đầu tiên vào nguyên tắc nên nêu 3 điều kiện.",
       "sources": [
         {
           "sourceId": "quiz",
@@ -16027,11 +16027,11 @@
         {
           "sourceId": "ptit",
           "pdfPage": 113,
-          "section": "Ba điều kiện đoàn kết",
-          "evidence": "Ba điều kiện được trình bày là kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
+          "section": "Bốn điều kiện đoàn kết",
+          "evidence": "Giáo trình 2019 nêu bốn điều kiện: lấy lợi ích chung làm điểm quy tụ và tôn trọng các lợi ích khác biệt chính đáng; kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết; có lòng khoan dung, độ lượng; có niềm tin vào nhân dân."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Chỉnh đáp án từ 3 sang 4 điều kiện theo đúng Giáo trình 2019 (trang 97) và đáp án đề Quiz cô Khánh.",
       "reviewStatus": "verified"
     },
     {
@@ -16202,7 +16202,7 @@
     },
     {
       "id": "quiz-g8-07",
-      "revision": 1,
+      "revision": 2,
       "chapter": 6,
       "topic": "Bốn chuẩn mực đạo đức",
       "conceptId": "ethics-standards",
@@ -16226,10 +16226,10 @@
           "text": "Trung với nước, hiếu với dân"
         }
       ],
-      "correctOptionId": "d",
+      "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Chuẩn mực gồm trung với nước, hiếu với dân; cần, kiệm, liêm, chính, chí công vô tư; thương yêu con người, sống có tình nghĩa; tinh thần quốc tế trong sáng.",
+      "explanation": "Theo Giáo trình 2019 (trang 124, mục Thương yêu con người, sống có tình có nghĩa) và đáp án đề Quiz cô Khánh, 'Thương yêu con người, sống có tình có nghĩa' là yếu tố cốt lõi đầu tiên tạo nên nền tảng tư tưởng đạo đức Hồ Chí Minh (còn 'Trung với nước, hiếu với dân' là phẩm chất bao trùm, quan trọng nhất).",
       "keywords": [
         "trung với nước, hiếu với dân",
         "cần, kiệm, liêm, chính",
@@ -16252,7 +16252,7 @@
           "evidence": "Chuẩn mực gồm trung với nước, hiếu với dân; cần, kiệm, liêm, chính, chí công vô tư; thương yêu con người, sống có tình nghĩa; tinh thần quốc tế trong sáng."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Chỉnh đáp án sang Thương yêu con người, sống có tình có nghĩa theo đúng Giáo trình 2019 (trang 124) và đề Quiz cô Khánh.",
       "reviewStatus": "verified"
     },
     {
@@ -17186,7 +17186,7 @@
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Biện pháp quan trọng nhất trong câu hỏi này là huy động các nguồn lực sẵn có trong dân, phát huy sức mạnh của nhân dân để xây dựng CNXH.",
+      "explanation": "Theo Giáo trình 2009 (tr. 40, mục Bước đi và các biện pháp) và Đề mẫu, biện pháp cơ bản, quyết định, lâu dài là đem của dân, tài dân, sức dân làm lợi cho dân (huy động các nguồn lực sẵn có trong dân). Lưu ý: Bảng gợi ý đáp án trong file Tổng hợp TTHCM (Ch3 Câu 8 & 33) chọn \"Kết hợp cải tạo xã hội cũ, xây dựng xã hội mới\" (vốn là một trong hai nhiệm vụ lịch sử ở tr. 37).",
       "keywords": [
         "con người",
         "động lực quyết định",
@@ -17530,7 +17530,7 @@
     },
     {
       "id": "sample-g1-21",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Giải phóng dân tộc lên hàng đầu",
       "conceptId": "national-first",
@@ -17551,7 +17551,7 @@
         },
         {
           "id": "d",
-          "text": "Chúng ta phải đoàn kết lại đánh đổ bọn đế quốc cứu giống nòi ra khỏi nước sôi lửa bỏng."
+          "text": "Chúng ta phải đoàn kết lại đánh đổ bọn Việt gian bán nước đặng cứu giống nòi ra khỏi nước sôi lửa bỏng."
         }
       ],
       "correctOptionId": "c",
@@ -17580,7 +17580,7 @@
           "evidence": "Đặt quyền lợi dân tộc giải phóng lên trên hết đòi hỏi đoàn kết đánh đổ đế quốc và Việt gian bán nước, cứu giống nòi ra khỏi nước sôi lửa bỏng."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Sửa phương án (d) bị in trùng hoàn toàn với phương án (a) trong đề gốc.",
       "reviewStatus": "verified"
     },
     {
@@ -17704,7 +17704,7 @@
     },
     {
       "id": "azota-e9lwce-002",
-      "revision": 1,
+      "revision": 2,
       "chapter": 2,
       "topic": "Ba nguồn lý luận",
       "conceptId": "theoretical",
@@ -17717,7 +17717,7 @@
         },
         {
           "id": "b",
-          "text": "Tất cả phương án trên"
+          "text": "Cả ba phương án còn lại"
         },
         {
           "id": "c",
@@ -17754,7 +17754,7 @@
           "evidence": "Ba nguồn lý luận là giá trị truyền thống tốt đẹp của dân tộc, tinh hoa văn hóa nhân loại và chủ nghĩa Mác–Lênin. Trong đó chủ nghĩa Mác–Lênin có vai trò quyết định."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -17870,12 +17870,12 @@
     },
     {
       "id": "azota-e9lwce-005",
-      "revision": 1,
+      "revision": 2,
       "chapter": 2,
       "topic": "Tinh hoa phương Đông",
       "conceptId": "eastern",
       "tags": [],
-      "prompt": "Cặp học thuyết nào dưới đây đều thuộc văn hóa phương Đông mà Hồ Chí Minh tiếp thu có chọn lọc?",
+      "prompt": "Hồ Chí Minh tiếp thu tinh hoa văn hóa phương Đông chủ yếu từ:",
       "options": [
         {
           "id": "a",
@@ -17887,17 +17887,17 @@
         },
         {
           "id": "c",
-          "text": "Thiên Chúa giáo và Do Thái giáo"
+          "text": "Cả ba phương án còn lại đều sai"
         },
         {
           "id": "d",
-          "text": "Triết học Hy Lạp và La Mã cổ đại"
+          "text": "Nho giáo và Thiên chúa giáo"
         }
       ],
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Ba học thuyết phương Đông được nhấn mạnh là Nho giáo, Phật giáo và Lão giáo; Hồ Chí Minh tiếp thu có chọn lọc, phát triển sáng tạo.",
+      "explanation": "Theo Giáo trình 2009 (tr. 5) và Giáo trình 2019 (tr. 23), hai học thuyết, tôn giáo lớn của văn hóa phương Đông được Hồ Chí Minh tiếp thu trong các phương án đã cho là Nho giáo và Phật giáo (Thiên Chúa giáo thuộc văn hóa phương Tây).",
       "keywords": [
         "Nho giáo",
         "Phật giáo",
@@ -17920,7 +17920,7 @@
           "evidence": "Ba học thuyết phương Đông được nhấn mạnh là Nho giáo, Phật giáo và Lão giáo; Hồ Chí Minh tiếp thu có chọn lọc, phát triển sáng tạo."
         }
       ],
-      "editorialNote": "Đổi câu hỏi thành nhận diện cặp học thuyết; sửa phương án nhiễu trùng nhau, không phủ nhận Lão giáo trong giáo trình.",
+      "editorialNote": "Giữ câu hỏi gốc; chỉ thay một phương án bị in trùng \"Nho giáo và Thiên chúa giáo\" để có bốn lựa chọn phân biệt. Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -18431,24 +18431,24 @@
     },
     {
       "id": "azota-e9lwce-017",
-      "revision": 1,
+      "revision": 2,
       "chapter": 1,
       "topic": "Nội dung khái niệm",
       "conceptId": "definition-full",
       "tags": [],
-      "prompt": "Theo khái niệm trong giáo trình, tư tưởng Hồ Chí Minh được hình thành bằng cách tiếp cận chủ nghĩa Mác–Lênin như thế nào?",
+      "prompt": "Chọn phương án trả lời đúng nhất:",
       "options": [
         {
           "id": "a",
-          "text": "Sao chép nguyên vẹn mô hình của các nước khác"
+          "text": "Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện thực tế nước ta"
         },
         {
           "id": "b",
-          "text": "Tách rời điều kiện lịch sử cụ thể của Việt Nam"
+          "text": "Tư tưởng Hồ Chí Minh là kết quả của sự áp dụng nguyên vẹn chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta"
         },
         {
           "id": "c",
-          "text": "Phủ nhận giá trị của chủ nghĩa Mác–Lênin"
+          "text": "Tư tưởng Hồ Chí Minh là kết quả của sự sáng tạo chủ nghĩa Mác – Lênin vào điều kiện thực tế của nước ta"
         },
         {
           "id": "d",
@@ -18458,7 +18458,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Tư tưởng Hồ Chí Minh là hệ thống quan điểm toàn diện, sâu sắc về cách mạng Việt Nam; vận dụng và phát triển sáng tạo chủ nghĩa Mác–Lênin vào điều kiện cụ thể của nước ta.",
+      "explanation": "Định nghĩa chuẩn trong Văn kiện Đại hội XI và Giáo trình 2019 là: \"kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta\" (các phương án khác viết thiếu chữ \"và\", thiếu \"vận dụng và phát triển\" hoặc dùng \"điều kiện thực tế\").",
       "keywords": [
         "cách mạng Việt Nam",
         "vận dụng và phát triển sáng tạo",
@@ -18481,7 +18481,7 @@
           "evidence": "Tư tưởng Hồ Chí Minh là hệ thống quan điểm toàn diện, sâu sắc về cách mạng Việt Nam; vận dụng và phát triển sáng tạo chủ nghĩa Mác–Lênin vào điều kiện cụ thể của nước ta."
         }
       ],
-      "editorialNote": "Hai phương án nguồn trùng nhau và diễn đạt gần nghĩa; sửa lựa chọn nhiễu để chỉ một phương án phù hợp khái niệm.",
+      "editorialNote": "Hai phương án (a) và (b) trong nguồn bị in trùng; sửa phương án (b) thành một biến thể nhiễu sát với câu chữ định nghĩa để giữ nguyên mục tiêu kiểm tra độ chính xác của khái niệm.",
       "reviewStatus": "verified"
     },
     {
@@ -18624,7 +18624,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Yêu sách năm 1919 đòi các quyền tự do, dân chủ và bình đẳng pháp lý; chưa đòi độc lập hay quyền tự trị.",
+      "explanation": "Yêu sách 8 điểm năm 1919 đòi các quyền tự do, dân chủ tối thiểu và bình đẳng pháp lý cho nhân dân; chưa đòi độc lập hay tự trị. (Lưu ý: Bảng gợi ý đáp án trong file Tổng hợp TTHCM Câu 53 Chương 2 ghi nhầm là \"Đòi quyền độc lập của dân tộc\").",
       "keywords": [
         "1919",
         "tự do, dân chủ",
@@ -18652,14 +18652,14 @@
     },
     {
       "id": "azota-e9lwce-023",
-      "revision": 1,
+      "revision": 2,
       "chapter": 1,
       "topic": "Đại hội VII — 1991",
       "conceptId": "congress7",
       "tags": [
-        "congress"
+        "date"
       ],
-      "prompt": "Đảng chính thức khẳng định chủ nghĩa Mác–Lênin và tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động tại Đại hội năm nào?",
+      "prompt": "Thuật ngữ “Tư tưởng Hồ Chí Minh” được Đảng ta chính thức sử dụng trong văn kiện Đại hội Đảng toàn quốc bắt đầu từ bao giờ?",
       "options": [
         {
           "id": "a",
@@ -18681,7 +18681,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Đại hội VII năm 1991 khẳng định Đảng lấy chủ nghĩa Mác–Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động.",
+      "explanation": "Tại Đại hội đại biểu toàn quốc lần thứ VII (tháng 6/1991), Đảng chính thức khẳng định lấy chủ nghĩa Mác–Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động.",
       "keywords": [
         "Đại hội VII",
         "1991",
@@ -18704,7 +18704,7 @@
           "evidence": "Đại hội VII năm 1991 khẳng định Đảng lấy chủ nghĩa Mác–Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động."
         }
       ],
-      "editorialNote": "Thuật ngữ đã xuất hiện trước 1991; làm rõ câu hỏi về Đại hội chính thức xác lập nền tảng tư tưởng, tránh khẳng định sai rằng lần đầu dùng thuật ngữ.",
+      "editorialNote": "Làm rõ việc chính thức đưa thuật ngữ và khái niệm Tư tưởng Hồ Chí Minh vào văn kiện Đại hội Đảng toàn quốc bắt đầu từ Đại hội VII (1991).",
       "reviewStatus": "verified"
     },
     {
@@ -18911,7 +18911,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Chủ nghĩa yêu nước là giá trị cốt lõi, dòng chảy chính trong truyền thống dân tộc được Hồ Chí Minh kế thừa và phát triển.",
+      "explanation": "Giá trị truyền thống tốt đẹp của dân tộc Việt Nam (cốt lõi là chủ nghĩa yêu nước) là một trong ba nguồn gốc lý luận trực tiếp hình thành tư tưởng Hồ Chí Minh; các phương án về Hồi giáo hay cổ đại Hy Lạp – La Mã không thuộc danh mục nguồn tiếp thu trong giáo trình.",
       "keywords": [
         "chủ nghĩa yêu nước",
         "cốt lõi"
@@ -19363,7 +19363,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Nguyễn Tất Thành sang Anh năm 1913, lao động và học tập, rồi trở lại Pháp cuối năm 1917.",
+      "explanation": "Theo Tiểu sử Hồ Chí Minh (Bảo tàng Hồ Chí Minh), Nguyễn Tất Thành sang Anh năm 1913, lao động và học tập, rồi trở lại Pháp cuối năm 1917. (Lưu ý: Bảng gợi ý đáp án trong file Tổng hợp TTHCM Câu 39 Chương 2 ghi 1914–1917, nhưng mốc chính xác theo biên niên tiểu sử chính thống là 1913–1917).",
       "keywords": [
         "Anh",
         "1913–1917"
@@ -19695,7 +19695,7 @@
       "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Tự do, bình đẳng, bác ái gắn với Cách mạng Pháp; các nhà Khai sáng Pháp thuộc văn hóa phương Tây. Không xếp các giá trị này vào văn hóa phương Đông.",
+      "explanation": "Triết học Hy Lạp cổ đại thuộc văn hóa phương Tây, không phải văn hóa phương Đông. Ba phương án còn lại (Nho giáo, Phật giáo, chủ nghĩa Tam dân) thuộc văn hóa phương Đông.",
       "keywords": [
         "tự do, bình đẳng, bác ái",
         "Pháp",
@@ -19723,7 +19723,7 @@
     },
     {
       "id": "azota-e9lwce-046",
-      "revision": 1,
+      "revision": 2,
       "chapter": 2,
       "topic": "Lao động trong hành trình cứu nước",
       "conceptId": "jobs",
@@ -19744,7 +19744,7 @@
         },
         {
           "id": "d",
-          "text": "Tất cả các công việc trên"
+          "text": "Cả ba phương án còn lại"
         }
       ],
       "correctOptionId": "d",
@@ -19773,7 +19773,7 @@
           "evidence": "Trong hành trình hoạt động, Người làm nhiều nghề để sống và học hỏi, gồm phụ bếp, đốt lò, cào tuyết, làm bánh, thợ ảnh và bán báo."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -20017,14 +20017,14 @@
     },
     {
       "id": "azota-e9lwce-057",
-      "revision": 1,
+      "revision": 2,
       "chapter": 2,
       "topic": "Ra đi — 5/6/1911",
       "conceptId": "departure",
       "tags": [
         "date"
       ],
-      "prompt": "Nguyễn Tất Thành ra đi tìm đường cứu nước từ bến Nhà Rồng vào tháng, năm nào?",
+      "prompt": "Câu nói của Nguyễn Tất Thành: “Tôi muốn đi ra nước ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta” gắn với sự kiện Người ra đi tìm đường cứu nước vào thời gian nào?",
       "options": [
         {
           "id": "a",
@@ -20068,7 +20068,7 @@
           "evidence": "Ngày 5/6/1911, Nguyễn Tất Thành ra đi tìm đường cứu nước từ bến Nhà Rồng; đây là mốc mở đầu hành trình tìm con đường mới."
         }
       ],
-      "editorialNote": "Câu nguồn gán tháng cho một lời kể nhưng không có căn cứ xác định ngày phát biểu; giữ ý hỏi, chuyển sang sự kiện ra đi có mốc xác thực.",
+      "editorialNote": "Giữ câu nói nổi tiếng của Nguyễn Tất Thành với người bạn trước khi lên tàu tại Sài Gòn; làm rõ câu hỏi gắn với thời điểm ra đi tìm đường cứu nước.",
       "reviewStatus": "verified"
     },
     {
@@ -20335,7 +20335,7 @@
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Tự do, bình đẳng, bác ái gắn với Cách mạng Pháp; các nhà Khai sáng Pháp thuộc văn hóa phương Tây. Không xếp các giá trị này vào văn hóa phương Đông.",
+      "explanation": "Điểm nhầm lẫn là gán lý tưởng \"Tự do, bình đẳng, bác ái\" và tư tưởng của các nhà Khai sáng cho nước Anh. Thực tế, Nguyễn Ái Quốc tiếp thu khẩu hiệu này và tư tưởng của các nhà Khai sáng Pháp (Vônte, Rútxô, Môngtexkiơ) từ văn hóa và Cách mạng Pháp.",
       "keywords": [
         "tự do, bình đẳng, bác ái",
         "Pháp",
@@ -20419,20 +20419,20 @@
     },
     {
       "id": "azota-e9lwce-067",
-      "revision": 1,
+      "revision": 2,
       "chapter": 1,
       "topic": "Nền tảng tư tưởng",
       "conceptId": "foundation",
       "tags": [],
-      "prompt": "Cặp nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng được khẳng định đầy đủ là gì?",
+      "prompt": "Chọn phát biểu đúng và đầy đủ nhất về nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng ta:",
       "options": [
         {
           "id": "a",
-          "text": "Chỉ có chủ nghĩa Mác–Lênin"
+          "text": "Chủ nghĩa Mác - Lênin là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng ta"
         },
         {
           "id": "b",
-          "text": "Chỉ có tư tưởng Hồ Chí Minh"
+          "text": "Tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng ta"
         },
         {
           "id": "c",
@@ -20440,7 +20440,7 @@
         },
         {
           "id": "d",
-          "text": "Chỉ có chủ nghĩa yêu nước"
+          "text": "Chỉ có chủ nghĩa yêu nước truyền thống là nền tảng tư tưởng của Đảng ta"
         }
       ],
       "correctOptionId": "c",
@@ -20469,7 +20469,7 @@
           "evidence": "Chủ nghĩa Mác–Lênin cùng với tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng. Phương án đầy đủ phải có cả hai."
         }
       ],
-      "editorialNote": "Các lựa chọn nguồn chồng lấn; làm rõ cặp nền tảng tư tưởng đầy đủ, không coi hai thành tố riêng lẻ là các nền tảng tách biệt.",
+      "editorialNote": "Các lựa chọn nguồn chồng lấn; làm rõ yêu cầu chọn phát biểu đầy đủ nhất và thay phương án tổng hợp gây nhiễu.",
       "reviewStatus": "verified"
     },
     {
@@ -20853,7 +20853,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và chế độ công hữu về tư liệu sản xuất chủ yếu.",
+      "explanation": "Đoạn trích đề cập đến chế độ công hữu về tư liệu sản xuất chủ yếu (nhà máy, xe lửa, ngân hàng làm của chung) và nguyên tắc phân phối theo lao động (làm nhiều ăn nhiều, làm ít ăn ít), thuộc lĩnh vực kinh tế của CNXH.",
       "keywords": [
         "lực lượng sản xuất hiện đại",
         "công hữu",
@@ -21018,7 +21018,7 @@
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Phải chống chủ nghĩa cá nhân, tham ô, lãng phí, quan liêu và chia rẽ, mất đoàn kết; đây là những trở lực làm suy yếu công cuộc xây dựng CNXH.",
+      "explanation": "Để giải phóng dân tộc, giải phóng giai cấp và giải phóng con người triệt để, Hồ Chí Minh chỉ rõ phải đánh thắng cả ba loại kẻ thù: đế quốc, thực dân và tay sai; nghèo nàn, lạc hậu (giặc đói, giặc dốt); và chủ nghĩa cá nhân dưới mọi hình thức (giặc nội xâm).",
       "keywords": [
         "chủ nghĩa cá nhân",
         "tham ô, lãng phí, quan liêu",
@@ -21399,16 +21399,16 @@
     },
     {
       "id": "azota-rnaeqk-013",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Học đánh cờ và thời cơ",
       "conceptId": "chess-strategy",
       "tags": [],
-      "prompt": "Khi vận dụng hình ảnh thế, thời trong bài Học đánh cờ vào hoạt động cách mạng, nội dung nào được nhấn mạnh?",
+      "prompt": "“... Phải nhìn cho rộng, suy cho kỹ/ Kiên quyết, không ngừng thế tấn công/ Lạc nước, hai xe đành bỏ phí/ Gặp thời, một tốt cũng thành công...”. Ý trong bài thơ trên của Bác nói gì?",
       "options": [
         {
           "id": "a",
-          "text": "Chỉ nghiên cứu nguồn gốc tự nhiên của con người"
+          "text": "Thế giới quan của người cách mạng"
         },
         {
           "id": "b",
@@ -21416,17 +21416,17 @@
         },
         {
           "id": "c",
-          "text": "Chỉ học quy tắc chơi cờ để giải trí"
+          "text": "Chiến thuật đánh cờ"
         },
         {
           "id": "d",
-          "text": "Chỉ học niên đại các triều vua"
+          "text": "Cả ba phương án còn lại"
         }
       ],
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Hình ảnh trong Học đánh cờ nhấn mạnh tính toán thế, thời và quyết tâm; khi vận dụng vào cách mạng, gắn với chiến lược, chiến thuật.",
+      "explanation": "Trong bài thơ \"Học đánh cờ\" (Nhật ký trong tù), Hồ Chí Minh mượn quy tắc tính toán thế và thời trên bàn cờ để bàn về chiến lược, chiến thuật cách mạng: phải nhìn rộng, suy kỹ, kiên quyết tiến công và nắm bắt thời cơ (không chọn \"Cả ba phương án còn lại\" vì trọng tâm bài thơ không phải dạy kỹ thuật chơi cờ giải trí).",
       "keywords": [
         "thế và thời",
         "chiến lược, chiến thuật"
@@ -21448,7 +21448,7 @@
           "evidence": "Hình ảnh trong Học đánh cờ nhấn mạnh tính toán thế, thời và quyết tâm; khi vận dụng vào cách mạng, gắn với chiến lược, chiến thuật."
         }
       ],
-      "editorialNote": "Làm rõ việc vận dụng hình ảnh thơ vào hoạt động cách mạng, thay phương án tổng hợp không phân biệt được ý hỏi.",
+      "editorialNote": "Giữ nguyên câu thơ và các phương án của đề gốc; làm rõ Hồ Chí Minh mượn hình ảnh đánh cờ để nói về chiến lược, chiến thuật cách mạng. Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -21691,12 +21691,12 @@
     },
     {
       "id": "azota-rnaeqk-020",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Lực lượng toàn dân",
       "conceptId": "forces-all",
       "tags": [],
-      "prompt": "Theo Hồ Chí Minh, lực lượng trong nước của cách mạng giải phóng dân tộc bao gồm ai?",
+      "prompt": "Theo Bác, lực lượng của cách mạng giải phóng dân tộc bao gồm cộng đồng nào?",
       "options": [
         {
           "id": "a",
@@ -21718,7 +21718,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Cách mạng giải phóng dân tộc là sự nghiệp của toàn dân, lấy liên minh công–nông làm nền tảng; không thu hẹp lực lượng vào một giai cấp.",
+      "explanation": "Theo đúng luận điểm trong Giáo trình (mục Lực lượng của cách mạng giải phóng dân tộc bao gồm toàn dân tộc), lực lượng của cách mạng giải phóng dân tộc là toàn dân tộc (trong đó liên minh công – nông là gốc, là nền tảng; còn giai cấp vô sản thế giới thuộc lực lượng đoàn kết quốc tế).",
       "keywords": [
         "toàn dân",
         "công–nông",
@@ -21741,7 +21741,7 @@
           "evidence": "Cách mạng giải phóng dân tộc là sự nghiệp của toàn dân, lấy liên minh công–nông làm nền tảng; không thu hẹp lực lượng vào một giai cấp."
         }
       ],
-      "editorialNote": "Phân biệt lực lượng trong nước với đoàn kết quốc tế. Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
+      "editorialNote": "Giữ nguyên câu hỏi gốc; giải thích rõ theo tiêu đề luận điểm trong giáo trình về lực lượng của cách mạng giải phóng dân tộc. Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -21863,16 +21863,16 @@
     },
     {
       "id": "azota-rnaeqk-023",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Tính chất và đặc điểm quá độ",
       "conceptId": "transition",
       "tags": [],
-      "prompt": "Chọn phát biểu đầy đủ nhất về đặc điểm lớn nhất của thời kỳ quá độ lên CNXH ở Việt Nam.",
+      "prompt": "Hồ Chí Minh nêu đặc điểm lớn nhất của thời kỳ đi lên chủ nghĩa xã hội ở nước ta là?",
       "options": [
         {
           "id": "a",
-          "text": "Từ nước nông nghiệp lạc hậu tiến thẳng lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa"
+          "text": "Cả ba phương án còn lại"
         },
         {
           "id": "b",
@@ -21890,7 +21890,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Quá độ là quá trình cải biến sâu sắc, phức tạp, lâu dài, khó khăn. Đặc điểm lớn nhất ở Việt Nam là từ nước nông nghiệp lạc hậu tiến lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa.",
+      "explanation": "Theo Hồ Chí Minh, đặc điểm lớn nhất của nước ta khi bước vào thời kỳ quá độ là từ một nước nông nghiệp, nghèo nàn lạc hậu tiến thẳng lên CNXH không phải kinh qua giai đoạn phát triển tư bản chủ nghĩa. Vì các phương án lẻ nêu từng bộ phận của đặc điểm này nên trong câu hỏi của bộ đề Tổng hợp TTHCM (Ch3 Câu 144), đáp án đúng là \"Cả ba phương án còn lại\".",
       "keywords": [
         "nông nghiệp lạc hậu",
         "không trải qua",
@@ -21913,7 +21913,7 @@
           "evidence": "Quá độ là quá trình cải biến sâu sắc, phức tạp, lâu dài, khó khăn. Đặc điểm lớn nhất ở Việt Nam là từ nước nông nghiệp lạc hậu tiến lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa."
         }
       ],
-      "editorialNote": "Thay phương án tổng hợp bằng phát biểu đầy đủ đặc điểm lớn nhất theo giáo trình.",
+      "editorialNote": "Chuẩn hóa phương án tổng hợp của đề gốc; cả ba yếu tố nông nghiệp, nghèo nàn lạc hậu và tiến thẳng lên CNXH không qua giai đoạn phát triển TBCN hợp thành đặc điểm lớn nhất của thời kỳ quá độ. Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -22061,7 +22061,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Luận điểm về CNXH cộng với khoa học nhấn mạnh đích đến là hạnh phúc vô tận cho con người.",
+      "explanation": "Theo Giáo trình 2009 (tr. 39), Hồ Chí Minh khẳng định: \"chủ nghĩa xã hội cộng với khoa học chắc chắn đưa loài người đến hạnh phúc vô tận\" (khớp với đáp án Câu 131 Chương 3; lưu ý bảng gợi ý đáp án Câu 6 Chương 3 trong file Tổng hợp TTHCM ghi nhầm là \"Tự do\").",
       "keywords": [
         "CNXH",
         "khoa học",
@@ -22122,7 +22122,7 @@
       "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và chế độ công hữu về tư liệu sản xuất chủ yếu.",
+      "explanation": "Theo Hồ Chí Minh, khác với chế độ tư hữu tư bản chủ nghĩa, đặc trưng kinh tế nổi bật của CNXH là tư liệu sản xuất thuộc sở hữu xã hội (chế độ công hữu, lấy nhà máy, xe lửa, ngân hàng... làm của chung).",
       "keywords": [
         "lực lượng sản xuất hiện đại",
         "công hữu",
@@ -22910,7 +22910,7 @@
       "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Độc lập là quyền thiêng liêng; phải gắn với tự do, hạnh phúc nhân dân; phải thật sự, hoàn toàn, triệt để; gắn với thống nhất và toàn vẹn lãnh thổ.",
+      "explanation": "Hai câu thơ trong \"Nhật ký trong tù\" nói lên nỗi thống khổ khi mất tự do, qua đó khẳng định giá trị tối thượng của độc lập, tự do — quyền thiêng liêng, bất khả xâm phạm của các dân tộc.",
       "keywords": [
         "quyền thiêng liêng",
         "tự do, hạnh phúc",
@@ -23534,12 +23534,12 @@
     },
     {
       "id": "azota-rnaeqk-063",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Tính chất và đặc điểm quá độ",
       "conceptId": "transition",
       "tags": [],
-      "prompt": "Chọn phát biểu đầy đủ nhất. Quá độ gián tiếp theo tư tưởng Hồ Chí Minh là...",
+      "prompt": "Quá độ gián tiếp theo tư tưởng Hồ Chí Minh là...",
       "options": [
         {
           "id": "a",
@@ -23558,10 +23558,10 @@
           "text": "Từ một nước thuộc địa nửa phong kiến, bỏ qua chế độ tư bản chủ nghĩa tiến lên chủ nghĩa xã hội"
         }
       ],
-      "correctOptionId": "d",
+      "correctOptionId": "c",
       "shufflePolicy": "safe",
-      "originType": "converted",
-      "explanation": "Quá độ là quá trình cải biến sâu sắc, phức tạp, lâu dài, khó khăn. Đặc điểm lớn nhất ở Việt Nam là từ nước nông nghiệp lạc hậu tiến lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa.",
+      "originType": "original",
+      "explanation": "Theo Giáo trình 2009 (tr. 36–37), Bài giảng PTIT (tr. 64–65) và bảng đáp án Tổng hợp TTHCM (Ch3 Câu 94), quá độ gián tiếp ở Việt Nam là quá độ từ một nước thuộc địa nửa phong kiến, nông nghiệp lạc hậu sau khi giành độc lập dân tộc đi lên chủ nghĩa xã hội (không trải qua giai đoạn phát triển tư bản chủ nghĩa).",
       "keywords": [
         "nông nghiệp lạc hậu",
         "không trải qua",
@@ -23584,7 +23584,7 @@
           "evidence": "Quá độ là quá trình cải biến sâu sắc, phức tạp, lâu dài, khó khăn. Đặc điểm lớn nhất ở Việt Nam là từ nước nông nghiệp lạc hậu tiến lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa."
         }
       ],
-      "editorialNote": "Làm rõ yêu cầu chọn phát biểu đầy đủ nhất, phân biệt với các lựa chọn chỉ nêu một phần.",
+      "editorialNote": "",
       "reviewStatus": "verified"
     },
     {
@@ -23783,7 +23783,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Bài Con đường dẫn tôi đến chủ nghĩa Lênin (1960) kể việc đọc Luận cương; tình cảm ban đầu với Lênin gắn với việc giải phóng đồng bào Nga.",
+      "explanation": "Trong bài \"Con đường dẫn tôi đến chủ nghĩa Lênin\", Hồ Chí Minh kể lại rằng ban đầu Người kính yêu Lênin chính vì Lênin là một người yêu nước vĩ đại đã giải phóng đồng bào mình (nhân dân Nga).",
       "keywords": [
         "Con đường dẫn tôi đến chủ nghĩa Lênin",
         "1960",
@@ -24338,7 +24338,7 @@
       "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Sai ở việc đặt giải phóng giai cấp lên trước hết trong hoàn cảnh Việt Nam thuộc địa. Nhiệm vụ trước hết là giải phóng dân tộc.",
+      "explanation": "Phương án (c) sai quan điểm vì đối với các nước thuộc địa phương Đông và Việt Nam, Hồ Chí Minh đặt nhiệm vụ giải phóng dân tộc lên trên hết, trước hết (các phương án còn lại là các luận điểm, khẩu hiệu đúng của chủ nghĩa Mác – Lênin mà Hồ Chí Minh kế thừa).",
       "keywords": [
         "giải phóng dân tộc",
         "trước hết",
@@ -24971,36 +24971,34 @@
     },
     {
       "id": "azota-rnaeqk-097",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Con đường cách mạng vô sản",
       "conceptId": "vo-san",
-      "tags": [
-        "date"
-      ],
-      "prompt": "Phát hiện phương án viết thiếu mục tiêu cuối cùng trong phương hướng Cương lĩnh đầu tiên năm 1930: làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.",
+      "tags": [],
+      "prompt": "Phát hiện một luận điểm bị viết thiếu nội dung quan trọng trong những câu tóm tắt quan niệm của Hồ Chí Minh về độc lập dân tộc gắn với chủ nghĩa xã hội...",
       "options": [
         {
           "id": "a",
-          "text": "Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản"
+          "text": "Thắng đế quốc phong kiến là tương đối dễ, thắng bần cùng lạc hậu khó khăn hơn"
         },
         {
           "id": "b",
-          "text": "Chỉ dừng ở tư sản dân quyền cách mạng và thổ địa cách mạng"
+          "text": "Muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường tư sản dân quyền cách mạng và thổ địa cách mạng"
         },
         {
           "id": "c",
-          "text": "Đi tới xã hội cộng sản sau cách mạng dân quyền và ruộng đất"
+          "text": "Đánh đổ giai cấp địch đã khó, đấu tranh xây dựng chủ nghĩa xã hội còn gian khổ, khó khăn hơn nhiều"
         },
         {
           "id": "d",
-          "text": "Gắn cách mạng dân quyền và ruộng đất với mục tiêu xã hội cộng sản"
+          "text": "Nếu nước độc lập mà người dân không hưởng hạnh phúc tự do, thì độc lập chẳng có ý nghĩa gì"
         }
       ],
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Phần bị thiếu là mục tiêu đi tới xã hội cộng sản. Không học câu chép sai trong bản gốc như một lời trích nguyên văn của Hồ Chí Minh.",
+      "explanation": "Phương án (b) là câu tóm tắt bị viết thiếu nội dung quan trọng nhất về mục tiêu chủ nghĩa xã hội (\"...để đi tới xã hội cộng sản\" trong Chánh cương vắn tắt năm 1930) và ghép lẫn với câu nói về con đường cách mạng vô sản.",
       "keywords": [
         "đi tới",
         "xã hội cộng sản"
@@ -25022,7 +25020,7 @@
           "evidence": "Cách mạng giải phóng dân tộc muốn thắng lợi phải đi theo con đường cách mạng vô sản."
         }
       ],
-      "editorialNote": "Nguồn chép sai câu nói; làm rõ thiếu mục tiêu đi tới xã hội cộng sản trong phương hướng Cương lĩnh 1930.",
+      "editorialNote": "Giữ nguyên câu hỏi và bốn phương án gốc của bộ đề Tổng hợp TTHCM (Ch3 Câu 88); chỉ bỏ cụm từ bị gõ lặp \"con đường nào khác\" trong phương án (b).",
       "reviewStatus": "verified"
     },
     {
@@ -25137,7 +25135,7 @@
     },
     {
       "id": "azota-rnaeqk-100",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Kết hợp các lực lượng cách mạng",
       "conceptId": "forces-combined",
@@ -25146,7 +25144,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Tất cả các lực lượng trên"
+          "text": "Cả ba phương án còn lại"
         },
         {
           "id": "b",
@@ -25187,7 +25185,7 @@
           "evidence": "Sự nghiệp giải phóng dựa vào toàn dân và liên minh công–nông–trí thức, dưới sự lãnh đạo của Đảng, kết hợp với các lực lượng cách mạng thế giới."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -25302,7 +25300,7 @@
     },
     {
       "id": "azota-rnaeqk-106",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Nhiệm vụ và nguyên tắc quá độ",
       "conceptId": "transition-tasks",
@@ -25311,7 +25309,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Kết hợp cải tạo với xây dựng mà xây dựng lá chủ yếu"
+          "text": "Kết hợp cải tạo với xây dựng mà xây dựng là chủ yếu"
         },
         {
           "id": "b",
@@ -25328,8 +25326,8 @@
       ],
       "correctOptionId": "c",
       "shufflePolicy": "safe",
-      "originType": "original",
-      "explanation": "Nhiệm vụ cải tạo, xây dựng trên các lĩnh vực chính trị, kinh tế, văn hóa và quan hệ xã hội. Nguyên tắc gồm nền tảng Mác–Lênin, giữ độc lập dân tộc, học tập kinh nghiệm và xây đi đôi với chống.",
+      "originType": "converted",
+      "explanation": "Theo Giáo trình 2009 (tr. 37), nhiệm vụ lịch sử của thời kỳ quá độ lên CNXH gồm hai nội dung lớn: (1) Xây dựng nền tảng vật chất và kỹ thuật cho CNXH (xây dựng nền kinh tế mới XHCN) và (2) Kết hợp cải tạo xã hội cũ với xây dựng xã hội mới, lấy xây dựng làm chủ yếu; do đó cả ba phương án đều đúng. (Lưu ý: Bảng gợi ý đáp án trong file Tổng hợp TTHCM Câu 145 chỉ chọn riêng ý \"Xây dựng cơ sở vật chất của CNXH\").",
       "keywords": [
         "chính trị, kinh tế, văn hóa",
         "giữ độc lập dân tộc",
@@ -25358,7 +25356,7 @@
           "evidence": "Nhiệm vụ cải tạo, xây dựng trên các lĩnh vực chính trị, kinh tế, văn hóa và quan hệ xã hội. Nguyên tắc gồm nền tảng Mác–Lênin, giữ độc lập dân tộc, học tập kinh nghiệm và xây đi đôi với chống."
         }
       ],
-      "editorialNote": "Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
+      "editorialNote": "Sửa lỗi chính tả \"lá chủ yếu\" thành \"là chủ yếu\" trong phương án (a). Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -25447,7 +25445,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Người sáng lập Đảng Cộng sản Việt Nam là Hồ Chí Minh; ở thời điểm thành lập Đảng năm 1930, Người hoạt động với tên Nguyễn Ái Quốc, phù hợp nhất với cách hỏi trong ngân hàng.",
+      "explanation": "Tại Hội nghị hợp nhất các tổ chức cộng sản đầu năm 1930 do Nguyễn Ái Quốc chủ trì, tổ chức chính trị được quyết định thành lập mang tên Đảng Cộng sản Việt Nam (đến tháng 10/1930 mới đổi tên thành Đảng Cộng sản Đông Dương).",
       "keywords": [
         "Nguyễn Ái Quốc",
         "sáng lập Đảng",
@@ -25684,7 +25682,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Con người vừa là mục tiêu vừa là động lực của cách mạng; khi ngân hàng chỉ đưa một vế đúng thì chọn vế đó, khi hỏi đầy đủ phải nhớ cả hai.",
+      "explanation": "Khi trả lời các nhà báo nước ngoài (1/1946), Hồ Chí Minh nói \"Tôi chỉ có một sự ham muốn, ham muốn tột bậc, là làm sao cho nước ta được hoàn toàn độc lập, dân ta được hoàn toàn tự do, đồng bào ai cũng có cơm ăn áo mặc, ai cũng được học hành\"; do đó cả ba phương án đều đúng.",
       "keywords": [
         "con người",
         "mục tiêu",
@@ -25938,34 +25936,34 @@
     },
     {
       "id": "azota-rnaeqk-126",
-      "revision": 1,
+      "revision": 2,
       "chapter": 2,
       "topic": "Lịch sử nước ta",
       "conceptId": "history-poem",
       "tags": [],
-      "prompt": "Lời nhắc trực tiếp trong câu “Dân ta phải biết sử ta; Cho tường gốc tích nước nhà Việt Nam” là gì?",
+      "prompt": "“Dân ta phải biết sử ta; Cho tường gốc tích nước nhà Việt Nam”. Câu thơ trên của Hồ Chí Minh hàm ý gì?",
       "options": [
         {
           "id": "a",
-          "text": "Không cần tìm hiểu lịch sử dân tộc"
+          "text": "Khuyên dân phải biết tự hào dân tộc"
         },
         {
           "id": "b",
-          "text": "Chỉ học lịch sử các nước khác"
+          "text": "Cả ba phương án còn lại"
         },
         {
           "id": "c",
-          "text": "Chỉ ghi nhớ tên nhân vật mà không hiểu lịch sử"
+          "text": "Xác định nghĩa vụ của dân với nước"
         },
         {
           "id": "d",
           "text": "Khuyên dân phải học sử dân tộc"
         }
       ],
-      "correctOptionId": "d",
+      "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Lịch sử nước ta mở đầu bằng lời nhắc biết sử dân tộc; viết khoảng nửa sau 1941, xuất bản đầu tiên tháng 2/1942.",
+      "explanation": "Hai câu thơ mở đầu tác phẩm \"Lịch sử nước ta\" (1942) vừa khuyên nhân dân học và hiểu lịch sử dân tộc, vừa bồi đắp lòng tự hào về gốc tích đất nước và xác định trách nhiệm, nghĩa vụ của người dân với Tổ quốc; do đó đáp án đúng theo bộ đề gốc là \"Cả ba phương án còn lại\".",
       "keywords": [
         "Lịch sử nước ta",
         "biết sử",
@@ -25988,7 +25986,7 @@
           "evidence": "Lịch sử nước ta mở đầu bằng lời nhắc biết sử dân tộc; viết khoảng nửa sau 1941, xuất bản đầu tiên tháng 2/1942."
         }
       ],
-      "editorialNote": "Sửa câu thơ từ thuộc sử ta thành biết sử ta; câu hỏi chỉ hỏi lời nhắc trực tiếp, không gộp các hàm ý tùy cách hiểu.",
+      "editorialNote": "Giữ nguyên câu hỏi và các phương án gốc của bộ đề Tổng hợp TTHCM (Ch3 Câu 146); sửa chữ \"thuộc sử ta\" thành \"biết sử ta\" và lỗi đảo từ ở phương án (a). Chuẩn hóa lựa chọn tổng hợp để không phụ thuộc vị trí chữ cái.",
       "reviewStatus": "verified"
     },
     {
@@ -26131,7 +26129,7 @@
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Hồ Chí Minh viết Lời kêu gọi toàn quốc kháng chiến tại làng Vạn Phúc, Hà Đông, tháng 12/1946.",
+      "explanation": "Trong Lời kêu gọi toàn quốc kháng chiến (19/12/1946), Hồ Chí Minh khẳng định ý chí bảo vệ độc lập dân tộc: \"Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ\".",
       "keywords": [
         "Lời kêu gọi toàn quốc kháng chiến",
         "Vạn Phúc",
@@ -26536,7 +26534,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Hồ Chí Minh dùng hình tượng con đỉa có hai vòi để chỉ chủ nghĩa tư bản bóc lột ở chính quốc và thuộc địa.",
+      "explanation": "Trong tác phẩm Bản án chế độ thực dân Pháp (1925), Hồ Chí Minh dùng hình tượng con đỉa có hai vòi để chỉ chủ nghĩa tư bản bóc lột giai cấp vô sản ở chính quốc và ở thuộc địa.",
       "keywords": [
         "chủ nghĩa tư bản",
         "con đỉa có hai vòi"
@@ -26728,14 +26726,12 @@
     },
     {
       "id": "azota-rnaeqk-146",
-      "revision": 1,
+      "revision": 2,
       "chapter": 3,
       "topic": "Tính chất và đặc điểm quá độ",
       "conceptId": "transition",
-      "tags": [
-        "date"
-      ],
-      "prompt": "Theo cách trình bày trong giáo trình 2019, tính chất của thời kỳ quá độ lên CNXH ở Việt Nam được mô tả đầy đủ nhất như thế nào?",
+      "tags": [],
+      "prompt": "Theo Hồ Chí Minh, do những đặc điểm và tính chất qui định, quá độ lên chủ nghĩa xã hội ở Việt Nam là một quá trình...",
       "options": [
         {
           "id": "a",
@@ -26751,13 +26747,13 @@
         },
         {
           "id": "d",
-          "text": "Cải biến sâu sắc nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ"
+          "text": "Gay go, phức tạp, lâu dài, khó khăn"
         }
       ],
-      "correctOptionId": "d",
+      "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Quá độ là quá trình cải biến sâu sắc, phức tạp, lâu dài, khó khăn. Đặc điểm lớn nhất ở Việt Nam là từ nước nông nghiệp lạc hậu tiến lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa.",
+      "explanation": "Theo câu chữ nguyên văn trong Giáo trình 2009 (tr. 37) và bảng đáp án Tổng hợp TTHCM (Ch3 Câu 95): \"Theo Hồ Chí Minh, do những đặc điểm và tính chất quy định, quá độ lên chủ nghĩa xã hội ở Việt Nam là một quá trình dần dần, khó khăn, phức tạp và lâu dài\". (Lưu ý: Trong Giáo trình 2019 tr. 65, tính chất thời kỳ quá độ được diễn đạt là \"thời kỳ cải biến sâu sắc nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ\").",
       "keywords": [
         "nông nghiệp lạc hậu",
         "không trải qua",
@@ -26780,7 +26776,7 @@
           "evidence": "Quá độ là quá trình cải biến sâu sắc, phức tạp, lâu dài, khó khăn. Đặc điểm lớn nhất ở Việt Nam là từ nước nông nghiệp lạc hậu tiến lên CNXH, không trải qua giai đoạn phát triển tư bản chủ nghĩa."
         }
       ],
-      "editorialNote": "Các lựa chọn gần nghĩa; dùng phát biểu tính chất đầy đủ theo giáo trình 2019.",
+      "editorialNote": "Giữ nguyên câu hỏi và bốn phương án gốc trích theo Giáo trình 2009 (tr. 37, Ch3 Câu 95 Tổng hợp TTHCM), đồng thời đối chiếu với cách diễn đạt của Giáo trình 2019.",
       "reviewStatus": "verified"
     },
     {
@@ -26867,7 +26863,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Nội dung cốt lõi là độc lập dân tộc gắn liền với chủ nghĩa xã hội. Kiên trì con đường Hồ Chí Minh lựa chọn là kiên định cả hai mục tiêu.",
+      "explanation": "Trong tư tưởng Hồ Chí Minh về vấn đề dân tộc (Giáo trình 2009 tr. 17), Người luôn kết hợp nhuần nhuyễn vấn đề dân tộc với vấn đề giai cấp, độc lập dân tộc với chủ nghĩa xã hội, chủ nghĩa yêu nước với chủ nghĩa quốc tế.",
       "keywords": [
         "độc lập dân tộc",
         "gắn liền",
@@ -27515,7 +27511,7 @@
     },
     {
       "id": "azota-ela4jq-013",
-      "revision": 1,
+      "revision": 2,
       "chapter": 1,
       "topic": "Nền tảng tư tưởng",
       "conceptId": "foundation",
@@ -27528,7 +27524,7 @@
         },
         {
           "id": "b",
-          "text": "Là một bộ phận trong hệ thống tư tưởng của đảng ta"
+          "text": "Chỉ là tài liệu tham khảo lịch sử trong hệ thống tư tưởng của Đảng ta"
         },
         {
           "id": "c",
@@ -27541,8 +27537,8 @@
       ],
       "correctOptionId": "a",
       "shufflePolicy": "safe",
-      "originType": "original",
-      "explanation": "Chủ nghĩa Mác–Lênin cùng với tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng. Phương án đầy đủ phải có cả hai.",
+      "originType": "converted",
+      "explanation": "Trong hệ thống tư tưởng của Đảng, tư tưởng Hồ Chí Minh (cùng với chủ nghĩa Mác–Lênin) giữ vị trí là nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng, không chỉ là một bộ phận thông thường.",
       "keywords": [
         "Mác–Lênin cùng với",
         "nền tảng tư tưởng",
@@ -27565,7 +27561,7 @@
           "evidence": "Chủ nghĩa Mác–Lênin cùng với tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng. Phương án đầy đủ phải có cả hai."
         }
       ],
-      "editorialNote": "",
+      "editorialNote": "Sửa phương án (b) bị in trùng với phương án (c) trong đề gốc để có bốn lựa chọn phân biệt rõ.",
       "reviewStatus": "verified"
     },
     {
@@ -30773,7 +30769,7 @@
       "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Chủ nghĩa dân tộc được đánh giá là động lực lớn là chủ nghĩa yêu nước, dân tộc chân chính của người dân mất nước, không phải dân tộc hẹp hòi hay sôvanh.",
+      "explanation": "Luận điểm \"Chủ nghĩa dân tộc là động lực lớn của đất nước\" được Nguyễn Ái Quốc nêu trong \"Báo cáo về Bắc Kỳ, Trung Kỳ và Nam Kỳ\" gửi Quốc tế Cộng sản năm 1924.",
       "keywords": [
         "động lực lớn",
         "chân chính",
@@ -32519,7 +32515,7 @@
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Ba nguyên tắc là nói đi đôi với làm, nêu gương đạo đức; xây đi đôi với chống; tu dưỡng đạo đức suốt đời.",
+      "explanation": "Theo nguyên tắc \"Xây đi đôi với chống\" trong xây dựng đạo đức mới, để xây và chống có kết quả phải tạo thành phong trào quần chúng rộng rãi, phát huy tính tích cực và tự giác của đông đảo nhân dân.",
       "keywords": [
         "nói đi đôi với làm",
         "xây đi đôi với chống",
@@ -32976,7 +32972,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Chuẩn mực gồm trung với nước, hiếu với dân; cần, kiệm, liêm, chính, chí công vô tư; thương yêu con người, sống có tình nghĩa; tinh thần quốc tế trong sáng.",
+      "explanation": "Đối với cán bộ, đảng viên, Hồ Chí Minh chỉ rõ \"Chủ nghĩa cá nhân là một thứ rất gian giảo, xảo quyệt; nó khéo dỗ dành người ta đi xuống dốc\", là căn bệnh mẹ đẻ ra hàng trăm thứ bệnh nguy hiểm khác như tham ô, lãng phí, quan liêu.",
       "keywords": [
         "trung với nước, hiếu với dân",
         "cần, kiệm, liêm, chính",
@@ -33592,7 +33588,7 @@
     },
     {
       "id": "azota-3eggrt-029",
-      "revision": 1,
+      "revision": 2,
       "chapter": 4,
       "topic": "Phê bình để tiến bộ",
       "conceptId": "criticism",
@@ -33616,10 +33612,10 @@
           "text": "Điều kiện để đoàn kết thống nhất"
         }
       ],
-      "correctOptionId": "b",
+      "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Tự phê bình và phê bình nhằm giúp nhau sửa chữa, tiến bộ; phải thật thà, chỉ rõ ưu khuyết điểm, phê bình việc làm và tránh công kích, mỉa mai.",
+      "explanation": "Theo câu trích trong Sửa đổi lối làm việc (1947) và đáp án chuẩn của bộ đề Tổng hợp TTHCM (Ch6 Câu 67) cũng như bộ đề Mốc thời gian + Bonus (Câu 239), đoạn trích chỉ rõ cả mục đích, cách thức tự phê bình và phê bình lẫn điều kiện để giữ gìn đoàn kết, thống nhất (\"Cả ba phương án còn lại\").",
       "keywords": [
         "giúp nhau sửa chữa",
         "tiến bộ",
@@ -34115,7 +34111,7 @@
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Lênin nêu Đảng là trí tuệ, danh dự và lương tâm của thời đại. Không gán câu này thành lời riêng của Hồ Chí Minh.",
+      "explanation": "Luận điểm \"Đảng là trí tuệ, danh dự và lương tâm của thời đại chúng ta\" là câu nói nổi tiếng của V.I. Lênin khi bàn về Đảng kiểu mới của giai cấp công nhân (được Hồ Chí Minh và Đảng ta dẫn lại). Lưu ý: Một số bảng đáp án trắc nghiệm cũ gán nhầm câu này cho Hồ Chí Minh do đề gốc pha thêm từ \"cả dân tộc\".",
       "keywords": [
         "Lênin",
         "trí tuệ",
@@ -34473,7 +34469,7 @@
     },
     {
       "id": "azota-3eggrt-052",
-      "revision": 1,
+      "revision": 2,
       "chapter": 6,
       "topic": "Mặt tự nhiên và xã hội",
       "conceptId": "human-nature",
@@ -34497,10 +34493,10 @@
           "text": "Sản phẩm của sự tiến hóa tự nhiên"
         }
       ],
-      "correctOptionId": "a",
+      "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Con người thống nhất mặt sinh học và xã hội, trong đó quan hệ xã hội được nhấn mạnh. Trong mỗi người đều có mặt tốt–xấu, thiện–ác cần được giáo dục, rèn luyện.",
+      "explanation": "Theo tư tưởng Hồ Chí Minh (kế thừa quan điểm Mác–Lênin, Bài giảng PTIT tr. 158 và đáp án Tổng hợp TTHCM Ch6 Câu 48), bản chất con người mang tính xã hội, là tổng hợp các quan hệ xã hội từ hẹp đến rộng (gia đình, họ hàng, bầu bạn, đồng bào cả nước và cả loài người). Không nhầm với Câu 47 hỏi con người được nhìn nhận như một chỉnh thể thống nhất giữa mặt sinh học (tự nhiên) và mặt xã hội.",
       "keywords": [
         "tự nhiên và xã hội",
         "thiện–ác",
@@ -34721,7 +34717,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Trung với nước, hiếu với dân là phẩm chất bao trùm: trung thành với sự nghiệp dựng nước, giữ nước; tin dân, thương dân và hết lòng phục vụ nhân dân.",
+      "explanation": "Trong Di chúc, khi căn dặn về việc bồi dưỡng thế hệ cách mạng cho đời sau (đoàn viên, thanh niên), Hồ Chí Minh nhấn mạnh phải chăm lo giáo dục đạo đức cách mạng cho họ, đào tạo họ thành những người thừa kế xây dựng CNXH vừa \"hồng\" vừa \"chuyên\".",
       "keywords": [
         "trung với nước",
         "hiếu với dân",
@@ -34776,7 +34772,7 @@
       "correctOptionId": "d",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Hình ảnh ngọc càng mài càng sáng, vàng càng luyện càng trong nhấn mạnh đạo đức được rèn luyện bền bỉ hàng ngày và tu dưỡng suốt đời.",
+      "explanation": "Theo Hồ Chí Minh, để trở thành người có đạo đức cách mạng, con đường cơ bản nhất là phải khổ công tu dưỡng, rèn luyện đạo đức bền bỉ suốt đời thông qua hoạt động thực tiễn (\"Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố\").",
       "keywords": [
         "ngọc càng mài",
         "vàng càng luyện",
@@ -34941,7 +34937,7 @@
       "correctOptionId": "b",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Đạo đức được xem xét trong ba quan hệ: đối với mình, đối với người và đối với việc.",
+      "explanation": "Theo Hồ Chí Minh, đạo đức của con người được biểu hiện trên mọi lĩnh vực hoạt động, trong mọi phạm vi và mọi đối tượng (tập trung ở ba mối quan hệ đối với mình, đối với người và đối với việc); do đó đáp án đúng là \"Cả ba phương án còn lại\".",
       "keywords": [
         "đối với mình",
         "đối với người",
@@ -35002,7 +34998,7 @@
       "correctOptionId": "a",
       "shufflePolicy": "safe",
       "originType": "original",
-      "explanation": "Đạo đức là gốc, nền tảng của người cách mạng; đức và tài phải gắn bó. Tài giỏi mà thiếu đạo đức thì không lãnh đạo được nhân dân.",
+      "explanation": "Trong đời sống xã hội và sự nghiệp cách mạng, đạo đức vừa là gốc, nền tảng và vũ khí tinh thần của người cách mạng, vừa là thước đo lòng cao thượng của con người, vừa là nhân tố tạo nên sức hấp dẫn của chủ nghĩa xã hội (\"Cả ba phương án còn lại\").",
       "keywords": [
         "đạo đức",
         "gốc",
@@ -35334,7 +35330,7 @@
       "correctOptionId": "c",
       "shufflePolicy": "safe",
       "originType": "converted",
-      "explanation": "Chuẩn mực gồm trung với nước, hiếu với dân; cần, kiệm, liêm, chính, chí công vô tư; thương yêu con người, sống có tình nghĩa; tinh thần quốc tế trong sáng.",
+      "explanation": "Đạo đức cách mạng theo tư tưởng Hồ Chí Minh là đạo đức mới, mang bản chất và đứng trên lập trường của giai cấp công nhân (gắn liền với lợi ích của nhân dân lao động và toàn dân tộc).",
       "keywords": [
         "trung với nước, hiếu với dân",
         "cần, kiệm, liêm, chính",
@@ -35417,7 +35413,7 @@
     },
     {
       "id": "azota-n6fnzo-004",
-      "revision": 1,
+      "revision": 2,
       "chapter": 4,
       "topic": "Hợp hiến, hợp pháp",
       "conceptId": "constitutional",
@@ -35434,11 +35430,11 @@
         },
         {
           "id": "c",
-          "text": "Là Nhà nước được nhân dân ủng hộ"
+          "text": "Chỉ dựa vào sắc lệnh của chính quyền thực dân"
         },
         {
           "id": "d",
-          "text": "Là Nhà nước do dân bầu ra"
+          "text": "Không cần hiến pháp và tổng tuyển cử"
         }
       ],
       "correctOptionId": "a",
@@ -35467,7 +35463,7 @@
           "evidence": "Nhà nước hợp hiến, hợp pháp được xây dựng từ tổng tuyển cử, dân bầu và hiến pháp dân chủ theo ý nguyện nhân dân."
         }
       ],
-      "editorialNote": "Làm rõ căn cứ pháp lý; sự ủng hộ nói chung không tự nó xác định tính hợp hiến.",
+      "editorialNote": "Làm rõ câu hỏi về nền tảng hiến định trực tiếp của Nhà nước hợp hiến; thay các phương án chồng lấn bằng phương án nhiễu sai rõ ràng.",
       "reviewStatus": "verified"
     },
     {
@@ -39512,7 +39508,7 @@
       "pdfPage": 63,
       "status": "published",
       "questionId": "azota-rnaeqk-063",
-      "reason": "Đối chiếu giáo trình và nguồn chính thống; đã biên tập lỗi nguồn. xuất bản câu có một đáp án."
+      "reason": "Đối chiếu giáo trình và nguồn chính thống; xuất bản câu có một đáp án."
     },
     {
       "id": "azota-rnaeqk-064",
@@ -39942,7 +39938,7 @@
       "pdfPage": 106,
       "status": "published",
       "questionId": "azota-rnaeqk-106",
-      "reason": "Đối chiếu giáo trình và nguồn chính thống; xuất bản câu có một đáp án."
+      "reason": "Đối chiếu giáo trình và nguồn chính thống; đã biên tập lỗi nguồn. xuất bản câu có một đáp án."
     },
     {
       "id": "azota-rnaeqk-107",
@@ -40492,7 +40488,7 @@
       "pdfPage": 13,
       "status": "published",
       "questionId": "azota-ela4jq-013",
-      "reason": "Đối chiếu giáo trình và nguồn chính thống; xuất bản câu có một đáp án."
+      "reason": "Đối chiếu giáo trình và nguồn chính thống; đã biên tập lỗi nguồn. xuất bản câu có một đáp án."
     },
     {
       "id": "azota-ela4jq-014",
