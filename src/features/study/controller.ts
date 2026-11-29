@@ -312,7 +312,7 @@ function quizPage(): string {
     }).join('')}</div>
     ${item.usedHint&&!showAnswer?`<div class="hint">${icon('spark')} Gợi ý nhận diện: <strong>${esc(q.keywords.join(' · '))}</strong><br><span class="small">Lượt có gợi ý được ghi nhận riêng.</span></div>`:''}
     ${showAnswer?feedback(q,item):''}
-    <div class="question-actions"><div class="row">${button('previous',`${icon('back')} Trước`,'btn ghost',s.cursor===0?'disabled':'')}${s.mode==='practice'&&!item.checked?button('hint',`${icon('spark')} Gợi ý`,'btn ghost',item.usedHint?'disabled':''):''}</div><div class="row wrap">${s.mode==='practice'&&!item.checked?`${button('skip','Bỏ qua','btn ghost')}${button('check',`Kiểm tra ${icon('check')}`,'btn primary',item.selectedOptionId===null?'disabled':'')}`:button('next',`${s.cursor===s.items.length-1?(s.mode==='exam'?'Nộp bài':'Xem kết quả'):'Câu tiếp'} ${icon('arrow')}`)}</div></div><p class="shortcuts"><kbd>1</kbd>–<kbd>${q.options.length}</kbd> chọn đáp án <span style="margin:0 9px">·</span><kbd>Enter</kbd> ${s.mode==='practice'&&!item.checked?'kiểm tra':'câu tiếp'}</p></section>
+    <div class="question-actions"><div class="row">${button('previous',`${icon('back')} Trước`,'btn ghost',s.cursor===0?'disabled':'')}${s.mode==='practice'&&!item.checked?button('hint',`${icon('spark')} Gợi ý`,'btn ghost',item.usedHint?'disabled':''):''}</div><div class="row wrap">${s.mode==='practice'&&!item.checked?button('check',`Kiểm tra ${icon('check')}`,'btn primary',item.selectedOptionId===null?'disabled':''):button('next',`${s.cursor===s.items.length-1?(s.mode==='exam'?'Nộp bài':'Xem kết quả'):'Câu tiếp'} ${icon('arrow')}`)}</div></div><p class="shortcuts"><kbd>1</kbd>–<kbd>${q.options.length}</kbd> chọn đáp án <span style="margin:0 9px">·</span><kbd>Enter</kbd> ${s.mode==='practice'&&!item.checked?'kiểm tra':'câu tiếp'}</p></section>
     <aside class="panel question-nav"><h3>Các câu trong lượt</h3><div class="question-grid">${s.items.map((i,index)=>{
       const correct=i.checked&&i.selectedOptionId===qmap.get(i.questionId)?.correctOptionId;
       const state=i.checked?(correct?'right':'wrong'):i.selectedOptionId!==null?'answered':'';
@@ -380,7 +380,16 @@ function begin(deck: Deck, mode: Session['mode'], timeLimit = minutes, specific?
   if(!qs.length||(deck.kind==='comprehensive'&&qs.length!==deck.count)){toast('Chưa có đủ câu phù hợp. Hãy thử lựa chọn khác.');return;}
   progress.activeSession=createSession(qs,deck,mode,timeLimit);
   applyExamFeedback();
-  persist();go('#/lam-bai');window.scrollTo(0,0);
+  persist();go('#/lam-bai');focusQuestion();
+}
+function focusQuestion(): void {
+  const card=document.querySelector<HTMLElement>('.question-card');
+  document.querySelector<HTMLElement>('#question-prompt')?.focus({preventScroll:true});
+  if(!card)return;
+  const rect=card.getBoundingClientRect();
+  if(rect.top<8||rect.bottom>window.innerHeight-8){
+    card.scrollIntoView({block:'start'});
+  }
 }
 function submit(): void {
   progress=finishSession(progress,qmap);persist();resultFilter='all';dialog.close();go('#/ket-qua');window.scrollTo(0,0);
@@ -404,7 +413,7 @@ function nextQuestion(): void {
   const c=current();if(!c)return;
   if(c.session.mode==='practice'&&!c.item.checked)return;
   if(c.session.cursor===c.session.items.length-1){if(c.session.mode==='exam'||c.session.items.some(i=>!i.checked))confirmSubmit();else submit();}
-  else{c.session.cursor++;persist();render();document.querySelector<HTMLElement>('#question-prompt')?.focus();window.scrollTo(0,0);}
+  else{c.session.cursor++;persist();render();focusQuestion();}
 }
 
 document.addEventListener('click',event=>{
@@ -483,12 +492,11 @@ document.addEventListener('click',event=>{
     }
     case 'choose':choose(target.dataset.option!);break;
     case 'check':progress=checkCurrent(progress,qmap);persist();render();break;
-    case 'skip':progress=checkCurrent(progress,qmap,true);persist();render();break;
     case 'hint':{const c=current();if(c&&c.session.mode==='practice'&&!c.item.checked){c.item.usedHint=true;persist();render();}break;}
     case 'bookmark':{const q=qmap.get(target.dataset.id!);if(q){progress=toggleBookmark(progress,q);persist();render();}break;}
-    case 'previous':{const c=current();if(c&&c.session.cursor>0){c.session.cursor--;persist();render();}break;}
+    case 'previous':{const c=current();if(c&&c.session.cursor>0){c.session.cursor--;persist();render();focusQuestion();}break;}
     case 'next':nextQuestion();break;
-    case 'jump':{const c=current();const index=Number(target.dataset.index);if(c&&Number.isInteger(index)&&index>=0&&index<c.session.items.length){c.session.cursor=index;persist();render();document.querySelector<HTMLElement>('#question-prompt')?.focus();}break;}
+    case 'jump':{const c=current();const index=Number(target.dataset.index);if(c&&Number.isInteger(index)&&index>=0&&index<c.session.items.length){c.session.cursor=index;persist();render();focusQuestion();}break;}
     case 'save-exit':persist();go('#/');toast('Đã giữ bài đang làm. Bạn có thể tiếp tục bất cứ lúc nào.');break;
     case 'finish':confirmSubmit();break;
     case 'submit':submit();break;

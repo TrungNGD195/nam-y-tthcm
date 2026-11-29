@@ -19,7 +19,7 @@ test('entry page makes the available learning action visible without loading que
 
 test('switching subjects keeps progress and cannot mix the subject contexts',async({page})=>{
   await page.goto('/#/mon/tthcm/chuong/1');await page.locator('[data-action=start]').click();
-  await page.locator('[data-action=skip]').click();
+  await page.locator('[data-action=choose]').first().click();await page.locator('[data-action=check]').click();
   const original=await page.evaluate(key=>localStorage.getItem(key),currentKey);
   await page.selectOption('#subject-switch','xu-ly-anh');
   await expect(page.locator('.solution-areas')).toBeVisible();
@@ -28,7 +28,7 @@ test('switching subjects keeps progress and cannot mix the subject contexts',asy
   expect(await page.evaluate(()=>localStorage.getItem('nam-y:progress:v2:xu-ly-anh'))).toBeNull();
   await page.locator('.brand').click();await page.locator('[data-subject=tthcm] .resume-link').click();
   await expect(page.locator('.feedback')).toBeVisible();
-  await page.locator('[data-action=next]').click();await page.locator('[data-action=skip]').click();
+  await page.locator('[data-action=next]').click();await page.locator('[data-action=choose]').first().click();await page.locator('[data-action=check]').click();
   const restored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!),currentKey);
   expect(Object.values(restored.records).reduce((sum:number,r:any)=>sum+r.seen,0)).toBe(2);
 });

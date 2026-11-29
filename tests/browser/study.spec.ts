@@ -97,7 +97,9 @@ test('keyword search ignores diacritics and focus survives typing',async({page})
 
 test('progress export/import round trip and invalid JSON are handled',async({page})=>{
   await page.goto('/#/mon/tthcm/chuong/1');await page.locator('[data-action=start]').click();
-  await page.locator('[data-action=skip]').click();
+  await expect(page.locator('[data-action=skip]')).toHaveCount(0);
+  await page.locator('[data-action=choose]').first().click();
+  await page.locator('[data-action=check]').click();
   const original=await readProgress(page);
   await page.goto('/#/mon/tthcm/nguon');
   const downloaded=page.waitForEvent('download');await page.locator('[data-action=export]').click();
@@ -115,7 +117,8 @@ test('blocked localStorage still permits a full practice interaction',async({pag
   await page.addInitScript(()=>{Storage.prototype.setItem=function(){throw new Error('Storage blocked');};});
   await page.goto('/#/mon/tthcm/chuong/1');await page.locator('[data-action=start]').click();
   await expect(page.locator('.warning-banner')).toContainText('chưa cho lưu');
-  await page.locator('[data-action=skip]').click();
+  await page.locator('[data-action=choose]').first().click();
+  await page.locator('[data-action=check]').click();
   await expect(page.locator('.feedback')).toBeVisible();
   await page.locator('[data-action=save-exit]').click();
   await expect(page.locator('.continue-banner')).toBeVisible();

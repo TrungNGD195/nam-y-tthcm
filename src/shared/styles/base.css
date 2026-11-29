@@ -38,3 +38,4 @@ dialog{border:1px solid var(--line);border-radius:18px;padding:29px;max-width:47
 .reported-item{padding:14px 16px;border:1px solid #ead0ce;border-radius:10px;background:var(--surface);display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .reported-item p{margin:4px 0;font-size:0.9375rem;line-height:1.65}
 .question-num.reported{border-color:#c96a6a;box-shadow:inset 0 0 0 1px #c96a6a}
+.quiz-header{margin-bottom:12px}.quiz-header h1{font-size:1.375rem;margin:2px 0}.question-progress{margin-bottom:14px}.question-card{padding:20px 24px;scroll-margin-top:12px}.question-head{margin-bottom:10px}.question-card h2{font-size:1.3125rem;line-height:1.55;margin:8px 0 16px}.options{gap:9px}.option{min-height:48px;padding:11px 15px;font-size:1.0625rem;line-height:1.55}.question-actions{padding-top:14px;margin-top:16px}.shortcuts{margin:10px 0 0}
