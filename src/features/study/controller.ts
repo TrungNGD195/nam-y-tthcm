@@ -37,8 +37,7 @@ let keywordFilter = 'all';
 let keywordHidden = true;
 let resultFilter = 'all';
 const revealed = new Set<string>();
-const openLessons = new Set<string>();
-const visitedLessons = new Set<number>();
+const activeLesson = new Map<number, string>();
 const cmap = new Map(bank.concepts.map(c => [c.id,c]));
 const chapterLesson = (n:number) => bank.lessons?.chapters.find(c=>c.chapter===n);
 const lessonQuestions = (n:number,s:LessonSection) => chapterQuestions(n).filter(q=>s.conceptIds.includes(q.conceptId));
@@ -202,21 +201,34 @@ function lessonConcept(c:Concept,chapter:number):string {
     <details class="lesson-questions"><summary>${qs.length} câu hỏi liên quan ${icon('chevron')}</summary><ol>${qs.map(q=>`<li data-lesson-question="${esc(q.id)}"><p>${promptText(q.prompt)}</p>${button('practice-question','Luyện câu này','btn small ghost',`data-id="${esc(q.id)}"`)}</li>`).join('')}</ol></details>
     <details class="sources-detail"><summary>${icon('book')} Căn cứ kiến thức</summary>${referencesHtml(c.references,bank.sources)}</details></article>`;
 }
-function lessonSection(s:LessonSection,chapter:number,index:number):string {
+function lessonSection(s:LessonSection,chapter:number,index:number,prev?:LessonSection,next?:LessonSection):string {
   const qs=lessonQuestions(chapter,s);
-  return `<details class="lesson-section" id="${esc(s.id)}" data-lesson-section="${esc(s.id)}" ${openLessons.has(s.id)?'open':''}>
-    <summary class="lesson-heading"><span class="lesson-index">${String(index+1).padStart(2,'0')}</span><span class="grow"><h2>${esc(s.title)}</h2><span>${s.conceptIds.length} ý cần nhớ · ${qs.length} câu liên quan${s.kind==='milestones'?' · Mốc & văn bản':''}</span></span>${icon('chevron')}</summary>
+  return `<article class="lesson-section" id="${esc(s.id)}" data-lesson-section="${esc(s.id)}" role="tabpanel" aria-labelledby="tab-${esc(s.id)}">
+    <header class="lesson-heading"><span class="lesson-index">${String(index+1).padStart(2,'0')}</span><div class="grow"><h2>${esc(s.title)}</h2><span>${s.conceptIds.length} ý cần nhớ · ${qs.length} câu liên quan${s.kind==='milestones'?' · Mốc & văn bản':''}</span></div></header>
     <div class="lesson-body"><p class="lesson-overview">${esc(s.summary)}</p>
     ${s.conceptIds.map(id=>lessonConcept(cmap.get(id)!,chapter)).join('')}
-    <div class="lesson-section-footer">${button('practice-section',`Luyện ${qs.length} câu trong mục này ${icon('arrow')}`,'btn',`data-section="${esc(s.id)}" data-chapter="${chapter}"`)}<details class="sources-detail"><summary>${icon('book')} Căn cứ tổng quan</summary>${referencesHtml(s.references,bank.sources)}</details></div></div></details>`;
+    <div class="lesson-section-footer">${button('practice-section',`Luyện ${qs.length} câu trong mục này ${icon('arrow')}`,'btn primary',`data-section="${esc(s.id)}" data-chapter="${chapter}"`)}
+    <div class="lesson-pager">${prev?button('lesson-jump',`${icon('back')} Mục trước`,'btn small ghost',`data-chapter="${chapter}" data-section="${esc(prev.id)}"`):''}${next?button('lesson-jump',`Mục tiếp ${icon('arrow')}`,'btn small ghost',`data-chapter="${chapter}" data-section="${esc(next.id)}"`):''}</div>
+    <details class="sources-detail"><summary>${icon('book')} Căn cứ tổng quan</summary>${referencesHtml(s.references,bank.sources)}</details></div></div></article>`;
 }
 function chapterLessons(n:number):string {
   const lesson=chapterLesson(n)!;
-  if(!visitedLessons.has(n)){visitedLessons.add(n);openLessons.add(lesson.sections[0].id);}
-  return `<div class="lesson-guide"><span class="eyebrow">Ý CỐT LÕI THEO NGÂN HÀNG</span><h2>Học gì để làm được câu hỏi chương này?</h2><p>${lesson.sections.length} mục · ${coverage(n).total} ý cần nhớ · Có nội dung tương ứng với đủ ${chapterQuestions(n).length} câu của chương, gồm cả câu số liệu.</p>
-    <nav class="lesson-toc" aria-label="Các mục kiến thức chương ${n}">${lesson.sections.map((s,i)=>`<button data-action="lesson-jump" data-section="${esc(s.id)}"><span>${String(i+1).padStart(2,'0')}</span>${esc(s.title)}</button>`).join('')}</nav>
-    <div class="lesson-toolbar"><span>Chọn mục để đọc, rồi luyện các câu liên quan.</span><div>${button('expand-lessons','Mở tất cả','btn small ghost',`data-chapter="${n}"`)}${button('collapse-lessons','Thu gọn','btn small ghost',`data-chapter="${n}"`)}</div></div></div>
-    ${lesson.sections.map((s,i)=>lessonSection(s,n,i)).join('')}`;
+  let activeId=activeLesson.get(n);
+  if(!activeId||!lesson.sections.some(s=>s.id===activeId)){activeId=lesson.sections[0].id;activeLesson.set(n,activeId);}
+  const activeIndex=lesson.sections.findIndex(s=>s.id===activeId);
+  const activeSection=lesson.sections[activeIndex];
+  return `<div class="lesson-guide"><span class="eyebrow">Ý CỐT LÕI THEO NGÂN HÀNG</span><h2>Học gì để làm được câu hỏi chương này?</h2><p>${lesson.sections.length} mục · ${coverage(n).total} ý cần nhớ · Chọn từng mục ở danh sách bên trái để đọc nội dung và luyện ${chapterQuestions(n).length} câu của chương.</p></div>
+    <div class="lesson-split">
+      <aside class="lesson-sidebar" aria-label="Mục lục kiến thức chương ${n}">
+        <div class="lesson-sidebar-title">Mục lục chương ${n}</div>
+        <nav class="lesson-toc" role="tablist" aria-orientation="vertical" aria-label="Các mục kiến thức chương ${n}">${lesson.sections.map((s,i)=>{
+          const isActive=s.id===activeId;
+          const qCount=lessonQuestions(n,s).length;
+          return `<button id="tab-${esc(s.id)}" role="tab" aria-selected="${isActive}" aria-controls="${esc(s.id)}" class="${isActive?'active':''}" data-action="lesson-jump" data-chapter="${n}" data-section="${esc(s.id)}"><span class="lesson-toc-num">${String(i+1).padStart(2,'0')}</span><span class="lesson-toc-copy"><strong>${esc(s.title)}</strong><small>${s.conceptIds.length} ý · ${qCount} câu</small></span></button>`;
+        }).join('')}</nav>
+      </aside>
+      <div class="lesson-panel">${lessonSection(activeSection,n,activeIndex,lesson.sections[activeIndex-1],lesson.sections[activeIndex+1])}</div>
+    </div>`;
 }
 function chapterPage(n: number): string {
   const c = bank.chapters.find(c=>c.number===n)!, cover=coverage(n);
@@ -401,12 +413,17 @@ document.addEventListener('click',event=>{
   const action=target.dataset.action;
   switch(action){
     case 'lesson-jump':{
-      const section=document.getElementById(target.dataset.section!) as HTMLDetailsElement|null;
-      if(section){section.open=true;openLessons.add(section.id);section.scrollIntoView({block:'start'});section.querySelector<HTMLElement>('summary')?.focus({preventScroll:true});}break;
-    }
-    case 'expand-lessons':case 'collapse-lessons':{
-      const open=action==='expand-lessons';
-      app.querySelectorAll<HTMLDetailsElement>('[data-lesson-section]').forEach(el=>{el.open=open;if(open)openLessons.add(el.id);else openLessons.delete(el.id);});break;
+      const sectionId=target.dataset.section;
+      const ch=Number(target.dataset.chapter);
+      if(sectionId&&ch){
+        activeLesson.set(ch,sectionId);
+        render();
+        if(window.innerWidth<=900){
+          document.getElementById(sectionId)?.scrollIntoView({block:'start'});
+        }
+        document.getElementById(`tab-${sectionId}`)?.focus({preventScroll:true});
+      }
+      break;
     }
     case 'practice-section':case 'practice-concept':case 'practice-question':{
       const chapter=Number(target.dataset.chapter);
@@ -497,12 +514,6 @@ document.addEventListener('click',event=>{
   }
 }, { signal: events.signal });
 let importCandidate: Progress | null = null;
-document.addEventListener('toggle',event=>{
-  const el=event.target;
-  if(el instanceof HTMLDetailsElement&&el.isConnected&&el.dataset.lessonSection){
-    if(el.open)openLessons.add(el.id);else openLessons.delete(el.id);
-  }
-}, {capture:true,signal:events.signal});
 document.addEventListener('change',async event=>{
   const el=event.target as HTMLInputElement|HTMLSelectElement;
   switch(el.id){
