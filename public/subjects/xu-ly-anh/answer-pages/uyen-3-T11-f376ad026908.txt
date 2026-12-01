@@ -1,0 +1,80 @@
+Bài 3.T11. Đẳng điệu và đối xứng nền 92%
+Chương 3 quy định phân vị cuối không vượt p%; khác quy ước đầu tiên đạt p% của chương 5. Kết quả được tính theo từng đề, không trộn quy ước.
+
+Câu (a) — Đẳng điệu ảnh A
+Bước 1. Tìm ngưỡng tự động bằng thuật toán lặp đẳng liệu (đẳng điệu / ISODATA).
+Công thức: \mu_1(t)=\frac{\sum_{g\le t}gh(g)}{\sum_{g\le t}h(g)},\quad \mu_2(t)=\frac{\sum_{g>t}gh(g)}{\sum_{g>t}h(g)},\quad t_{n+1}=\frac{\mu_1+\mu_2}{2}
+Thực hiện: Khởi tạo ngưỡng ban đầu t₀ = 5:
+• Bước lặp 1 (với t = 5 ⇒ Nhóm 1: g ∈ {0..5}, Nhóm 2: g ∈ {6..9}):
+  μ₁ = (0·30 + 1·55 + 2·40 + 3·12 + 4·6 + 5·10) / (30 + 55 + 40 + 12 + 6 + 10) = 245/153 ≈ 1.60131;
+  μ₂ = (6·35 + 7·50 + 8·28 + 9·10) / (35 + 50 + 28 + 10) = 874/123 ≈ 7.10569;
+  ⇒ t_1 = (μ₁ + μ₂)/2 = (1.60131 + 7.10569)/2 = round(4.3535) = 4.
+• Bước lặp 2 (với t = 4 ⇒ Nhóm 1: g ∈ {0..4}, Nhóm 2: g ∈ {5..9}):
+  μ₁ = (0·30 + 1·55 + 2·40 + 3·12 + 4·6) / (30 + 55 + 40 + 12 + 6) = 195/143 ≈ 1.36364;
+  μ₂ = (5·10 + 6·35 + 7·50 + 8·28 + 9·10) / (10 + 35 + 50 + 28 + 10) = 924/133 ≈ 6.94737;
+  ⇒ t_2 = (μ₁ + μ₂)/2 = (1.36364 + 6.94737)/2 = round(4.1555) = 4.
+Kết luận: Thuật toán hội tụ sau 2 bước lặp với ngưỡng T = 4 (tách hai lớp g ≤ 4 và g > 4).
+Bảng các bước lặp đẳng liệu
+t hiện tại	μ₁ (g ≤ t)	μ₂ (g > t)	t kế tiếp
+5	1.60131	7.10569	4
+4	1.36364	6.94737	4
+
+Câu (b) — Đối xứng nền ảnh B
+Bước 1. Tìm ngưỡng bằng thuật toán đối xứng nền với độ chính xác 92%.
+Công thức: T=\mathrm{maxp}-(a-\mathrm{maxp})=2\mathrm{maxp}-a,\quad t(a)=\sum_{g=0}^a h(g)
+Thực hiện: • Đỉnh nền (mức xám có tần suất lớn nhất): maxp = 5 (với h(5) = 160).
+• Tổng số điểm ảnh: N = ∑ h(g) = 465 ⇒ Số điểm ảnh ứng với độ chính xác 92%: 92% · 465 = 427.8.
+• Tần suất tích lũy t(g) = ∑_{i=0..g} h(i): t(0) = 8, t(1) = 20, t(2) = 40, t(3) = 75, t(4) = 155, t(5) = 315, t(6) = 405, t(7) = 445, t(8) = 460, t(9) = 465.
+• Xác định mức phân vị a (lớn nhất có tích lũy t(a) ≤ 92%·N = 427.8): chọn a = 6 (vì t(6) = 405).
+• Tính ngưỡng đối xứng qua đỉnh nền: T = maxp − (a − maxp) = 2·maxp − a = 2·5 − 6 = 4.
+Kết luận: Vậy ngưỡng tìm được theo thuật toán đối xứng nền (92%) là T = 4.
+
+g	h(g)	tích lũy
+0	8	8
+1	12	20
+2	20	40
+3	35	75
+4	80	155
+5	160	315
+6	90	405
+7	40	445
+8	15	460
+9	5	465
+
+Câu (c) — Đổi chéo và nhận xét
+Bước 1. Tìm ngưỡng bằng thuật toán đối xứng nền với độ chính xác 92%.
+Công thức: T=\mathrm{maxp}-(a-\mathrm{maxp})=2\mathrm{maxp}-a,\quad t(a)=\sum_{g=0}^a h(g)
+Thực hiện: • Đỉnh nền (mức xám có tần suất lớn nhất): maxp = 1 (với h(1) = 55).
+• Tổng số điểm ảnh: N = ∑ h(g) = 276 ⇒ Số điểm ảnh ứng với độ chính xác 92%: 92% · 276 = 253.92.
+• Tần suất tích lũy t(g) = ∑_{i=0..g} h(i): t(0) = 30, t(1) = 85, t(2) = 125, t(3) = 137, t(4) = 143, t(5) = 153, t(6) = 188, t(7) = 238, t(8) = 266, t(9) = 276.
+• Xác định mức phân vị a (lớn nhất có tích lũy t(a) ≤ 92%·N = 253.92): chọn a = 7 (vì t(7) = 238).
+• Tính ngưỡng đối xứng qua đỉnh nền: T = maxp − (a − maxp) = 2·maxp − a = 2·1 − 7 = -5.
+Kết luận: Vậy ngưỡng tìm được theo thuật toán đối xứng nền (92%) là T = -5.
+
+g	h(g)	tích lũy
+0	30	30
+1	55	85
+2	40	125
+3	12	137
+4	6	143
+5	10	153
+6	35	188
+7	50	238
+8	28	266
+9	10	276
+Bước 2. Tìm ngưỡng tự động bằng thuật toán lặp đẳng liệu (đẳng điệu / ISODATA).
+Công thức: \mu_1(t)=\frac{\sum_{g\le t}gh(g)}{\sum_{g\le t}h(g)},\quad \mu_2(t)=\frac{\sum_{g>t}gh(g)}{\sum_{g>t}h(g)},\quad t_{n+1}=\frac{\mu_1+\mu_2}{2}
+Thực hiện: Khởi tạo ngưỡng ban đầu t₀ = 5:
+• Bước lặp 1 (với t = 5 ⇒ Nhóm 1: g ∈ {0..5}, Nhóm 2: g ∈ {6..9}):
+  μ₁ = (0·8 + 1·12 + 2·20 + 3·35 + 4·80 + 5·160) / (8 + 12 + 20 + 35 + 80 + 160) = 1277/315 ≈ 4.05397;
+  μ₂ = (6·90 + 7·40 + 8·15 + 9·5) / (90 + 40 + 15 + 5) = 985/150 ≈ 6.56667;
+  ⇒ t_1 = (μ₁ + μ₂)/2 = (4.05397 + 6.56667)/2 = round(5.31032) = 5.
+Kết luận: Thuật toán hội tụ sau 1 bước lặp với ngưỡng T = 5 (tách hai lớp g ≤ 5 và g > 5).
+Bảng các bước lặp đẳng liệu
+t hiện tại	μ₁ (g ≤ t)	μ₂ (g > t)	t kế tiếp
+5	4.05397	6.56667	5
+Bước 3. Nhận xét việc chọn phương pháp và kết quả khi hoán đổi.
+Giải thích: • Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.
+• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 3.
+• Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).
+• Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5.

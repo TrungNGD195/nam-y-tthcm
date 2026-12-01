@@ -2,11 +2,11 @@
   "subjectId": "xu-ly-anh",
   "version": "2026.11.17.2",
   "dataVersion": "2026.11.17.2",
-  "renderFingerprint": "a31418f07455",
+  "renderFingerprint": "f376ad026908",
   "book": {
-    "src": "subjects/xu-ly-anh/answer-pages/xu-ly-anh-67-bai-giai-a31418f07455.pdf",
+    "src": "subjects/xu-ly-anh/answer-pages/xu-ly-anh-67-bai-giai-f376ad026908.pdf",
     "pages": 246,
-    "sha256": "24c5d42776b1ed828223f3c4e0d6eae658ff0f86ed8fbf346a7d6e3787a85517"
+    "sha256": "f806b1ecc8c5834763f776d187fd652e8f56f58f2c0128f24dc0244b1e4f0ec0"
   },
   "items": {
     "bank-3-1": {
@@ -14,17 +14,17 @@
       "pdfStartPage": 2,
       "pdfEndPage": 4,
       "answerStartPage": 3,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-1-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-1-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-1-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-1-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 3,
           "sha256": "b4d07161afdc2f5cce1b7a65420f0eb65172f6f310b6023c32d0ce2f8b3eb053"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-1-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-1-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 4,
@@ -49,17 +49,17 @@
       "pdfStartPage": 5,
       "pdfEndPage": 7,
       "answerStartPage": 6,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-2-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-2-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-2-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-2-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 6,
           "sha256": "8c7a1f98e7f956851252c5d8832fcefeb456c172683e132d21e5112e31d106b3"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-2-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-2-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 7,
@@ -84,17 +84,17 @@
       "pdfStartPage": 8,
       "pdfEndPage": 10,
       "answerStartPage": 9,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-3-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-3-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 9,
           "sha256": "66636dfe903d1ef8992cd86b878c82cb956be4125827072e1384e061475a3eef"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-3-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 10,
@@ -119,17 +119,17 @@
       "pdfStartPage": 11,
       "pdfEndPage": 13,
       "answerStartPage": 12,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-4-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-4-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 12,
           "sha256": "526c951f0e21075cc5bdc34c1b9e8905f32a6836c3c4c3c3ed24eeaca8d2df8a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-4-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 13,
@@ -154,17 +154,17 @@
       "pdfStartPage": 14,
       "pdfEndPage": 16,
       "answerStartPage": 15,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-5-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-5-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 15,
           "sha256": "eea4db1217f32590e84183b4ef07af45bddbc963b7cf1144ce72da9c66cf1168"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-5-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 16,
@@ -189,24 +189,24 @@
       "pdfStartPage": 17,
       "pdfEndPage": 20,
       "answerStartPage": 18,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-6-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-6-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 18,
           "sha256": "388b15f674040aa7abfd1dc994757049583dcebf445e05a16f74c476821a62da"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 19,
           "sha256": "fd9057a92ddce731da0e27095a0584882a8c236479fa8c3930e7cb1fd798e729"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-6-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 20,
@@ -231,24 +231,24 @@
       "pdfStartPage": 21,
       "pdfEndPage": 24,
       "answerStartPage": 22,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-7-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-7-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 22,
           "sha256": "5a4f1456578bf2a32da1e03389656e701bb0bba0f8c19ef380da1b0220f211b5"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 23,
           "sha256": "7bf2058ab683ab4714cd3b108c6303414ae7d53a43310211eb1cdfb3a8c3a6a7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-7-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 24,
@@ -273,24 +273,24 @@
       "pdfStartPage": 25,
       "pdfEndPage": 28,
       "answerStartPage": 26,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-8-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-8-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 26,
           "sha256": "eb54685a02f09758625db98dd843289cbed34f72daf3cde07953c33161241cd0"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 27,
           "sha256": "fecb0828abca602ca9f39abd9b2ba8b1bf30b42ff3e8e743642a5a6a74c8b0c2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-8-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 28,
@@ -320,24 +320,24 @@
       "pdfStartPage": 29,
       "pdfEndPage": 32,
       "answerStartPage": 30,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-9-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-9-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 30,
           "sha256": "ec802fad0b24553c39c075d0db66a5426abc3927a412beaea013a1683302c57b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 31,
           "sha256": "3f1c460c28ce7791a0140e8aa940b31839027c22fd13c2be7164c824f39a005c"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-9-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 32,
@@ -367,17 +367,17 @@
       "pdfStartPage": 33,
       "pdfEndPage": 35,
       "answerStartPage": 34,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-10-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-10-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 34,
           "sha256": "716bed557142664cc9ea01750a717ae79715989d5e4c1fdcba324db761ec0ae2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-10-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 35,
@@ -402,24 +402,24 @@
       "pdfStartPage": 36,
       "pdfEndPage": 39,
       "answerStartPage": 37,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-11-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-3-11-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 37,
           "sha256": "f28ec95ebf2c8285c08c32ed73d85f1b469acbe52bd1f57b0e13a97a37bcb2d0"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 38,
           "sha256": "dab29271a464a59a5fc0ca7c62f1f921b1ad62691cd3a9d275d69085132ec601"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-3-11-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 39,
@@ -445,32 +445,32 @@
       ]
     },
     "bank-4-1": {
-      "contentHash": "06f8d5a4a3236c687636deb3f930ff18fe8a1ab6cd802758dc4e3bfdc03eb4d3",
+      "contentHash": "503e3eb46c40930c8c525f0efad0944c520efe4a509de76badb68f6a3492c3e7",
       "pdfStartPage": 40,
       "pdfEndPage": 43,
       "answerStartPage": 41,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-1-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-1-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 41,
           "sha256": "73931eb1d93bbd4a2bdf39789f7c90b25bb64c1f6d4fc1955ec0768396d283d6"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 42,
           "sha256": "46767756b48623a66e5da78e46cc3bef5cb5f688c187f09a8de0b74c140578c7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-1-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 43,
-          "sha256": "3b48adb810e188ce407fb1e0dce2a5e0b1cb66eb309f8cfad1af20d6c72a8902"
+          "sha256": "cbd0b44daf83592873e002333a9b60256164c4b106ec78bb51faf3a4a7afd8ad"
         }
       ],
       "parts": [
@@ -492,32 +492,32 @@
       ]
     },
     "bank-4-2": {
-      "contentHash": "9e3eb0af5195ce9f8a00e25ec26dc6323b255fb969a1d1bccd8570f14ef76ac4",
+      "contentHash": "b39482e10f2b2f79d42e19bd9846d10068a4706b7f9877237cc893707562d8c8",
       "pdfStartPage": 44,
       "pdfEndPage": 47,
       "answerStartPage": 45,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-2-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-2-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 45,
           "sha256": "e1766b538756d570cddc1ce1db0f9aaef8e91480ae57912389e35123b7991fa4"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 46,
           "sha256": "35cf43148dcd6bfa6da560c71282fa25c1b7624bb4c588c12302de83dcbe73f0"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-2-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 47,
-          "sha256": "4738a0d8572643b6512b4efa0874aac4d5e60ca214f94611075a7b66bb46459e"
+          "sha256": "612a5e0aec5fe41486f29a770b575193e2bc19f7f46d87af4fc209381286a038"
         }
       ],
       "parts": [
@@ -539,39 +539,39 @@
       ]
     },
     "bank-4-3": {
-      "contentHash": "b6ac7453923c74490016a53090def14f808ab6bc10c001b9e523caaa304fc381",
+      "contentHash": "a652bf1baeccad1c3c744660c82fc96954c1bd00b2d6b51572bc13011106916b",
       "pdfStartPage": 48,
       "pdfEndPage": 52,
       "answerStartPage": 49,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-3-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-3-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 49,
           "sha256": "59adc2c68cf82077e2c1ff93e1dfefa472db0f861bcddfe179825ac0e7316e23"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 50,
           "sha256": "5d909af41bcb94d18d233c1772c19c5dddffb69d6caa9a052b3dc03170886fe2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 51,
           "sha256": "1b9d70130fe8912b326a520c13671e6941b737472d4ec885e48ad40ed499310d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-3-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 52,
-          "sha256": "892411ac2e88c166e54bc61d4cbd07a3b10775863aeb8e7abbb4907898532fc1"
+          "sha256": "0118e4c0da9b9db3863d29073458a74f53b4114c9a0a6eec104f010b32064f1d"
         }
       ],
       "parts": [
@@ -593,39 +593,39 @@
       ]
     },
     "bank-4-4": {
-      "contentHash": "af4cf7f1f5b42bdd021dd250eab614ff1892b52543d9a6c7ab989f6dcaf89b40",
+      "contentHash": "bd6e042482f9220c54e6b726f4864fa15db071ff44776c33d2e796725a3b96af",
       "pdfStartPage": 53,
       "pdfEndPage": 57,
       "answerStartPage": 54,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-4-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-4-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 54,
           "sha256": "3f6f48cbe57f85b36efd414dffa65eb7267dfb2902af5d4cde0ff9373e66dbf8"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 55,
           "sha256": "569342c5bcdcf7892cf6297dfc17dbb3c14320723b335e13f0a2de2faee9691f"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 56,
           "sha256": "1c045317aeb566cd37c07155e3781804a815ac4c137a35e748b42edd3fe3595d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-4-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 57,
-          "sha256": "d9a12cbd8912b05075fa5d94b96f0c7630a9bbadd605f276c2dcc5ac9a666b4f"
+          "sha256": "a86c1f3606b363d7e2afffaba13ba971dca22e63c3ac6d145c588e7cd474026a"
         }
       ],
       "parts": [
@@ -647,32 +647,32 @@
       ]
     },
     "bank-4-5": {
-      "contentHash": "f3c02bde476226775fe4c27cb4c1c0f6d579908dedb9cc945d0f61582b632069",
+      "contentHash": "bf89b28df870ee582c9bc86e7567bd2819966b7a1f0059c1a3c1d389718aa211",
       "pdfStartPage": 58,
       "pdfEndPage": 61,
       "answerStartPage": 59,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-5-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-5-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 59,
           "sha256": "cc8d619907ae7bda3bd6c87b6b76333042dac672462d021dc591544b6d2474ec"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 60,
-          "sha256": "6d9d2ef418022a2825e4169766993ffe8c5bfb6f35d490d0ff99695dceb0d9fa"
+          "sha256": "c575336b6c8df682d26a5031e7683acb8c7467f732094ea41fdec3ed0a5322ff"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-5-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 61,
-          "sha256": "37537c3871a3a3776ad905aec4bea538da390e4b08dd2d063ceae91c3bd4a090"
+          "sha256": "4a7595c9f2b89e5d328c733187a71192ad95eca2d8c886b5f3340c6f989054ed"
         }
       ],
       "parts": [
@@ -689,32 +689,32 @@
       ]
     },
     "bank-4-6": {
-      "contentHash": "bd4c1907ec75150cff73713cd494c7c8c3b63d2f1cab0ad1d3f9d3ac46a1c179",
+      "contentHash": "9d2441e708844671738c58f61bc39434fbeddb83bbd645c928ef2fb94cfbcf13",
       "pdfStartPage": 62,
       "pdfEndPage": 65,
       "answerStartPage": 63,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-6-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-6-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 63,
           "sha256": "23158d2836d1fc2696396c1ebe62a37a80228ac2b51e394ed17166e9d45e0f18"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 64,
-          "sha256": "5d089f98f0bab91fa3f2fd3dd4bfa2325fc7c2ffbea7d93c34d11b56e5a0b2cd"
+          "sha256": "f66ab95c50d7a655a3aac617fbf60ec3d7e2a48f96c2a199db3c8de281db081d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-6-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 65,
-          "sha256": "dba29df4d404d71a8c5f1190a49737b7e36ba57ec21d0b580e2443bf4919770b"
+          "sha256": "22aaa15ed8f52961589b383915c2374728e093fdd8ad63081c21944085769a63"
         }
       ],
       "parts": [
@@ -731,25 +731,25 @@
       ]
     },
     "bank-4-7": {
-      "contentHash": "1a409de4039bdf833b4d6b9ae9ac31f3dac08d4c628e31ec4b2a4b99facab0bb",
+      "contentHash": "6bc197c9ca28a81f227d0ae2f03de7f8bf8fc3f4fbda9b30fd059133fdea8187",
       "pdfStartPage": 66,
       "pdfEndPage": 68,
       "answerStartPage": 67,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-7-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-7-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 67,
           "sha256": "4cf9c0a375701d6511d5bc1638688c62e0865249ca3e984f16ef3a85ceab3234"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-7-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 68,
-          "sha256": "93ab1b541e62e1a318fed4ab8d9cd5466c50f420b2c0d9d14f72bd36a5a6971e"
+          "sha256": "78399d62b0e5ad14445d3edcf8669cca4943813124c632b4b2f81336929d9462"
         }
       ],
       "parts": [
@@ -771,25 +771,25 @@
       ]
     },
     "bank-4-8": {
-      "contentHash": "ecfcc771c6392dc6a47674c9e0a909a9600335635e0458b754a7f0b6ce66a25a",
+      "contentHash": "624065402c088c19c6aecea81ea13894256eccfc6c8afd7cbb72cc0557df7da3",
       "pdfStartPage": 69,
       "pdfEndPage": 71,
       "answerStartPage": 70,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 70,
           "sha256": "73e05aa8dc1bde5847e33d30c9c44b65d4b304da43289634fedc07e807955e72"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 71,
-          "sha256": "5e89f5a94ab3b657de5d272d205f9beda4c4c8bad42883e4d0f4470189a3cf16"
+          "sha256": "8af0e5373e73ea424684980abed3ab29ec8b48cf420c161e2c0f6582e12fe3c4"
         }
       ],
       "parts": [
@@ -811,32 +811,32 @@
       ]
     },
     "bank-4-8-bs": {
-      "contentHash": "a15ec7c1298f9fc6140a11853be6879868c0b0c345626da27cad36583c54bd9d",
+      "contentHash": "a6f50bbd85ca8d9cc459070f45cc5e36aaac8ecadc6b4ff9423387860e5575ca",
       "pdfStartPage": 72,
       "pdfEndPage": 75,
       "answerStartPage": 73,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 73,
           "sha256": "6f2a55ea313cf51ea8cc89d84cb474e73ddff345e447d3f7f63a5137094703d2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 74,
           "sha256": "9a7364e39eeefc0d54fa28ed367d665fbd55afc8dc803bcabf68321cc12f738b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-8-bs-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 75,
-          "sha256": "a3bc03f2b25d7ae0b857798a9eacbdfda13c2a9c99a2c4fc70693b16c16145fc"
+          "sha256": "e6848e36914b47ffb6c5198fb28f81e8f42ec2df1b890dfae8dedaeabad47fb0"
         }
       ],
       "parts": [
@@ -858,32 +858,32 @@
       ]
     },
     "bank-4-9": {
-      "contentHash": "39761d3ebe74c47441367a33812013aad0be66ff4924c985a214ce2de411adef",
+      "contentHash": "a399b55f4f72695c307893e64943b25c89cabfd8ad73c1454419144cc373eae3",
       "pdfStartPage": 76,
       "pdfEndPage": 79,
       "answerStartPage": 77,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-9-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/bank-4-9-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 77,
           "sha256": "b0bf1c9e099a7c58c45a5c6e91e9c1ad8023f173776c8ebfe107ab6c28fb9cfe"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 78,
-          "sha256": "802655d068c8e2d0ac9a6372f8536e8a3f1460fb3bf8992e1922265e69fa1a30"
+          "sha256": "0f82a61ac4e05d8fbba60a35bc8f4af22ab99cbc84f8f3677d6e879dc54ebf34"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/bank-4-9-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 79,
-          "sha256": "65a1285ae6e117967c8484eb487db89eedab5ff09ad9674e61f3ce0776c899ec"
+          "sha256": "3aa461416862e017a3bebad58fff6cd6db1ba5ad6ca9ab83bd39f12fdd9b05c1"
         }
       ],
       "parts": [
@@ -904,17 +904,17 @@
       "pdfStartPage": 80,
       "pdfEndPage": 82,
       "answerStartPage": 81,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 81,
           "sha256": "ccc2dee100404ff988213027edb4c65dc5720d20d7e583416934ad7bd711853d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T1-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 82,
@@ -935,25 +935,25 @@
       ]
     },
     "uyen-3-T2": {
-      "contentHash": "b565145dde9a9e1f454c83d7e4ce4e2b00d7b0bf7c5f8e7a397c96b726dc518a",
+      "contentHash": "de8937e6518709462d16f825ce1f52fb7359b53244e48ed09d42b59be1b7696e",
       "pdfStartPage": 83,
       "pdfEndPage": 85,
       "answerStartPage": 84,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 84,
-          "sha256": "52a40a1f7ef6ee028829062ab71797449781d1a52d9a4f06e1ff61b4791c41be"
+          "sha256": "8788fe45a74570105b5ef25de6ef135f5f200b3f3a201c1ea0ebde0ff31ce8c7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T2-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 85,
-          "sha256": "47b0210cb94d511eeca3d83827972d1ea06bde55985ba43025925030d4a23739"
+          "sha256": "38e82c6bf9d10f23bd65d788a64d1f095e1a64642b1e92e30e53032a279f3ded"
         }
       ],
       "parts": [
@@ -964,38 +964,38 @@
         },
         {
           "title": "Phần 2 — So sánh kết quả giữa W = 3 và W = 5",
-          "pdfPage": 85,
-          "top": 0.044934
+          "pdfPage": 84,
+          "top": 0.811931
         }
       ]
     },
     "uyen-3-T3": {
-      "contentHash": "dc678943d59945b0b2291e00f78034d7c24ea2b79ebb326996b42751c58aaa0d",
+      "contentHash": "8d30c36f3de04e26b0c82542e84eca9bdb570aa2e59ff74be5783f48d75f333f",
       "pdfStartPage": 86,
       "pdfEndPage": 89,
       "answerStartPage": 87,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 87,
           "sha256": "93d6143f659f33988d45ca94593d339cf6e6ca390f9254cb5ad80887feb096fd"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 88,
           "sha256": "66c3ea82ee7ffa5d54735f2f96025a4249dcbf64ac8a97e1685f7e47073f3654"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T3-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 89,
-          "sha256": "9851cb2928ac286bb45d0fa4e15d3cb9557a152010f36ed3cca9f64d50bd0ef9"
+          "sha256": "0df8ab142ea19ab0938fff2a21ecefebf7ff774b2ddc8b343e2695e5a09920b6"
         }
       ],
       "parts": [
@@ -1021,17 +1021,17 @@
       "pdfStartPage": 90,
       "pdfEndPage": 92,
       "answerStartPage": 91,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 91,
           "sha256": "a7c40351bdba528b88db26a629fc90f245b929893082d21bc696b3ef7e4e9ccb"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T4-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 92,
@@ -1051,31 +1051,31 @@
       "pdfStartPage": 93,
       "pdfEndPage": 97,
       "answerStartPage": 94,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 94,
           "sha256": "4fac4244a2328d4173319a52a782b048d8d0a14608e89788cf5ff09d10036989"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 95,
           "sha256": "f23afd288b9c5fc8ff96e32094202c825c3b2f2c40ef5b08fe51f13d6799fc86"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 96,
           "sha256": "b32e4984b03988c13e8c00b208b4910539c8d4b75d3b1eae0e73dec63c491ff1"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T5-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 97,
@@ -1120,17 +1120,17 @@
       "pdfStartPage": 98,
       "pdfEndPage": 100,
       "answerStartPage": 99,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 99,
           "sha256": "b19b53a3c2d5cc872daebdca103ef2b2ef5ba8b6b1ad5f0c4f93150eff8b87db"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T6-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 100,
@@ -1160,17 +1160,17 @@
       "pdfStartPage": 101,
       "pdfEndPage": 103,
       "answerStartPage": 102,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 102,
           "sha256": "36c69667f2ac169ab79fd6d8714b75e2344e2573568f3f51725b506a55c09a1e"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T7-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 103,
@@ -1200,17 +1200,17 @@
       "pdfStartPage": 104,
       "pdfEndPage": 106,
       "answerStartPage": 105,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 105,
           "sha256": "42961649e452e2af6084d6a2039aca0c306e88cd09c40ed40b49a1c7747c4ab1"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T8-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 106,
@@ -1230,17 +1230,17 @@
       "pdfStartPage": 107,
       "pdfEndPage": 109,
       "answerStartPage": 108,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 108,
           "sha256": "3de2bdb3a0cf2573fc8ae2260b31ca083350704800e82646f15c075ea4407573"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T9-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 109,
@@ -1261,25 +1261,25 @@
       ]
     },
     "uyen-3-T10": {
-      "contentHash": "bbb558d9b5ddd27f996f466dbeb93fcb8617f82fb68aec1a6bf4d2163e132820",
+      "contentHash": "3791e7f168ee611e75ca29c73cc3e3c673b1b7e11d7461928aab5bba2a8788d1",
       "pdfStartPage": 110,
       "pdfEndPage": 112,
       "answerStartPage": 111,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 111,
           "sha256": "c22ac75ea616c53dcf5a91d5f99cd098450f1e7538200a004caf9b2928b15945"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T10-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 112,
-          "sha256": "a1b9f3806e330b25771803956c06af1a9784a465b741bd54a04670dd3ef551a2"
+          "sha256": "a1e2eea8e418f43c8ef9d683d179339bf9ab0e23bf42e9d966fa354f0095edfb"
         }
       ],
       "parts": [
@@ -1296,32 +1296,32 @@
       ]
     },
     "uyen-3-T11": {
-      "contentHash": "df878ca3b933c12659a73f03c4d91b4b04e77b1c13f1aa6b920412338ca02a1a",
+      "contentHash": "ae09a63f4fd2b457938834f690913becc60da8f104fd577928d24a239627f581",
       "pdfStartPage": 113,
       "pdfEndPage": 116,
       "answerStartPage": 114,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 114,
           "sha256": "5781988ee1cda1f6add579940ca9e0f8ed7dcef7e69730824fcc8313ac48038a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 115,
           "sha256": "dcc7655d1b447375ac20fe6920880b378b9325eb0df037a2a444e6c575e16468"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T11-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 116,
-          "sha256": "4d23be0087dff89a85fcafe3cf4d23ece2ee6b1f6121ed77809869ce47914ffb"
+          "sha256": "a8494c067d9a1abf7dc61205b384e273db7722c21c0ab829f823ccb10f15ccf8"
         }
       ],
       "parts": [
@@ -1347,10 +1347,10 @@
       "pdfStartPage": 117,
       "pdfEndPage": 118,
       "answerStartPage": 118,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-3-T12-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 118,
@@ -1370,10 +1370,10 @@
       "pdfStartPage": 119,
       "pdfEndPage": 120,
       "answerStartPage": 120,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T1-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 120,
@@ -1393,24 +1393,24 @@
       "pdfStartPage": 121,
       "pdfEndPage": 124,
       "answerStartPage": 122,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 122,
           "sha256": "42ce78fc5fa168b23654b5d54a7344795fc4e17220db2247a287b58482584809"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 123,
           "sha256": "d360c58e596cb89d1a0795446d086a8ebb847d7684b2dec4ef5ebf66590a6c6d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T2-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 124,
@@ -1435,24 +1435,24 @@
       "pdfStartPage": 125,
       "pdfEndPage": 128,
       "answerStartPage": 126,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 126,
           "sha256": "79750a29e78678b61280c9bf9a30d3cc8ee30325b1bd769ba662dda9b69c5f31"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 127,
           "sha256": "ff712eb08987175c0cd209c890bd8a58398522ac3c338d33ced2c51228edc23b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T3-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 128,
@@ -1477,24 +1477,24 @@
       "pdfStartPage": 129,
       "pdfEndPage": 132,
       "answerStartPage": 130,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 130,
           "sha256": "2e3a0a41881c021a80c8ad043b1d27356ac7455e54f1267276aeef24f0c28904"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 131,
           "sha256": "c936989a245297841523ad3e95d66bf411711822c906d8c4f2171eb9f32caacd"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-4-T4-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 132,
@@ -1515,32 +1515,32 @@
       ]
     },
     "uyen-5-T1": {
-      "contentHash": "856bfa6c15decf114224e273f8ffa16531073b40303895451d6e86987e281177",
+      "contentHash": "f95a616a5af9f8d14cadad8239724b97c96eca6928e339a74c4ff2552d5cf1b1",
       "pdfStartPage": 133,
       "pdfEndPage": 136,
       "answerStartPage": 134,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 134,
           "sha256": "db43afc564fb35b6eb0786122ecd21192e11988e9dc12ad90bf6e393d975a9b8"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 135,
           "sha256": "bbe7afd727cd955eb33971d168a0e14e86ccbd2a17c4fe19e7938f3bc9540ec9"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T1-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 136,
-          "sha256": "1b6a849502aae1600cd16673905500d7b347b5da0a652af718a95717ad5ec9e2"
+          "sha256": "3f5554f462bc95b6644d047532f04c1fe9da9d0e3d24b4d76f63f492d67e7635"
         }
       ],
       "parts": [
@@ -1562,32 +1562,32 @@
       ]
     },
     "uyen-5-T2": {
-      "contentHash": "083bc1f83c87618bba38cef42b316c24e146191c664652719aba12b4a1caa929",
+      "contentHash": "321c3ab11b1a93f3a489590ba8dcebc0d0fe24d331a10ea03e0a9db836578a30",
       "pdfStartPage": 137,
       "pdfEndPage": 140,
       "answerStartPage": 138,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 138,
           "sha256": "fd29502c903b84e884116abaac497a7e85e4551cd544d68e211bbea1670ce568"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 139,
           "sha256": "d41156c22b954d9b925e507f8f2c2442d9cb8fce38f7bd4f9e5fd675c2a6ff83"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T2-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 140,
-          "sha256": "3774be7e9d5f1196cb3a0affb7bba12ab93ba55d54afb1ae30fa37ebc56eca98"
+          "sha256": "62db5a822a8fe7eeb4e9cc4da8a9bb430f8bb7ea8202d261ae829cf8a8cf25cd"
         }
       ],
       "parts": [
@@ -1609,39 +1609,39 @@
       ]
     },
     "uyen-5-T3": {
-      "contentHash": "81997a96cd992bbc4d3287b1e762a7e45d670b29d33d6118a8e575cc7d0df49c",
+      "contentHash": "9b25add29035b9fe96344b80cd99294ebc89e8edc814056e09882e5766d0e468",
       "pdfStartPage": 141,
       "pdfEndPage": 145,
       "answerStartPage": 142,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 142,
           "sha256": "30fd11ea9b50404052ed5ab71a5aad22629b5c674ec3d22b1b3fddedd6391255"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 143,
           "sha256": "1aff4ef4bd57d35e97cfea1cd45cb082e34f24e2134828b984f6591d74ddaa2c"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 144,
-          "sha256": "440a78be725c213acf307f7f5f7aaa3fa25a8c1e6f7b84d7a2cd2276a9e5266e"
+          "sha256": "cc29c5978cd2045837a1d052ff00a4f62c9f8a9ad22adbcd98bbeaf3d034cd73"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T3-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 145,
-          "sha256": "2feb691e6fe9eccdbf1993cb11c684defd967cc920f57615863c37eb89ba13a2"
+          "sha256": "ee384fa08092a37d13ff208dcc17b9940b668801dfc6133bdaffbb783c68435a"
         }
       ],
       "parts": [
@@ -1667,24 +1667,24 @@
       "pdfStartPage": 146,
       "pdfEndPage": 149,
       "answerStartPage": 147,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 147,
           "sha256": "e3ba56aec8bc14928969fdbed7e7cf1347d6058f277f76fa2e4857ed5fe92b05"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 148,
           "sha256": "b38a5da15eb8940479985a2b0e8b3f5f57bef67e13225c1fce1eaace4d44cc96"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T4-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 149,
@@ -1705,32 +1705,32 @@
       ]
     },
     "uyen-5-T5": {
-      "contentHash": "d8266bf226122b697fb0fbb96c0528150285fdf5584607779310deb790c18197",
+      "contentHash": "0a037cad2edae0634b14474f2d7605bfb796ea1fb6e667b0b97ec481968e9ade",
       "pdfStartPage": 150,
       "pdfEndPage": 153,
       "answerStartPage": 151,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 151,
           "sha256": "2ce3443a32b8edbb123b5afccd6c2c5d8fc253a9f246cc79147d5c534f618174"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 152,
           "sha256": "0795486c49e9bf3ee71dd2067625eba8ed15ac379b50b2699a8d6d7b7aa3a2ac"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T5-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 153,
-          "sha256": "6cf7cca216b1a136ecc53d3d9ffd519b641baf5b1f06a2f4b59462beeed929f3"
+          "sha256": "d5586d7e5d77158a2c57d7691935bf13b8ef29e59f7c27a002cafc9797e4954d"
         }
       ],
       "parts": [
@@ -1756,17 +1756,17 @@
       "pdfStartPage": 154,
       "pdfEndPage": 156,
       "answerStartPage": 155,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 155,
           "sha256": "bcc12c7b2bed802aaeabf442fab759dba8689ab5b5d1fd8bde3c46ec916ebbd7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T6-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 156,
@@ -1796,10 +1796,10 @@
       "pdfStartPage": 157,
       "pdfEndPage": 158,
       "answerStartPage": 158,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-5-T7-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 158,
@@ -1819,24 +1819,24 @@
       "pdfStartPage": 159,
       "pdfEndPage": 162,
       "answerStartPage": 160,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 160,
           "sha256": "df8bb60b2bb1b1dd7fef56fb3e7ae48fa83d283bfb3a6d3b38a66d2785e750e4"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 161,
           "sha256": "e20d3e1e1cdad4127da58fb7638ec442a6342e96c999b813cc8503739e478019"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T1-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 162,
@@ -1876,24 +1876,24 @@
       "pdfStartPage": 163,
       "pdfEndPage": 166,
       "answerStartPage": 164,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 164,
           "sha256": "0806861a06a68052bf810b63487a12bcaed47b4a44807167e593913391e076c7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 165,
           "sha256": "bc80c9ebf5215a8ec889ce23c38010a234d0f31bac60179d28f36a39ce79492b"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T2-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 166,
@@ -1919,25 +1919,25 @@
       ]
     },
     "uyen-6-T3": {
-      "contentHash": "7c26ddd9ef8eced63d2092e7f6d447d505147319c5fb50c3d1d28e7311cf16e7",
+      "contentHash": "96844a969d6644557e4e87b3c5e17856118fb37b1af5d703a44a3c7d0d321a9d",
       "pdfStartPage": 167,
       "pdfEndPage": 169,
       "answerStartPage": 168,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 168,
-          "sha256": "1d43333a7c6828be1d9ae6432a82e14b9b9c80b2ba6ae2ee7f94490e435c54d1"
+          "sha256": "406cf8ecf2efd227d67567cb40972648a8b465ccf7a106256abadb7bfc4e9345"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T3-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 169,
-          "sha256": "b51ca5f9c2643aacd6a23a036b0ab1178be1f5b6e255bb79a4ae791d43cdd42d"
+          "sha256": "722e72a857950bb1e03fe7b645066157083e752e85a8b556a6c112ec29ed8a7b"
         }
       ],
       "parts": [
@@ -1949,47 +1949,47 @@
         {
           "title": "Câu (b) — Giải mã và dựng ảnh",
           "pdfPage": 168,
-          "top": 0.454712
+          "top": 0.313962
         },
         {
           "title": "Câu (c) — Tỷ lệ nén",
-          "pdfPage": 169,
-          "top": 0.044934
+          "pdfPage": 168,
+          "top": 0.774517
         },
         {
           "title": "Câu (d) — Đảo bit và nhận xét",
           "pdfPage": 169,
-          "top": 0.282784
+          "top": 0.138471
         }
       ]
     },
     "uyen-6-T4": {
-      "contentHash": "ec74340b47609954344dadbe0af31ab12738f575d5e537919c9f32a606f7601c",
+      "contentHash": "bd7b68a95b3c5f7d02cec764757291e627ba72c3db65f1600278647a6891dd4d",
       "pdfStartPage": 170,
       "pdfEndPage": 173,
       "answerStartPage": 171,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 171,
           "sha256": "85428c1c6edca66666a231408d64d07bb9f10983a33c4edfcb4d95a25c4a4da7"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 172,
           "sha256": "b4fbc699199e6157c3c2ee71481f8f9e9d41d56ca76de8363b86c40dec8ded26"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T4-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 173,
-          "sha256": "1e2c9753eafdc92e3fbfcda1cedeac5947b32ccfbf936ed0770bd3f12b69c13c"
+          "sha256": "36ae19b8e5abf5fededbbfeb0e2c213679f94c49ed22b91769a3e697a35705d2"
         }
       ],
       "parts": [
@@ -2015,24 +2015,24 @@
       "pdfStartPage": 174,
       "pdfEndPage": 177,
       "answerStartPage": 175,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 175,
           "sha256": "b4ace0e96317b0d4dcf04e543d18a12a4bc8d782731e6300a3c2491c1152ab18"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 176,
           "sha256": "1ab58adf317708989ec4029192c97edd006799e028eaca5dbec87ead73113290"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T5-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 177,
@@ -2052,17 +2052,17 @@
       "pdfStartPage": 178,
       "pdfEndPage": 180,
       "answerStartPage": 179,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 179,
           "sha256": "85e4f72d3e22303edcc117ba1e354bc02a244e2b47a82aedba2d79f0956c5730"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T6-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 180,
@@ -2082,17 +2082,17 @@
       "pdfStartPage": 181,
       "pdfEndPage": 183,
       "answerStartPage": 182,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 182,
           "sha256": "f90ab497a508629342c331a63f7f4efd5b1a7cc2eacfaf484a0d8cef3829c8fd"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T7-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 183,
@@ -2122,17 +2122,17 @@
       "pdfStartPage": 184,
       "pdfEndPage": 186,
       "answerStartPage": 185,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 185,
           "sha256": "71f6706b1484cb12cbff7996f3d13de56541f5db32e5b7170c5728ef0fb5b1fe"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T8-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 186,
@@ -2167,31 +2167,31 @@
       "pdfStartPage": 187,
       "pdfEndPage": 191,
       "answerStartPage": 188,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 188,
           "sha256": "46e9cb440d0f347017f0d89d3998c0dc17421026082b3f2acc1b50cedacf5d6d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 189,
           "sha256": "c2d19571d1a43a32efaaf0c81696fcd2a89373b747e7767e9130161a02cb2ae2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 190,
           "sha256": "9d2ee6c12f251c6280cda719f7837077c7c0831da72905db47bd95e0c8fd6021"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T9-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 191,
@@ -2227,32 +2227,32 @@
       ]
     },
     "uyen-6-T10": {
-      "contentHash": "e2bf932c215a68571d696c3ca3d29c15053039a5601234897902b61ccfd79d1d",
+      "contentHash": "4fba89659353e6ca48d0234d87d4162888c9ca5c0d7f6f4cc10b592176c84ce6",
       "pdfStartPage": 192,
       "pdfEndPage": 195,
       "answerStartPage": 193,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 193,
           "sha256": "e87a5e8079569caa27dfa0d460f3c8c45355f37d214396fb2533e137dd944c0d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 194,
-          "sha256": "5cf69aab3b585bd3e728c84cb61e30ad2146790d889cc52ab518c90832809ff6"
+          "sha256": "1d116c441eb1eaf9f07eef1dfb210a468699bccbd351f9e8ba595c79bd1f60cb"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T10-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 195,
-          "sha256": "9c7fad5e50e3683ca3eff6ec3f1f7bf3179aa464fc41db49f3464c41683ca23a"
+          "sha256": "504401048f62fbc37ee6156463234d462bb4848f49e40f60957073dff4ced3e2"
         }
       ],
       "parts": [
@@ -2273,13 +2273,13 @@
         },
         {
           "title": "Câu (d) — Vì sao DPCM giảm bit",
-          "pdfPage": 195,
-          "top": 0.044934
+          "pdfPage": 194,
+          "top": 0.782534
         },
         {
           "title": "Câu (e) — Mã hóa và giải mã AC",
           "pdfPage": 195,
-          "top": 0.320198
+          "top": 0.109964
         }
       ]
     },
@@ -2288,31 +2288,31 @@
       "pdfStartPage": 196,
       "pdfEndPage": 200,
       "answerStartPage": 197,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 197,
           "sha256": "93038659e5330501ed5fa9659ba8aad5d8eec840fe46d10ee3bb3ea24aa71377"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 198,
           "sha256": "166b5d7f8c7e84e09e5c001f22edeaa2fd9c768838befdc6dd2c506701410be2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 199,
           "sha256": "bcb946073d5e508b9375877ea62c9f61586ab8dc5cbb17ca0b7cad59ba820a78"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T11-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 200,
@@ -2358,25 +2358,25 @@
       ]
     },
     "uyen-6-T12": {
-      "contentHash": "5190f110b676c99dcf99182f70c49a29d42527c4575c176d28ec4cb5be88bc18",
+      "contentHash": "7e2f31d5599765e80dc2e3d34be393a2d592d199fa75de045f8a569fcdfdef0b",
       "pdfStartPage": 201,
       "pdfEndPage": 203,
       "answerStartPage": 202,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 202,
           "sha256": "5b5dae327146b1e502c6df172f9e3c823f53f514c31a7b57eab551a464f54da9"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-6-T12-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 203,
-          "sha256": "98654e73fa0393e4640c59cbbea5689b3158911cad9cc33f166e40982a78d81f"
+          "sha256": "0920bbd3f8e9af65af3119b65ebd987daa4f0daafaca9989cec5e3f61cda47d7"
         }
       ],
       "parts": [
@@ -2402,17 +2402,17 @@
       "pdfStartPage": 204,
       "pdfEndPage": 206,
       "answerStartPage": 205,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 205,
           "sha256": "ec572373e5502a7c543b77e3fe0b6f7f13a8c1c4368f9716350594513c2760f3"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T1-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 206,
@@ -2437,24 +2437,24 @@
       "pdfStartPage": 207,
       "pdfEndPage": 210,
       "answerStartPage": 208,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 208,
           "sha256": "abfb337bcf2a033a4e0cb9b46ccf5cc9a007f77cc13289842f1eee50b0f12941"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 209,
           "sha256": "8fac7348868c4018b9578f34552050fbc613fcbc17b7ca858c0b15f30003ff01"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T2-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 210,
@@ -2479,24 +2479,24 @@
       "pdfStartPage": 211,
       "pdfEndPage": 214,
       "answerStartPage": 212,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 212,
           "sha256": "ce6bc57a36a14cb344726d5cc30d7ea5fa6224aedda621481fb96808edd61a9d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 213,
           "sha256": "73a4a8dedbf2e052dd16396a11e0b89616e5c601cd1330068f9df03bb9ff53c2"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T3-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 214,
@@ -2526,17 +2526,17 @@
       "pdfStartPage": 215,
       "pdfEndPage": 217,
       "answerStartPage": 216,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 216,
           "sha256": "c98e8f2354fa30eb823f1e5bba55b7c4d7058ef2c5176ada30bcc1777e511da3"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T4-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 217,
@@ -2566,17 +2566,17 @@
       "pdfStartPage": 218,
       "pdfEndPage": 220,
       "answerStartPage": 219,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 219,
           "sha256": "137f1c1c5fd23175932ac4341926d3ea5c9bb043e52fa010127a4f38afcf5263"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T5-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 220,
@@ -2606,24 +2606,24 @@
       "pdfStartPage": 221,
       "pdfEndPage": 224,
       "answerStartPage": 222,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 222,
           "sha256": "5f6d69516c802bdc1585620729d7296fd58ad0e408ee1c27fca8199de9c283c8"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 223,
           "sha256": "f4ca4f7d10ed7047d522e583c67ddbe93ac196a0cf4e0dfacfdf0201d6cfd16a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T6-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 224,
@@ -2658,17 +2658,17 @@
       "pdfStartPage": 225,
       "pdfEndPage": 227,
       "answerStartPage": 226,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 226,
           "sha256": "207864e78f516944cd74fa4400d2c1b34f23623c17b0940bb4417d548564677a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T7-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 227,
@@ -2698,10 +2698,10 @@
       "pdfStartPage": 228,
       "pdfEndPage": 229,
       "answerStartPage": 229,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T8-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 229,
@@ -2726,31 +2726,31 @@
       "pdfStartPage": 230,
       "pdfEndPage": 234,
       "answerStartPage": 231,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 231,
           "sha256": "95ba30107c7a6f1cb910e3f821cd8c70c38465a8ddea1700a799d42afb61f653"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 232,
           "sha256": "d1cec2f2adcbab756fd04dd314fa4541be2c15e9b2131992c0d71f047d3ae1d1"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 233,
           "sha256": "fc5bf09f67ee878595540077e463a4f4ac6a63308f0d25a40f37b2afbfd991dc"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T9-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 234,
@@ -2780,45 +2780,45 @@
       "pdfStartPage": 235,
       "pdfEndPage": 241,
       "answerStartPage": 236,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 236,
           "sha256": "c14b131ae87822aa4faa8ffa8c7d11dfea53598c7bf8104952c3bda32ef5626d"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 237,
           "sha256": "146f32b1279f814eebc5f21ead63cc373fd94cae8fd6cb16355998b81f134945"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 238,
           "sha256": "2a6b52db4686c1ba48f73bdecb167feda476e6a4ccef15616c1867abefd0d31a"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 239,
           "sha256": "c719ae40c4cd12ce4805e70f4f1ac971cb83503f79e6dda9ac579d6cc1e3a9ec"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-a31418f07455-p5.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-f376ad026908-p5.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 240,
           "sha256": "d923207c8c52294c3609413b01a81db74583d3312f31ee1b623978f1f509b810"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-a31418f07455-p6.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T10-f376ad026908-p6.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 241,
@@ -2848,31 +2848,31 @@
       "pdfStartPage": 242,
       "pdfEndPage": 246,
       "answerStartPage": 243,
-      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-a31418f07455.txt",
+      "textSrc": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-f376ad026908.txt",
       "pages": [
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-a31418f07455-p1.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-f376ad026908-p1.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 243,
           "sha256": "00180170553d387a9f81bc1546f0c01cebbf69f48557bed46bcefd224637a34f"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-a31418f07455-p2.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-f376ad026908-p2.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 244,
           "sha256": "fa3744e09370b175fba99573c9c91098983b823f6e56ac3f85eada378074a179"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-a31418f07455-p3.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-f376ad026908-p3.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 245,
           "sha256": "eef039092b65df1aa531dc22fbf8d80e9a423f84d28a7407bd603ac75795dd51"
         },
         {
-          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-a31418f07455-p4.png",
+          "src": "subjects/xu-ly-anh/answer-pages/uyen-7-T11-f376ad026908-p4.png",
           "width": 1389,
           "height": 1965,
           "pdfPage": 246,

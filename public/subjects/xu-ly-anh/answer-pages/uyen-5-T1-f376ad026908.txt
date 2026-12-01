@@ -1,0 +1,73 @@
+Bài 5.T1. Prewitt và Laplace 8 láng giềng
+
+
+Câu (a) — Hai đáp ứng và ảnh I₁
+Bước 1. Tính đáp ứng nhân chập theo hướng ngang Gx = I ⊗ Hx.
+Công thức: G_x(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_x(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hx tại từng vị trí (r,c) (đánh số từ 1, ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gx(1,1) = 0·(-1) + 0·1 + 0·(-1) + 4·1 + 0·(-1) + 4·1 = 8.
+• Tại (3,2): Gx(3,2) = 4·(-1) + 4·1 + 4·(-1) + 18·1 + 4·(-1) + 17·1 = 27.
+• Tại (3,3): Gx(3,3) = 4·(-1) + 4·1 + 4·(-1) + 18·1 + 4·(-1) + 14·1 = 24.
+Kết luận: Thu được ma trận đáp ứng theo hướng ngang I ⊗ Hx như trên.
+I ⊗ Hx
+8	0	0	0	0	0	-8
+12	14	14	0	-14	-14	-12
+12	27	24	2	-24	-29	-12
+12	41	38	2	-38	-43	-12
+12	27	24	2	-24	-29	-12
+12	14	14	0	-14	-14	-12
+8	0	0	0	0	0	-8
+Bước 2. Tính đáp ứng nhân chập theo hướng dọc Gy = I ⊗ Hy.
+Công thức: G_y(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1}I(r+i,c+j)H_y(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Hy tại từng vị trí (r,c) (ngoài biên ảnh đệm 0):
+• Tại biên (1,1): Gy(1,1) = 0·(-1) + 0·(-1) + 0·(-1) + 0·1 + 4·1 + 4·1 = 8.
+• Tại (2,3): Gy(2,3) = 4·(-1) + 4·(-1) + 4·(-1) + 4·1 + 18·1 + 18·1 = 28.
+• Tại (3,3): Gy(3,3) = 4·(-1) + 4·(-1) + 4·(-1) + 4·1 + 17·1 + 14·1 = 23.
+Kết luận: Thu được ma trận đáp ứng theo hướng dọc I ⊗ Hy như trên.
+I ⊗ Hy
+8	12	12	12	12	12	8
+0	14	28	42	28	14	0
+0	13	23	38	25	15	0
+0	0	0	0	0	0	0
+0	-13	-23	-38	-25	-15	0
+0	-14	-28	-42	-28	-14	0
+-8	-12	-12	-12	-12	-12	-8
+Bước 3. Tổng hợp hai đáp ứng Gx và Gy theo đúng yêu cầu đề bài.
+Công thức: I_1(r,c)=G_x(r,c)+G_y(r,c)
+Thực hiện: Cộng đại số từng cặp phần tử cùng tọa độ của hai ma trận đáp ứng Gx và Gy:
+• Tại biên (1,1): I₁(1,1) = (8) + (8) = 16.
+• Tại (3,2): I₁(3,2) = (27) + (13) = 40.
+• Tại (3,3): I₁(3,3) = (24) + (23) = 47.
+Kết luận: Thu được ma trận tổng hợp đáp ứng đạo hàm bậc nhất như trên.
+I₁ = Gx + Gy (cộng có dấu theo đề)
+16	12	12	12	12	12	0
+12	28	42	42	14	0	-12
+12	40	47	40	1	-14	-12
+12	41	38	2	-38	-43	-12
+12	14	1	-36	-49	-44	-12
+12	0	-14	-42	-42	-28	-12
+0	-12	-12	-12	-12	-12	-16
+
+Câu (b) — Đáp ứng Laplace I₂
+Bước 1. Nhân chập ảnh I với mặt nạ Laplace Hz để tính ảnh I₂.
+Công thức: I_2(r,c)=\sum_{i=-1}^{1}\sum_{j=-1}^{1} I(r+i,c+j)H_z(i+1,j+1)
+Thực hiện: Đặt tâm mặt nạ Laplace Hz tại từng vị trí (r,c) (ngoài biên ảnh đệm 0):
+• Tại biên (1,1): I₂(1,1) = 0·(-1) + 0·(-1) + 0·(-1) + 0·(-1) + 4·8 + 4·(-1) + 0·(-1) + 4·(-1) + 4·(-1) = 20.
+• Tại (3,3): I₂(3,3) = 4·(-1) + 4·(-1) + 4·(-1) + 4·(-1) + 18·8 + 18·(-1) + 4·(-1) + 17·(-1) + 14·(-1) = 75.
+• Tại (4,4): I₂(4,4) = 18·(-1) + 18·(-1) + 18·(-1) + 17·(-1) + 14·8 + 19·(-1) + 18·(-1) + 18·(-1) + 18·(-1) = -32.
+Kết luận: Thu được ma trận đáp ứng bậc hai I₂ = I ⊗ Hz như trên.
+Ảnh I₂ = I ⊗ Hz
+20	12	12	12	12	12	20
+12	-14	-28	-42	-28	-14	12
+12	-27	75	46	73	-29	12
+12	-41	38	-32	54	-43	12
+12	-27	75	46	73	-29	12
+12	-14	-28	-42	-28	-14	12
+20	12	12	12	12	12	20
+
+Câu (c) — Từ đáp ứng đến ảnh biên
+Bước 1. Nhận xét I₁, I₂ và nêu các bước tiếp theo để thu được ảnh biên.
+Giải thích: • Nhận xét I₁, I₂: Mới chỉ là ma trận đáp ứng đạo hàm (có giá trị âm, biên dày, nhiễu viền do đệm 0), chưa phải ảnh biên nhị phân.
+• Bước 1 — Độ lớn gradient: Dùng G = |Gx| + |Gy| để tránh Gx, Gy trái dấu tự triệt tiêu (vd tại (3,3): |24| + |23| = 47).
+• Bước 2 — Phân ngưỡng: Chọn ngưỡng τ (vd τ = 20) gán biên = 1 khi G ≥ τ; với Laplace I₂ thì tìm điểm đổi dấu qua 0 (zero-crossing).
+• Bước 3 — Làm mảnh & nối biên: Triệt tiêu phi cực đại và liên kết biên để thu đường biên mảnh 1 pixel.

@@ -1,0 +1,68 @@
+Bài 6.T4. LZW khối 1×2, từ mã 4 bit
+
+
+Câu (a) — Mã hóa và giải mã
+Bước 1. Chuyển ảnh thành chuỗi ký hiệu và thực hiện mã hóa LZW.
+Công thức: \text{Neu }wc\notin D:\ \text{xuat }D[w],\quad D[wc]=\mathrm{next},\quad w=c
+Thực hiện: Chia mỗi hàng ảnh thành các khối 1×2 (đọc từ trái qua phải, từ trên xuống dưới):
+• Dãy khối nhị phân: 00 - 10 - 10 - 10 - 11 - 11 - 01 - 10 - 11 - 01 - 10 - 11 - 10 - 10 - 11 - 01.
+• Đổi sang ký hiệu số theo từ điển gốc (00 → 0, 01 → 1, 10 → 2, 11 → 3): 0, 2, 2, 2, 3, 3, 1, 2, 3, 1, 2, 3, 2, 2, 3, 1.
+• Từ điển gốc gồm 4 mục (0..3); các chuỗi ghép mới bắt đầu cấp mã từ 4.
+Kết luận: Dãy từ mã LZW xuất ra (11 mã): I_kq = 0 - 2 - 5 - 3 - 3 - 1 - 2 - 8 - 10 - 6 - 1.
+Bảng quá trình mã hóa LZW
+w đang xét	ký hiệu c đọc	mã xuất	mục từ điển mới
+(0,)	2	0	4: (0, 2)
+(2,)	2	2	5: (2, 2)
+(2,)	2	—	—
+(2, 2)	3	5	6: (2, 2, 3)
+(3,)	3	3	7: (3, 3)
+(3,)	1	3	8: (3, 1)
+(1,)	2	1	9: (1, 2)
+(2,)	3	2	10: (2, 3)
+(3,)	1	—	—
+(3, 1)	2	8	11: (3, 1, 2)
+(2,)	3	—	—
+(2, 3)	2	10	12: (2, 3, 2)
+(2,)	2	—	—
+(2, 2)	3	—	—
+(2, 2, 3)	1	6	13: (2, 2, 3, 1)
+(1,)	Kết thúc	1	—
+Bước 2. Giải mã dãy mã LZW và khôi phục lại ảnh gốc.
+Công thức: D[\mathrm{next}]=w+\operatorname{first}(\mathrm{entry})
+Thực hiện: • Nhận dãy mã: 0, 2, 5, 3, 3, 1, 2, 8, 10, 6, 1.
+• Mã đầu tiên 0 tra từ điển gốc được (0,). Với mỗi mã tiếp theo, xuất chuỗi entry rồi thêm mục mới w + first(entry) vào từ điển. Lưu ý: Tại bước nhận mã 5 (chính là chỉ số mục từ điển kế tiếp chưa kịp tạo), bên nhận giải mã bằng quy tắc entry = w + first(w) = (2, 2).
+Kết luận: Chuỗi ký hiệu sau giải mã (0, 2, 2, 2, 3, 3, 1, 2, 3, 1, 2, 3, 2, 2, 3, 1) trùng khớp hoàn toàn với chuỗi gốc, ghép lại thu được đúng ma trận ảnh ban đầu.
+Bảng quá trình giải mã LZW
+mã đọc	chuỗi giải mã (entry)	mục từ điển mới
+0	(0,)	—
+2	(2,)	4: (0, 2)
+5	(2, 2)	5: (2, 2) (mã chưa có: w + ký hiệu đầu của w)
+3	(3,)	6: (2, 2, 3)
+3	(3,)	7: (3, 3)
+1	(1,)	8: (3, 1)
+2	(2,)	9: (1, 2)
+8	(3, 1)	10: (2, 3)
+10	(2, 3)	11: (3, 1, 2)
+6	(2, 2, 3)	12: (2, 3, 2)
+1	(1,)	13: (2, 2, 3, 1)
+Ảnh khôi phục sau giải mã
+0	0	1	0	1	0	1	0
+1	1	1	1	0	1	1	0
+1	1	0	1	1	0	1	1
+1	0	1	0	1	1	0	1
+
+Câu (b) — Số bit và tỷ lệ nén
+Bước 1. Tính dung lượng trước/sau nén và tỷ lệ nén CR.
+Công thức: n_1=M\cdot N\cdot b_{\text{pixel}},\quad n_2=N_{\text{ma}}\cdot b_{\text{ma}},\quad C_R=\frac{n_1}{n_2}
+Thực hiện: • Dung lượng ảnh gốc: n₁ = 4 × 8 × 1 = 32 bit.
+• Dung lượng sau mã hóa (11 từ mã, mỗi từ mã 4 bit): n₂ = 11 × 4 = 44 bit.
+• Tỷ lệ nén: CR = n₁ / n₂ = 32 / 44 ≈ 0.72727.
+• Nhận xét hiệu quả nén: Trên mẫu ảnh kích thước rất nhỏ này, từ điển mới đang trong giai đoạn khởi tạo nên n₂ > n₁ (CR < 1, dữ liệu nở ra); LZW chỉ phát huy hiệu quả nén cao khi dữ liệu đủ lớn và có nhiều mẫu chuỗi lặp lại dài.
+Kết luận: Kết quả: n₁ = 32 bit, n₂ = 44 bit, tỷ lệ nén CR ≈ 0.72727.
+
+Câu (c) — Ý tưởng và hạn chế
+Bước 1. Nêu ý tưởng cơ bản của mã hóa LZW, vấn đề phát sinh và cách giải quyết.
+Giải thích: • Ý tưởng cơ bản: Nén từ điển thích nghi — ghi nhớ các chuỗi mới gặp vào từ điển để thay chuỗi lặp bằng 1 mã số duy nhất.
+• Tự tái tạo từ điển: Bên giải mã tự dựng lại đúng từ điển từ chuỗi mã nhận được, không cần gửi bảng từ điển.
+• Tràn bộ nhớ từ điển: Dữ liệu dài làm đầy từ điển → giới hạn cỡ tối đa (vd 2¹² = 4096 mục), khi đầy thì đóng băng hoặc phát mã CLEAR khởi tạo lại.
+• Mã chưa có trong từ điển (dạng KwKwK): Khi nhận đúng mã kế tiếp sắp tạo, giải mã bằng quy tắc chuẩn entry = w + first(w).

@@ -1,0 +1,52 @@
+Bài 3.T2. Làm trơn biểu đồ tần suất
+
+
+Phần 1 — Làm trơn biểu đồ tần suất với W = 3 và W = 5
+Bước 1. Làm trơn biểu đồ tần suất với cửa sổ W = 3.
+Công thức: h_s(g)=\frac1W\sum_{j=-(W-1)/2}^{(W-1)/2}h(g-j)
+Thực hiện: Với cửa sổ W = 3 (ngoài đoạn [0, 9] quy ước h(k) = 0), tính lần lượt cho g = 0..9:
+• h_s(0) = (0 + 3 + 7)/3 = 10/3 ≈ 3.33333;   h_s(1) = (3 + 7 + 2)/3 = 4.
+• h_s(2) = (7 + 2 + 9)/3 = 6;   h_s(3) = (2 + 9 + 12)/3 = 23/3 ≈ 7.66667.
+• h_s(4) = (9 + 12 + 6)/3 = 9;   h_s(5) = (12 + 6 + 4)/3 = 22/3 ≈ 7.33333.
+• h_s(6) = (6 + 4 + 0)/3 = 10/3 ≈ 3.33333;   h_s(7) = (4 + 0 + 5)/3 = 3.
+• h_s(8) = (0 + 5 + 8)/3 = 13/3 ≈ 4.33333;   h_s(9) = (5 + 8 + 0)/3 = 13/3 ≈ 4.33333.
+Kết luận: Thu được biểu đồ tần suất làm trơn h_s(g) ứng với W = 3 như bảng trên.
+
+g	h_s, W=3
+0	3.33333
+1	4
+2	6
+3	7.66667
+4	9
+5	7.33333
+6	3.33333
+7	3
+8	4.33333
+9	4.33333
+Bước 2. Làm trơn biểu đồ tần suất với cửa sổ W = 5.
+Công thức: h_s(g)=\frac1W\sum_{j=-(W-1)/2}^{(W-1)/2}h(g-j)
+Thực hiện: Với cửa sổ W = 5 (ngoài đoạn [0, 9] quy ước h(k) = 0), tính lần lượt cho g = 0..9:
+• h_s(0) = (0 + 0 + 3 + 7 + 2)/5 = 12/5 ≈ 2.4;   h_s(1) = (0 + 3 + 7 + 2 + 9)/5 = 21/5 ≈ 4.2.
+• h_s(2) = (3 + 7 + 2 + 9 + 12)/5 = 33/5 ≈ 6.6;   h_s(3) = (7 + 2 + 9 + 12 + 6)/5 = 36/5 ≈ 7.2.
+• h_s(4) = (2 + 9 + 12 + 6 + 4)/5 = 33/5 ≈ 6.6;   h_s(5) = (9 + 12 + 6 + 4 + 0)/5 = 31/5 ≈ 6.2.
+• h_s(6) = (12 + 6 + 4 + 0 + 5)/5 = 27/5 ≈ 5.4;   h_s(7) = (6 + 4 + 0 + 5 + 8)/5 = 23/5 ≈ 4.6.
+• h_s(8) = (4 + 0 + 5 + 8 + 0)/5 = 17/5 ≈ 3.4;   h_s(9) = (0 + 5 + 8 + 0 + 0)/5 = 13/5 ≈ 2.6.
+Kết luận: Thu được biểu đồ tần suất làm trơn h_s(g) ứng với W = 5 như bảng trên.
+
+g	h_s, W=5
+0	2.4
+1	4.2
+2	6.6
+3	7.2
+4	6.6
+5	6.2
+6	5.4
+7	4.6
+8	3.4
+9	2.6
+
+Phần 2 — So sánh kết quả giữa W = 3 và W = 5
+Bước 1. So sánh kết quả làm trơn giữa W = 3 và W = 5.
+Giải thích: • Mức độ làm trơn: W = 5 làm phẳng mạnh hơn W = 3 (đỉnh g = 4: 12 → 9,0 với W = 3, xuống 6,8 với W = 5; cực tiểu g = 2: 2 → 6,0 với W = 3, lên 6,6 với W = 5).
+• W = 3 phù hợp hơn: khử được nhiễu cục bộ mà vẫn giữ rõ đỉnh và thung lũng chính.
+• W = 5 quá rộng trên 10 mức xám: xóa mất thung lũng tại g = 2 và gây lệch biên do đệm h = 0.

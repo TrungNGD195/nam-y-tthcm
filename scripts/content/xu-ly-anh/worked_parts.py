@@ -283,18 +283,18 @@ def organize(ident,original):
     elif ident in ['bank-4-5','bank-4-6','uyen-3-T10']:
         add('Câu (a) — Tìm ngưỡng và tách ảnh',*s)
         add('Câu (b) — Khi có nhiều ngưỡng cực đại',plain('Giải thích trường hợp có nhiều ngưỡng đạt cực đại và cách xử lý.',
-          '• Khả năng xuất hiện nhiều ngưỡng: Có thể tìm được nhiều ngưỡng khi hàm tiêu chuẩn phương sai giữa hai lớp f(g) cùng đạt giá trị cực đại lớn nhất tại nhiều mức xám g₁, g₂, …, g_k khác nhau (thường gặp khi giữa hai cụm mức xám có các mức tần suất bằng 0 hoặc biểu đồ có tính đối xứng).\n'
-          '• Bước 1 xử lý: Liệt kê đầy đủ tập các nghiệm cùng đạt cực đại {g₁, …, g_k}.\n'
-          '• Trường hợp lấy được trung bình: Nếu các ngưỡng cực đại đứng liền nhau (cùng tần suất tích lũy t(g) nên tạo cùng một phân hoạch ảnh nhị phân), hoặc nếu ngưỡng trung bình θ̄ = (g₁ + … + g_k)/k vẫn đạt giá trị cực đại f(⌊θ̄⌋) = f_max thì chọn ngưỡng trung bình θ̄.\n'
-          '• Trường hợp không lấy trung bình: Nếu ngưỡng trung bình rơi vào một mức xám ở giữa có f(g) < f_max (như hai cực đại rời nhau bị ngăn bởi thung lũng), tuyệt đối không lấy trung bình mà phải chọn một trong các mức xám thực sự đạt cực đại f_max và nêu rõ quy ước chọn.'))
+          '• Nguyên nhân: Xảy ra khi hàm phương sai giữa 2 lớp f(g) cùng đạt giá trị cực đại tại nhiều mức g₁, …, g_k (thường do có mức h = 0 ở giữa hoặc biểu đồ đối xứng).\n'
+          '• Bước 1: Liệt kê đầy đủ tập các ngưỡng cùng đạt cực đại {g₁, …, g_k}.\n'
+          '• Lấy trung bình: Chỉ lấy θ̄ = (g₁ + … + g_k)/k khi các ngưỡng liền nhau hoặc f(⌊θ̄⌋) vẫn đạt f_max.\n'
+          '• Không lấy trung bình: Nếu điểm giữa có f(g) < f_max (hai cực đại rời nhau) thì chọn 1 nghiệm trong tập cực đại và nêu rõ quy ước chọn.'))
     elif ident in ['bank-4-7','bank-4-8','bank-4-8-bs']:
         add('Câu (a) — Đẳng điệu cho ảnh I',s[0]);add('Câu (b) — Đối xứng nền cho ảnh I′',s[1]);add('Câu (c) — Đánh giá và chọn phương pháp',*s[2:])
     elif ident=='bank-4-9':
         add('Câu (a) — Mã hóa và giải mã',*s);add('Câu (b) — Ý tưởng, hạn chế và xử lý',plain('Nêu ý tưởng cơ bản, hạn chế và giải pháp của thuật toán mã hóa LZW.',
-          '• Ý tưởng cơ bản của LZW: Xây dựng từ điển thích nghi (adaptive dictionary) ngay trong quá trình đọc dữ liệu để thay thế các chuỗi ký hiệu lặp lại bằng một mã số mục lục ngắn hơn.\n'
-          '• Không cần truyền từ điển: Bộ giải mã ở phía nhận tự động xây dựng lại chính xác cùng bộ từ điển đó từ luồng mã nhận được, nên bên gửi không cần truyền bảng từ điển kèm theo dữ liệu.\n'
-          '• Hạn chế tràn bộ từ điển và cách giải quyết: Khi dữ liệu dài, số lượng chuỗi mới tăng liên tục làm đầy bộ nhớ từ điển và đòi hỏi từ mã dài hơn; giải quyết bằng cách giới hạn kích thước từ điển tối đa (ví dụ 4096 mục với mã 12 bit), sau đó đóng băng từ điển (ngừng thêm mục mới), phát mã xóa (CLEAR) để khởi tạo lại từ đầu, hoặc xóa mục ít dùng nhất (LRU).\n'
-          '• Hạn chế nở dữ liệu trên ảnh nhỏ/ít lặp: Khi dữ liệu quá ngắn hoặc ngẫu nhiên, các chuỗi lặp chưa kịp xuất hiện mà mỗi từ mã lại dùng nhiều bit hơn ký hiệu gốc nên dung lượng sau mã hóa có thể lớn hơn ban đầu.'))
+          '• Ý tưởng cơ bản: Nén không tổn thất bằng từ điển thích nghi xây dựng động, thay chuỗi lặp bằng mã mục lục ngắn hơn.\n'
+          '• Tự tái tạo từ điển: Bên giải mã tự dựng lại đúng từ điển từ chuỗi mã nhận được, không cần gửi bảng từ điển.\n'
+          '• Hạn chế tràn từ điển & xử lý: Dữ liệu dài làm đầy từ điển → giới hạn cỡ tối đa (vd 4096 mục / 12 bit), khi đầy thì đóng băng, phát mã CLEAR khởi tạo lại hoặc xóa mục ít dùng (LRU).\n'
+          '• Hạn chế nở dữ liệu: Với ảnh nhỏ/ít lặp, từ mã dài hơn ký hiệu gốc khiến dung lượng sau nén tăng lên.'))
     elif ident=='uyen-3-T5':
         for title,indices in [('a',[0]),('b',[1]),('c',[2]),('d',[3]),('e',[4,5]),('f',[6,7])]:
             add(f'Câu ({title}) — '+{'a':'Tăng sáng','b':'Giảm sáng','c':'Âm bản','d':'Logarithm','e':'Hai giá trị gamma','f':'Kéo giãn và nhận xét'}[title],*[s[i] for i in indices])
@@ -537,19 +537,17 @@ def finish_other(ident,s):
           result=f'Mã độ dài cố định cần b = {fixed} bit/khối, n₂ = {n2} bit, CR ≈ {n1/n2:.5f} (kém hiệu quả hơn mã Huffman có n₂ = {n2_huff} bit, CR ≈ {n1/n2_huff:.5f}).'))
     elif ident=='uyen-6-T3':
         add('Câu (a) — Tính tiền tố',plain('Chứng minh bảng mã đã cho là mã tiền tố và giải thích khả năng giải mã tức thời.',
-            '• Xét 5 từ mã trong bảng: A = "0", B = "10", C = "110", D = "1110", E = "1111".\n'
-            '• Từ mã của A ("0") bắt đầu bằng bit 0, trong khi cả 4 từ mã B, C, D, E đều bắt đầu bằng bit 1 ⇒ "0" không là tiền tố của bất kỳ từ mã nào khác.\n'
-            '• Từ mã của B ("10") có bit thứ hai là 0, trong khi C, D, E đều có hai bit đầu là "11" ⇒ "10" không là tiền tố của C, D, E.\n'
-            '• Từ mã của C ("110") có bit thứ ba là 0, trong khi D và E đều có ba bit đầu là "111" ⇒ "110" không là tiền tố của D, E; hai từ mã D ("1110") và E ("1111") cùng dài 4 bit và khác nhau ở bit cuối ⇒ Vậy đây là bộ mã tiền tố (prefix code).\n'
-            '• Khả năng giải mã tức thời: Vì không có từ mã nào là phần đầu của từ mã khác (mỗi từ mã ứng với một nút lá riêng biệt trên cây nhị phân), khi đọc từng bit từ trái sang phải, hễ chuỗi bit khớp với một từ mã thì bộ giải mã xuất ngay ký hiệu đó mà không cần đọc thử các bit tiếp theo.'))
+            '• Bảng mã: A = "0", B = "10", C = "110", D = "1110", E = "1111".\n'
+            '• Kiểm tra: "0" bắt đầu bằng 0 (B..E bắt đầu bằng 1); "10" có bit 2 là 0 (C..E bắt đầu bằng "11"); "110" có bit 3 là 0 (D, E bắt đầu bằng "111"); D và E cùng dài 4 bit khác bit cuối → không từ mã nào là phần đầu của từ mã khác ⇒ là mã tiền tố.\n'
+            '• Giải mã tức thời: Mỗi từ mã ứng với 1 nút lá riêng trên cây nhị phân → đọc từng bit từ trái sang phải, hễ khớp từ mã là xuất ký hiệu ngay không cần ký tự phân cách.'))
         add('Câu (b) — Giải mã và dựng ảnh',s[0]);add('Câu (c) — Tỷ lệ nén',s[1]);add('Câu (d) — Đảo bit và nhận xét',s[2])
     elif ident=='uyen-6-T4':
         add('Câu (a) — Mã hóa và giải mã',*s[:2]);add('Câu (b) — Số bit và tỷ lệ nén',s[2])
         add('Câu (c) — Ý tưởng và hạn chế',plain('Nêu ý tưởng cơ bản của mã hóa LZW, vấn đề phát sinh và cách giải quyết.',
-            '• Ý tưởng cơ bản của LZW: Là phương pháp nén từ điển thích nghi — tự động ghi nhớ các chuỗi ký hiệu vừa gặp vào từ điển với mã số mới để khi gặp lại chuỗi đó sẽ thay thế cả chuỗi bằng một mã số duy nhất.\n'
-            '• Tự tái tạo từ điển ở phía nhận: Bộ giải mã tự dựng lại đúng từ điển đó theo cùng quy tắc từ luồng mã nhận được nên không cần truyền bảng từ điển trên đường truyền.\n'
-            '• Vấn đề tràn bộ nhớ từ điển và cách giải quyết: Khi nén dữ liệu lớn, số mục từ điển tăng liên tục gây đầy bộ nhớ hoặc làm tăng số bit mỗi từ mã; giải quyết bằng cách giới hạn kích thước từ điển tối đa (ví dụ 2¹² = 4096 mục), khi đầy thì đóng băng từ điển hoặc phát mã xóa (CLEAR) để khởi tạo lại.\n'
-            '• Vấn đề gặp mã chưa có trong từ điển khi giải mã (dạng chuỗi KwKwK): Khi mã nhận được bằng đúng chỉ số mục từ điển kế tiếp sắp tạo, bộ giải mã khôi phục chính xác bằng quy tắc chuẩn entry = w + first(w).'))
+            '• Ý tưởng cơ bản: Nén từ điển thích nghi — ghi nhớ các chuỗi mới gặp vào từ điển để thay chuỗi lặp bằng 1 mã số duy nhất.\n'
+            '• Tự tái tạo từ điển: Bên giải mã tự dựng lại đúng từ điển từ chuỗi mã nhận được, không cần gửi bảng từ điển.\n'
+            '• Tràn bộ nhớ từ điển: Dữ liệu dài làm đầy từ điển → giới hạn cỡ tối đa (vd 2¹² = 4096 mục), khi đầy thì đóng băng hoặc phát mã CLEAR khởi tạo lại.\n'
+            '• Mã chưa có trong từ điển (dạng KwKwK): Khi nhận đúng mã kế tiếp sắp tạo, giải mã bằng quy tắc chuẩn entry = w + first(w).'))
     elif ident=='uyen-6-T7':
         encoded,decoded=s[0]['result'].split(' Giải mã ',1)
         add('Câu (a) — Loạt 0 trước bit 1',take(s[0],result=encoded),plain('Giải mã chuỗi mã RLC 0110 0000 1100 0011 0001 1001 theo cùng quy ước.',
@@ -603,8 +601,8 @@ def finish_other(ident,s):
         add('Câu (c) — Khôi phục DC',take(s[1],
             result=f'Vậy dãy 8 giá trị DC khôi phục được là: {s[1]["result"].split(". ")[0].split(": ")[1]}.'))
         add('Câu (d) — Vì sao DPCM giảm bit',plain('Giải thích vì sao mã hóa vi sai DPCM giúp giảm số bit so với mã hóa trực tiếp từng hệ số DC.',
-            '• Hệ số DC của mỗi khối 8×8 tỉ lệ thuận với độ sáng trung bình của khối đó (T(0,0) = 8·Ī), nên bản thân giá trị DC_i thường khá lớn (trong bài đều từ 53 đến 72, ứng với CAT = 6 hoặc CAT = 7, tốn 10..12 bit cho mỗi khối nếu mã hóa trực tiếp).\n'
-            '• Giữa các khối 8×8 nằm kề nhau trong một bức ảnh tự nhiên, độ sáng trung bình thường biến thiên chậm (tương quan không gian cao) nên hiệu số d_i = DC_i − DC_{i−1} có độ lớn |d_i| nhỏ hơn rất nhiều (trong bài các hiệu từ khối 2 đến khối 8 chỉ nằm trong khoảng 0 đến 16, ứng với CAT từ 0 đến 5, chỉ tốn 2..8 bit/khối), nhờ đó giảm đáng kể tổng số bit cần truyền.'))
+            '• DC_i tỉ lệ độ sáng trung bình khối 8×8 nên giá trị gốc thường lớn (53..72 → CAT = 6..7, tốn 10..12 bit/khối nếu mã trực tiếp).\n'
+            '• Các khối kề nhau có tương quan không gian cao (độ sáng đổi chậm) nên hiệu d_i = DC_i − DC_{i−1} rất nhỏ (0..16 → CAT = 0..5, chỉ tốn 2..8 bit/khối), giúp giảm mạnh tổng số bit.'))
         add('Câu (e) — Mã hóa và giải mã AC',s[2])
     elif ident=='uyen-6-T11':
         add('Câu (a) — DCT',s[0])

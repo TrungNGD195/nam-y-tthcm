@@ -220,10 +220,10 @@ def edge_steps(a,hx,hy,hz=None,signed=False,name='I'):
                           blocks=[matrix(lap,'Ảnh I₂ = I ⊗ Hz')]))
     sample_abs = abs(gx[2][2]) + abs(gy[2][2])
     steps.append(step('Nhận xét I₁, I₂ và nêu các bước tiếp theo để thu được ảnh biên.',
-                      text=(f'• Nhận xét I₁ và I₂: Cả hai mới chỉ là ma trận đáp ứng đạo hàm (còn chứa giá trị âm, dải biên dày nhiều pixel và có đáp ứng giả tại viền ảnh do đệm 0), chưa phải là ảnh biên nhị phân hoàn chỉnh.\n'
-                            f'• Bước 1 — Tính độ lớn gradient: Dùng G(r,c) = |Gx(r,c)| + |Gy(r,c)| để tránh Gx và Gy trái dấu tự triệt tiêu khi cộng đại số (ví dụ tại (3,3): |{gx[2][2]}| + |{gy[2][2]}| = {sample_abs}).\n'
-                            f'• Bước 2 — Phân ngưỡng (Thresholding): Chọn ngưỡng τ phù hợp (ví dụ τ = 20) để giữ các vị trí có G(r,c) ≥ 20 làm điểm biên (bằng 1) và nền (bằng 0); với Laplace I₂ thì tìm điểm đổi dấu qua 0 (zero-crossing) có độ chênh vượt ngưỡng.\n'
-                            f'• Bước 3 — Làm mảnh và liên kết biên: Triệt tiêu phi cực đại (non-maximum suppression) và nối biên để thu được đường biên mảnh 1 pixel.')))
+                      text=(f'• Nhận xét I₁, I₂: Mới chỉ là ma trận đáp ứng đạo hàm (có giá trị âm, biên dày, nhiễu viền do đệm 0), chưa phải ảnh biên nhị phân.\n'
+                            f'• Bước 1 — Độ lớn gradient: Dùng G = |Gx| + |Gy| để tránh Gx, Gy trái dấu tự triệt tiêu (vd tại (3,3): |{gx[2][2]}| + |{gy[2][2]}| = {sample_abs}).\n'
+                            f'• Bước 2 — Phân ngưỡng: Chọn ngưỡng τ (vd τ = 20) gán biên = 1 khi G ≥ τ; với Laplace I₂ thì tìm điểm đổi dấu qua 0 (zero-crossing).\n'
+                            f'• Bước 3 — Làm mảnh & nối biên: Triệt tiêu phi cực đại và liên kết biên để thu đường biên mảnh 1 pixel.')))
     return steps
 
 def otsu(h):

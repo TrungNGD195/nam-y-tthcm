@@ -28,10 +28,9 @@ for id,hx,hz in [('4-1',PREWITT,LAP8),('4-2',SOBEL,LAP4)]:
 for id,s1,s2,hx in [('4-3','5 5 5 5 5 5 5/4 5 5 5 5 5 5/3 4 5 5 5 5 5/3 3 4 5 5 5 5/3 3 3 4 4 4 4/3 3 3 3 3 3 3/3 3 3 3 3 3 3','5 5 5 5 5 5 5/14 5 5 5 5 5 5/3 14 5 5 5 5 5/3 3 14 5 5 5 5/3 3 3 14 14 14 14/3 3 3 3 3 3 3/3 3 3 3 3 3 3',PREWITT),('4-4','5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 4 4 4 4/5 4 4 3 3 3 3/4 3 3 3 3 3 3','5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 5 5 5 5/5 5 5 14 14 14 14/5 14 14 3 3 3 3/14 3 3 3 3 3 3',SOBEL)]:
     steps=edge_steps(M(s1),hx,transpose(hx),signed=True,name='I₁')+edge_steps(M(s2),hx,transpose(hx),signed=True,name='I₂')
     steps.append(step('So sánh hai ảnh kết quả I₁′ và I₂′.',
-                      text=('• Trên ảnh I₁: Vùng chuyển tiếp giữa mức 5 và mức 3 có mức xám trung gian là 4 nên độ chênh mức xám nhỏ, đáp ứng đạo hàm I₁′ quanh vùng biên biến thiên êm và có biên độ nhỏ.\n'
-                            '• Trên ảnh I₂: Dải chuyển tiếp được thay bằng mức xám đột biến 14 (lớn hơn hẳn cả hai miền 5 và 3), tạo ra độ dốc lớn hai phía của dải 14 làm xuất hiện các đáp ứng dương và âm biên độ lớn quanh dải đó trên I₂′.\n'
-                            '• Nhận xét về nhiễu: Phép đạo hàm bậc nhất rất nhạy với các đỉnh sáng đột biến hoặc nhiễu nên cần làm trơn/khử nhiễu trước khi lấy đạo hàm.\n'
-                            '• Nhận xét về tổng hợp biên: Cần dùng độ lớn |Gx| + |Gy| thay vì cộng đại số Gx + Gy để tránh hai thành phần đạo hàm trái dấu tự triệt tiêu.')))
+                      text=('• Trên I₁: Chuyển tiếp mức 5 → 4 → 3 êm → đáp ứng đạo hàm I₁′ biên độ nhỏ.\n'
+                            '• Trên I₂: Dải đột biến mức 14 (cao hơn cả 5 và 3) → độ dốc lớn hai phía, xuất hiện đáp ứng dương/âm biên độ lớn quanh dải 14.\n'
+                            '• Kết luận: Đạo hàm bậc nhất rất nhạy nhiễu/đỉnh đột biến → cần lọc làm trơn trước khi dò biên và dùng độ lớn |Gx| + |Gy| thay vì cộng có dấu Gx + Gy.')))
     put('bank-'+id,'So sánh biên ảnh có dải sáng',5,'đạo hàm|nhiễu|triệt tiêu',steps)
 for id,s in [('4-5','1 4 1 1 2 3 2 3/3 2 3 2 5 2 6 2/2 3 8 2 3 2 5 6/4 5 2 4 2 9 1 4/2 4 3 2 0 1 2 1/3 5 7 1 2 4 5 6'),('4-6','1 4 1 1 2 3 2 3/3 2 3 2 5 2 6 2/2 1 8 2 3 2 5 6/2 5 2 4 2 9 1 4/2 2 3 2 0 1 2 1/1 5 7 1 2 4 5 6')]:
     a=M(s);put('bank-'+id,'Tìm ngưỡng tự động',3,'phương sai giữa lớp|cực đại',[histstep(hist(a,10)),otsustep(hist(a,10),a)])
@@ -40,14 +39,14 @@ for id,ha,hb,p in [('4-7',[27,45,33,22,22,36,45,34,23,13],[2,3,4,5,7,8,12,47,10,
     put('bank-'+id,'Đẳng liệu và đối xứng nền',3,'trung bình hai lớp|đối xứng nền',steps,'Giữ đúng số liệu trong ngân hàng đề. Bản đáp án gọi một bài khác là 4.8 và còn thay 250 thành 120; không dùng bảng tính đó cho dữ kiện này. Ngân hàng không nêu quy ước phân vị rời rạc: dùng mức cuối không vượt p% như cách làm đáp án; xem thêm quy ước đạt p% ở bài cô Uyên chương 5.')
     if id=='4-8-bs':
         steps.extend([backgroundstep(ha,p,False),isostep(hb,5,False),step('Đánh giá việc chọn phương pháp và chọn lại cho hai biểu đồ I, I′.',
-               text='• Đánh giá lựa chọn ban đầu: Việc chọn phương pháp ở câu (a) và (b) là chưa phù hợp; nếu được chọn lại sẽ hoán đổi hai phương pháp cho nhau.\n'
-                    '• Chọn lại cho biểu đồ I (dùng Đối xứng nền): Biểu đồ I có một đỉnh nền trội rất lớn tại g = 7 (h(7) = 250/760) và sườn phải đối xứng rõ, thỏa mãn điều kiện của thuật toán đối xứng nền (cho ngưỡng T = 6 tách phần đuôi đối tượng tối 0..6 khỏi đỉnh nền sáng 7..9).\n'
-                    '• Chọn lại cho biểu đồ I′ (dùng Đẳng điệu / ISODATA): Biểu đồ I′ trải rộng và có hai cụm đỉnh (tại g = 3 với h = 72 và g = 5 với h = 112), không có một đỉnh nền đơn lẻ chiếm ưu thế tuyệt đối nên phù hợp với thuật toán đẳng điệu (thu được ngưỡng T ≈ 4,13, ngưỡng nguyên T = 4).')])
+               text='• Đánh giá: Lựa chọn ở (a) và (b) chưa phù hợp → cần hoán đổi hai phương pháp.\n'
+                    '• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 6 tách đuôi tối (0..6) khỏi nền sáng (7..9).\n'
+                    '• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 4,13 (T = 4).')])
     else:
         steps.append(step('Đánh giá việc lựa chọn phương pháp cho hai biểu đồ I và I′.',
-               text='• Đánh giá lựa chọn ban đầu: Việc chọn phương pháp như câu (a) và (b) đã hoàn toàn phù hợp; nếu được chọn lại vẫn giữ nguyên.\n'
-                    f'• Với ảnh I (dùng Đẳng liệu): Biểu đồ tần suất gồm hai cụm đỉnh rõ rệt ở vùng tối (g = 1, h = 45) và vùng sáng (g = 6, h = {ha[6]}), ngăn cách bởi vùng trũng g = 3..4 (h = 22), thỏa mãn giả thiết hai lớp cân đối của thuật toán đẳng liệu (cho ngưỡng T = 4 nằm đúng thung lũng giữa hai cụm).\n'
-                    f'• Với ảnh I′ (dùng Đối xứng nền): Biểu đồ tần suất có một đỉnh nền trội áp đảo (h = 47/100 tại maxp = {hb.index(47)}) và hai sườn quanh đỉnh giảm nhanh gần đối xứng, thỏa mãn giả thiết nền trội đối xứng của thuật toán đối xứng nền.'))
+               text='• Đánh giá: Lựa chọn ở (a) và (b) đã phù hợp → giữ nguyên.\n'
+                    f'• Ảnh I → Đẳng điệu: biểu đồ có 2 cụm đỉnh rõ (g = 1 với h = 45; g = 6 với h = {ha[6]}), ngăn bởi trũng g = 3..4 → ngưỡng T = 4 đúng đáy thung lũng.\n'
+                    f'• Ảnh I′ → Đối xứng nền: có 1 đỉnh nền áp đảo (h = 47/100 tại maxp = {hb.index(47)}) và 2 sườn gần đối xứng.'))
 put('bank-4-9','Mã hóa và giải mã LZW',6,'từ điển|chuỗi lặp',lzwsteps(M('1 0 0 0 1 1 0 0/1 1 1 0 0 1 1 1/1 1 0 0 1 1 0 1/0 1 1 1 1 0 0 0')))
 
 # Cô Uyên — chương 3
@@ -55,14 +54,15 @@ A=M('3 9 9 3 3 2/3 2 8 7 8 2/3 8 3 7 0 4/1 4 1 9 4 7/0 1 7 7 6 4/3 9 4 2 0 4')
 put('uyen-3-T1','Histogram và hai phép biến đổi',3,'histogram|bảo toàn số pixel',[histstep(hist(A,10)),transformed(hist(A,10),lambda g:abs(g-5),r'|g-5|'),transformed(hist(A,10),lambda g:abs(2*g-7),r'|2g-7|')])
 H=[3,7,2,9,12,6,4,0,5,8]
 put('uyen-3-T2','Làm trơn biểu đồ tần suất',3,'cửa sổ|đệm 0',[smoothstep(H,3),smoothstep(H,5),step('So sánh kết quả làm trơn giữa W = 3 và W = 5.',
-    text='• Mức độ làm trơn: Cửa sổ W = 5 lấy trung bình trên phạm vi 5 mức xám nên làm phẳng dao động mạnh hơn W = 3 (ví dụ đỉnh g = 4 giảm từ 12 xuống 9,0 với W = 3 và xuống 6,8 với W = 5; cực tiểu g = 2 tăng từ 2 lên 6,0 với W = 3 và lên 6,6 với W = 5).\n'
-         '• Ưu điểm của W = 3: Vừa khử được dao động nhiễu cục bộ nhỏ vừa giữ rõ vị trí đỉnh và thung lũng chính.\n'
-         '• Hạn chế của W = 5: Làm trơn quá mạnh trên miền chỉ có 10 mức xám nên xóa mất thung lũng tại g = 2 và làm lệch biên do đệm h = 0 ở hai đầu.')])
+    text='• Mức độ làm trơn: W = 5 làm phẳng mạnh hơn W = 3 (đỉnh g = 4: 12 → 9,0 với W = 3, xuống 6,8 với W = 5; cực tiểu g = 2: 2 → 6,0 với W = 3, lên 6,6 với W = 5).\n'
+         '• W = 3 phù hợp hơn: khử được nhiễu cục bộ mà vẫn giữ rõ đỉnh và thung lũng chính.\n'
+         '• W = 5 quá rộng trên 10 mức xám: xóa mất thung lũng tại g = 2 và gây lệch biên do đệm h = 0.')])
 A=M('2 5 1 5 2 2/4 2 2 0 3 2/2 3 2 2 1 2/1 2 3 2 2 5/5 3 2 2 1 5/2 1 3 3 3 4')
 put('uyen-3-T3','So sánh hai công thức cân bằng',3,'tích lũy|làm tròn',[equalstep(A,6),equalstep(A,6,True),step('So sánh hai công thức cân bằng tần suất.',
-    text='• Công thức giáo trình f(g) = max{0, round(t(g)/TB) − 1} cho ánh xạ: 0 → 0, 1 → 0, 2 → 3, 3 → 4, 4 → 4, 5 → 5.\n'
-         '• Công thức bài giảng s(g) = round((L − 1)·t(g)/N) cho ánh xạ: 0 → 0, 1 → 1, 2 → 3, 3 → 4, 4 → 4, 5 → 5 (khác ở mức g = 1 vì round(5·6/36) = round(0,833) = 1 trong khi max{0, round(6/6) − 1} = 0).\n'
-         '• Cả hai công thức đều giữ nguyên thứ tự sáng tối và gộp các điểm ảnh có cùng mức xám cũ về cùng mức xám mới, nên biểu đồ sau cân bằng đều dàn trải hơn nhưng chưa đạt cân bằng lý tưởng.')])
+    text='• Giống nhau: Đều dựa trên tần suất tích lũy t(g), bảo toàn thứ tự sáng–tối, gộp các pixel cùng mức cũ về cùng mức mới → trên ảnh rời rạc đều không đạt cân bằng lý tưởng (TB = 6).\n'
+         '• Khác nhau về công thức: Cách 1 (giáo trình) chia TB = N/L rồi trừ 1 (cần max{0,·}); Cách 2 (bài giảng) nhân trực tiếp t(g)/N với (L−1), kết quả luôn thuộc [0, L−1].\n'
+         '• Khác nhau về ánh xạ & biểu đồ: Khác tại g = 1 (Cách 1: 1 → 0 cho h′ = (6, 0, 0, 16, 9, 5), còn 4/6 mức; Cách 2: 1 → 1 cho h″ = (1, 5, 0, 16, 9, 5), còn 5/6 mức).\n'
+         '• Kết luận: Với ảnh I, Cách 2 (bài giảng) tốt hơn vì giữ được nhiều mức xám hơn (5 so với 4), hạn chế gộp mức vùng tối (0 và 1) và công thức gọn hơn.')])
 H=[190,261,305,138,70,36,16,8];N=sum(H);cum=[sum(H[:i+1]) for i in range(8)];mapping=[rnd(7*x/N) for x in cum];out=Counter()
 for i,n in enumerate(H):out[mapping[i]]+=n
 t4_lines = [f'Tổng số điểm ảnh N = 32 × 32 = {N}, số mức xám L = 8 (L − 1 = 7). Tính lần lượt cho r_k = 0..7:']
@@ -168,10 +168,10 @@ A=M('6 4 0 3 1 7/4 1 2 0 6 2/1 2 1 6 0 1/1 1 2 6 1 7/3 4 2 7 7 5')
 put('uyen-3-T10','Tìm ngưỡng tự động và tách ảnh',3,'trung bình lớp|cực đại',[otsustep(hist(A,8),A)],'Công thức f(g) trong PDF bị dàn trang dễ đọc nhầm. Dùng công thức giáo trình trang PDF 32: t/(N−t) nhân bình phương chênh trung bình, không chia cho bình phương đó.')
 HA=[30,55,40,12,6,10,35,50,28,10];HB=[8,12,20,35,80,160,90,40,15,5]
 put('uyen-3-T11','Đẳng điệu và đối xứng nền 92%',3,'trung bình hai lớp|phân vị',[isostep(HA,5),backgroundstep(HB,92,False),backgroundstep(HA,92,False),isostep(HB,5),step('Nhận xét việc chọn phương pháp và kết quả khi hoán đổi.',
-    text='• Với ảnh A (chọn Đẳng điệu ở câu a là đúng): Biểu đồ có hai đỉnh rõ rệt (cụm tối quanh g = 1 với h = 55 và cụm sáng quanh g = 7 với h = 50, ngăn cách bởi thung lũng g = 4 với h = 6), thỏa mãn giả thiết hai lớp cân đối và hội tụ về ngưỡng T = 4 đúng đáy thung lũng.\n'
-         '• Với ảnh B (chọn Đối xứng nền ở câu b là đúng): Biểu đồ có một đỉnh nền đơn trội mạnh tại maxp = 5 (h(5) = 160/465) và hai sườn giảm dần gần đối xứng, thỏa mãn giả thiết của thuật toán đối xứng nền (cho ngưỡng T = 3).\n'
-         '• Khi đổi sang dùng Đối xứng nền (92%) cho ảnh A: Đỉnh maxp = 1 nằm lệch hẳn về phía tối, mức phân vị 92% rơi vào a = 7 khiến ngưỡng đối xứng ra T = 2·1 − 7 = −5 (nằm ngoài miền mức xám [0, 9], hoàn toàn vô nghĩa).\n'
-         '• Khi đổi sang dùng Đẳng điệu (t₀ = 5) cho ảnh B: Vì B chỉ có 1 đỉnh đơn tại 5, thuật toán tự chia cắt đỉnh nền thành hai nửa và hội tụ về T = 5 (cắt ngay giữa đỉnh nền thay vì tách đối tượng khỏi nền).')],'Chương 3 quy định phân vị cuối không vượt p%; khác quy ước đầu tiên đạt p% của chương 5. Kết quả được tính theo từng đề, không trộn quy ước.')
+    text='• Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.\n'
+         '• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 3.\n'
+         '• Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).\n'
+         '• Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5.')],'Chương 3 quy định phân vị cuối không vượt p%; khác quy ước đầu tiên đạt p% của chương 5. Kết quả được tính theo từng đề, không trộn quy ước.')
 put('uyen-3-T12','Tìm ngưỡng tam giác',3,'đỉnh|đuôi dài|khoảng cách',[trianglestep([3,4,6,18,70,160,120,60,34,20,11,6,3,2])])
 
 # Cô Uyên — chương 4
@@ -201,18 +201,18 @@ A=M('3 3 3 3 3 3 3/3 3 3 12 13 12 3/3 3 3 13 11 12 3/3 3 3 12 12 13 3/3 3 3 3 3 
 put('uyen-5-T2','Sobel và Laplace 4 láng giềng',5,'gradient|Laplace',edge_steps(A,SOBEL,transpose(SOBEL),LAP4))
 A=M('40 60 60 60 60 60/20 40 60 60 60 60/20 20 40 60 60 60/20 20 20 40 60 60/20 20 20 20 40 60/20 20 20 20 20 40');B=[row[:] for row in A];B[2][3]=90;B[4][3]=5
 put('uyen-5-T3','Ảnh hưởng nhiễu lên đạo hàm',5,'gradient|khuếch đại nhiễu',edge_steps(A,PREWITT,transpose(PREWITT),name='S₁')+edge_steps(B,PREWITT,transpose(PREWITT),name='S₂')+[step('So sánh hai ảnh kết quả S₁′ và S₂′ và rút ra nhận xét.',
-    text='• Phạm vi ảnh hưởng của hai điểm nhiễu: Điểm nhiễu dương tại (3,4) (tăng từ 60 lên 90, lệch +30) và điểm nhiễu âm tại (5,4) (giảm từ 20 xuống 5, lệch −15) làm biến dạng toàn bộ các cửa sổ 3×3 chứa chúng (vùng hàng 2..6, cột 3..5).\n'
-         '• Xung quanh điểm nhiễu (3,4): Đáp ứng S₂′ tăng vọt (tại (2,3) tăng từ 40 lên 100; tại (3,3) từ 80 lên 110; tại (2,4) từ 0 lên 30, tạo điểm biên giả ngay trong vùng nền đồng nhất 60).\n'
-         '• Xung quanh điểm nhiễu (5,4): Nhiễu âm làm suy giảm biên thật (tại (5,3) từ 80 giảm còn 50) đồng thời tạo ra các đáp ứng biên giả bằng 30 tại (5,5) và (6,4).\n'
-         '• Nhận xét và cách khắc phục: Toán tử đạo hàm lấy hiệu mức xám lân cận nên khuếch đại nhiễu rất mạnh (1 điểm nhiễu làm hỏng cả lân cận 3×3); cách khắc phục chuẩn là lọc làm trơn/khử nhiễu (như lọc Gaussian hoặc lọc trung vị) trước khi tính đạo hàm.')])
+    text='• Phạm vi ảnh hưởng: Hai điểm nhiễu (3,4) (60 → 90) và (5,4) (20 → 5) làm biến dạng toàn bộ cửa sổ 3×3 chứa chúng (hàng 2..6, cột 3..5).\n'
+         '• Quanh nhiễu dương (3,4): S₂′ tăng vọt ((2,3): 40 → 100; (3,3): 80 → 110; (2,4): 0 → 30 — tạo biên giả trên nền đồng nhất).\n'
+         '• Quanh nhiễu âm (5,4): làm yếu biên thật ((5,3): 80 → 50) và sinh biên giả bằng 30 tại (5,5), (6,4).\n'
+         '• Khắc phục: Đạo hàm khuếch đại nhiễu mạnh (1 điểm nhiễu hỏng cả vùng 3×3) → cần lọc làm trơn (Gaussian/trung vị) trước khi dò biên.')])
 A=M('3 7 3 2 5 2 3 7/1 1 2 4 8 4 1 9/9 2 7 2 7 2 2 5/0 8 7 8 1 0 2 6/8 4 5 1 1 1 6 4/7 8 2 2 7 1 1 2')
 put('uyen-5-T4','Otsu và trường hợp nhiều ngưỡng',5,'phương sai giữa lớp|tập nghiệm',[otsustep(hist(A,10),A),otsustep([7,2,2,1,11,11,1,2,2,7])])
 HA=[6,15,19,9,4,3,8,21,12,3];HB=[4,9,5,3,2,4,48,17,6,2]
 put('uyen-5-T5','Đổi chéo hai phương pháp tìm ngưỡng',5,'đẳng điệu|đối xứng nền',[isostep(HA,2),backgroundstep(HB,95),backgroundstep(HA,90),isostep(HB,6),step('Đánh giá việc chọn phương pháp và phân tích kết quả đổi chéo.',
-    text='• Với ảnh I_A (chọn Đẳng điệu ở câu a là đúng): Biểu đồ tần suất có hai đỉnh tách biệt rõ (cụm tối đỉnh tại g = 2 với h = 19 và cụm sáng đỉnh tại g = 7 với h = 21, thung lũng tại g = 4..5), thỏa mãn điều kiện của thuật toán đẳng điệu và hội tụ về ngưỡng T = 4 đúng đáy thung lũng.\n'
-         '• Với ảnh I_B (chọn Đối xứng nền ở câu b là đúng): Biểu đồ có một đỉnh nền trội áp đảo tại maxp = 6 (h(6) = 48/100) và phân bố quanh đỉnh gần đối xứng, phù hợp với thuật toán đối xứng nền (cho ngưỡng T = 5 tách đuôi đối tượng 0..5 khỏi nền 6..9).\n'
-         '• Khi đổi sang dùng Đối xứng nền (p = 90%) cho I_A: Đỉnh lớn nhất là maxp = 7 nhưng chỉ có h(7) = 21/100 (không phải một đỉnh nền trội đơn lẻ), dẫn tới mức phân vị a = 8 và ngưỡng T = 2·7 − 8 = 6 (cắt lệch hẳn vào trong cụm sáng 6..9).\n'
-         '• Khi đổi sang dùng Đẳng điệu (t₀ = 6) cho I_B: Tuy hội tụ về T = 4 do đuôi trái 0..4 có trung bình nhỏ, nhưng về bản chất I_B không có hai cụm cân đối; vì vậy nếu chọn lại vẫn giữ nguyên Đẳng điệu cho I_A và Đối xứng nền cho I_B.')])
+    text='• Ảnh I_A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 2 và g = 7), thung lũng g = 4..5 → hội tụ T = 4.\n'
+         '• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 5.\n'
+         '• Đổi chéo Đối xứng nền (90%) cho I_A: maxp = 7 chỉ chiếm 21/100 (không phải nền đơn trội) → a = 8, T = 2·7 − 8 = 6 (cắt lệch vào cụm sáng).\n'
+         '• Đổi chéo Đẳng điệu cho I_B: dù ra T = 4 nhưng I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B.')])
 A=M('3 4 1 8 3 3/8 6 1 8 1 2/4 8 3 1 8 5/3 9 6 8 2 6/2 0 3 1 0 7/3 9 1 8 8 9');H=hist(A,10)
 def peaks(h):
     # Strict interior local maxima; plateaus counted once if higher on both sides.
@@ -448,10 +448,10 @@ put('uyen-6-T12','Đánh giá RMS và SNR sau nén',6,'sai số căn quân phư�
          f'• Đổi sang đơn vị decibel (dB): SNR_dB = 10 · log₁₀({energy} / {err}) ≈ {fmt(10*math.log10(energy/err))} dB.',
          f'Kết quả: SNR_ms = {energy}/{err} ≈ {fmt(energy/err)} (tương ứng SNR_dB ≈ {fmt(10*math.log10(energy/err))} dB; nếu tính tử số theo năng lượng ảnh gốc ∑ f² = {sum(x*x for row in F for x in row)} thì tỷ số là {sum(x*x for row in F for x in row)}/{err} ≈ {fmt(sum(x*x for row in F for x in row)/err)}).'),
     step('Đánh giá mối quan hệ giữa tỷ lệ nén CR và chất lượng ảnh cùng vai trò của đánh giá chủ quan.',
-         text='• Ảnh có CR = 12 không phải lúc nào cũng tốt hơn ảnh có CR = 6: Trong nén có tổn thất, tỷ lệ nén càng cao (CR = 12) thì lượng thông tin bị lược bỏ càng nhiều và sai số khôi phục càng lớn.\n'
-              '• Lựa chọn theo ứng dụng: Việc chọn CR = 12 hay CR = 6 phụ thuộc vào mục đích sử dụng (ảnh xem nhanh trên web ưu tiên CR cao để giảm dung lượng, trong khi ảnh y tế hoặc đo đạc kỹ thuật ưu tiên CR thấp để giữ độ chính xác chi tiết).\n'
-              '• Hạn chế của chỉ số khách quan: Các chỉ số e_rms và SNR_ms chỉ tính trung bình năng lượng sai số toàn cục trên mọi điểm ảnh, không phản ánh được đặc trưng cảm nhận của thị giác người.\n'
-              '• Vai trò của đánh giá chủ quan: Hai ảnh có cùng e_rms nhưng ảnh có sai số phân bố đều trên nền sẽ dễ nhìn hơn nhiều so với ảnh có sai số tập trung làm hỏng biên hoặc gây hiệu ứng ô vuông (blocking), nên bắt buộc phải kết hợp đánh giá chủ quan.')])
+         text='• CR = 12 không luôn tốt hơn CR = 6: trong nén có tổn thất, CR càng cao thì thông tin bị lược bỏ càng nhiều và sai số khôi phục càng lớn.\n'
+              '• Chọn theo ứng dụng: web/truyền nhanh ưu tiên CR cao; ảnh y tế/kỹ thuật ưu tiên CR thấp để giữ chi tiết.\n'
+              '• Hạn chế chỉ số khách quan: e_rms, SNR_ms chỉ tính sai số trung bình toàn cục, chưa phản ánh cảm nhận thị giác.\n'
+              '• Vai trò đánh giá chủ quan: cùng e_rms nhưng sai số làm hỏng biên hoặc gây hiệu ứng khối (blocking) sẽ khó nhìn hơn sai số trải đều → cần kết hợp đánh giá chủ quan.')])
 
 # Cô Uyên — chương 7
 XA=M('1 1 0 0 0 0 1 1/1 1 1 0 0 1 1 1/0 1 1 1 0 1 1 0/0 0 1 1 1 1 0 0/0 0 1 1 1 1 1 0/1 0 0 1 1 1 1 0/1 1 0 0 0 1 1 1/1 1 1 0 0 0 1 1')
