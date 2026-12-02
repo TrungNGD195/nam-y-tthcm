@@ -40,8 +40,8 @@ for id,ha,hb,p in [('4-7',[27,45,33,22,22,36,45,34,23,13],[2,3,4,5,7,8,12,47,10,
     if id=='4-8-bs':
         steps.extend([backgroundstep(ha,p,False),isostep(hb,5,False),step('Đánh giá việc chọn phương pháp và chọn lại cho hai biểu đồ I, I′.',
                text='• Đánh giá: Lựa chọn ở (a) và (b) chưa phù hợp → cần hoán đổi hai phương pháp.\n'
-                    '• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 6 tách đuôi tối (0..6) khỏi nền sáng (7..9).\n'
-                    '• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 4,13 (T = 4).')])
+                    '• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 7 (vì t(7) = 640 ≤ 668,8 → a = 7, T = 2·7 − 7 = 7).\n'
+                    '• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 5,13 (T = 5).')])
     else:
         steps.append(step('Đánh giá việc lựa chọn phương pháp cho hai biểu đồ I và I′.',
                text='• Đánh giá: Lựa chọn ở (a) và (b) đã phù hợp → giữ nguyên.\n'
@@ -162,14 +162,14 @@ put('uyen-3-T9','So sánh bảy bộ lọc',3,'muối tiêu|trung vị|alpha-tri
     '• Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).\n'
     '• Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).\n'
     '• Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.\n'
-    '• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (24,85) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.',
+    '• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (25,09) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.',
     blocks=[table(['Bộ lọc không gian','Giá trị đầu ra'],list(zip(['Trung bình số học','Trung bình hình học','Trung vị (Median)','Max','Min','Điểm giữa (Midpoint)','Alpha-trimmed (d = 2)'],results)),'Bảng tổng hợp kết quả 7 bộ lọc')])])
 A=M('6 4 0 3 1 7/4 1 2 0 6 2/1 2 1 6 0 1/1 1 2 6 1 7/3 4 2 7 7 5')
 put('uyen-3-T10','Tìm ngưỡng tự động và tách ảnh',3,'trung bình lớp|cực đại',[otsustep(hist(A,8),A)],'Công thức f(g) trong PDF bị dàn trang dễ đọc nhầm. Dùng công thức giáo trình trang PDF 32: t/(N−t) nhân bình phương chênh trung bình, không chia cho bình phương đó.')
 HA=[30,55,40,12,6,10,35,50,28,10];HB=[8,12,20,35,80,160,90,40,15,5]
 put('uyen-3-T11','Đẳng điệu và đối xứng nền 92%',3,'trung bình hai lớp|phân vị',[isostep(HA,5),backgroundstep(HB,92,False),backgroundstep(HA,92,False),isostep(HB,5),step('Nhận xét việc chọn phương pháp và kết quả khi hoán đổi.',
     text='• Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.\n'
-         '• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 3.\n'
+         '• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 4 (vì t(6) = 405 ≤ 427,8 → a = 6, T = 2·5 − 6 = 4).\n'
          '• Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).\n'
          '• Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5.')],'Chương 3 quy định phân vị cuối không vượt p%; khác quy ước đầu tiên đạt p% của chương 5. Kết quả được tính theo từng đề, không trộn quy ước.')
 put('uyen-3-T12','Tìm ngưỡng tam giác',3,'đỉnh|đuôi dài|khoảng cách',[trianglestep([3,4,6,18,70,160,120,60,34,20,11,6,3,2])])
@@ -210,9 +210,9 @@ put('uyen-5-T4','Otsu và trường hợp nhiều ngưỡng',5,'phương sai gi�
 HA=[6,15,19,9,4,3,8,21,12,3];HB=[4,9,5,3,2,4,48,17,6,2]
 put('uyen-5-T5','Đổi chéo hai phương pháp tìm ngưỡng',5,'đẳng điệu|đối xứng nền',[isostep(HA,2),backgroundstep(HB,95),backgroundstep(HA,90),isostep(HB,6),step('Đánh giá việc chọn phương pháp và phân tích kết quả đổi chéo.',
     text='• Ảnh I_A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 2 và g = 7), thung lũng g = 4..5 → hội tụ T = 4.\n'
-         '• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 5.\n'
+         '• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 4 (vì t(8) = 98 ≥ 95 → a = 8, T = 2·6 − 8 = 4).\n'
          '• Đổi chéo Đối xứng nền (90%) cho I_A: maxp = 7 chỉ chiếm 21/100 (không phải nền đơn trội) → a = 8, T = 2·7 − 8 = 6 (cắt lệch vào cụm sáng).\n'
-         '• Đổi chéo Đẳng điệu cho I_B: dù ra T = 4 nhưng I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B.')])
+         '• Đổi chéo Đẳng điệu cho I_B: hội tụ tại T = 6 (cắt ngay đỉnh nền maxp = 6) vì I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B.')])
 A=M('3 4 1 8 3 3/8 6 1 8 1 2/4 8 3 1 8 5/3 9 6 8 2 6/2 0 3 1 0 7/3 9 1 8 8 9');H=hist(A,10)
 def peaks(h):
     # Strict interior local maxima; plateaus counted once if higher on both sides.
@@ -224,11 +224,11 @@ def peaks(h):
         i=j+1
     return out
 put('uyen-5-T6','Làm trơn và đếm cực đại',5,'trung bình trượt|đỉnh cục bộ',[histstep(H),smoothstep(H,3),smoothstep(H,5),step('Đếm số cực đại cục bộ (đỉnh) trước và sau khi làm trơn và nhận xét.',
-    text=f'• Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên).\n'
-         f'• Trước khi làm trơn h(g) = [2, 6, 3, 7, 3, 1, 3, 1, 7, 3]: Có {len(peaks(H))} đỉnh cục bộ tại g ∈ {peaks(H)} (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 7).\n'
-         f'• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,33; 3,67; 2,33; 1,67; 3,67; 3,67; 3,33] (trước làm tròn: g = 2 có 16/3 và plateau g = 7..8 cùng bằng 11/3 > 5/3 và > 10/3) ⇒ giảm còn {len(peaks(smooth(H,3)))} đỉnh tại g ∈ {peaks(smooth(H,3))} (ứng với hai cụm mức xám chính của ảnh).\n'
-         f'• Sau khi làm trơn với W = 5: h_s = [2,20; 4,20; 4,20; 4,00; 3,40; 3,00; 3,00; 3,00; 2,80; 2,20] (trước làm tròn: plateau g = 1..2 cùng bằng 21/5 = 4,20) ⇒ chỉ còn {len(peaks(smooth(H,5)))} đỉnh tại g ∈ {peaks(smooth(H,5))} (cửa sổ W = 5 quá rộng làm mất đỉnh thứ hai ở vùng sáng).\n'
-         f'• Nhận xét: Làm trơn biểu đồ tần suất giúp loại bỏ các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng (với W = 3), giúp chọn ngưỡng phân vùng chính xác hơn; tuy nhiên nếu chọn W quá lớn (như W = 5) sẽ làm bẹt cả hai đỉnh thật thành một khối.')])
+    text=f'• Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên; đoạn bằng phẳng cao hơn hai bên tính là 1 đỉnh).\n'
+         f'• Trước khi làm trơn h(g) = [2, 6, 3, 7, 2, 1, 3, 1, 8, 3]: Có {len(peaks(H))} đỉnh cục bộ tại g ∈ {{{", ".join(peaks(H))}}} (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 8).\n'
+         f'• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,00; 3,33; 2,00; 1,67; 4,00; 4,00; 3,67] (trước làm tròn: g = 2 đạt 16/3 và plateau g = 7–8 cùng bằng 12/3 = 4 > 5/3 và > 11/3) ⇒ giảm còn {len(peaks(smooth(H,3)))} đỉnh tại g ∈ {{{", ".join(peaks(smooth(H,3)))}}}.\n'
+         f'• Sau khi làm trơn với W = 5: h_s = [2,20; 3,60; 4,00; 3,80; 3,20; 2,80; 3,00; 3,20; 3,00; 2,40] ⇒ còn {len(peaks(smooth(H,5)))} đỉnh tại g ∈ {{{", ".join(peaks(smooth(H,5)))}}}, nhưng cả hai đỉnh bị làm bẹt mạnh (4,00 và 3,20) và thung lũng giữa (2,80) bị nông hẳn.\n'
+         f'• Nhận xét: Làm trơn với W = 3 giúp khử các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng, giúp chọn ngưỡng phân vùng chính xác hơn; nếu chọn W quá lớn (như W = 5) các đỉnh thật bị làm bẹt và suy giảm biên độ rõ rệt.')])
 put('uyen-5-T7','Ngưỡng tam giác từ đỉnh g=2',5,'khoảng cách vuông góc|đuôi',[trianglestep([3,10,52,24,9,5,3,2,1,1],2,9)])
 
 # Cô Uyên — chương 6

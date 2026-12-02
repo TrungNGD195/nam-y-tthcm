@@ -542,7 +542,7 @@ def lzwsteps(a,unit=2,bits=None,gray=False):
         assert max(codes)<2**bits
         lzw_comment = ('Trên mẫu ảnh kích thước rất nhỏ này, từ điển mới đang trong giai đoạn khởi tạo nên n₂ > n₁ (CR < 1, dữ liệu nở ra); LZW chỉ phát huy hiệu quả nén cao khi dữ liệu đủ lớn và có nhiều mẫu chuỗi lặp lại dài.'
                        if n2>n1 else
-                       'Các chuỗi mức xám lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 128 bit xuống 90 bit (CR > 1).')
+                       f'Các chuỗi lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ {n1} bit xuống {n2} bit (CR > 1).')
         steps.append(step('Tính dung lượng trước/sau nén và tỷ lệ nén CR.',
                           r'n_1=M\cdot N\cdot b_{\text{pixel}},\quad n_2=N_{\text{mã}}\cdot b_{\text{mã}},\quad C_R=\frac{n_1}{n_2}',
                           f'• Dung lượng ảnh gốc: n₁ = {len(a)} × {len(a[0])} × {8 if gray else 1} = {n1} bit.\n'

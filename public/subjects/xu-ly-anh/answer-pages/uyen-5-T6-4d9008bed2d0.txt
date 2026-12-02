@@ -67,8 +67,8 @@ g	h_s, W=5
 
 Câu (c) — Đếm và nhận xét các đỉnh
 Bước 1. Đếm số cực đại cục bộ (đỉnh) trước và sau khi làm trơn và nhận xét.
-Giải thích: • Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên).
-• Trước khi làm trơn h(g) = [2, 6, 3, 7, 3, 1, 3, 1, 7, 3]: Có 4 đỉnh cục bộ tại g ∈ ['1', '3', '6', '8'] (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 7).
-• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,33; 3,67; 2,33; 1,67; 3,67; 3,67; 3,33] (trước làm tròn: g = 2 có 16/3 và plateau g = 7..8 cùng bằng 11/3 > 5/3 và > 10/3) ⇒ giảm còn 2 đỉnh tại g ∈ ['2', '7–8'] (ứng với hai cụm mức xám chính của ảnh).
-• Sau khi làm trơn với W = 5: h_s = [2,20; 4,20; 4,20; 4,00; 3,40; 3,00; 3,00; 3,00; 2,80; 2,20] (trước làm tròn: plateau g = 1..2 cùng bằng 21/5 = 4,20) ⇒ chỉ còn 2 đỉnh tại g ∈ ['2', '7'] (cửa sổ W = 5 quá rộng làm mất đỉnh thứ hai ở vùng sáng).
-• Nhận xét: Làm trơn biểu đồ tần suất giúp loại bỏ các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng (với W = 3), giúp chọn ngưỡng phân vùng chính xác hơn; tuy nhiên nếu chọn W quá lớn (như W = 5) sẽ làm bẹt cả hai đỉnh thật thành một khối.
+Giải thích: • Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên; đoạn bằng phẳng cao hơn hai bên tính là 1 đỉnh).
+• Trước khi làm trơn h(g) = [2, 6, 3, 7, 2, 1, 3, 1, 8, 3]: Có 4 đỉnh cục bộ tại g ∈ {1, 3, 6, 8} (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 8).
+• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,00; 3,33; 2,00; 1,67; 4,00; 4,00; 3,67] (trước làm tròn: g = 2 đạt 16/3 và plateau g = 7–8 cùng bằng 12/3 = 4 > 5/3 và > 11/3) ⇒ giảm còn 2 đỉnh tại g ∈ {2, 7–8}.
+• Sau khi làm trơn với W = 5: h_s = [2,20; 3,60; 4,00; 3,80; 3,20; 2,80; 3,00; 3,20; 3,00; 2,40] ⇒ còn 2 đỉnh tại g ∈ {2, 7}, nhưng cả hai đỉnh bị làm bẹt mạnh (4,00 và 3,20) và thung lũng giữa (2,80) bị nông hẳn.
+• Nhận xét: Làm trơn với W = 3 giúp khử các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng, giúp chọn ngưỡng phân vùng chính xác hơn; nếu chọn W quá lớn (như W = 5) các đỉnh thật bị làm bẹt và suy giảm biên độ rõ rệt.

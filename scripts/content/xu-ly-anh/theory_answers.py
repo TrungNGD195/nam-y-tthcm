@@ -208,7 +208,7 @@ THEORY={
          '• Mặt nạ cột (−1, 1)ᵀ: sai phân theo phương dọc y:',
          r'G_x(r,c)=I(r,c+1)-I(r,c),\quad G_y(r,c)=I(r+1,c)-I(r,c)'),
     part('Độ lớn gradient',
-         '• Chuẩn Euclid: G = √(Gx² + Gy²); xấp xỉ nhanh trong thực hành: G ≈ |Gx| + |Gy|.\n'
+         '• Chuẩn Euclid: G = √(Gx² + Gy²); thực hành thường dùng G ≈ |Gx| + |Gy| để tránh bình phương và khai căn bậc hai, tính nhanh hơn mà vẫn giữ độ lớn không âm.\n'
          '• Không dùng tổng có dấu Gx + Gy vì hai thành phần trái dấu có thể triệt tiêu nhau tại biên:',
          r'G=\sqrt{G_x^2+G_y^2}\approx |G_x|+|G_y|')),
 'kernels': answer('Prewitt, Sobel và Frei–Chen',5,'Prewitt|Sobel|Frei–Chen|gradient',
@@ -525,7 +525,7 @@ THEORY.update({
          '• Bảng lượng tử JPEG dùng bước Q(u,v) lớn ở cao tần để ép phần lớn hệ số cao tần về 0.')),
 'morphology': answer('Hình thái học, phần tử cấu trúc, fit và hit',7,'hình dạng|phần tử cấu trúc|fit|hit',
     part('Hình thái học và SE',
-         '• Xử lý ảnh hình thái học phân tích, biến đổi hình dạng/cấu trúc đối tượng (lọc nhiễu, tách biên, lấp lỗ, thành phần liên thông).\n'
+         '• Hình thái học (Morphology): phân tích, biến đổi hình dạng/cấu trúc đối tượng; thường dùng ở giai đoạn hậu xử lý sau phân ngưỡng/phân vùng (lọc nhiễu, tách biên, lấp lỗ, thành phần liên thông) trước mô tả và nhận dạng.\n'
          '• Phần tử cấu trúc (SE): mặt nạ nhỏ có hình dạng xác định, gồm các ô hoạt động (1) và điểm gốc (thường ở tâm).'),
     part('Fit và hit',
          '• Fit (vừa khớp): đặt gốc SE tại p, TẤT CẢ các ô 1 của SE đều trùng điểm 1 của đối tượng.\n'
@@ -580,7 +580,7 @@ THEORY.update({
          '• SE càng lớn → lớp bị bóc càng sâu → biên β(A) càng dày.\n'
          '• SE vuông 3×3 (8 láng giềng): biên dày hơn, khép kín 4-liên thông ở góc; SE chữ thập (4 láng giềng): biên mảnh hơn (8-liên thông).'),
     part('Các lệnh MATLAB',
-         '• Đệm viền 0 (`padarray`) cho khớp quy ước ngoài khung = 0, gọi `imerode`, cắt lại cỡ gốc rồi lấy `A & ~E`:',
+         '• Lưu ý quy ước ngoài biên: MATLAB mặc định `imerode` trên ảnh nhị phân đệm ngoài khung bằng 1 (khác quy ước bài tập đệm 0) → phải đệm viền 0 (`padarray`), gọi `imerode`, cắt lại cỡ gốc rồi lấy `A & ~E`:',
          blocks=[dict(type='code',language='MATLAB',code="A = logical(A);\nB = strel('square', 3);\nAp = padarray(A, [1 1], 0, 'both');\nEp = imerode(Ap, B);\nE = Ep(2:end-1, 2:end-1);\nbeta = A & ~E;")])),
 'fill': answer('Thuật toán làm đầy vùng',7,'hạt giống|giao phần bù|ổn định',
     part('Khởi tạo và công thức',

@@ -30,7 +30,7 @@
       "id": "uyen-5-L2",
       "sourcePromptHash": "41f132b82cc2e7a9bed02bf44e094be6f4da719f6c0ad612b0df3d97f66b202f",
       "promptHash": "8d76e3082ce5bad342285591d259052a088d48d1d3a530ce98ca0c852f27a49f",
-      "answerHash": "71dc6e4928bf4b1a47d3b379fb7d9243f92cc0e97b2a98cde76577635887b937",
+      "answerHash": "7e185c9d08d51b4a418e45f674ff85a984957407fbaaf742b86215bf0656272b",
       "mode": "new-parts",
       "previous": [
         {
@@ -49,7 +49,7 @@
       "id": "uyen-5-L3",
       "sourcePromptHash": "87fd270b5fadfde376874dbefa285812efebcfedf899bd7fad8f346f2450a24a",
       "promptHash": "ee0b11e93088aa147efe0fae6c4dac4baed69a5296b023f9bc60133731db2171",
-      "answerHash": "c6c7db9871b733ba3935700a8f13fa9bae8c388669475266ea2361741da90903",
+      "answerHash": "59d3630c716f647d4e03ea9af8c598bc7ed2fa3b780874b0d5052f2132488771",
       "mode": "new-parts",
       "previous": [
         {
@@ -184,7 +184,7 @@
       "id": "uyen-lt-2-1",
       "sourcePromptHash": "94e4c3c9e41c5bd903109a350ed546b887b33405cc4c04e1db219eafff6cac10",
       "promptHash": "c73ccca898dbd288870b1a161198169af627ef34d153610fed901409b232887d",
-      "answerHash": "33ccc4ce4abdac4a4eca06408d9a87a37489a94da5a09a5f09f459d80db5cc09",
+      "answerHash": "9f1a2846dd55ac1a795667ebcf1cb0c79082f9a4d0983e4254779f73cd788355",
       "mode": "new-parts",
       "previous": [
         {
@@ -357,7 +357,7 @@
       "id": "uyen-3-L6",
       "sourcePromptHash": "dad3e22eadeacd598853bad2aa9907ecf5eb508a3bb813e7334584949fa2c6b8",
       "promptHash": "3ebe3e7ef247d01968253d7e68885d362a0fd3701f0a1d3dda70a994d6d1b6be",
-      "answerHash": "1c3fe02299dbf962411d003d37ce16a658ec6edcde49f22d0bf8fc9d4f262de7",
+      "answerHash": "c7f7c5a3f2390e3cb318cb55c2603e64c8be0f9d4d5ef102e4c5c2bd9c01536d",
       "mode": "new-parts",
       "previous": [
         {
@@ -416,7 +416,7 @@
       "id": "uyen-3-L9",
       "sourcePromptHash": "a57a19c5bf703dad974a5f831eb27455cb866a7280e02df487248447d437b2f3",
       "promptHash": "a0daebdbd6084a14f145f49a817557a870f630cf068b6bc8098a77db65d23ce8",
-      "answerHash": "e17710fa757d1c9d00113b0faf42719fa774d78f510f55a27c11763c7c08d979",
+      "answerHash": "dfcfe361ff566b5ee91cb3e6f1cbe0eea9fc04f7d1fdf87caa480144e6315449",
       "mode": "new-parts",
       "previous": [
         {
@@ -435,7 +435,7 @@
       "id": "uyen-4-L1",
       "sourcePromptHash": "025cb75fc3ebed1e244eb64faba2feeaa50e60f6dfd671cffd23d4ce214e2d7a",
       "promptHash": "0d116e7f85396f073b97ba21bceab82b9a169fd3770bbee8a532cfc665d42500",
-      "answerHash": "28b996b13054ba531465182a583c65184548b4b8c031ef94d2e53bcd1421688a",
+      "answerHash": "66cd36d7877a18ce296e2bf9ccf3c06b63041f92356cfe395926b7a743028756",
       "mode": "new-parts",
       "previous": [
         {
@@ -458,7 +458,7 @@
       "id": "uyen-4-L2",
       "sourcePromptHash": "59e4b41cbf11001e071fe8be2c975626a053483f8c36870101eb423da9c88050",
       "promptHash": "ef8e16d3b4a8487f73f8905d885915a750ce0cf14122110985ee712a6f06032c",
-      "answerHash": "c3a8ddaf812e55bf91e17b0e5b9bf72fd9b3d4e18088299cb5e16e0fdbd6d161",
+      "answerHash": "6a6cc4bdb822c04010bd22ff3188732ae87d66048bd0afce380008e2c4800876",
       "mode": "new-parts",
       "previous": [
         {
@@ -649,7 +649,7 @@
       "id": "uyen-6-L2",
       "sourcePromptHash": "4c4dba78ebda651b5eb770cef88a5a1f984df1fc88c3190f0741647450831512",
       "promptHash": "613835940a5fc34287403981d51ec0d34beec21d425fc1b7ecafff13a7e4e63b",
-      "answerHash": "a49f02454c0ba7478e3ad384b755318d44a7d41ad7996a834db26486efeb6c71",
+      "answerHash": "2eed6df003eb7bdda02bb206b655ed259a800e09e177184fbddcf9b71f35fdba",
       "mode": "new-parts",
       "previous": [
         {
@@ -668,7 +668,7 @@
       "id": "uyen-6-L5",
       "sourcePromptHash": "92ed326dd6fd614700527cfb90dedc5d3d21bfdeeea5394cc7a9e5219536d985",
       "promptHash": "3db1c4e4d9430fbdba7370bb560d72dda464d2c3bc717a5e851e0b50ee7ddf99",
-      "answerHash": "f76b5c0f51171e84c852ca999408cd231b72c8d23311eafc0a078fd6a19c422e",
+      "answerHash": "f779e374c062c1486182a5d51f33b805d7110a9254cd79e8678ea5b4f19aa5d4",
       "mode": "new-parts",
       "previous": [
         {

@@ -75,6 +75,6 @@ t hiện tại	μ₁ (g ≤ t)	μ₂ (g > t)	t kế tiếp
 6	4.58667	7.4	6
 Bước 3. Đánh giá việc chọn phương pháp và phân tích kết quả đổi chéo.
 Giải thích: • Ảnh I_A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 2 và g = 7), thung lũng g = 4..5 → hội tụ T = 4.
-• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 5.
+• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 4 (vì t(8) = 98 ≥ 95 → a = 8, T = 2·6 − 8 = 4).
 • Đổi chéo Đối xứng nền (90%) cho I_A: maxp = 7 chỉ chiếm 21/100 (không phải nền đơn trội) → a = 8, T = 2·7 − 8 = 6 (cắt lệch vào cụm sáng).
-• Đổi chéo Đẳng điệu cho I_B: dù ra T = 4 nhưng I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B.
+• Đổi chéo Đẳng điệu cho I_B: hội tụ tại T = 6 (cắt ngay đỉnh nền maxp = 6) vì I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B.

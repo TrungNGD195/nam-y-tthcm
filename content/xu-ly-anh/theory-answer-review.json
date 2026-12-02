@@ -301,7 +301,7 @@
         "Độ lớn gradient"
       ],
       "promptHash": "0d7399a2a17fe57639131cd3f3c2370931b2a0d48085561d02a19b4cb81b9916",
-      "answerHash": "6e34d157530bb36d247c1358fbf741b2a8ecd6cfb6e62cdc09a0776fdce2bc86"
+      "answerHash": "b0957cd6d719eea085fa0fc8bd803faa6632ea1f10ec747064517ae25ec79079"
     },
     {
       "id": "bank-2-6",
@@ -510,7 +510,7 @@
         "Độ lớn gradient"
       ],
       "promptHash": "8d76e3082ce5bad342285591d259052a088d48d1d3a530ce98ca0c852f27a49f",
-      "answerHash": "71dc6e4928bf4b1a47d3b379fb7d9243f92cc0e97b2a98cde76577635887b937"
+      "answerHash": "7e185c9d08d51b4a418e45f674ff85a984957407fbaaf742b86215bf0656272b"
     },
     {
       "id": "uyen-5-L3",
@@ -523,7 +523,7 @@
         "Tác dụng"
       ],
       "promptHash": "ee0b11e93088aa147efe0fae6c4dac4baed69a5296b023f9bc60133731db2171",
-      "answerHash": "c6c7db9871b733ba3935700a8f13fa9bae8c388669475266ea2361741da90903"
+      "answerHash": "59d3630c716f647d4e03ea9af8c598bc7ed2fa3b780874b0d5052f2132488771"
     },
     {
       "id": "uyen-5-L4",
@@ -778,7 +778,7 @@
         "Bề mặt phản xạ"
       ],
       "promptHash": "c73ccca898dbd288870b1a161198169af627ef34d153610fed901409b232887d",
-      "answerHash": "33ccc4ce4abdac4a4eca06408d9a87a37489a94da5a09a5f09f459d80db5cc09"
+      "answerHash": "9f1a2846dd55ac1a795667ebcf1cb0c79082f9a4d0983e4254779f73cd788355"
     },
     {
       "id": "uyen-lt-2-2",
@@ -832,7 +832,7 @@
         "Mặt nạ sai phân ngang"
       ],
       "promptHash": "e551dc6838b42b22fa4fa27971d59b40a82a971ccd29c1ceeb7465a0a5845d5a",
-      "answerHash": "dd87b392b0ce3ecb0e9aee42893f4372885af1e6fb6c1b41bf7fb805caefc752"
+      "answerHash": "4790ba3fcadd7d10d6e1d4812bd9d10de359d052b38c23781c3be230f660d037"
     },
     {
       "id": "uyen-lt-2-6",
@@ -1060,7 +1060,7 @@
         "Ảnh hưởng của tỷ lệ tích lũy"
       ],
       "promptHash": "3ebe3e7ef247d01968253d7e68885d362a0fd3701f0a1d3dda70a994d6d1b6be",
-      "answerHash": "1c3fe02299dbf962411d003d37ce16a658ec6edcde49f22d0bf8fc9d4f262de7"
+      "answerHash": "c7f7c5a3f2390e3cb318cb55c2603e64c8be0f9d4d5ef102e4c5c2bd9c01536d"
     },
     {
       "id": "uyen-3-L7",
@@ -1103,7 +1103,7 @@
         "Điểm giữa và trung bình cắt tỉa"
       ],
       "promptHash": "a0daebdbd6084a14f145f49a817557a870f630cf068b6bc8098a77db65d23ce8",
-      "answerHash": "e17710fa757d1c9d00113b0faf42719fa774d78f510f55a27c11763c7c08d979"
+      "answerHash": "dfcfe361ff566b5ee91cb3e6f1cbe0eea9fc04f7d1fdf87caa480144e6315449"
     },
     {
       "id": "uyen-4-L1",
@@ -1115,7 +1115,7 @@
         "Hai ví dụ phối màu"
       ],
       "promptHash": "0d116e7f85396f073b97ba21bceab82b9a169fd3770bbee8a532cfc665d42500",
-      "answerHash": "28b996b13054ba531465182a583c65184548b4b8c031ef94d2e53bcd1421688a"
+      "answerHash": "66cd36d7877a18ce296e2bf9ccf3c06b63041f92356cfe395926b7a743028756"
     },
     {
       "id": "uyen-4-L2",
@@ -1127,7 +1127,7 @@
         "Ứng dụng chọn và hiệu chỉnh màu"
       ],
       "promptHash": "ef8e16d3b4a8487f73f8905d885915a750ce0cf14122110985ee712a6f06032c",
-      "answerHash": "c3a8ddaf812e55bf91e17b0e5b9bf72fd9b3d4e18088299cb5e16e0fdbd6d161"
+      "answerHash": "6a6cc4bdb822c04010bd22ff3188732ae87d66048bd0afce380008e2c4800876"
     },
     {
       "id": "uyen-4-L3",
@@ -1219,7 +1219,7 @@
         "Quan hệ giữa fit và hit"
       ],
       "promptHash": "05e82fda9e06b57d52c75f4042d0b2ddf3f3ac45386a093c5f9bcb9f77682178",
-      "answerHash": "75ca58ea4841bfe97dee8619d9bf0789371882e68e5a0554a5640c40f7193489"
+      "answerHash": "4c783d6a2a96cbbd83df791dbb89818c7c76bfa3ec176d83d5342d3d88801f85"
     },
     {
       "id": "uyen-7-L2",
@@ -1249,7 +1249,7 @@
         "Quan hệ bao hàm"
       ],
       "promptHash": "5c121f0a9ffba75786f6eac9c162df3f99b2ebb6662cf583fff677cb865d4743",
-      "answerHash": "ba2ecddf238374ea2a9bd3ad23f42df4bad8dc4477c90898cb6f38a1494ff915"
+      "answerHash": "83fff6bd7877d541e7275af16c988a9b237f881978a86d8314b962d5903af4cd"
     },
     {
       "id": "uyen-7-L4",
@@ -1276,7 +1276,7 @@
         "Các lệnh MATLAB"
       ],
       "promptHash": "9581fb59328fdf7860d5f3b718363e02113a8e1291ccdf488a4ed7a82e3657fe",
-      "answerHash": "d11cdd626b0343ba6b08433185c4d6efe9489cef9ba094f7553b372ef87a1dc5"
+      "answerHash": "40fff6ea8215075c798a4f3217f9fda209f92f45b48707663f0edb3a9061a03b"
     },
     {
       "id": "uyen-7-L6",
@@ -1344,7 +1344,7 @@
         "Trường hợp tính toán thực tế"
       ],
       "promptHash": "613835940a5fc34287403981d51ec0d34beec21d425fc1b7ecafff13a7e4e63b",
-      "answerHash": "a49f02454c0ba7478e3ad384b755318d44a7d41ad7996a834db26486efeb6c71"
+      "answerHash": "2eed6df003eb7bdda02bb206b655ed259a800e09e177184fbddcf9b71f35fdba"
     },
     {
       "id": "uyen-6-L3",
@@ -1387,7 +1387,7 @@
         "Ảnh hưởng của lỗi bit"
       ],
       "promptHash": "3db1c4e4d9430fbdba7370bb560d72dda464d2c3bc717a5e851e0b50ee7ddf99",
-      "answerHash": "f76b5c0f51171e84c852ca999408cd231b72c8d23311eafc0a078fd6a19c422e"
+      "answerHash": "f779e374c062c1486182a5d51f33b805d7110a9254cd79e8678ea5b4f19aa5d4"
     },
     {
       "id": "uyen-6-L6",

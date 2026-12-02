@@ -27,4 +27,4 @@ Bước 1. Xác định loại nhiễu trong cửa sổ và đánh giá mức đ
 Giải thích: • Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).
 • Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).
 • Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.
-• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (24,85) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.
+• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (25,09) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.

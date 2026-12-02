@@ -80,5 +80,5 @@ t hiện tại	μ₁ (g ≤ t)	μ₂ (g > t)	t kế tiếp
 5.13186	3.01108	7.25263	5.13186
 Bước 3. Đánh giá việc chọn phương pháp và chọn lại cho hai biểu đồ I, I′.
 Giải thích: • Đánh giá: Lựa chọn ở (a) và (b) chưa phù hợp → cần hoán đổi hai phương pháp.
-• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 6 tách đuôi tối (0..6) khỏi nền sáng (7..9).
-• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 4,13 (T = 4).
+• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 7 (vì t(7) = 640 ≤ 668,8 → a = 7, T = 2·7 − 7 = 7).
+• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 5,13 (T = 5).

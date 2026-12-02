@@ -75,6 +75,6 @@ t hiện tại	μ₁ (g ≤ t)	μ₂ (g > t)	t kế tiếp
 5	4.05397	6.56667	5
 Bước 3. Nhận xét việc chọn phương pháp và kết quả khi hoán đổi.
 Giải thích: • Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.
-• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 3.
+• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 4 (vì t(6) = 405 ≤ 427,8 → a = 6, T = 2·5 − 6 = 4).
 • Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).
 • Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5.

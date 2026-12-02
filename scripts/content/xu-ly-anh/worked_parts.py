@@ -388,19 +388,19 @@ def organize(ident,original):
             take(s[0],lead='Tính ảnh mở A ∘ B = (A ⊖ B) ⊕ B và ảnh đóng A • B = (A ⊕ B) ⊖ B với SE vuông 3×3.',
                  blocks=b,
                  substitution='\n'.join(s[0]['substitution'].splitlines()[:2]),
-                 result='Thu được ma trận ảnh mở O = A ∘ B (12 điểm 1) và ảnh đóng C = A • B (24 điểm 1) như trên.'))
+                 result='Thu được ma trận ảnh mở O = A ∘ B (12 điểm 1) và ảnh đóng C = A • B (27 điểm 1) như trên.'))
         add('Câu (b) — Kiểm tra bao hàm',
             plain('Kiểm tra trực tiếp quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B trên từng điểm ảnh.',
-                  '• Số lượng điểm ảnh bằng 1 trên ba ma trận: ảnh mở O = A ∘ B có 12 điểm 1, ảnh gốc A có 21 điểm 1 và ảnh đóng C = A • B có 24 điểm 1.\n'
+                  '• Số lượng điểm ảnh bằng 1 trên ba ma trận: ảnh mở O = A ∘ B có 12 điểm 1, ảnh gốc A có 21 điểm 1 và ảnh đóng C = A • B có 27 điểm 1.\n'
                   '• Kiểm tra A ∘ B ⊆ A: Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A.\n'
-                  '• Kiểm tra A ⊆ A • B: Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng chỉ bổ sung thêm 3 điểm 1 tại lỗ (4,4) và hai góc lõm (2,5), (2,6)).\n'
+                  '• Kiểm tra A ⊆ A • B: Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng bổ sung thêm 6 điểm 1 tại lỗ (4,4) và các góc lõm (2,5), (2,6), (6,2), (6,3), (6,4)).\n'
                   '• Kết luận: Quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được.'))
         add('Câu (c) — Lặp lại và tính lũy đẳng',
             take(s[0],lead='Tính (A ∘ B) ∘ B và (A • B) • B, so sánh với câu (a) và rút ra tính chất.',
                  formula=r'(A\circ B)\circ B=A\circ B,\quad (A\bullet B)\bullet B=A\bullet B',
                  _guide='openclose',blocks=[b[1],b[2]],
                  substitution='• Mở lần 2 trên O = A ∘ B (khối đặc 4×3 ở hàng 3..6, cột 5..7): khi co O bằng SE 3×3 thu được đúng 2 điểm (4,6), (5,6); giãn lại bằng SE 3×3 thu được lại chính khối 4×3 ban đầu ⇒ (A ∘ B) ∘ B = A ∘ B.\n'
-                              '• Đóng lần 2 trên C = A • B: giãn C bằng SE 3×3 rồi co lại vẫn thu được đúng 24 điểm 1 của C ⇒ (A • B) • B = A • B.',
+                              '• Đóng lần 2 trên C = A • B: giãn C bằng SE 3×3 rồi co lại vẫn thu được đúng 27 điểm 1 của C ⇒ (A • B) • B = A • B.',
                  result='Kết quả áp dụng phép mở hoặc phép đóng lần thứ hai với cùng phần tử cấu trúc B không làm ảnh thay đổi so với lần thứ nhất. Đây là tính chất lũy đẳng (idempotence) của phép mở và phép đóng.',text=None))
         add('Câu (d) — Vì sao mất phần bên trái',plain('Giải thích nguyên nhân toàn bộ phần bên trái (cột 2..4) bị xóa sau phép mở dù rộng đúng 3 điểm ảnh.',s[0]['result']))
     elif ident=='uyen-7-T7':

@@ -34,11 +34,11 @@ def apply(records):
     partial('uyen-lt-2-1','Trong những trường hợp nào dùng phối màu cộng, những trường hợp nào dùng phối màu trừ? Giải thích theo thiết bị phát sáng hoặc bề mặt phản xạ.', [],
       [('uyen-lt-1-2','Nguyên lý CMY và khác biệt với RGB')],['Định nghĩa lại hai nguyên lý phối màu'],['Trường hợp sử dụng'],steps=[
         section('Thiết bị phát sáng',
-                '• Màn hình, tivi và máy chiếu sử dụng nguyên lý phối màu cộng (hệ RGB).\n'
-                '• Giải thích: Các thiết bị này trực tiếp phát ra ánh sáng từ nền tối và tạo màu bằng cách cộng chồng các chùm sáng Đỏ, Lục, Lam.'),
+                '• Phối màu cộng (RGB): dùng cho màn hình, tivi, máy chiếu.\n'
+                '• Cơ chế: phát sáng trực tiếp từ nền tối, cộng chồng các chùm sáng Đỏ, Lục, Lam.'),
         section('Bề mặt phản xạ',
-                '• Kỹ thuật in ấn và hội họa sử dụng nguyên lý phối màu trừ (hệ CMY/CMYK).\n'
-                '• Giải thích: Mực in hoặc chất màu nằm trên giấy hấp thụ bớt một phần ánh sáng chiếu tới; mắt người chỉ nhìn thấy phần ánh sáng phản xạ còn lại.')])
+                '• Phối màu trừ (CMY/CMYK): dùng cho in ấn, hội họa.\n'
+                '• Cơ chế: mực hấp thụ bớt ánh sáng chiếu tới, mắt chỉ thấy phần ánh sáng phản xạ còn lại.')])
     partial('uyen-lt-2-2','Viết công thức chuyển từ RGB sang CMY cho dữ liệu chuẩn hóa trong [0,1] và cho ảnh RGB 8 bit.', [1,2],
       [('uyen-lt-1-2','CMY và khác biệt RGB'),('uyen-lt-2-1','Ứng dụng phối màu trừ')],['Định nghĩa CMY; hỏi lại lý do dùng trong in ấn'],['Phép chuyển RGB→CMY, hai miền giá trị'],title='Chuyển RGB sang CMY')
     partial('uyen-lt-2-3','Vector lưu điểm, đường và vùng như thế nào? Vì sao vector có ưu điểm khi thay đổi kích thước nhưng vẫn không thay thế hoàn toàn raster?', [0,2],
@@ -59,8 +59,8 @@ def apply(records):
     partial('uyen-3-L6','Trình bày các bước tìm ngưỡng bằng đối xứng nền. Vì sao không nên chọn tỷ lệ tích lũy p% quá lớn?', [1],
       [('uyen-lt-2-8','Khái niệm và giả thiết nền phù hợp')],['Định nghĩa lại đối xứng nền và điều kiện nền'],['Các bước; ảnh hưởng của p%'],
       steps=[bg[1],section('Ảnh hưởng của tỷ lệ tích lũy',
-                           '• Không nên chọn tỷ lệ tích lũy p% quá lớn vì sẽ đẩy mức phân vị a ra sâu phía đuôi phân bố, làm ngưỡng đối xứng T = 2·maxp − a bị kéo lệch khỏi ranh giới thực.\n'
-                           '• Với biểu đồ tần suất rời rạc, phải áp dụng nhất quán quy tắc chọn mức phân vị a (mức đầu tiên đạt p% hoặc mức cuối cùng không vượt p%) theo đúng quy ước của đề.')])
+                           '• Không chọn p% quá lớn: đẩy phân vị a ra xa về đuôi, làm ngưỡng T = 2·maxp − a bị kéo lệch khỏi ranh giới thực.\n'
+                           '• Quy ước rời rạc: giữ nhất quán cách lấy a (đầu tiên đạt ≥ p% hoặc cuối cùng ≤ p%).')])
     reference('uyen-3-L7',[('uyen-lt-2-9','Ý tưởng tam giác và trường hợp không phù hợp')],['Toàn bộ yêu cầu về thuật toán tam giác'])
     partial('uyen-3-L8','So sánh Otsu và ISODATA về dạng histogram phù hợp, tham số phải cho trước, cách chọn ngưỡng và trường hợp có nhiều nghiệm.', [0,1],
       [('uyen-lt-2-8','Đối xứng nền'),('uyen-lt-2-9','Tam giác')],['Hỏi lại điều kiện và tham số của đối xứng nền/tam giác'],['Otsu và ISODATA: điều kiện, khởi tạo, lựa chọn và nhiều nghiệm'])
@@ -68,22 +68,22 @@ def apply(records):
     partial('uyen-3-L9','Phân biệt tăng cường với khôi phục ảnh, miền không gian với miền tần số. Trình bày các bộ lọc còn lại: trung bình hình học, điều hòa, phản điều hòa, min, max, điểm giữa và trung bình cắt tỉa; nêu loại nhiễu phù hợp.', [],
       [('uyen-lt-2-4','Trung bình số học, trung vị và k gần nhất')],['Trình bày lại trung bình số học và trung vị'],['Tăng cường/khôi phục; hai miền; các bộ lọc nhiễu còn lại'],steps=[r[0],r[1],
         section('Trung bình hình học',
-                '• Lấy căn bậc số phần tử (mn) của tích các giá trị mức xám trong cửa sổ lọc.\n'
-                '• Tác dụng: Giảm nhiễu Gaussian tương đương trung bình số học nhưng giữ chi tiết ảnh tốt hơn (tuy nhiên đầu ra bằng 0 nếu trong cửa sổ có điểm bằng 0).'),r[3],
+                '• Công thức: căn bậc mn của tích các mức xám trong cửa sổ.\n'
+                '• Tác dụng: khử nhiễu Gaussian tốt, giữ chi tiết hơn TB số học; đầu ra = 0 nếu có pixel = 0.'),r[3],
         section('Bộ lọc min và max',
-                '• Bộ lọc Min: Lấy giá trị nhỏ nhất trong cửa sổ, dùng để loại bỏ các điểm nhiễu sáng kiểu muối (salt).\n'
-                '• Bộ lọc Max: Lấy giá trị lớn nhất trong cửa sổ, dùng để loại bỏ các điểm nhiễu tối kiểu tiêu (pepper); cả hai bộ lọc đều làm co hoặc giãn kích thước vùng sáng/tối.'),r[5]])
+                '• Lọc Min: lấy giá trị nhỏ nhất → khử nhiễu muối (xung sáng), làm co vùng sáng.\n'
+                '• Lọc Max: lấy giá trị lớn nhất → khử nhiễu tiêu (xung tối), làm giãn vùng sáng.'),r[5]])
 
     partial('uyen-4-L1','Cho một ví dụ trộn hai màu gốc trong phối màu cộng và một ví dụ trong phối màu trừ.', [],
       [('uyen-lt-1-2','Phân biệt RGB và CMY'),('uyen-lt-2-1','Trường hợp sử dụng hai nguyên lý phối màu')],['Định nghĩa lại phối màu cộng/trừ; cơ chế màn hình RGB và máy in CMY'],['Ví dụ phối hai màu'],steps=[
         section('Hai ví dụ phối màu',
-                '• Ví dụ phối màu cộng (hệ RGB): Chồng ánh sáng Đỏ (Red) với ánh sáng Lục (Green) tạo ra ánh sáng màu Vàng (Yellow).\n'
-                '• Ví dụ phối màu trừ (hệ CMY lý tưởng): Trộn mực Lục lam (Cyan) với mực Vàng (Yellow) tạo ra màu Lục (Green) vì hai mực hấp thụ thành phần đỏ và lam, chỉ phản xạ ánh sáng lục.')])
+                '• Phối màu cộng (RGB): Đỏ (Red) + Lục (Green) → ánh sáng Vàng (Yellow).\n'
+                '• Phối màu trừ (CMY lý tưởng): Lục lam (Cyan) + Vàng (Yellow) → màu Lục (Green) do hấp thụ đỏ và lam.')])
     partial('uyen-4-L2','Nêu ứng dụng điển hình của HSV/HSL trong việc chọn và hiệu chỉnh màu.', [],
       [('uyen-lt-1-1','Khái niệm và tên các mô hình màu'),('uyen-lt-1-3','Ý nghĩa các thành phần HSV/HSL'),('uyen-lt-2-1','Ứng dụng RGB và CMY')],['Định nghĩa và liệt kê lại mô hình; ứng dụng RGB/CMY'],['Ứng dụng HSV/HSL trong thao tác màu'],steps=[
         section('Ứng dụng chọn và hiệu chỉnh màu',
-                '• HSV và HSL được dùng phổ biến trong các bảng chọn màu (color picker) và công cụ chỉnh sửa ảnh đồ họa vì tách độc lập tông màu (H), độ bão hòa (S) và độ sáng (V/L).\n'
-                '• Người dùng có thể giữ nguyên tông màu chủ đạo rồi tăng/giảm riêng độ rực (S) hoặc độ sáng (V/L) một cách trực quan, thay vì phải căn chỉnh đồng thời cả ba kênh R, G, B.')],title='Ứng dụng HSV/HSL trong chọn và chỉnh màu')
+                '• Dùng trong bảng chọn màu (color picker) và công cụ chỉnh sửa đồ họa nhờ tách riêng H, S, V/L.\n'
+                '• Chỉnh trực quan: giữ nguyên tông màu (H), điều chỉnh độc lập độ bão hòa (S) và độ sáng (V/L) thay vì chỉnh cả 3 kênh RGB.')],title='Ứng dụng HSV/HSL trong chọn và chỉnh màu')
     partial('uyen-4-L3','Vì sao ba mực C, M, Y lý tưởng cho màu đen nhưng trong thực tế in ấn vẫn thêm mực đen K trong CMYK?', [1],
       [('uyen-lt-1-2','So sánh CMY với RGB')],['So sánh lại CMY và RGB'],['Lý do thực tế dùng thêm mực đen K'],title='Vì sao hệ CMYK cần mực đen K?')
     reference('uyen-4-L4',[('uyen-lt-1-3','Lý do phát triển HSV/HSL và ý nghĩa từng chữ cái')],['Toàn bộ yêu cầu HSV/HSL'])
@@ -99,11 +99,11 @@ def apply(records):
     partial('uyen-5-L3','Sobel khác Prewitt ở hệ số nào? Sự khác nhau đó có tác dụng gì khi phát hiện biên?', [],
       [('uyen-lt-2-6','Ba loại mặt nạ và các bước tạo biên')],['Nêu lại toàn bộ ba mặt nạ và hậu xử lý'],['So sánh trọng số và tác dụng của Sobel'],steps=[
         section('Khác biệt về trọng số',
-                '• Mặt nạ Prewitt dùng trọng số bằng 1 ở hàng hoặc cột đi qua tâm (tỷ lệ 1–1–1), còn mặt nạ Sobel tăng trọng số ở vị trí giữa lên 2 (tỷ lệ 1–2–1).\n'
-                '• Nhờ đó Sobel đặt trọng số lớn hơn cho các điểm ảnh nằm kề sát tâm theo phương vuông góc với hướng lấy đạo hàm.'),
+                '• Prewitt: trọng số đều 1–1–1 ở hàng/cột qua tâm.\n'
+                '• Sobel: tăng trọng số vị trí giữa lên 2 (tỷ lệ 1–2–1), ưu tiên điểm ảnh kề tâm theo phương vuông góc hướng đạo hàm.'),
         section('Tác dụng',
-                '• Bộ trọng số 1–2–1 của Sobel đóng vai trò bộ lọc làm trơn kiểu tam giác/xấp xỉ Gaussian theo phương vuông góc với hướng đạo hàm.\n'
-                '• Tác dụng chính là giúp giảm ảnh hưởng của nhiễu tốt hơn so với trung bình đều 1–1–1 của Prewitt khi phát hiện biên.')],title='Sobel khác Prewitt ở đâu?')
+                '• Trọng số 1–2–1 đóng vai trò làm trơn kiểu tam giác/xấp xỉ Gaussian theo phương vuông góc.\n'
+                '• Tác dụng: khử nhiễu tốt hơn Prewitt (1–1–1) khi phát hiện biên.')],title='Sobel khác Prewitt ở đâu?')
     reference('uyen-5-L5',[('uyen-lt-2-7','Các bước Canny và vai trò các bước then chốt')],['Toàn bộ yêu cầu về Canny'])
     partial('uyen-5-L7','Trình bày các bước Otsu và công thức tiêu chuẩn chọn ngưỡng. Trình bày quá trình lặp ISODATA và điều kiện dừng.', [0,1,3],
       [('uyen-3-L8','So sánh tham số, điều kiện và trường hợp nhiều ngưỡng')],['Hỏi lại chung về nhiều ngưỡng và cách chọn nghiệm'],['Trình tự thực hiện và công thức Otsu; lặp ISODATA và dừng'])
@@ -115,14 +115,14 @@ def apply(records):
     partial('uyen-6-L2','Ngoài lượng tử hóa, tính toán DCT/DCT ngược trong thực tế có thể phát sinh sai số như thế nào? Phân biệt sai số tính toán với tính khả nghịch của DCT về mặt lý thuyết.', [2],
       [('uyen-lt-2-16','Mục đích DCT và bước lượng tử gây tổn thất')],['Mục đích DCT; xác định lại bước lượng tử hóa'],['Sai số số học thực tế và tính khả nghịch lý thuyết'])
     by_id['uyen-6-L2']['steps'][0]['text']=(
-        '• Trong tính toán thực tế, phép nhân với các hệ số lượng giác cosin dùng số thực dấu chấm động có độ chính xác hữu hạn nên việc làm tròn hoặc cắt số sinh ra sai lệch số học rất nhỏ khi biến đổi DCT/IDCT.\n'
-        '• Về mặt lý thuyết toán học, DCT vẫn là phép biến đổi trực giao khả nghịch hoàn toàn; sai số làm tròn số học không làm thay đổi bản chất khả nghịch lý thuyết này.'
+        '• Thực tế tính toán: dùng số dấu chấm động hữu hạn để nhân hệ số cosin nên sinh sai số làm tròn rất nhỏ khi biến đổi DCT/IDCT.\n'
+        '• Về lý thuyết: DCT vẫn là phép biến đổi trực giao khả nghịch 100%, không tự làm mất thông tin.'
     )
     h=original['uyen-6-L5']['steps']
     partial('uyen-6-L5','Trình bày nguyên lý và các bước Huffman. Vì sao giải mã là tức thời? Vì sao ảnh nhị phân cần chia khối trước khi mã hóa? Lỗi bit có thể ảnh hưởng thế nào tới đồng bộ giải mã?', [0,1,2],
       [('uyen-6-L3','Tần suất và việc gửi bảng mã trong Huffman tĩnh')],['Nhắc lại nhược điểm cần tần suất/bảng mã'],['Các bước; mã tiền tố; chia khối; mất đồng bộ vì lỗi bit'],steps=[*h[:3],section('Ảnh hưởng của lỗi bit',
-        '• Các từ mã Huffman có độ dài bit thay đổi khác nhau.\n'
-        '• Chỉ một bit bị đảo trên đường truyền sẽ làm đổi nhánh đi trên cây giải mã và làm lệch ranh giới bắt đầu của các từ mã kế tiếp, khiến một chuỗi nhiều ký hiệu phía sau bị giải mã sai hoặc mất đồng bộ.')])
+        '• Từ mã Huffman có độ dài thay đổi (variable-length).\n'
+        '• Đảo 1 bit → rẽ sai nhánh trên cây, làm lệch ranh giới tách từ mã → lan truyền lỗi và mất đồng bộ chuỗi ký hiệu sau đó.')])
     partial('uyen-6-L7','Mô hình mã hóa ảnh gồm những khối nào? Nêu chức năng của mapper, quantizer và symbol encoder.', [0,1],
       [('uyen-lt-2-16','Lượng tử hóa không khôi phục chính xác'),('uyen-6-L2','Sai số và tổn thất trong JPEG')],['Hỏi lại riêng khối gây mất thông tin và lý do'],['Cấu trúc và chức năng các khối mã hóa'])
     tf=original['uyen-6-L9']['steps']
@@ -138,13 +138,13 @@ def apply(records):
     by_id['uyen-lt-1-10']['steps']=deepcopy(original['uyen-lt-1-10']['steps'][:1])
     by_id['uyen-lt-2-5']['steps']=[deepcopy(original['uyen-lt-2-5']['steps'][0]),
       section('Mặt nạ sai phân ngang',
-              '• Đặt mặt nạ hàng (−1, 1) lên hai pixel kề nhau theo chiều ngang để tính hiệu mức xám điểm bên phải trừ điểm bên trái.\n'
-              '• Đáp ứng có trị tuyệt đối lớn cho biết mức xám biến thiên mạnh theo phương ngang (dấu hiệu có biên dọc):',
+              '• Mặt nạ hàng (−1, 1): tính hiệu mức xám điểm phải trừ điểm trái theo phương ngang x.\n'
+              '• |Gx| lớn ⇒ mức xám biến thiên mạnh theo chiều ngang (dấu hiệu biên dọc):',
               r'G_x(r,c)=I(r,c+1)-I(r,c)')]
     by_id['uyen-7-L3']['steps']=deepcopy(original['uyen-7-L3']['steps'][:3])+[
       section('Quan hệ bao hàm',
-              '• Theo định nghĩa hình thái chuẩn, phép mở làm thu hẹp tập đối tượng còn phép đóng làm mở rộng tập đối tượng.\n'
-              '• Trên miền xử lý nhất quán với gốc SE thuộc B, ta luôn có quan hệ bao hàm:',
+              '• Phép mở thu hẹp tập đối tượng; phép đóng mở rộng tập đối tượng.\n'
+              '• Khi gốc SE thuộc B, luôn thỏa quan hệ bao hàm:',
               r'A\circ B\subseteq A\subseteq A\bullet B')]
     for ident in ['uyen-lt-1-9','uyen-lt-1-10','uyen-lt-2-5','uyen-7-L3']:by_id[ident]['revision']=3
     assert len(REVIEW)==36

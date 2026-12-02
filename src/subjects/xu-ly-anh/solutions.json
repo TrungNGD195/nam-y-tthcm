@@ -1398,7 +1398,7 @@
         },
         {
           "lead": "Độ lớn gradient",
-          "text": "• Chuẩn Euclid: G = √(Gx² + Gy²); xấp xỉ nhanh trong thực hành: G ≈ |Gx| + |Gy|.\n• Không dùng tổng có dấu Gx + Gy vì hai thành phần trái dấu có thể triệt tiêu nhau tại biên:",
+          "text": "• Chuẩn Euclid: G = √(Gx² + Gy²); thực hành thường dùng G ≈ |Gx| + |Gy| để tránh bình phương và khai căn bậc hai, tính nhanh hơn mà vẫn giữ độ lớn không âm.\n• Không dùng tổng có dấu Gx + Gy vì hai thành phần trái dấu có thể triệt tiêu nhau tại biên:",
           "formula": "G=\\sqrt{G_x^2+G_y^2}\\approx |G_x|+|G_y|"
         }
       ],
@@ -7895,9 +7895,9 @@
         },
         {
           "lead": "Đánh giá việc chọn phương pháp và chọn lại cho hai biểu đồ I, I′.",
-          "text": "• Đánh giá: Lựa chọn ở (a) và (b) chưa phù hợp → cần hoán đổi hai phương pháp.\n• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 6 tách đuôi tối (0..6) khỏi nền sáng (7..9).\n• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 4,13 (T = 4).",
+          "text": "• Đánh giá: Lựa chọn ở (a) và (b) chưa phù hợp → cần hoán đổi hai phương pháp.\n• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 7 (vì t(7) = 640 ≤ 668,8 → a = 7, T = 2·7 − 7 = 7).\n• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 5,13 (T = 5).",
           "section": "Câu (c) — Đánh giá và chọn phương pháp",
-          "method": "• Đánh giá: Lựa chọn ở (a) và (b) chưa phù hợp → cần hoán đổi hai phương pháp.\n• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 6 tách đuôi tối (0..6) khỏi nền sáng (7..9).\n• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 4,13 (T = 4)."
+          "method": "• Đánh giá: Lựa chọn ở (a) và (b) chưa phù hợp → cần hoán đổi hai phương pháp.\n• Biểu đồ I → chọn Đối xứng nền: có 1 đỉnh nền trội tại g = 7 (250/760) và sườn phải đối xứng → ngưỡng T = 7 (vì t(7) = 640 ≤ 668,8 → a = 7, T = 2·7 − 7 = 7).\n• Biểu đồ I′ → chọn Đẳng điệu (ISODATA): trải rộng, có 2 cụm đỉnh (g = 3 và g = 5), không có đỉnh nền đơn áp đảo → hội tụ về T ≈ 5,13 (T = 5)."
         }
       ],
       "note": "Giữ đúng số liệu trong ngân hàng đề. Bản đáp án gọi một bài khác là 4.8 và còn thay 250 thành 120; không dùng bảng tính đó cho dữ kiện này. Ngân hàng không nêu quy ước phân vị rời rạc: dùng mức cuối không vượt p% như cách làm đáp án; xem thêm quy ước đạt p% ở bài cô Uyên chương 5.",
@@ -8344,7 +8344,7 @@
         },
         {
           "lead": "Độ lớn gradient",
-          "text": "• Chuẩn Euclid: G = √(Gx² + Gy²); xấp xỉ nhanh trong thực hành: G ≈ |Gx| + |Gy|.\n• Không dùng tổng có dấu Gx + Gy vì hai thành phần trái dấu có thể triệt tiêu nhau tại biên:",
+          "text": "• Chuẩn Euclid: G = √(Gx² + Gy²); thực hành thường dùng G ≈ |Gx| + |Gy| để tránh bình phương và khai căn bậc hai, tính nhanh hơn mà vẫn giữ độ lớn không âm.\n• Không dùng tổng có dấu Gx + Gy vì hai thành phần trái dấu có thể triệt tiêu nhau tại biên:",
           "formula": "G=\\sqrt{G_x^2+G_y^2}\\approx |G_x|+|G_y|"
         }
       ],
@@ -8410,11 +8410,11 @@
       "steps": [
         {
           "lead": "Khác biệt về trọng số",
-          "text": "• Mặt nạ Prewitt dùng trọng số bằng 1 ở hàng hoặc cột đi qua tâm (tỷ lệ 1–1–1), còn mặt nạ Sobel tăng trọng số ở vị trí giữa lên 2 (tỷ lệ 1–2–1).\n• Nhờ đó Sobel đặt trọng số lớn hơn cho các điểm ảnh nằm kề sát tâm theo phương vuông góc với hướng lấy đạo hàm."
+          "text": "• Prewitt: trọng số đều 1–1–1 ở hàng/cột qua tâm.\n• Sobel: tăng trọng số vị trí giữa lên 2 (tỷ lệ 1–2–1), ưu tiên điểm ảnh kề tâm theo phương vuông góc hướng đạo hàm."
         },
         {
           "lead": "Tác dụng",
-          "text": "• Bộ trọng số 1–2–1 của Sobel đóng vai trò bộ lọc làm trơn kiểu tam giác/xấp xỉ Gaussian theo phương vuông góc với hướng đạo hàm.\n• Tác dụng chính là giúp giảm ảnh hưởng của nhiễu tốt hơn so với trung bình đều 1–1–1 của Prewitt khi phát hiện biên."
+          "text": "• Trọng số 1–2–1 đóng vai trò làm trơn kiểu tam giác/xấp xỉ Gaussian theo phương vuông góc.\n• Tác dụng: khử nhiễu tốt hơn Prewitt (1–1–1) khi phát hiện biên."
         }
       ],
       "revision": 3,
@@ -10621,9 +10621,9 @@
         },
         {
           "lead": "Đánh giá việc chọn phương pháp và phân tích kết quả đổi chéo.",
-          "text": "• Ảnh I_A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 2 và g = 7), thung lũng g = 4..5 → hội tụ T = 4.\n• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 5.\n• Đổi chéo Đối xứng nền (90%) cho I_A: maxp = 7 chỉ chiếm 21/100 (không phải nền đơn trội) → a = 8, T = 2·7 − 8 = 6 (cắt lệch vào cụm sáng).\n• Đổi chéo Đẳng điệu cho I_B: dù ra T = 4 nhưng I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B.",
+          "text": "• Ảnh I_A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 2 và g = 7), thung lũng g = 4..5 → hội tụ T = 4.\n• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 4 (vì t(8) = 98 ≥ 95 → a = 8, T = 2·6 − 8 = 4).\n• Đổi chéo Đối xứng nền (90%) cho I_A: maxp = 7 chỉ chiếm 21/100 (không phải nền đơn trội) → a = 8, T = 2·7 − 8 = 6 (cắt lệch vào cụm sáng).\n• Đổi chéo Đẳng điệu cho I_B: hội tụ tại T = 6 (cắt ngay đỉnh nền maxp = 6) vì I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B.",
           "section": "Câu (c) — Đổi chéo và nhận xét",
-          "method": "• Ảnh I_A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 2 và g = 7), thung lũng g = 4..5 → hội tụ T = 4.\n• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 5.\n• Đổi chéo Đối xứng nền (90%) cho I_A: maxp = 7 chỉ chiếm 21/100 (không phải nền đơn trội) → a = 8, T = 2·7 − 8 = 6 (cắt lệch vào cụm sáng).\n• Đổi chéo Đẳng điệu cho I_B: dù ra T = 4 nhưng I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B."
+          "method": "• Ảnh I_A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 2 và g = 7), thung lũng g = 4..5 → hội tụ T = 4.\n• Ảnh I_B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 6 (48/100), sườn gần đối xứng → T = 4 (vì t(8) = 98 ≥ 95 → a = 8, T = 2·6 − 8 = 4).\n• Đổi chéo Đối xứng nền (90%) cho I_A: maxp = 7 chỉ chiếm 21/100 (không phải nền đơn trội) → a = 8, T = 2·7 − 8 = 6 (cắt lệch vào cụm sáng).\n• Đổi chéo Đẳng điệu cho I_B: hội tụ tại T = 6 (cắt ngay đỉnh nền maxp = 6) vì I_B không có 2 cụm cân đối → giữ nguyên Đẳng điệu cho I_A, Đối xứng nền cho I_B."
         }
       ],
       "note": "",
@@ -10855,9 +10855,9 @@
         },
         {
           "lead": "Đếm số cực đại cục bộ (đỉnh) trước và sau khi làm trơn và nhận xét.",
-          "text": "• Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên).\n• Trước khi làm trơn h(g) = [2, 6, 3, 7, 3, 1, 3, 1, 7, 3]: Có 4 đỉnh cục bộ tại g ∈ ['1', '3', '6', '8'] (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 7).\n• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,33; 3,67; 2,33; 1,67; 3,67; 3,67; 3,33] (trước làm tròn: g = 2 có 16/3 và plateau g = 7..8 cùng bằng 11/3 > 5/3 và > 10/3) ⇒ giảm còn 2 đỉnh tại g ∈ ['2', '7–8'] (ứng với hai cụm mức xám chính của ảnh).\n• Sau khi làm trơn với W = 5: h_s = [2,20; 4,20; 4,20; 4,00; 3,40; 3,00; 3,00; 3,00; 2,80; 2,20] (trước làm tròn: plateau g = 1..2 cùng bằng 21/5 = 4,20) ⇒ chỉ còn 2 đỉnh tại g ∈ ['2', '7'] (cửa sổ W = 5 quá rộng làm mất đỉnh thứ hai ở vùng sáng).\n• Nhận xét: Làm trơn biểu đồ tần suất giúp loại bỏ các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng (với W = 3), giúp chọn ngưỡng phân vùng chính xác hơn; tuy nhiên nếu chọn W quá lớn (như W = 5) sẽ làm bẹt cả hai đỉnh thật thành một khối.",
+          "text": "• Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên; đoạn bằng phẳng cao hơn hai bên tính là 1 đỉnh).\n• Trước khi làm trơn h(g) = [2, 6, 3, 7, 2, 1, 3, 1, 8, 3]: Có 4 đỉnh cục bộ tại g ∈ {1, 3, 6, 8} (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 8).\n• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,00; 3,33; 2,00; 1,67; 4,00; 4,00; 3,67] (trước làm tròn: g = 2 đạt 16/3 và plateau g = 7–8 cùng bằng 12/3 = 4 > 5/3 và > 11/3) ⇒ giảm còn 2 đỉnh tại g ∈ {2, 7–8}.\n• Sau khi làm trơn với W = 5: h_s = [2,20; 3,60; 4,00; 3,80; 3,20; 2,80; 3,00; 3,20; 3,00; 2,40] ⇒ còn 2 đỉnh tại g ∈ {2, 7}, nhưng cả hai đỉnh bị làm bẹt mạnh (4,00 và 3,20) và thung lũng giữa (2,80) bị nông hẳn.\n• Nhận xét: Làm trơn với W = 3 giúp khử các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng, giúp chọn ngưỡng phân vùng chính xác hơn; nếu chọn W quá lớn (như W = 5) các đỉnh thật bị làm bẹt và suy giảm biên độ rõ rệt.",
           "section": "Câu (c) — Đếm và nhận xét các đỉnh",
-          "method": "• Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên).\n• Trước khi làm trơn h(g) = [2, 6, 3, 7, 3, 1, 3, 1, 7, 3]: Có 4 đỉnh cục bộ tại g ∈ ['1', '3', '6', '8'] (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 7).\n• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,33; 3,67; 2,33; 1,67; 3,67; 3,67; 3,33] (trước làm tròn: g = 2 có 16/3 và plateau g = 7..8 cùng bằng 11/3 > 5/3 và > 10/3) ⇒ giảm còn 2 đỉnh tại g ∈ ['2', '7–8'] (ứng với hai cụm mức xám chính của ảnh).\n• Sau khi làm trơn với W = 5: h_s = [2,20; 4,20; 4,20; 4,00; 3,40; 3,00; 3,00; 3,00; 2,80; 2,20] (trước làm tròn: plateau g = 1..2 cùng bằng 21/5 = 4,20) ⇒ chỉ còn 2 đỉnh tại g ∈ ['2', '7'] (cửa sổ W = 5 quá rộng làm mất đỉnh thứ hai ở vùng sáng).\n• Nhận xét: Làm trơn biểu đồ tần suất giúp loại bỏ các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng (với W = 3), giúp chọn ngưỡng phân vùng chính xác hơn; tuy nhiên nếu chọn W quá lớn (như W = 5) sẽ làm bẹt cả hai đỉnh thật thành một khối."
+          "method": "• Quy tắc xác định đỉnh: Xét các điểm cực đại cục bộ trong miền trong (lớn hơn hai láng giềng ngay sát hai bên; đoạn bằng phẳng cao hơn hai bên tính là 1 đỉnh).\n• Trước khi làm trơn h(g) = [2, 6, 3, 7, 2, 1, 3, 1, 8, 3]: Có 4 đỉnh cục bộ tại g ∈ {1, 3, 6, 8} (g = 1 với h = 6; g = 3 với h = 7; g = 6 với h = 3; g = 8 với h = 8).\n• Sau khi làm trơn với W = 3: h_s = [2,67; 3,67; 5,33; 4,00; 3,33; 2,00; 1,67; 4,00; 4,00; 3,67] (trước làm tròn: g = 2 đạt 16/3 và plateau g = 7–8 cùng bằng 12/3 = 4 > 5/3 và > 11/3) ⇒ giảm còn 2 đỉnh tại g ∈ {2, 7–8}.\n• Sau khi làm trơn với W = 5: h_s = [2,20; 3,60; 4,00; 3,80; 3,20; 2,80; 3,00; 3,20; 3,00; 2,40] ⇒ còn 2 đỉnh tại g ∈ {2, 7}, nhưng cả hai đỉnh bị làm bẹt mạnh (4,00 và 3,20) và thung lũng giữa (2,80) bị nông hẳn.\n• Nhận xét: Làm trơn với W = 3 giúp khử các đỉnh nhiễu giả (như đỉnh nhỏ tại g = 6) để lộ rõ hai đỉnh chính và thung lũng giữa chúng, giúp chọn ngưỡng phân vùng chính xác hơn; nếu chọn W quá lớn (như W = 5) các đỉnh thật bị làm bẹt và suy giảm biên độ rõ rệt."
         }
       ],
       "note": "",
@@ -11682,11 +11682,11 @@
       "steps": [
         {
           "lead": "Thiết bị phát sáng",
-          "text": "• Màn hình, tivi và máy chiếu sử dụng nguyên lý phối màu cộng (hệ RGB).\n• Giải thích: Các thiết bị này trực tiếp phát ra ánh sáng từ nền tối và tạo màu bằng cách cộng chồng các chùm sáng Đỏ, Lục, Lam."
+          "text": "• Phối màu cộng (RGB): dùng cho màn hình, tivi, máy chiếu.\n• Cơ chế: phát sáng trực tiếp từ nền tối, cộng chồng các chùm sáng Đỏ, Lục, Lam."
         },
         {
           "lead": "Bề mặt phản xạ",
-          "text": "• Kỹ thuật in ấn và hội họa sử dụng nguyên lý phối màu trừ (hệ CMY/CMYK).\n• Giải thích: Mực in hoặc chất màu nằm trên giấy hấp thụ bớt một phần ánh sáng chiếu tới; mắt người chỉ nhìn thấy phần ánh sáng phản xạ còn lại."
+          "text": "• Phối màu trừ (CMY/CMYK): dùng cho in ấn, hội họa.\n• Cơ chế: mực hấp thụ bớt ánh sáng chiếu tới, mắt chỉ thấy phần ánh sáng phản xạ còn lại."
         }
       ],
       "revision": 3,
@@ -11973,7 +11973,7 @@
         },
         {
           "lead": "Mặt nạ sai phân ngang",
-          "text": "• Đặt mặt nạ hàng (−1, 1) lên hai pixel kề nhau theo chiều ngang để tính hiệu mức xám điểm bên phải trừ điểm bên trái.\n• Đáp ứng có trị tuyệt đối lớn cho biết mức xám biến thiên mạnh theo phương ngang (dấu hiệu có biên dọc):",
+          "text": "• Mặt nạ hàng (−1, 1): tính hiệu mức xám điểm phải trừ điểm trái theo phương ngang x.\n• |Gx| lớn ⇒ mức xám biến thiên mạnh theo chiều ngang (dấu hiệu biên dọc):",
           "formula": "G_x(r,c)=I(r,c+1)-I(r,c)"
         }
       ],
@@ -13046,7 +13046,7 @@
         },
         {
           "lead": "Ảnh hưởng của tỷ lệ tích lũy",
-          "text": "• Không nên chọn tỷ lệ tích lũy p% quá lớn vì sẽ đẩy mức phân vị a ra sâu phía đuôi phân bố, làm ngưỡng đối xứng T = 2·maxp − a bị kéo lệch khỏi ranh giới thực.\n• Với biểu đồ tần suất rời rạc, phải áp dụng nhất quán quy tắc chọn mức phân vị a (mức đầu tiên đạt p% hoặc mức cuối cùng không vượt p%) theo đúng quy ước của đề."
+          "text": "• Không chọn p% quá lớn: đẩy phân vị a ra xa về đuôi, làm ngưỡng T = 2·maxp − a bị kéo lệch khỏi ranh giới thực.\n• Quy ước rời rạc: giữ nhất quán cách lấy a (đầu tiên đạt ≥ p% hoặc cuối cùng ≤ p%)."
         }
       ],
       "revision": 3,
@@ -13257,7 +13257,7 @@
         },
         {
           "lead": "Trung bình hình học",
-          "text": "• Lấy căn bậc số phần tử (mn) của tích các giá trị mức xám trong cửa sổ lọc.\n• Tác dụng: Giảm nhiễu Gaussian tương đương trung bình số học nhưng giữ chi tiết ảnh tốt hơn (tuy nhiên đầu ra bằng 0 nếu trong cửa sổ có điểm bằng 0)."
+          "text": "• Công thức: căn bậc mn của tích các mức xám trong cửa sổ.\n• Tác dụng: khử nhiễu Gaussian tốt, giữ chi tiết hơn TB số học; đầu ra = 0 nếu có pixel = 0."
         },
         {
           "lead": "Trung bình điều hòa và phản điều hòa",
@@ -13265,7 +13265,7 @@
         },
         {
           "lead": "Bộ lọc min và max",
-          "text": "• Bộ lọc Min: Lấy giá trị nhỏ nhất trong cửa sổ, dùng để loại bỏ các điểm nhiễu sáng kiểu muối (salt).\n• Bộ lọc Max: Lấy giá trị lớn nhất trong cửa sổ, dùng để loại bỏ các điểm nhiễu tối kiểu tiêu (pepper); cả hai bộ lọc đều làm co hoặc giãn kích thước vùng sáng/tối."
+          "text": "• Lọc Min: lấy giá trị nhỏ nhất → khử nhiễu muối (xung sáng), làm co vùng sáng.\n• Lọc Max: lấy giá trị lớn nhất → khử nhiễu tiêu (xung tối), làm giãn vùng sáng."
         },
         {
           "lead": "Điểm giữa và trung bình cắt tỉa",
@@ -15016,9 +15016,9 @@
         },
         {
           "lead": "Xác định loại nhiễu trong cửa sổ và đánh giá mức độ phù hợp của từng bộ lọc.",
-          "text": "• Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).\n• Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).\n• Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.\n• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (24,85) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.",
+          "text": "• Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).\n• Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).\n• Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.\n• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (25,09) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0.",
           "section": "Câu (b) — Nhận diện nhiễu và chọn bộ lọc",
-          "method": "• Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).\n• Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).\n• Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.\n• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (24,85) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0."
+          "method": "• Loại nhiễu trong cửa sổ: Có 7 điểm nền đồng đều quanh mức 24..27 nhưng xuất hiện 1 xung tối cực tiểu (3) và 1 xung sáng cực đại (200), đây là nhiễu muối tiêu (nhiễu xung lưỡng cực).\n• Bộ lọc phù hợp nhất: Lọc trung vị (M = 25) và lọc trung bình cắt tỉa alpha với d = 2 (A = 25,28571) vì loại bỏ trực tiếp cả hai xung cực trị 3 và 200 ở hai đầu dãy, trả về mức xám sát với vùng nền thực (24..27).\n• Các bộ lọc thống kê cực trị không phù hợp: Max (200), Min (3) và Điểm giữa (101,5) bị quyết định hoàn toàn bởi hai xung nhiễu cực trị.\n• Các bộ lọc trung bình không phù hợp: Trung bình số học (42,22) bị xung 200 kéo vọt lên cao; trung bình hình học (25,09) chỉ tình cờ gần nền do hai xung 3 và 200 bù trừ nhân tính nhưng sẽ suy giảm về 0 nếu điểm nhiễu tiêu nhận giá trị 0."
         }
       ],
       "note": "",
@@ -15450,9 +15450,9 @@
         },
         {
           "lead": "Nhận xét việc chọn phương pháp và kết quả khi hoán đổi.",
-          "text": "• Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.\n• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 3.\n• Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).\n• Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5.",
+          "text": "• Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.\n• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 4 (vì t(6) = 405 ≤ 427,8 → a = 6, T = 2·5 − 6 = 4).\n• Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).\n• Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5.",
           "section": "Câu (c) — Đổi chéo và nhận xét",
-          "method": "• Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.\n• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 3.\n• Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).\n• Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5."
+          "method": "• Ảnh A → Đẳng điệu (đúng): biểu đồ 2 đỉnh rõ (g = 1 và g = 7), thung lũng g = 4 → hội tụ đúng T = 4.\n• Ảnh B → Đối xứng nền (đúng): 1 đỉnh nền trội tại maxp = 5 (160/465), 2 sườn gần đối xứng → T = 4 (vì t(6) = 405 ≤ 427,8 → a = 6, T = 2·5 − 6 = 4).\n• Đổi chéo Đối xứng nền cho A: maxp = 1 lệch hẳn về tối, phân vị 92% tại a = 7 → T = 2·1 − 7 = −5 (ngoài miền [0, 9], vô nghĩa).\n• Đổi chéo Đẳng điệu cho B: B chỉ có 1 đỉnh đơn tại 5 → thuật toán cắt đôi đỉnh nền tại T = 5."
         }
       ],
       "note": "Chương 3 quy định phân vị cuối không vượt p%; khác quy ước đầu tiên đạt p% của chương 5. Kết quả được tính theo từng đề, không trộn quy ước.",
@@ -15624,7 +15624,7 @@
       "steps": [
         {
           "lead": "Hai ví dụ phối màu",
-          "text": "• Ví dụ phối màu cộng (hệ RGB): Chồng ánh sáng Đỏ (Red) với ánh sáng Lục (Green) tạo ra ánh sáng màu Vàng (Yellow).\n• Ví dụ phối màu trừ (hệ CMY lý tưởng): Trộn mực Lục lam (Cyan) với mực Vàng (Yellow) tạo ra màu Lục (Green) vì hai mực hấp thụ thành phần đỏ và lam, chỉ phản xạ ánh sáng lục."
+          "text": "• Phối màu cộng (RGB): Đỏ (Red) + Lục (Green) → ánh sáng Vàng (Yellow).\n• Phối màu trừ (CMY lý tưởng): Lục lam (Cyan) + Vàng (Yellow) → màu Lục (Green) do hấp thụ đỏ và lam."
         }
       ],
       "revision": 3,
@@ -15692,7 +15692,7 @@
       "steps": [
         {
           "lead": "Ứng dụng chọn và hiệu chỉnh màu",
-          "text": "• HSV và HSL được dùng phổ biến trong các bảng chọn màu (color picker) và công cụ chỉnh sửa ảnh đồ họa vì tách độc lập tông màu (H), độ bão hòa (S) và độ sáng (V/L).\n• Người dùng có thể giữ nguyên tông màu chủ đạo rồi tăng/giảm riêng độ rực (S) hoặc độ sáng (V/L) một cách trực quan, thay vì phải căn chỉnh đồng thời cả ba kênh R, G, B."
+          "text": "• Dùng trong bảng chọn màu (color picker) và công cụ chỉnh sửa đồ họa nhờ tách riêng H, S, V/L.\n• Chỉnh trực quan: giữ nguyên tông màu (H), điều chỉnh độc lập độ bão hòa (S) và độ sáng (V/L) thay vì chỉnh cả 3 kênh RGB."
         }
       ],
       "revision": 3,
@@ -17122,7 +17122,7 @@
       "steps": [
         {
           "lead": "Hình thái học và SE",
-          "text": "• Xử lý ảnh hình thái học phân tích, biến đổi hình dạng/cấu trúc đối tượng (lọc nhiễu, tách biên, lấp lỗ, thành phần liên thông).\n• Phần tử cấu trúc (SE): mặt nạ nhỏ có hình dạng xác định, gồm các ô hoạt động (1) và điểm gốc (thường ở tâm)."
+          "text": "• Hình thái học (Morphology): phân tích, biến đổi hình dạng/cấu trúc đối tượng; thường dùng ở giai đoạn hậu xử lý sau phân ngưỡng/phân vùng (lọc nhiễu, tách biên, lấp lỗ, thành phần liên thông) trước mô tả và nhận dạng.\n• Phần tử cấu trúc (SE): mặt nạ nhỏ có hình dạng xác định, gồm các ô hoạt động (1) và điểm gốc (thường ở tâm)."
         },
         {
           "lead": "Fit và hit",
@@ -17254,7 +17254,7 @@
         },
         {
           "lead": "Quan hệ bao hàm",
-          "text": "• Theo định nghĩa hình thái chuẩn, phép mở làm thu hẹp tập đối tượng còn phép đóng làm mở rộng tập đối tượng.\n• Trên miền xử lý nhất quán với gốc SE thuộc B, ta luôn có quan hệ bao hàm:",
+          "text": "• Phép mở thu hẹp tập đối tượng; phép đóng mở rộng tập đối tượng.\n• Khi gốc SE thuộc B, luôn thỏa quan hệ bao hàm:",
           "formula": "A\\circ B\\subseteq A\\subseteq A\\bullet B"
         }
       ],
@@ -17364,7 +17364,7 @@
         },
         {
           "lead": "Các lệnh MATLAB",
-          "text": "• Đệm viền 0 (`padarray`) cho khớp quy ước ngoài khung = 0, gọi `imerode`, cắt lại cỡ gốc rồi lấy `A & ~E`:",
+          "text": "• Lưu ý quy ước ngoài biên: MATLAB mặc định `imerode` trên ảnh nhị phân đệm ngoài khung bằng 1 (khác quy ước bài tập đệm 0) → phải đệm viền 0 (`padarray`), gọi `imerode`, cắt lại cỡ gốc rồi lấy `A & ~E`:",
           "blocks": [
             {
               "type": "code",
@@ -19082,7 +19082,7 @@
           "lead": "Tính ảnh mở A ∘ B = (A ⊖ B) ⊕ B và ảnh đóng A • B = (A ⊕ B) ⊖ B với SE vuông 3×3.",
           "formula": "O=(A\\ominus B)\\oplus B,\\quad C=(A\\oplus B)\\ominus B",
           "substitution": "• Phép mở O = A ∘ B: Khi co A bằng SE vuông 3×3, chỉ có duy nhất 2 vị trí tâm là (4,6) và (5,6) có đủ cửa sổ 3×3 toàn 1 ⇒ A ⊖ B có 2 điểm 1. Giãn lại A ⊖ B thu được O gồm khối 4×3 bên phải (12 điểm 1: hàng 3..6, cột 5..7).\n• Phép đóng C = A • B: Giãn A bằng SE vuông 3×3 rồi co lại thu được C gồm 27 điểm 1 (lấp đầy lỗ (4,4) và các góc lõm (2,5), (2,6), (6,2), (6,3), (6,4)).",
-          "result": "Thu được ma trận ảnh mở O = A ∘ B (12 điểm 1) và ảnh đóng C = A • B (24 điểm 1) như trên.",
+          "result": "Thu được ma trận ảnh mở O = A ∘ B (12 điểm 1) và ảnh đóng C = A • B (27 điểm 1) như trên.",
           "blocks": [
             {
               "type": "matrix",
@@ -19319,14 +19319,14 @@
         },
         {
           "lead": "Kiểm tra trực tiếp quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B trên từng điểm ảnh.",
-          "text": "• Số lượng điểm ảnh bằng 1 trên ba ma trận: ảnh mở O = A ∘ B có 12 điểm 1, ảnh gốc A có 21 điểm 1 và ảnh đóng C = A • B có 24 điểm 1.\n• Kiểm tra A ∘ B ⊆ A: Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A.\n• Kiểm tra A ⊆ A • B: Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng chỉ bổ sung thêm 3 điểm 1 tại lỗ (4,4) và hai góc lõm (2,5), (2,6)).\n• Kết luận: Quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được.",
+          "text": "• Số lượng điểm ảnh bằng 1 trên ba ma trận: ảnh mở O = A ∘ B có 12 điểm 1, ảnh gốc A có 21 điểm 1 và ảnh đóng C = A • B có 27 điểm 1.\n• Kiểm tra A ∘ B ⊆ A: Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A.\n• Kiểm tra A ⊆ A • B: Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng bổ sung thêm 6 điểm 1 tại lỗ (4,4) và các góc lõm (2,5), (2,6), (6,2), (6,3), (6,4)).\n• Kết luận: Quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được.",
           "section": "Câu (b) — Kiểm tra bao hàm",
-          "method": "• Số lượng điểm ảnh bằng 1 trên ba ma trận: ảnh mở O = A ∘ B có 12 điểm 1, ảnh gốc A có 21 điểm 1 và ảnh đóng C = A • B có 24 điểm 1.\n• Kiểm tra A ∘ B ⊆ A: Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A.\n• Kiểm tra A ⊆ A • B: Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng chỉ bổ sung thêm 3 điểm 1 tại lỗ (4,4) và hai góc lõm (2,5), (2,6)).\n• Kết luận: Quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được."
+          "method": "• Số lượng điểm ảnh bằng 1 trên ba ma trận: ảnh mở O = A ∘ B có 12 điểm 1, ảnh gốc A có 21 điểm 1 và ảnh đóng C = A • B có 27 điểm 1.\n• Kiểm tra A ∘ B ⊆ A: Toàn bộ 12 điểm bằng 1 của ảnh mở A ∘ B (khối chữ nhật hàng 3..6, cột 5..7) đều là điểm bằng 1 trong ảnh gốc A.\n• Kiểm tra A ⊆ A • B: Toàn bộ 21 điểm bằng 1 của ảnh gốc A đều vẫn giữ giá trị 1 trong ảnh đóng A • B (ảnh đóng bổ sung thêm 6 điểm 1 tại lỗ (4,4) và các góc lõm (2,5), (2,6), (6,2), (6,3), (6,4)).\n• Kết luận: Quan hệ bao hàm A ∘ B ⊆ A ⊆ A • B được nghiệm đúng hoàn toàn trên kết quả tính được."
         },
         {
           "lead": "Tính (A ∘ B) ∘ B và (A • B) • B, so sánh với câu (a) và rút ra tính chất.",
           "formula": "(A\\circ B)\\circ B=A\\circ B,\\quad (A\\bullet B)\\bullet B=A\\bullet B",
-          "substitution": "• Mở lần 2 trên O = A ∘ B (khối đặc 4×3 ở hàng 3..6, cột 5..7): khi co O bằng SE 3×3 thu được đúng 2 điểm (4,6), (5,6); giãn lại bằng SE 3×3 thu được lại chính khối 4×3 ban đầu ⇒ (A ∘ B) ∘ B = A ∘ B.\n• Đóng lần 2 trên C = A • B: giãn C bằng SE 3×3 rồi co lại vẫn thu được đúng 24 điểm 1 của C ⇒ (A • B) • B = A • B.",
+          "substitution": "• Mở lần 2 trên O = A ∘ B (khối đặc 4×3 ở hàng 3..6, cột 5..7): khi co O bằng SE 3×3 thu được đúng 2 điểm (4,6), (5,6); giãn lại bằng SE 3×3 thu được lại chính khối 4×3 ban đầu ⇒ (A ∘ B) ∘ B = A ∘ B.\n• Đóng lần 2 trên C = A • B: giãn C bằng SE 3×3 rồi co lại vẫn thu được đúng 27 điểm 1 của C ⇒ (A • B) • B = A • B.",
           "result": "Kết quả áp dụng phép mở hoặc phép đóng lần thứ hai với cùng phần tử cấu trúc B không làm ảnh thay đổi so với lần thứ nhất. Đây là tính chất lũy đẳng (idempotence) của phép mở và phép đóng.",
           "blocks": [
             {
@@ -22364,7 +22364,7 @@
       "steps": [
         {
           "lead": "Trường hợp tính toán thực tế",
-          "text": "• Trong tính toán thực tế, phép nhân với các hệ số lượng giác cosin dùng số thực dấu chấm động có độ chính xác hữu hạn nên việc làm tròn hoặc cắt số sinh ra sai lệch số học rất nhỏ khi biến đổi DCT/IDCT.\n• Về mặt lý thuyết toán học, DCT vẫn là phép biến đổi trực giao khả nghịch hoàn toàn; sai số làm tròn số học không làm thay đổi bản chất khả nghịch lý thuyết này."
+          "text": "• Thực tế tính toán: dùng số dấu chấm động hữu hạn để nhân hệ số cosin nên sinh sai số làm tròn rất nhỏ khi biến đổi DCT/IDCT.\n• Về lý thuyết: DCT vẫn là phép biến đổi trực giao khả nghịch 100%, không tự làm mất thông tin."
         }
       ],
       "revision": 3,
@@ -22568,7 +22568,7 @@
         },
         {
           "lead": "Ảnh hưởng của lỗi bit",
-          "text": "• Các từ mã Huffman có độ dài bit thay đổi khác nhau.\n• Chỉ một bit bị đảo trên đường truyền sẽ làm đổi nhánh đi trên cây giải mã và làm lệch ranh giới bắt đầu của các từ mã kế tiếp, khiến một chuỗi nhiều ký hiệu phía sau bị giải mã sai hoặc mất đồng bộ."
+          "text": "• Từ mã Huffman có độ dài thay đổi (variable-length).\n• Đảo 1 bit → rẽ sai nhánh trên cây, làm lệch ranh giới tách từ mã → lan truyền lỗi và mất đồng bộ chuỗi ký hiệu sau đó."
         }
       ],
       "revision": 3,
@@ -24261,7 +24261,7 @@
         {
           "lead": "Tính dung lượng trước/sau nén và tỷ lệ nén CR.",
           "formula": "n_1=M\\cdot N\\cdot b_{\\text{pixel}},\\quad n_2=N_{\\text{ma}}\\cdot b_{\\text{ma}},\\quad C_R=\\frac{n_1}{n_2}",
-          "substitution": "• Dung lượng ảnh gốc: n₁ = 4 × 4 × 8 = 128 bit.\n• Dung lượng sau mã hóa (10 từ mã, mỗi từ mã 9 bit): n₂ = 10 × 9 = 90 bit.\n• Tỷ lệ nén: CR = n₁ / n₂ = 128 / 90 ≈ 1.42222.\n• Nhận xét hiệu quả nén: Các chuỗi mức xám lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 128 bit xuống 90 bit (CR > 1).",
+          "substitution": "• Dung lượng ảnh gốc: n₁ = 4 × 4 × 8 = 128 bit.\n• Dung lượng sau mã hóa (10 từ mã, mỗi từ mã 9 bit): n₂ = 10 × 9 = 90 bit.\n• Tỷ lệ nén: CR = n₁ / n₂ = 128 / 90 ≈ 1.42222.\n• Nhận xét hiệu quả nén: Các chuỗi lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 128 bit xuống 90 bit (CR > 1).",
           "result": "Kết quả: n₁ = 128 bit, n₂ = 90 bit, tỷ lệ nén CR ≈ 1.42222.",
           "section": "Bài giải",
           "symbols": "n₁ là tổng số bit dữ liệu trước khi mã hóa; n₂ là tổng số bit sau khi mã hóa; CR = n₁ / n₂ là tỷ lệ nén; M, N là kích thước ảnh; b_pixel và b_mã là số bit cho mỗi điểm ảnh và mỗi từ mã.",
@@ -24530,7 +24530,7 @@
         {
           "lead": "Tính dung lượng trước/sau nén và tỷ lệ nén CR.",
           "formula": "n_1=M\\cdot N\\cdot b_{\\text{pixel}},\\quad n_2=N_{\\text{ma}}\\cdot b_{\\text{ma}},\\quad C_R=\\frac{n_1}{n_2}",
-          "substitution": "• Dung lượng ảnh gốc: n₁ = 4 × 9 × 1 = 36 bit.\n• Dung lượng sau mã hóa (8 từ mã, mỗi từ mã 4 bit): n₂ = 8 × 4 = 32 bit.\n• Tỷ lệ nén: CR = n₁ / n₂ = 36 / 32 ≈ 1.125.\n• Nhận xét hiệu quả nén: Các chuỗi mức xám lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 128 bit xuống 90 bit (CR > 1).",
+          "substitution": "• Dung lượng ảnh gốc: n₁ = 4 × 9 × 1 = 36 bit.\n• Dung lượng sau mã hóa (8 từ mã, mỗi từ mã 4 bit): n₂ = 8 × 4 = 32 bit.\n• Tỷ lệ nén: CR = n₁ / n₂ = 36 / 32 ≈ 1.125.\n• Nhận xét hiệu quả nén: Các chuỗi lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 36 bit xuống 32 bit (CR > 1).",
           "result": "Kết quả: n₁ = 36 bit, n₂ = 32 bit, tỷ lệ nén CR ≈ 1.125.",
           "section": "Bài giải",
           "symbols": "n₁ là tổng số bit dữ liệu trước khi mã hóa; n₂ là tổng số bit sau khi mã hóa; CR = n₁ / n₂ là tỷ lệ nén; M, N là kích thước ảnh; b_pixel và b_mã là số bit cho mỗi điểm ảnh và mỗi từ mã.",

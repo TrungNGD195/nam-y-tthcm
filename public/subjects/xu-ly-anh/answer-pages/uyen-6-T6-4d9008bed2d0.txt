@@ -48,5 +48,5 @@ Công thức: n_1=M\cdot N\cdot b_{\text{pixel}},\quad n_2=N_{\text{ma}}\cdot b_
 Thực hiện: • Dung lượng ảnh gốc: n₁ = 4 × 9 × 1 = 36 bit.
 • Dung lượng sau mã hóa (8 từ mã, mỗi từ mã 4 bit): n₂ = 8 × 4 = 32 bit.
 • Tỷ lệ nén: CR = n₁ / n₂ = 36 / 32 ≈ 1.125.
-• Nhận xét hiệu quả nén: Các chuỗi mức xám lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 128 bit xuống 90 bit (CR > 1).
+• Nhận xét hiệu quả nén: Các chuỗi lặp lại được thay bằng một từ mã giúp giảm dung lượng dữ liệu từ 36 bit xuống 32 bit (CR > 1).
 Kết luận: Kết quả: n₁ = 36 bit, n₂ = 32 bit, tỷ lệ nén CR ≈ 1.125.
