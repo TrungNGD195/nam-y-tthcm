@@ -2,6 +2,7 @@ import type { Bank, Concept, Deck, LessonSection, Progress, Question, Session, S
 import { checkCurrent, createSession, enableImmediateExamFeedback, finishSession, needsReview, normalize, scoreSession, selectQuestions, toggleBookmark } from '../../core/engine.ts';
 import { emptyProgress, loadProgress, parseProgress, saveProgress, storageKey } from '../../core/storage.ts';
 import { button, durationText, emphasize, esc, icon, link, pill, progressBar, promptText, referencesHtml, sourceDetails, sourceName, sourceLocation, renderBlocks } from '../../shared/ui.ts';
+import { isSoundEnabled, playAnswerSound, toggleSound } from '../../shared/sound.ts';
 
 import { resolveRoute, scopeSubjectLinks, subjectHref } from '../../app/router.ts';
 import { subjects } from '../../app/subjects.ts';
@@ -36,6 +37,7 @@ let keywordQuery = '';
 let keywordFilter = 'all';
 let keywordHidden = true;
 let resultFilter = 'all';
+let soundOn = isSoundEnabled();
 const revealed = new Set<string>();
 const activeLesson = new Map<number, string>();
 const cmap = new Map(bank.concepts.map(c => [c.id,c]));
@@ -302,7 +304,7 @@ function quizPage(): string {
   const showAnswer=(s.mode==='practice'||s.examFeedback==='immediate')&&item.checked;
   const record=progress.records[q.id];
   const rep=progress.reports?.[q.id];
-  return `<div class="quiz-header"><div><div class="eyebrow">${s.examFeedback==='immediate'?'LUYỆN ĐỀ':s.mode==='practice'?'LUYỆN TẬP':'THI THỬ'} · ${esc(s.deck.title)}</div><h1>Từng câu một, vững từng ý.</h1><div class="quiz-top-meta">${s.examFeedback==='immediate'?'Chọn đáp án để xem ngay lời giải và keyword':s.mode==='practice'?'Lời giải hiện sau khi kiểm tra':'Đáp án được giữ kín đến khi nộp bài'} · ${s.items.length} câu</div></div>${button('save-exit','Lưu và thoát','btn')}</div>
+  return `<div class="quiz-header"><div><div class="eyebrow">${s.examFeedback==='immediate'?'LUYỆN ĐỀ':s.mode==='practice'?'LUYỆN TẬP':'THI THỬ'} · ${esc(s.deck.title)}</div><h1>Từng câu một, vững từng ý.</h1><div class="quiz-top-meta">${s.examFeedback==='immediate'?'Chọn đáp án để xem ngay lời giải và keyword':s.mode==='practice'?'Lời giải hiện sau khi kiểm tra':'Đáp án được giữ kín đến khi nộp bài'} · ${s.items.length} câu</div></div><div class="row wrap">${button('toggle-sound',`${icon(soundOn?'volume':'volumeOff')} ${soundOn?'Âm thanh: Bật':'Âm thanh: Tắt'}`,'btn small ghost',`aria-pressed="${soundOn}" title="Bật/tắt hiệu ứng âm thanh khi chọn đáp án"`)}${button('save-exit','Lưu và thoát','btn')}</div></div>
     <div class="question-progress"><div class="progress-caption"><span>Đã trả lời ${answered}/${s.items.length}</span><span>${s.mode==='exam'&&s.deadline?`<span id="timer" class="quiz-timer" aria-label="Thời gian còn lại">${durationText(s.deadline-Date.now())}</span>`:`Câu ${s.cursor+1}/${s.items.length}`}</span></div>${progressBar(answered/s.items.length*100,'Tiến độ lượt làm')}</div>
     <div class="quiz-layout"><section class="panel question-card" data-quiz><div class="question-head"><div class="row wrap">${pill('CHƯƠNG '+q.chapter)}${q.tags.map(tag=>subject.collections.flatMap(c=>c.filters).find(f=>f.tag===tag)?.label).filter(Boolean).map(label=>pill(label!,'orange')).join('')}${q.originType==='converted'?pill('ĐÃ BIÊN TẬP'):''}${rep?pill('ĐÃ BÁO ĐÁP ÁN SAI','red'):''}</div><div class="row">${button('open-report',`${icon('info')} ${rep?'Đã báo sai':'Báo đáp án sai'}`,'btn small report-btn '+(rep?'active':''),`data-id="${q.id}" aria-pressed="${!!rep}"`)}${button('bookmark',icon('flag'),'icon-button bookmark '+(record?.bookmarked?'active':''),`data-id="${q.id}" aria-label="${record?.bookmarked?'Bỏ đánh dấu':'Đánh dấu'} câu này" aria-pressed="${!!record?.bookmarked}"`)}</div></div>
     ${reportNoticeHtml(q)}
@@ -403,10 +405,21 @@ function current(): {session: Session; item: Session['items'][number]; question:
   const session=progress.activeSession;if(!session)return null;
   const item=session.items[session.cursor],question=qmap.get(item.questionId);return question?{session,item,question}:null;
 }
+function gradeCurrent(): void {
+  const c=current();if(!c||c.item.checked||c.item.selectedOptionId===null)return;
+  const correct=c.item.selectedOptionId===c.question.correctOptionId;
+  progress=checkCurrent(progress,qmap);
+  playAnswerSound(correct?'correct':'incorrect');
+  persist();render();
+}
 function choose(optionId: string): void {
   const c=current();if(!c||c.item.checked||!c.question.options.some(o=>o.id===optionId))return;
   c.item.selectedOptionId=optionId;
-  if(c.session.examFeedback==='immediate')progress=checkCurrent(progress,qmap);
+  if(c.session.examFeedback==='immediate'){
+    const correct=optionId===c.question.correctOptionId;
+    progress=checkCurrent(progress,qmap);
+    playAnswerSound(correct?'correct':'incorrect');
+  }
   persist();render();
 }
 function nextQuestion(): void {
@@ -491,7 +504,8 @@ document.addEventListener('click',event=>{
       if(!pendingStart)break;const next=pendingStart;pendingStart=null;progress.activeSession=null;dialog.close();begin(next.deck,next.mode,next.minutes,next.specific);break;
     }
     case 'choose':choose(target.dataset.option!);break;
-    case 'check':progress=checkCurrent(progress,qmap);persist();render();break;
+    case 'check':gradeCurrent();break;
+    case 'toggle-sound':soundOn=toggleSound();render();break;
     case 'hint':{const c=current();if(c&&c.session.mode==='practice'&&!c.item.checked){c.item.usedHint=true;persist();render();}break;}
     case 'bookmark':{const q=qmap.get(target.dataset.id!);if(q){progress=toggleBookmark(progress,q);persist();render();}break;}
     case 'previous':{const c=current();if(c&&c.session.cursor>0){c.session.cursor--;persist();render();focusQuestion();}break;}
@@ -554,7 +568,7 @@ document.addEventListener('keydown',event=>{
     if(action&&!['choose','check','next'].includes(action))return;
     if(target.closest('a,summary'))return;
     event.preventDefault();
-    if(c.session.mode==='practice'&&!c.item.checked){progress=checkCurrent(progress,qmap);persist();render();}
+    if(c.session.mode==='practice'&&!c.item.checked)gradeCurrent();
     else nextQuestion();
   }
 }, { signal: events.signal });

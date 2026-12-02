@@ -151,6 +151,49 @@ test('wrong-answer report flags question, persists on reload, appears in review/
   expect((await readProgress(page)).reports?.[qid]).toBeUndefined();
 });
 
+test('answer sound effects play for correct/incorrect answers and mute toggle persists',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{
+    (window as any).__oscCalls=0;
+    const orig=AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator=function(){
+      (window as any).__oscCalls++;
+      return orig.apply(this,arguments as any);
+    };
+  });
+  await page.goto('/#/mon/tthcm/chuong/1');
+  await page.locator('[data-action=start]').click();
+  await expect(page.locator('[data-action=toggle-sound]')).toHaveAttribute('aria-pressed','true');
+  let p=await readProgress(page);
+  const q1=qmap.get(p.activeSession.items[0].questionId)!;
+  await page.locator(`[data-option="${q1.correctOptionId}"]`).click();
+  await page.locator('[data-action=check]').click();
+  const afterCorrect=await page.evaluate(()=>(window as any).__oscCalls);
+  expect(afterCorrect).toBeGreaterThan(0);
+
+  await page.locator('[data-action=next]').click();
+  p=await readProgress(page);
+  const q2=qmap.get(p.activeSession.items[1].questionId)!;
+  const wrong=q2.options.find((o:any)=>o.id!==q2.correctOptionId).id;
+  await page.locator(`[data-option="${wrong}"]`).click();
+  await page.locator('[data-action=check]').click();
+  const afterWrong=await page.evaluate(()=>(window as any).__oscCalls);
+  expect(afterWrong).toBeGreaterThan(afterCorrect);
+
+  await page.locator('[data-action=toggle-sound]').click();
+  await expect(page.locator('[data-action=toggle-sound]')).toHaveAttribute('aria-pressed','false');
+  await page.reload();
+  await expect(page.locator('[data-action=toggle-sound]')).toHaveAttribute('aria-pressed','false');
+  await page.locator('[data-action=next]').click();
+  p=await readProgress(page);
+  const q3=qmap.get(p.activeSession.items[2].questionId)!;
+  await page.locator(`[data-option="${q3.correctOptionId}"]`).click();
+  await page.locator('[data-action=check]').click();
+  await expect(page.locator('.feedback')).toBeVisible();
+  expect(await page.evaluate(()=>(window as any).__oscCalls)).toBe(0);
+  expect(errors).toEqual([]);
+});
+
 for(const viewport of [{width:1366,height:768},{width:1920,height:1080},{width:390,height:844},{width:683,height:384}]){
   test(`layout and navigation at ${viewport.width}×${viewport.height}`,async({page})=>{
     await page.setViewportSize(viewport);await page.goto('/#/mon/tthcm/');
