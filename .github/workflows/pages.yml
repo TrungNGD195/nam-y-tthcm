@@ -30,7 +30,13 @@ jobs:
       - run: python scripts/content/xu-ly-anh/verify.py
       - run: python scripts/content/xu-ly-anh/verify_documents.py
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - name: Configure browser for Playwright
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "PLAYWRIGHT_CHROME_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - run: npm run test:e2e
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
