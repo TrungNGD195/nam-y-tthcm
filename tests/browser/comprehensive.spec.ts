@@ -19,9 +19,16 @@ test('comprehensive papers are discoverable, complete, balanced and support full
   await page.locator('[data-action=start-paper][data-paper="01"]').click();
   await expect(page.locator('.question-num')).toHaveCount(60);
   await expect(page.locator('.feedback')).toHaveCount(0);await expect(page.locator('[data-action=hint]')).toHaveCount(0);
+  await expect(page.locator('[data-action=check]')).toBeDisabled();
   let p=await progress(page);const ids=p.activeSession.items.map((i:any)=>i.questionId);const deadline=p.activeSession.deadline;
   expect(new Set(ids).size).toBe(60);expect(p.activeSession.deck.kind).toBe('comprehensive');
+  const firstWrong=qmap.get(ids[0])!.options.find((o:any)=>o.id!==qmap.get(ids[0])!.correctOptionId)!;
+  await page.locator(`[data-option="${firstWrong.id}"]`).click();
+  await expect(page.locator('.feedback')).toHaveCount(0);
+  await expect(page.locator('[data-action=check]')).toBeEnabled();
   await page.locator(`[data-option="${qmap.get(ids[0])!.correctOptionId}"]`).click();
+  await expect(page.locator('.feedback')).toHaveCount(0);
+  await page.locator('[data-action=check]').click();
   await expect(page.locator('.feedback')).toContainText('Chính xác');
   await expect(page.locator('.correct-answer')).toContainText(qmap.get(ids[0])!.options.find((o:any)=>o.id===qmap.get(ids[0])!.correctOptionId).text);
   await expect(page.locator('.feedback .keyword-chip').first()).toBeVisible();
@@ -33,6 +40,8 @@ test('comprehensive papers are discoverable, complete, balanced and support full
   await page.locator('[data-action=next]').click();
   const second=qmap.get(ids[1])!,wrong=second.options.find((o:any)=>o.id!==second.correctOptionId)!;
   await page.locator(`[data-option="${wrong.id}"]`).click();
+  await expect(page.locator('.feedback')).toHaveCount(0);
+  await page.keyboard.press('Enter');
   await expect(page.locator('.feedback.wrong')).toBeVisible();
   await expect(page.locator(`[data-option="${second.correctOptionId}"]`)).toHaveClass(/correct/);
   await expect(page.locator(`[data-option="${wrong.id}"]`)).toHaveClass(/incorrect/);
@@ -41,6 +50,7 @@ test('comprehensive papers are discoverable, complete, balanced and support full
   await page.locator('[data-action=previous]').click();await expect(page.locator('.feedback')).toContainText('Chính xác');
   await page.locator('[data-action=jump][data-index="59"]').click();
   await page.locator(`[data-option="${qmap.get(ids[59])!.correctOptionId}"]`).click();
+  await page.locator('[data-action=check]').click();
   await page.locator('[data-action=finish]').click();await page.locator('[data-action=submit]').click();
   await expect(page.locator('.result-item')).toHaveCount(60);
   p=await progress(page);expect(p.lastResult.items).toHaveLength(60);expect(p.history[0].correct).toBe(2);

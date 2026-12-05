@@ -46,6 +46,7 @@ const lessonQuestions = (n:number,s:LessonSection) => chapterQuestions(n).filter
 let pendingStart: { deck: Deck; mode: Session['mode']; minutes: number; specific?: Question[] } | null = null;
 let returnFocus: HTMLElement | null = null;
 
+const canCheckQuestion = (s: Session): boolean => s.mode === 'practice' || s.examFeedback === 'immediate';
 function persist(): void {
   if (!saveProgress(progress) && !storageWarning) {
     storageWarning = 'Trình duyệt chưa cho lưu tiến độ. Bạn vẫn học bình thường; hãy xuất tiến độ trước khi đóng trang.';
@@ -250,7 +251,7 @@ function examPage(): string {
     <div class="filter-bar"><label for="exam-minutes" class="small muted">Thời gian tự chọn</label><select id="exam-minutes" class="filter-select">${[[0,'Không giới hạn'],[15,'15 phút'],[20,'20 phút'],[30,'30 phút']].map(([v,t])=>`<option value="${v}" ${minutes===v?'selected':''}>${t}</option>`).join('')}</select><span class="small muted">Đây là thời gian luyện tập do bạn chọn.</span></div>
     <div class="exam-cards">${bank.sampleQuestionIds.length?`<article class="panel exam-card"><div class="large-icon">${icon('book')}</div><div class="row wrap" style="margin-bottom:12px">${pill('ĐỀ MẪU','red')}${pill(`${examSize} CÂU`)}</div><h2>${esc(subject.sampleTitle??'Đề mẫu')}</h2><p>Luyện đề có trong tài liệu của môn; giữ thứ tự câu gốc để đối chiếu và làm quen cách hỏi.</p>${button('start',`Làm đề mẫu ${icon('arrow')}`,'btn primary full','data-kind="sample"')}</article>`:''}
     <article class="panel exam-card"><div class="large-icon" style="background:#edf1e8;color:#71815c">${icon('target')}</div><div class="row wrap" style="margin-bottom:12px">${pill('ĐỀ TRỘN','green')}${pill(`${examSize} CÂU`)}</div><h2>Mỗi lượt một bộ câu mới</h2><p>Trộn câu từ ${bank.chapters.length} chương và các chuyên đề của môn. Phân bổ giữa các chương, ưu tiên các ý khác nhau để kiểm tra rộng hơn.</p>${button('start',`Tạo đề trộn ${icon('arrow')}`,'btn full','data-kind="mixed"')}</article></div>
-    <div class="exam-info">${icon('info')} ${subject.examFeedback==='immediate'?'Chọn đáp án để xem ngay đúng/sai, đáp án đúng, giải thích và keyword.':'Đáp án và lời giải chỉ hiện sau khi nộp bài.'} Đề trộn phục vụ luyện tập, chưa phải ma trận hoặc thời lượng thi chính thức của trường. Bạn có thể thi lại không giới hạn.</div>
+    <div class="exam-info">${icon('info')} ${subject.examFeedback==='immediate'?'Chọn đáp án rồi ấn Kiểm tra (hoặc Enter) để xem đúng/sai, đáp án đúng, giải thích và keyword.':'Đáp án và lời giải chỉ hiện sau khi nộp bài.'} Đề trộn phục vụ luyện tập, chưa phải ma trận hoặc thời lượng thi chính thức của trường. Bạn có thể thi lại không giới hạn.</div>
     ${progress.history.length?`<div class="section-head"><h2>Những lượt gần đây</h2><p>Lưu riêng trên trình duyệt này</p></div><div class="panel"><ul class="history-list">${progress.history.slice(0,5).map(h=>`<li><span>${esc(h.title)}<br><small>${new Date(h.at).toLocaleString('vi-VN')}</small></span><span><strong>${h.correct}/${h.total}</strong>${h.assisted?` · ${h.assisted} gợi ý`:''}</span></li>`).join('')}</ul></div>`:''}`;
 }
 function comprehensivePage(): string {
@@ -260,7 +261,7 @@ function comprehensivePage(): string {
   return `${pageIntro('ÔN TẬP TOÀN MÔN',`Luyện đề tổng hợp ${comprehensiveSize} câu`,`${papers.filter(p=>p.questionIds.length===comprehensiveSize).length} đề ${comprehensiveSize} câu${tail?` và 1 đề cuối ${tail.questionIds.length} câu`:''}. Cả bộ dùng đủ ${bank.questions.length} câu, gồm cả câu số liệu; mỗi câu chỉ thuộc một đề. Bạn có thể làm lại tùy ý.`)}
     ${active?.deck.kind==='comprehensive'?`<div class="continue-banner">${icon('clock')}<div class="grow"><strong>${esc(active.deck.title)}</strong><p>${active.items.filter(i=>i.selectedOptionId!==null).length}/${active.items.length} câu đã chọn · Bài đang làm được tự lưu.</p></div>${link('#/lam-bai','Tiếp tục đề này '+icon('arrow'),'btn small')}</div>`:''}
     <section class="comprehensive-overview"><div><strong>${papers.length}</strong><span>đề để luyện</span></div><div><strong>${comprehensiveSize}</strong><span>câu / đề chính</span></div><div><strong>${bank.questions.length}</strong><span>câu, không lặp giữa các đề</span></div><div><strong>${countSeen()}/${bank.questions.length}</strong><span>câu đã gặp trên web</span></div></section>
-    <div class="comprehensive-note">${icon('info')}<p><strong>Mỗi câu chỉ xuất hiện một lần trong cả bộ đề.</strong> Các chương được rải đều theo số câu thực tế của từng chương.${tail?` Đề cuối giữ ${tail.questionIds.length} câu còn lại, không lấy lại câu đã dùng để đủ ${comprehensiveSize}.`:''} ${subject.examFeedback==='immediate'?'Chọn đáp án là thấy ngay đúng/sai, lời giải và keyword. Câu đã chấm được giữ nguyên để bạn ôn lại.':'Đáp án, lời giải và keyword hiện sau khi nộp bài.'}</p></div>
+    <div class="comprehensive-note">${icon('info')}<p><strong>Mỗi câu chỉ xuất hiện một lần trong cả bộ đề.</strong> Các chương được rải đều theo số câu thực tế của từng chương.${tail?` Đề cuối giữ ${tail.questionIds.length} câu còn lại, không lấy lại câu đã dùng để đủ ${comprehensiveSize}.`:''} ${subject.examFeedback==='immediate'?'Chọn đáp án rồi ấn Kiểm tra (hoặc Enter) để xem đúng/sai, lời giải và keyword. Câu đã chấm được giữ nguyên để bạn ôn lại.':'Đáp án, lời giải và keyword hiện sau khi nộp bài.'}</p></div>
     <div class="filter-bar"><label for="exam-minutes" class="small muted">Thời gian làm mỗi đề</label><select id="exam-minutes" class="filter-select">${[[0,'Không giới hạn'],[15,'15 phút'],[20,'20 phút'],[30,'30 phút'],[45,'45 phút'],[60,'60 phút'],[90,'90 phút']].map(([v,t])=>`<option value="${v}" ${minutes===v?'selected':''}>${t}</option>`).join('')}</select></div>
     <section class="comprehensive-grid" aria-label="Danh sách đề tổng hợp">${papers.map(paper=>{
       const seen=paper.questionIds.filter(id=>(progress.records[id]?.seen??0)>0).length;
@@ -300,11 +301,11 @@ function quizPage(): string {
   const s=progress.activeSession;
   if (!s) return `<div class="empty-state">${icon('book')}<h1>Bạn chưa có bài đang làm</h1><p>Chọn chương hoặc một đề để bắt đầu.</p>${link('#/','Chọn bộ câu hỏi')}</div>`;
   const item=s.items[s.cursor],q=qmap.get(item.questionId)!;
-  const answered=s.items.filter(i=>s.mode==='practice'?i.checked:i.selectedOptionId!==null).length;
-  const showAnswer=(s.mode==='practice'||s.examFeedback==='immediate')&&item.checked;
+  const answered=s.items.filter(i=>canCheckQuestion(s)?i.checked:i.selectedOptionId!==null).length;
+  const showAnswer=canCheckQuestion(s)&&item.checked;
   const record=progress.records[q.id];
   const rep=progress.reports?.[q.id];
-  return `<div class="quiz-header"><div><div class="eyebrow">${s.examFeedback==='immediate'?'LUYỆN ĐỀ':s.mode==='practice'?'LUYỆN TẬP':'THI THỬ'} · ${esc(s.deck.title)}</div><h1>Từng câu một, vững từng ý.</h1><div class="quiz-top-meta">${s.examFeedback==='immediate'?'Chọn đáp án để xem ngay lời giải và keyword':s.mode==='practice'?'Lời giải hiện sau khi kiểm tra':'Đáp án được giữ kín đến khi nộp bài'} · ${s.items.length} câu</div></div><div class="row wrap">${button('toggle-sound',`${icon(soundOn?'volume':'volumeOff')} ${soundOn?'Âm thanh: Bật':'Âm thanh: Tắt'}`,'btn small ghost',`aria-pressed="${soundOn}" title="Bật/tắt hiệu ứng âm thanh khi chọn đáp án"`)}${button('save-exit','Lưu và thoát','btn')}</div></div>
+  return `<div class="quiz-header"><div><div class="eyebrow">${s.examFeedback==='immediate'?'LUYỆN ĐỀ':s.mode==='practice'?'LUYỆN TẬP':'THI THỬ'} · ${esc(s.deck.title)}</div><h1>Từng câu một, vững từng ý.</h1><div class="quiz-top-meta">${s.examFeedback==='immediate'?'Chọn đáp án rồi ấn Kiểm tra (hoặc Enter) để xem lời giải và keyword':s.mode==='practice'?'Lời giải hiện sau khi kiểm tra':'Đáp án được giữ kín đến khi nộp bài'} · ${s.items.length} câu</div></div><div class="row wrap">${button('toggle-sound',`${icon(soundOn?'volume':'volumeOff')} ${soundOn?'Âm thanh: Bật':'Âm thanh: Tắt'}`,'btn small ghost',`aria-pressed="${soundOn}" title="Bật/tắt hiệu ứng âm thanh khi chọn đáp án"`)}${button('save-exit','Lưu và thoát','btn')}</div></div>
     <div class="question-progress"><div class="progress-caption"><span>Đã trả lời ${answered}/${s.items.length}</span><span>${s.mode==='exam'&&s.deadline?`<span id="timer" class="quiz-timer" aria-label="Thời gian còn lại">${durationText(s.deadline-Date.now())}</span>`:`Câu ${s.cursor+1}/${s.items.length}`}</span></div>${progressBar(answered/s.items.length*100,'Tiến độ lượt làm')}</div>
     <div class="quiz-layout"><section class="panel question-card" data-quiz><div class="question-head"><div class="row wrap">${pill('CHƯƠNG '+q.chapter)}${q.tags.map(tag=>subject.collections.flatMap(c=>c.filters).find(f=>f.tag===tag)?.label).filter(Boolean).map(label=>pill(label!,'orange')).join('')}${q.originType==='converted'?pill('ĐÃ BIÊN TẬP'):''}${rep?pill('ĐÃ BÁO ĐÁP ÁN SAI','red'):''}</div><div class="row">${button('open-report',`${icon('info')} ${rep?'Đã báo sai':'Báo đáp án sai'}`,'btn small report-btn '+(rep?'active':''),`data-id="${q.id}" aria-pressed="${!!rep}"`)}${button('bookmark',icon('flag'),'icon-button bookmark '+(record?.bookmarked?'active':''),`data-id="${q.id}" aria-label="${record?.bookmarked?'Bỏ đánh dấu':'Đánh dấu'} câu này" aria-pressed="${!!record?.bookmarked}"`)}</div></div>
     ${reportNoticeHtml(q)}
@@ -314,7 +315,7 @@ function quizPage(): string {
     }).join('')}</div>
     ${item.usedHint&&!showAnswer?`<div class="hint">${icon('spark')} Gợi ý nhận diện: <strong>${esc(q.keywords.join(' · '))}</strong><br><span class="small">Lượt có gợi ý được ghi nhận riêng.</span></div>`:''}
     ${showAnswer?feedback(q,item):''}
-    <div class="question-actions"><div class="row">${button('previous',`${icon('back')} Trước`,'btn ghost',s.cursor===0?'disabled':'')}${s.mode==='practice'&&!item.checked?button('hint',`${icon('spark')} Gợi ý`,'btn ghost',item.usedHint?'disabled':''):''}</div><div class="row wrap">${s.mode==='practice'&&!item.checked?button('check',`Kiểm tra ${icon('check')}`,'btn primary',item.selectedOptionId===null?'disabled':''):button('next',`${s.cursor===s.items.length-1?(s.mode==='exam'?'Nộp bài':'Xem kết quả'):'Câu tiếp'} ${icon('arrow')}`)}</div></div><p class="shortcuts"><kbd>1</kbd>–<kbd>${q.options.length}</kbd> chọn đáp án <span style="margin:0 9px">·</span><kbd>Enter</kbd> ${s.mode==='practice'&&!item.checked?'kiểm tra':'câu tiếp'}</p></section>
+    <div class="question-actions"><div class="row">${button('previous',`${icon('back')} Trước`,'btn ghost',s.cursor===0?'disabled':'')}${s.mode==='practice'&&!item.checked?button('hint',`${icon('spark')} Gợi ý`,'btn ghost',item.usedHint?'disabled':''):''}</div><div class="row wrap">${canCheckQuestion(s)&&!item.checked?button('check',`Kiểm tra ${icon('check')}`,'btn primary',item.selectedOptionId===null?'disabled':''):button('next',`${s.cursor===s.items.length-1?(s.mode==='exam'?'Nộp bài':'Xem kết quả'):'Câu tiếp'} ${icon('arrow')}`)}</div></div><p class="shortcuts"><kbd>1</kbd>–<kbd>${q.options.length}</kbd> chọn đáp án <span style="margin:0 9px">·</span><kbd>Enter</kbd> ${canCheckQuestion(s)&&!item.checked?'kiểm tra':'câu tiếp'}</p></section>
     <aside class="panel question-nav"><h3>Các câu trong lượt</h3><div class="question-grid">${s.items.map((i,index)=>{
       const correct=i.checked&&i.selectedOptionId===qmap.get(i.questionId)?.correctOptionId;
       const state=i.checked?(correct?'right':'wrong'):i.selectedOptionId!==null?'answered':'';
@@ -406,7 +407,7 @@ function current(): {session: Session; item: Session['items'][number]; question:
   const item=session.items[session.cursor],question=qmap.get(item.questionId);return question?{session,item,question}:null;
 }
 function gradeCurrent(): void {
-  const c=current();if(!c||c.item.checked||c.item.selectedOptionId===null)return;
+  const c=current();if(!c||!canCheckQuestion(c.session)||c.item.checked||c.item.selectedOptionId===null)return;
   const correct=c.item.selectedOptionId===c.question.correctOptionId;
   progress=checkCurrent(progress,qmap);
   playAnswerSound(correct?'correct':'incorrect');
@@ -415,16 +416,11 @@ function gradeCurrent(): void {
 function choose(optionId: string): void {
   const c=current();if(!c||c.item.checked||!c.question.options.some(o=>o.id===optionId))return;
   c.item.selectedOptionId=optionId;
-  if(c.session.examFeedback==='immediate'){
-    const correct=optionId===c.question.correctOptionId;
-    progress=checkCurrent(progress,qmap);
-    playAnswerSound(correct?'correct':'incorrect');
-  }
   persist();render();
 }
 function nextQuestion(): void {
   const c=current();if(!c)return;
-  if(c.session.mode==='practice'&&!c.item.checked)return;
+  if(canCheckQuestion(c.session)&&!c.item.checked)return;
   if(c.session.cursor===c.session.items.length-1){if(c.session.mode==='exam'||c.session.items.some(i=>!i.checked))confirmSubmit();else submit();}
   else{c.session.cursor++;persist();render();focusQuestion();}
 }
@@ -568,7 +564,7 @@ document.addEventListener('keydown',event=>{
     if(action&&!['choose','check','next'].includes(action))return;
     if(target.closest('a,summary'))return;
     event.preventDefault();
-    if(c.session.mode==='practice'&&!c.item.checked)gradeCurrent();
+    if(canCheckQuestion(c.session)&&!c.item.checked)gradeCurrent();
     else nextQuestion();
   }
 }, { signal: events.signal });

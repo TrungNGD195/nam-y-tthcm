@@ -38,6 +38,18 @@ test('legacy exam keeps its choices, position, paper and original deadline when 
   p=enableImmediateExamFeedback(p,qmap,3000);assert.equal(p.records[qs[0].id].seen,1);
 });
 
+test('already-enabled immediate exam keeps unsubmitted selection unchecked on reload until checkCurrent',()=>{
+  let p=emptyProgress(bank.version);p.activeSession=createSession(qs,deck,'exam',20,1000);
+  p=enableImmediateExamFeedback(p,qmap,1000);
+  p.activeSession!.items[0].selectedOptionId=qs[0].options.find(o=>o.id!==qs[0].correctOptionId)!.id;
+  p=enableImmediateExamFeedback(p,qmap,2000);
+  assert.equal(p.activeSession!.items[0].checked,false);
+  assert.deepEqual(p.records,{});
+  p=checkCurrent(p,qmap,false,3000);
+  assert.equal(p.activeSession!.items[0].checked,true);
+  assert.equal(p.records[qs[0].id].seen,1);
+});
+
 test('exams without the immediate policy still hide answers and reject premature grading',()=>{
   const p=emptyProgress(bank.version);p.activeSession=createSession(qs,deck,'exam');
   p.activeSession.items[0].selectedOptionId=qs[0].correctOptionId;

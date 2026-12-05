@@ -58,15 +58,22 @@ test('quiz keyboard Enter is a separate action; key repeat cannot auto advance',
   expect((await readProgress(page)).activeSession.cursor).toBe(1);
 });
 
-test('TTHCM exam shows feedback on selection, saves it and auto-submits on original deadline',async({page})=>{
+test('TTHCM exam shows feedback after check or Enter, saves it and auto-submits on original deadline',async({page})=>{
   await page.clock.install();
   await page.goto('/#/mon/tthcm/thi-thu');await page.selectOption('#exam-minutes','15');
   await page.locator('[data-kind=sample]').click();
   await expect(page.locator('[data-action=hint]')).toHaveCount(0);
   await expect(page.locator('.feedback')).toHaveCount(0);
+  await expect(page.locator('[data-action=check]')).toBeDisabled();
   let p=await readProgress(page);expect(p.activeSession.items).toHaveLength(20);
   const q=qmap.get(p.activeSession.items[0].questionId)!;
   await page.locator(`[data-option="${q.correctOptionId}"]`).click();
+  await expect(page.locator('.feedback')).toHaveCount(0);
+  await expect(page.locator('[data-action=check]')).toBeEnabled();
+  await page.reload();
+  await expect(page.locator(`[data-option="${q.correctOptionId}"]`)).toHaveAttribute('aria-checked','true');
+  await expect(page.locator('.feedback')).toHaveCount(0);
+  await page.keyboard.press('Enter');
   await expect(page.locator('.feedback')).toBeVisible();
   p=await readProgress(page);expect(p.records[q.id].seen).toBe(1);const deadline=p.activeSession.deadline;
   await page.reload();

@@ -99,7 +99,7 @@ export function checkCurrent(progress: Progress, questions: Map<string, Question
 }
 
 export function enableImmediateExamFeedback(progress: Progress, questions: Map<string, Question>, now = Date.now()): Progress {
-  if (!progress.activeSession || progress.activeSession.mode !== 'exam') return progress;
+  if (!progress.activeSession || progress.activeSession.mode !== 'exam' || progress.activeSession.examFeedback === 'immediate') return progress;
   const next = structuredClone(progress), session = next.activeSession!;
   session.examFeedback = 'immediate';
   // Previously saved choices receive feedback without changing the paper or its deadline.
