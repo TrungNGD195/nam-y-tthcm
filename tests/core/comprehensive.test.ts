@@ -30,14 +30,16 @@ test('eight sixty-question papers and a 26-question tail cover every published q
   assert(papers.at(-1)!.chapterCounts.every(c=>c.count>0));
 });
 
-test('paper membership and order are reproducible, independent of input array order and progress',()=>{
+test('paper membership is reproducible while each attempt shuffles paper question order',()=>{
   const original=bank.questions.map(q=>q.id);
   assert.deepEqual(buildComprehensivePapers([...bank.questions].reverse(),size,`tthcm:${bank.version}`),papers);
   assert.deepEqual(bank.questions.map(q=>q.id),original);
   for(const paper of papers){
     const deck:Deck={kind:'comprehensive',count:paper.questionIds.length,title:paper.title,questionIds:paper.questionIds,paperKey:paper.key};
-    assert.deepEqual(selectQuestions(bank.questions,deck,{}).map(q=>q.id),paper.questionIds);
-    assert.deepEqual(selectQuestions(bank.questions,deck,{},[],()=>0).map(q=>q.id),paper.questionIds);
+    assert.deepEqual(selectQuestions(bank.questions,deck,{}).map(q=>q.id).sort(),[...paper.questionIds].sort());
+    const deterministicallyShuffled=selectQuestions(bank.questions,deck,{},[],()=>0).map(q=>q.id);
+    assert.deepEqual([...deterministicallyShuffled].sort(),[...paper.questionIds].sort());
+    assert.notDeepEqual(deterministicallyShuffled,paper.questionIds);
   }
   assert.notDeepEqual(buildComprehensivePapers(bank.questions,size,'different edition')[0].questionIds,papers[0].questionIds);
   const old=buildComprehensivePapers(bank.questions,50,`tthcm:${bank.version}`);

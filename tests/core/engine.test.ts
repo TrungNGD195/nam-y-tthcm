@@ -86,9 +86,12 @@ test('chapter defaults exclude number questions; number filters contain requeste
   assert(all.length>qs.length);
 });
 
-test('source sample keeps its exact 20-item sequence and fixed questions keep option order', () => {
-  const qs=selectQuestions(bank.questions,{kind:'sample',count:20,title:'Mẫu'}, {},bank.sampleQuestionIds);
-  assert.deepEqual(qs.map(q=>q.id),bank.sampleQuestionIds);
+test('sample and mixed exams shuffle question order per attempt while fixed questions keep option order', () => {
+  const qs=selectQuestions(bank.questions,{kind:'sample',count:20,title:'Mẫu'}, {},bank.sampleQuestionIds,()=>0);
+  assert.deepEqual(qs.map(q=>q.id).sort(),[...bank.sampleQuestionIds].sort());
+  assert.notDeepEqual(qs.map(q=>q.id),bank.sampleQuestionIds);
+  const mixed=selectQuestions(bank.questions,{kind:'mixed',count:20,title:'Đề trộn'},{},[],()=>0);
+  assert.notDeepEqual(mixed.slice(0,6).map(q=>q.chapter),[1,2,3,4,5,6]);
   const fixed={...q,shufflePolicy:'fixed'} as Question;
   assert.deepEqual(createSession([fixed],deck,'practice').items[0].optionOrder,q.options.map(o=>o.id));
 });

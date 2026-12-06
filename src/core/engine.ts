@@ -19,9 +19,9 @@ export function selectQuestions(questions: Question[], deck: Deck, records: Prog
   let pool = questions;
   if (deck.kind === 'comprehensive') {
     const map=new Map(questions.map(q=>[q.id,q]));
-    return (deck.questionIds??[]).map(id=>map.get(id)).filter((q):q is Question=>!!q);
+    return shuffle((deck.questionIds??[]).map(id=>map.get(id)).filter((q):q is Question=>!!q), random);
   }
-  if (deck.kind === 'sample') return sampleIds.map(id => questions.find(q => q.id === id)).filter((q): q is Question => !!q);
+  if (deck.kind === 'sample') return shuffle(sampleIds.map(id => questions.find(q => q.id === id)).filter((q): q is Question => !!q), random);
   if (deck.kind === 'chapter') pool = pool.filter(q => q.chapter === deck.chapter && (deck.includeNumbers || !q.tags.some(tag => (deck.tags ?? q.tags).includes(tag))));
   if (deck.kind === 'numbers') pool = pool.filter(q => q.tags.length && (!deck.tag || deck.tag === 'all' || q.tags.includes(deck.tag as Question['tags'][number])));
   if (deck.kind === 'collection') pool = pool.filter(q => q.tags.some(tag => deck.tags?.includes(tag)) && (!deck.tag || deck.tag === 'all' || q.tags.includes(deck.tag)));
@@ -52,7 +52,7 @@ export function selectQuestions(questions: Question[], deck: Deck, records: Prog
       selected[replaceIndex < 0 ? selected.length - 1 : replaceIndex] = numeric;
     }
   }
-  return selected;
+  return shuffle(selected, random);
 }
 
 export function createSession(questions: Question[], deck: Deck, mode: Session['mode'], minutes = 0, now = Date.now(), random: () => number = Math.random): Session {

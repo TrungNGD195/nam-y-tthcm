@@ -20,7 +20,7 @@ test('comprehensive papers are discoverable, complete, balanced and support full
   await expect(page.locator('.question-num')).toHaveCount(60);
   await expect(page.locator('.feedback')).toHaveCount(0);await expect(page.locator('[data-action=hint]')).toHaveCount(0);
   await expect(page.locator('[data-action=check]')).toBeDisabled();
-  let p=await progress(page);const ids=p.activeSession.items.map((i:any)=>i.questionId);const deadline=p.activeSession.deadline;
+  let p=await progress(page);const ids=p.activeSession.items.map((i:any)=>i.questionId);const firstOptionOrders=new Map(p.activeSession.items.map((i:any)=>[i.questionId,i.optionOrder]));const deadline=p.activeSession.deadline;
   expect(new Set(ids).size).toBe(60);expect(p.activeSession.deck.kind).toBe('comprehensive');
   const firstWrong=qmap.get(ids[0])!.options.find((o:any)=>o.id!==qmap.get(ids[0])!.correctOptionId)!;
   await page.locator(`[data-option="${firstWrong.id}"]`).click();
@@ -58,7 +58,11 @@ test('comprehensive papers are discoverable, complete, balanced and support full
   await page.getByRole('link',{name:'Chọn đề tổng hợp khác',exact:true}).click();
   await expect(page.locator('.comprehensive-card[data-paper="01"]')).toContainText('2/60');
   await page.locator('[data-action=start-paper][data-paper="01"]').click();await expect(page.locator('.question-num')).toHaveCount(60);
-  expect((await progress(page)).activeSession.items.map((i:any)=>i.questionId)).toEqual(ids);
+  const nextItems=(await progress(page)).activeSession.items;
+  const nextIds=nextItems.map((i:any)=>i.questionId);
+  expect([...nextIds].sort()).toEqual([...ids].sort());
+  expect(nextIds).not.toEqual(ids);
+  expect(nextItems.some((i:any)=>JSON.stringify(i.optionOrder)!==JSON.stringify(firstOptionOrders.get(i.questionId)))).toBe(true);
   expect(errors).toEqual([]);
 });
 

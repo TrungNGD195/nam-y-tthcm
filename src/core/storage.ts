@@ -30,7 +30,7 @@ function sanitizeSession(value: unknown, questions: Map<string, Question>, statu
     items.push({ questionId: q.id, revision: q.revision, optionOrder: [...raw.optionOrder] as string[], selectedOptionId: raw.selectedOptionId as string | null, checked: raw.checked, usedHint: raw.usedHint, recorded: raw.recorded });
   }
   if (value.deadline !== null && (!time(value.deadline) || value.deadline < value.startedAt || value.deadline > value.startedAt + 180 * 60_000)) return null;
-  if(deck.kind==='comprehensive'&&(deck.questionIds as unknown[]).some((id,index)=>typeof id!=='string'||id!==items[index].questionId))return null;
+  if(deck.kind==='comprehensive'&&(deck.questionIds as unknown[]).some(id=>typeof id!=='string'||!ids.has(id)))return null;
   if (status === 'finished' && !time(value.finishedAt)) return null;
   return {
     id: value.id, mode: value.mode as Session['mode'], status, items, cursor: value.cursor, startedAt: value.startedAt,
