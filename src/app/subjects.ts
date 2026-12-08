@@ -1,6 +1,6 @@
 import registry from '../subjects/catalog.json';
 import type { Bank, Subject } from '../core/types.ts';
-import type { Solutions, SolutionDocuments } from '../features/solutions/types.ts';
+import type { Solutions, SolutionDocuments, SolutionExams } from '../features/solutions/types.ts';
 import type { KhdlData, KhdlDocuments } from '../features/khdl/types.ts';
 export const subjects = registry as Subject[];
 export const getSubject = (id: string): Subject | undefined => subjects.find(s => s.id === id);
@@ -20,6 +20,7 @@ export function loadBank(subject: Subject): Promise<Bank> {
 }
 const solutionLoaders = import.meta.glob<{ default: Solutions }>('../subjects/*/solutions.json');
 const documentLoaders = import.meta.glob<{ default: SolutionDocuments }>('../subjects/*/documents.json');
+const examLoaders = import.meta.glob<{ default: SolutionExams }>('../subjects/*/exams.json');
 const solutionCache = new Map<string, Promise<Solutions>>();
 export function loadSolutions(subject: Subject): Promise<Solutions> {
   if (subject.status !== 'ready' || subject.learningMode !== 'solutions') return Promise.reject(new Error('Môn không dùng bộ lời giải.'));
@@ -27,11 +28,13 @@ export function loadSolutions(subject: Subject): Promise<Solutions> {
     const loader=solutionLoaders[`../subjects/${subject.id}/solutions.json`];
     if (!loader) return Promise.reject(new Error('Chưa có bộ lời giải.'));
     const documentLoader=documentLoaders[`../subjects/${subject.id}/documents.json`];
+    const examLoader=examLoaders[`../subjects/${subject.id}/exams.json`];
     if(subject.solutionPresentation==='documents'&&!documentLoader)return Promise.reject(new Error('Chưa có bản PDF lời giải của môn.'));
-    solutionCache.set(subject.id,Promise.all([loader(),documentLoader?.()]).then(([module,documents])=>{
+    solutionCache.set(subject.id,Promise.all([loader(),documentLoader?.(),examLoader?.()]).then(([module,documents,exams])=>{
       if(module.default.subjectId!==subject.id)throw new Error('Bộ lời giải không khớp môn.');
       if(documents&&documents.default.subjectId!==subject.id)throw new Error('Bản PDF không khớp môn.');
-      return {...module.default,documents:documents?.default};
+      if(exams&&exams.default.subjectId!==subject.id)throw new Error('Bộ đề thi không khớp môn.');
+      return {...module.default,documents:documents?.default,exams:exams?.default};
     }).catch(error=>{solutionCache.delete(subject.id);throw error;}));
   }
   return solutionCache.get(subject.id)!;

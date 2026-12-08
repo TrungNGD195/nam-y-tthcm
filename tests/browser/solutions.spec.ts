@@ -31,7 +31,7 @@ test('desktop gives two obvious study entrances and all four point groups',async
   await page.goto('/#/mon/xu-ly-anh');
   await page.locator('.skip-link').focus();await page.locator('.skip-link').press('Enter');
   await expect(page.locator('#main')).toBeFocused();await expect(page).toHaveURL(/#\/mon\/xu-ly-anh$/);
-  await expect(page.locator('.solution-area')).toHaveCount(2);
+  await expect(page.locator('.solution-area')).toHaveCount(3);
   for(const start of await page.locator('.solution-area .btn').all()){
     const box=await start.boundingBox();expect(box!.y+box!.height).toBeLessThan(768);
   }
@@ -49,6 +49,23 @@ test('desktop gives two obvious study entrances and all four point groups',async
   await page.reload();await expect(page.getByRole('button',{name:'Cần ôn',exact:false})).toHaveAttribute('aria-pressed','true');
   await page.locator('.sidebar').getByRole('link',{name:'Cần ôn lại',exact:false}).click();
   await expect(page.locator('.solution-row')).toHaveCount(1);
+});
+
+test('real exams section lists all 9 exams with original scans and rendered exam-paper solutions',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/#/mon/xu-ly-anh/giai-de');
+  await expect(page.locator('.solution-group')).toHaveCount(9);
+  await page.locator('.solution-group').first().click();
+  await expect(page).toHaveURL(/#\/mon\/xu-ly-anh\/giai-de\/de-01$/);
+  const origImg=page.locator('.original-problem img').first();
+  await expect(origImg).toBeVisible();
+  await expect.poll(()=>origImg.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
+  await expect(page.locator('#exam-worked-answer')).toBeHidden();
+  await page.getByRole('button',{name:'Mở lời giải',exact:false}).click();
+  const solPages=page.locator('.answer-document-page img');
+  await expect(solPages).toHaveCount(3);
+  await expect.poll(()=>solPages.first().evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>=1000)).toBe(true);
+  expect(errors).toEqual([]);
 });
 
 test('chapter lists combine theory and calculations with accent-insensitive keyword search',async({page})=>{

@@ -1,0 +1,3660 @@
+{
+  "subjectId": "xu-ly-anh",
+  "version": "2026.12.08-xla-exams-1",
+  "exams": [
+    {
+      "id": "de-01",
+      "number": 1,
+      "title": "Đề 01 — HK1 2019–2020 (Đề số 01 · Khoa KTĐT 1)",
+      "term": "Học kỳ I, Năm học 2019 – 2020",
+      "duration": "90 phút",
+      "summary": "Phép đóng/tô vùng khuyết · Khuếch tán lỗi 1D/2D · Biến đổi mức xám từng đoạn · Dò biên Sobel (Iₓ, Iᵧ, |Iₓ|, |Iᵧ|, √(Iₓ²+Iᵧ²), |Iₓ|+|Iᵧ|)",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-01-p1.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Loại bỏ 3 lỗ khuyết trắng tròn nhỏ trên mặt nạ chi tiết đen",
+          "parts": [
+            {
+              "heading": "Đề xuất phương pháp xử lý ảnh loại bỏ phần khuyết",
+              "text": "• **Cách 1 — Phép đóng hình thái học (Closing):** Xem vùng chi tiết đen là đối tượng `1` (hoặc lấy phần bù nhị phân). Áp dụng phép đóng $A \\bullet B = (A \\oplus B) \\ominus B$ với phần tử cấu trúc $B$ dạng đĩa tròn (disk) có đường kính lớn hơn đường kính các lỗ khuyết nhỏ nhưng nhỏ hơn kích thước chi tiết. Phép giãn trước sẽ lấp kín 3 lỗ nhỏ, phép co sau khôi phục lại kích thước và đường biên ngoài của chi tiết.\n• **Cách 2 — Thuật toán làm đầy vùng (Region Filling):** Đặt hạt giống $X_0$ bên trong các lỗ kín rồi lặp $X_k = (X_{k-1} \\oplus B) \\cap A^c$ cho đến khi hội tụ $X_k = X_{k-1}$, sau đó hợp $A \\cup X_k$ (hoặc tô từ nền ngoài rồi lấy phần bù).\n• **Cách 3 — Lọc trung vị (Median filter):** Áp dụng cửa sổ lọc lớn hơn diện tích lỗ khuyết (ít giữ biên sắc nét bằng phép đóng/tô vùng)."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Khuếch tán lỗi 1 chiều: lý do, nhược điểm và cách cải thiện",
+          "parts": [
+            {
+              "heading": "Lý do sử dụng, nhược điểm và cách khắc phục",
+              "text": "• **Lý do sử dụng:** Máy in đen trắng chỉ có 2 mức mực (đen/trắng). Nếu chỉ tách ngưỡng cứng sẽ làm mất chuyển sắc và tạo mảng bệt. Khuếch tán lỗi 1 chiều truyền sai số lượng tử $e = f - q$ sang điểm ảnh kế tiếp trên cùng dòng để bảo toàn độ sáng trung bình cục bộ.\n• **Nhược điểm của khuếch tán lỗi 1 chiều:** Sai số chỉ dồn theo 1 phương (ngang) nên dễ sinh sọc/vệt sọc ngang giả (banding) và làm lệch biên theo chiều quét.\n• **Cách cải thiện:** Dùng **khuếch tán lỗi 2 chiều** (như mặt nạ **Floyd–Steinberg**: truyền sai số sang phải $\\frac{7}{16}$, dưới-trái $\\frac{3}{16}$, dưới $\\frac{5}{16}$, dưới-phải $\\frac{1}{16}$), phân tán sai số đều cả 2 chiều ngang–dọc, khử sọc giả và cho ảnh mượt tự nhiên hơn."
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Biến đổi mức xám từng đoạn trên vùng 4×4 góc trên trái",
+          "parts": [
+            {
+              "heading": "a) Tính vùng ảnh kết quả I₁ (4×4)",
+              "text": "Bảng ánh xạ từng mức xám $r \\in \\{0..9\\}$ (với $r=3$: $0{,}3(3)=0{,}9 \\to 1$ và $2{,}4(3)-6{,}2=1{,}0 \\to 1$, liên tục khớp nhau):\n• $r \\le 3$: $0\\to 0,\\; 1\\to 0,\\; 2\\to 1,\\; 3\\to 1$.\n• $3 \\le r \\le 6$: $4\\to \\text{round}(3{,}4)=3,\\; 5\\to \\text{round}(5{,}8)=6,\\; 6\\to \\text{round}(8{,}2)=8$.\n• $r > 6$: $7\\to \\text{round}(8{,}46)=8,\\; 8\\to \\text{round}(8{,}73)=9,\\; 9\\to \\text{round}(9{,}00)=9$.",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Vùng 4×4 gốc của I",
+                  "rows": [
+                    [
+                      9,
+                      8,
+                      6,
+                      4
+                    ],
+                    [
+                      8,
+                      9,
+                      7,
+                      5
+                    ],
+                    [
+                      6,
+                      7,
+                      9,
+                      8
+                    ],
+                    [
+                      4,
+                      5,
+                      8,
+                      9
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Vùng ảnh kết quả I₁",
+                  "rows": [
+                    [
+                      9,
+                      9,
+                      8,
+                      3
+                    ],
+                    [
+                      9,
+                      9,
+                      8,
+                      6
+                    ],
+                    [
+                      8,
+                      8,
+                      9,
+                      9
+                    ],
+                    [
+                      3,
+                      6,
+                      9,
+                      9
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Tên kỹ thuật và khi nào sử dụng",
+              "text": "• **Tên kỹ thuật:** Kéo giãn độ tương phản tuyến tính từng đoạn (*Piecewise-Linear Contrast Stretching*).\n• **Khi nào nên dùng:** Khi các chi tiết quan trọng tập trung chủ yếu ở dải mức xám trung gian (ở đây là $[3, 6]$ có hệ số góc lớn $2{,}4$), cần kéo rộng dải này để tăng tương phản rõ rệt trong khi nén bớt hai vùng quá tối $[0, 3]$ và quá sáng $[7, 9]$."
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Nhân chập dò biên Sobel với ảnh I (6×6)",
+          "parts": [
+            {
+              "heading": "a) Tính Iₓ = I ⊗ Hₓ và Iᵧ = I ⊗ Hᵧ (đặt tâm, đệm biên 0)",
+              "text": "Thực hiện nhân chập (tương quan đặt tâm không lật mặt nạ, ngoài biên đệm 0) ảnh $I$ với $H_x$ (dò biên ngang) và $H_y$ (dò biên dọc):",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Ma trận Iₓ",
+                  "rows": [
+                    [
+                      25,
+                      33,
+                      28,
+                      20,
+                      12,
+                      5
+                    ],
+                    [
+                      -7,
+                      -2,
+                      9,
+                      15,
+                      16,
+                      12
+                    ],
+                    [
+                      -12,
+                      -11,
+                      2,
+                      13,
+                      16,
+                      12
+                    ],
+                    [
+                      -12,
+                      -15,
+                      -11,
+                      -3,
+                      8,
+                      12
+                    ],
+                    [
+                      -12,
+                      -16,
+                      -16,
+                      -11,
+                      2,
+                      9
+                    ],
+                    [
+                      -7,
+                      -14,
+                      -22,
+                      -28,
+                      -32,
+                      -26
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Ma trận Iᵧ",
+                  "rows": [
+                    [
+                      25,
+                      -7,
+                      -12,
+                      -12,
+                      -12,
+                      -7
+                    ],
+                    [
+                      33,
+                      -2,
+                      -11,
+                      -15,
+                      -16,
+                      -14
+                    ],
+                    [
+                      28,
+                      9,
+                      2,
+                      -11,
+                      -16,
+                      -22
+                    ],
+                    [
+                      20,
+                      15,
+                      13,
+                      -3,
+                      -10,
+                      -28
+                    ],
+                    [
+                      12,
+                      16,
+                      16,
+                      7,
+                      4,
+                      -31
+                    ],
+                    [
+                      5,
+                      12,
+                      12,
+                      10,
+                      10,
+                      -24
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Tính I₂ = |Iₓ|, I₃ = |Iᵧ|, I₄ = √(Iₓ² + Iᵧ²), I₅ = |Iₓ| + |Iᵧ|",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "I₂ = |Iₓ|",
+                  "rows": [
+                    [
+                      25,
+                      33,
+                      28,
+                      20,
+                      12,
+                      5
+                    ],
+                    [
+                      7,
+                      2,
+                      9,
+                      15,
+                      16,
+                      12
+                    ],
+                    [
+                      12,
+                      11,
+                      2,
+                      13,
+                      16,
+                      12
+                    ],
+                    [
+                      12,
+                      15,
+                      11,
+                      3,
+                      8,
+                      12
+                    ],
+                    [
+                      12,
+                      16,
+                      16,
+                      11,
+                      2,
+                      9
+                    ],
+                    [
+                      7,
+                      14,
+                      22,
+                      28,
+                      32,
+                      26
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "I₃ = |Iᵧ|",
+                  "rows": [
+                    [
+                      25,
+                      7,
+                      12,
+                      12,
+                      12,
+                      7
+                    ],
+                    [
+                      33,
+                      2,
+                      11,
+                      15,
+                      16,
+                      14
+                    ],
+                    [
+                      28,
+                      9,
+                      2,
+                      11,
+                      16,
+                      22
+                    ],
+                    [
+                      20,
+                      15,
+                      13,
+                      3,
+                      10,
+                      28
+                    ],
+                    [
+                      12,
+                      16,
+                      16,
+                      7,
+                      4,
+                      31
+                    ],
+                    [
+                      5,
+                      12,
+                      12,
+                      10,
+                      10,
+                      24
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "I₄ = √(Iₓ² + Iᵧ²)",
+                  "rows": [
+                    [
+                      35.36,
+                      33.73,
+                      30.46,
+                      23.32,
+                      16.97,
+                      8.6
+                    ],
+                    [
+                      33.73,
+                      2.83,
+                      14.21,
+                      21.21,
+                      22.63,
+                      18.44
+                    ],
+                    [
+                      30.46,
+                      14.21,
+                      2.83,
+                      17.03,
+                      22.63,
+                      25.06
+                    ],
+                    [
+                      23.32,
+                      21.21,
+                      17.03,
+                      4.24,
+                      12.81,
+                      30.46
+                    ],
+                    [
+                      16.97,
+                      22.63,
+                      22.63,
+                      13.04,
+                      4.47,
+                      32.28
+                    ],
+                    [
+                      8.6,
+                      18.44,
+                      25.06,
+                      29.73,
+                      33.53,
+                      35.38
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "I₅ = |Iₓ| + |Iᵧ|",
+                  "rows": [
+                    [
+                      50,
+                      40,
+                      40,
+                      32,
+                      24,
+                      12
+                    ],
+                    [
+                      40,
+                      4,
+                      20,
+                      30,
+                      32,
+                      26
+                    ],
+                    [
+                      40,
+                      20,
+                      4,
+                      24,
+                      32,
+                      34
+                    ],
+                    [
+                      32,
+                      30,
+                      24,
+                      6,
+                      18,
+                      40
+                    ],
+                    [
+                      24,
+                      32,
+                      32,
+                      18,
+                      6,
+                      40
+                    ],
+                    [
+                      12,
+                      26,
+                      34,
+                      38,
+                      42,
+                      50
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "c) & d) Nhận xét đặc điểm các ảnh và đánh giá chọn Hₓ, Hᵧ",
+              "text": "• **Nhận xét các ảnh ở câu (b):** Ảnh $I$ có dải sáng lớn (giá trị `8, 9`) chạy dọc đường chéo chính và tối dần về hai góc trên-phải, dưới-trái. $I_2 = |I_x|$ làm nổi rõ thành phần biến thiên dọc (biên ngang), $I_3 = |I_y|$ làm nổi thành phần biến thiên ngang (biên dọc). $I_4$ (chuẩn Euclid) cho độ lớn gradient chính xác đẳng hướng theo mọi phương, còn $I_5 = |I_x|+|I_y|$ là xấp xỉ nhanh hơn (không cần bình phương, khai căn) nhưng có biên độ lớn hơn $I_4$ tại vùng biên chéo.\n• **Đánh giá chọn mặt nạ $H_x, H_y$:** Đây là cặp mặt nạ **Sobel** (trọng số giữa bằng 2), vừa lấy đạo hàm bậc nhất vừa làm trơn kiểu Gaussian theo phương vuông góc nên khử nhiễu tốt hơn Prewitt; rất phù hợp để phát hiện dải biên chéo trên ảnh $I$ (sau khi lấy độ lớn $I_4$ hoặc $I_5$ và đặt ngưỡng thích hợp; lưu ý viền ngoài có đáp ứng lớn do đệm biên `0`)."
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 1,
+      "pdfEndPage": 3,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-01-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-01-p2.png",
+        "subjects/xu-ly-anh/exams/pages/de-01-p3.png"
+      ]
+    },
+    {
+      "id": "de-02",
+      "number": 2,
+      "title": "Đề 02 — HK2 2019–2020 (Đề số 02 · D17 CNTT)",
+      "term": "Lần 1 Học kỳ 2, Năm học 2019 – 2020",
+      "duration": "90 phút",
+      "summary": "Hệ màu HSV/HSL · Tách cây tứ phân & tách–hợp vùng · Lược đồ xám & f(r)=|r-3| · Tìm ngưỡng tự động Otsu (7×7)",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-02-p1.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Hệ màu HSV, HSL và ý nghĩa từng thành phần",
+          "parts": [
+            {
+              "heading": "Lý do phát triển và ý nghĩa H, S, V, L",
+              "text": "• **Lý do phát triển:** Hệ RGB thuận tiện cho phần cứng hiển thị nhưng không trực quan với cách cảm nhận màu của mắt người (khó chỉnh riêng độ sáng hay độ đậm nhạt mà không làm đổi sắc màu). HSV/HSL tách riêng thành phần màu sắc và cường độ sáng.\n• **H (Hue — Sắc màu):** Loại màu cơ bản theo góc trên vòng tròn màu ($0^\\circ$–$360^\\circ$: đỏ, vàng, lục, lam…).\n• **S (Saturation — Độ bão hòa):** Độ tinh khiết/đậm nhạt của màu ($0\\%$ là xám, $100\\%$ là màu tinh khiết).\n• **V (Value — Độ sáng) / L (Lightness — Độ chói):** Mức độ sáng–tối của màu (ở HSV: $V=1$ là sáng nhất; ở HSL: $L=0$ là đen, $L=0{,}5$ là màu thuần, $L=1$ là trắng)."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Kỹ thuật tách cây tứ phân, hợp và tách–hợp vùng",
+          "parts": [
+            {
+              "heading": "Ý tưởng chung và yếu tố đánh giá tính chính xác/thống nhất",
+              "text": "• **Ý tưởng tách (Quadtree Split):** Kiểm tra vị từ đồng nhất $P(R)$ trên toàn ảnh; nếu chưa đồng nhất thì chia thành 4 vùng con bằng nhau (cây tứ phân) và lặp đệ quy cho đến khi mọi vùng đều thỏa mãn $P(R) = \\text{True}$ hoặc đạt kích thước tối thiểu.\n• **Hợp vùng (Merge):** Gộp hai vùng kề nhau $R_i, R_j$ nếu $P(R_i \\cup R_j) = \\text{True}$ để loại bỏ các đường chia giả do lưới tứ phân.\n• **Yếu tố quyết định tính chính xác và thống nhất:** Chính là **tiêu chuẩn/vị từ đồng nhất $P(R)$** (ví dụ: độ lệch chuẩn mức xám $\\sigma_R \\le T$ hoặc hiệu $\\max - \\min \\le T$) cùng **ngưỡng đồng nhất** và kích thước khối nhỏ nhất."
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Lược đồ tần suất h(r) và biến đổi f(r) = |r - 3|",
+          "parts": [
+            {
+              "heading": "a) Lược đồ tần suất h(r) của ảnh I",
+              "text": "Lưu ý: hàng cuối trong đề in có 5 phần tử (`4, 0, 4, 8, 1`) nên tổng số điểm ảnh ghi trên đề là $N = 35$. Đếm tần suất từng mức $r \\in \\{0..9\\}$:",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Lược đồ tần suất h(r) của ảnh I (N = 35)",
+                  "headers": [
+                    "r",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                  ],
+                  "rows": [
+                    [
+                      "h(r)",
+                      "4",
+                      "3",
+                      "3",
+                      "6",
+                      "6",
+                      "1",
+                      "4",
+                      "4",
+                      "3",
+                      "1"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Lược đồ tần suất sau biến đổi s = f(r) = |r - 3|",
+              "text": "Cộng dồn tần suất các mức $r$ có cùng ảnh $s = |r - 3|$:\n• $s=0 \\leftarrow r=3$ ($5$); $s=1 \\leftarrow r\\in\\{2,4\\}$ ($3+5=8$); $s=2 \\leftarrow r\\in\\{1,5\\}$ ($3+1=4$); $s=3 \\leftarrow r\\in\\{0,6\\}$ ($4+4=8$); $s=4 \\leftarrow r=7$ ($4$); $s=5 \\leftarrow r=8$ ($5$); $s=6 \\leftarrow r=9$ ($1$).",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Lược đồ tần suất h'(s) sau biến đổi s = |r - 3| (∑h'(s) = 35)",
+                  "headers": [
+                    "s",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                  ],
+                  "rows": [
+                    [
+                      "h'(s)",
+                      "6",
+                      "9",
+                      "4",
+                      "8",
+                      "4",
+                      "3",
+                      "1"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Tìm ngưỡng tự động Otsu cho ảnh I₁ (7×7, 10 mức xám)",
+          "parts": [
+            {
+              "heading": "a) Thực hiện thuật toán Otsu (N = 49)",
+              "text": "Lược đồ xám của $I_1$: $h(0..9) = [4, 4, 8, 8, 4, 4, 4, 8, 4, 1]$, tổng $N = 49$, trung bình toàn ảnh $\\mu_T = 4.1020$. Tính phương sai giữa hai lớp $\\sigma_B^2(t) = w_0(t)w_1(t)(\\mu_0(t)-\\mu_1(t))^2$ cho từng ngưỡng $t = 0..8$:",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng tính tiêu chuẩn Otsu σ²_B(t) với ảnh I₁ (N = 49)",
+                  "headers": [
+                    "t",
+                    "w₀(t)",
+                    "w₁(t)",
+                    "μ₀(t)",
+                    "μ₁(t)",
+                    "σ²_B(t)"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "0.0816",
+                      "0.9184",
+                      "0.0000",
+                      "4.4667",
+                      "1.4957"
+                    ],
+                    [
+                      "1",
+                      "0.1633",
+                      "0.8367",
+                      "0.5000",
+                      "4.8049",
+                      "2.5316"
+                    ],
+                    [
+                      "2",
+                      "0.3265",
+                      "0.6735",
+                      "1.2500",
+                      "5.4848",
+                      "3.9438"
+                    ],
+                    [
+                      "3",
+                      "0.4898",
+                      "0.5102",
+                      "1.8333",
+                      "6.2800",
+                      "4.9412"
+                    ],
+                    [
+                      "4",
+                      "0.5714",
+                      "0.4286",
+                      "2.1429",
+                      "6.7143",
+                      "5.1179"
+                    ],
+                    [
+                      "5",
+                      "0.6531",
+                      "0.3469",
+                      "2.5000",
+                      "7.1176",
+                      "4.8311"
+                    ],
+                    [
+                      "6",
+                      "0.7347",
+                      "0.2653",
+                      "2.8889",
+                      "7.4615",
+                      "4.0756"
+                    ],
+                    [
+                      "7",
+                      "0.8980",
+                      "0.1020",
+                      "3.6364",
+                      "8.2000",
+                      "1.9083"
+                    ],
+                    [
+                      "8",
+                      "0.9796",
+                      "0.0204",
+                      "4.0000",
+                      "9.0000",
+                      "0.4998"
+                    ]
+                  ]
+                }
+              ],
+              "formula": "t^* = \\arg\\max_t \\sigma_B^2(t) = 4 \\quad (\\sigma_{B,\\max}^2 \\approx 5.1179)"
+            },
+            {
+              "heading": "b) Trường hợp có nhiều ngưỡng đạt cực đại và cách xử lý",
+              "text": "• **Có thể xảy ra:** Khi nhiều giá trị $t$ liên tiếp (ví dụ vùng thung lũng có $h(t)=0$) hoặc phân bố đối xứng cùng đạt giá trị cực đại $\\sigma_B^2(t)$ bằng nhau.\n• **Cách xử lý:** Lấy **trung bình cộng** của tất cả các ngưỡng $t$ cùng đạt cực đại $\\sigma_B^2$ (theo đúng định nghĩa gốc của Otsu)."
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 4,
+      "pdfEndPage": 5,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-02-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-02-p2.png"
+      ]
+    },
+    {
+      "id": "de-03",
+      "number": 3,
+      "title": "Đề 03 — HK2 2019–2020 (Đề số 03 · D17 CNTT)",
+      "term": "Lần 1 Học kỳ 2, Năm học 2019 – 2020",
+      "duration": "90 phút",
+      "summary": "Cân bằng tần suất · Tách biên Canny · Khuếch tán lỗi 1D (T=121) · Mã hóa LZW khối 3×1 (9×6)",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-03-p1.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Cân bằng tần suất (lược đồ xám) và mục đích",
+          "parts": [
+            {
+              "heading": "Khái niệm và lý do cần cân bằng tần suất",
+              "text": "• **Khái niệm:** Cân bằng tần suất (Histogram Equalization) là phép biến đổi mức xám điểm sao cho lược đồ xám của ảnh kết quả phân bố đồng đều hơn trên toàn dải $[0, L-1]$.\n• **Lý do cần thực hiện:** Khi ảnh bị quá tối, quá sáng hoặc tương phản kém (mức xám co cụm hẹp), cân bằng tần suất giúp giãn rộng dải động, tách rõ chi tiết và tăng độ tương phản tự động."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Kỹ thuật tách biên Canny và bước quan trọng nhất",
+          "parts": [
+            {
+              "heading": "Năm bước thuật toán Canny và bước then chốt",
+              "text": "• **5 bước của Canny:** (1) Lọc làm trơn Gaussian khử nhiễu; (2) Tính độ lớn và hướng Gradient (Sobel); (3) Triệt tiêu cực đại không cục bộ (Non-Maximum Suppression — làm mảnh biên về độ rộng 1 pixel); (4) Phân ngưỡng kép ($T_{\\text{high}}, T_{\\text{low}}$) phân loại biên mạnh / biên yếu; (5) Liên kết biên theo trễ (Hysteresis — chỉ giữ biên yếu nối với biên mạnh).\n• **Bước quan trọng nhất:** **Bước 3 (Non-Maximum Suppression)** tạo đường biên mảnh sắc nét đúng tâm 1 pixel và **Bước 4–5 (Ngưỡng kép + Hysteresis)** giúp giảm tối đa biên giả do nhiễu mà vẫn giữ biên thật liên tục không bị đứt đoạn."
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Khuếch tán lỗi 1 chiều với ngưỡng T = 121 (ảnh 3×6)",
+          "parts": [
+            {
+              "heading": "a) Tính từng dòng (đặt lại sai số e = 0 ở đầu mỗi dòng)",
+              "text": "Quy tắc tại mỗi pixel: $v = I(r,c) + e$; nếu $v \\ge 121 \\Rightarrow q = 255$, ngược lại $q = 0$; cập nhật $e = v - q$.\n• **Hàng 1:** $v=191\\to q=255\\;(e=-64)$; $v=88\\to q=0\\;(e=88)$; $v=236\\to q=255\\;(e=-19)$; $v=74\\to q=0\\;(e=74)$; $v=169\\to q=255\\;(e=-86)$; $v=53\\to q=0\\;(e=53)$\n• **Hàng 2:** $v=137\\to q=255\\;(e=-118)$; $v=-17\\to q=0\\;(e=-17)$; $v=203\\to q=255\\;(e=-52)$; $v=160\\to q=255\\;(e=-95)$; $v=34\\to q=0\\;(e=34)$; $v=254\\to q=255\\;(e=-1)$\n• **Hàng 3:** $v=177\\to q=255\\;(e=-78)$; $v=11\\to q=0\\;(e=11)$; $v=104\\to q=0\\;(e=104)$; $v=236\\to q=255\\;(e=-19)$; $v=-16\\to q=0\\;(e=-16)$; $v=58\\to q=0\\;(e=58)$",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh kết quả sau khuếch tán lỗi 1D (T = 121)",
+                  "rows": [
+                    [
+                      255,
+                      0,
+                      255,
+                      0,
+                      255,
+                      0
+                    ],
+                    [
+                      255,
+                      0,
+                      255,
+                      255,
+                      0,
+                      255
+                    ],
+                    [
+                      255,
+                      0,
+                      0,
+                      255,
+                      0,
+                      0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Mục đích và ưu điểm so với tách ngưỡng thông thường",
+              "text": "Khuếch tán lỗi dùng để hiển thị/in ảnh đa cấp xám trên thiết bị nhị phân (2 mức đen–trắng). So với tách ngưỡng cứng (gây bệt mảng, mất chi tiết vùng trung gian), khuếch tán lỗi bảo toàn được độ sáng trung bình cục bộ nên mắt người nhìn từ xa vẫn cảm nhận được các sắc độ chuyển xám mượt mà."
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Mã hóa LZW ảnh nhị phân I₁ (9×6) theo khối 3×1",
+          "parts": [
+            {
+              "heading": "a) Chuỗi 18 khối 3×1 và bảng mã hóa LZW",
+              "text": "Đọc từng dải 3 hàng từ trái sang phải, trên xuống dưới, thu được 18 đơn vị mã hóa: `010, 000, 000, 110, 011, 110, 110, 000, 001, 000, 100, 111, 101, 010, 010, 100, 010, 100`.\n**Dãy mã đầu ra:** `2, 0, 0, 6, 3, 6, 6, 0, 1, 0, 4, 7, 5, 2, 2, 4, 22` (gồm 17 mã).",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Quá trình mã hóa LZW (từ điển gốc 000→0 .. 111→7, thêm mới từ 8)",
+                  "headers": [
+                    "Bước",
+                    "Chuỗi hiện tại w",
+                    "Ký hiệu tiếp k",
+                    "Mã xuất",
+                    "Thêm vào từ điển"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "010",
+                      "000",
+                      "2",
+                      "8 = 010 000"
+                    ],
+                    [
+                      "2",
+                      "000",
+                      "000",
+                      "0",
+                      "9 = 000 000"
+                    ],
+                    [
+                      "3",
+                      "000",
+                      "110",
+                      "0",
+                      "10 = 000 110"
+                    ],
+                    [
+                      "4",
+                      "110",
+                      "011",
+                      "6",
+                      "11 = 110 011"
+                    ],
+                    [
+                      "5",
+                      "011",
+                      "110",
+                      "3",
+                      "12 = 011 110"
+                    ],
+                    [
+                      "6",
+                      "110",
+                      "110",
+                      "6",
+                      "13 = 110 110"
+                    ],
+                    [
+                      "7",
+                      "110",
+                      "000",
+                      "6",
+                      "14 = 110 000"
+                    ],
+                    [
+                      "8",
+                      "000",
+                      "001",
+                      "0",
+                      "15 = 000 001"
+                    ],
+                    [
+                      "9",
+                      "001",
+                      "000",
+                      "1",
+                      "16 = 001 000"
+                    ],
+                    [
+                      "10",
+                      "000",
+                      "100",
+                      "0",
+                      "17 = 000 100"
+                    ],
+                    [
+                      "11",
+                      "100",
+                      "111",
+                      "4",
+                      "18 = 100 111"
+                    ],
+                    [
+                      "12",
+                      "111",
+                      "101",
+                      "7",
+                      "19 = 111 101"
+                    ],
+                    [
+                      "13",
+                      "101",
+                      "010",
+                      "5",
+                      "20 = 101 010"
+                    ],
+                    [
+                      "14",
+                      "010",
+                      "010",
+                      "2",
+                      "21 = 010 010"
+                    ],
+                    [
+                      "15",
+                      "010",
+                      "100",
+                      "2",
+                      "22 = 010 100"
+                    ],
+                    [
+                      "16",
+                      "100",
+                      "010",
+                      "4",
+                      "23 = 100 010"
+                    ],
+                    [
+                      "17",
+                      "010 100",
+                      "EOF",
+                      "22",
+                      "—"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Ý tưởng, hạn chế và cách khắc phục LZW",
+              "text": "• **Ý tưởng:** Xây dựng từ điển động các chuỗi ký hiệu lặp lại ngay trong lúc nén và thay cả chuỗi bằng một chỉ số từ điển duy nhất; không cần biết trước tần suất và không phải gửi kèm từ điển.\n• **Hạn chế & khắc phục:** (1) Từ điển phình to quá giới hạn bộ nhớ → khắc phục bằng cách đóng băng từ điển, xóa/reset từ điển khi đầy hoặc loại mục ít dùng (LRU); (2) Không nén tốt nếu dữ liệu ít lặp; (3) Trường hợp đặc biệt `KwKwK` khi giải mã gặp mã vừa tạo → xử lý bằng quy ước `entry = w + first(w)`."
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 6,
+      "pdfEndPage": 7,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-03-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-03-p2.png"
+      ]
+    },
+    {
+      "id": "de-04",
+      "number": 4,
+      "title": "Đề 04 — HK2 2019–2020 (Đề số 04 · D17 CNTT)",
+      "term": "Lần 1 Học kỳ 2, Năm học 2019 – 2020",
+      "duration": "90 phút",
+      "summary": "Mô hình nhiễu & biên/nhiễu · Vector vs Raster · Co & Giãn (Phép mở) với SE chữ thập · Mã hóa Huffman khối 3×1",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-04-p1.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Mô hình nhiễu và phân biệt biên với nhiễu",
+          "parts": [
+            {
+              "heading": "Khái niệm mô hình nhiễu & cách phân biệt biên và nhiễu",
+              "text": "• **Mô hình nhiễu:** Biểu diễn toán học quá trình ảnh gốc $f(x,y)$ bị suy biến bởi hàm làm mờ $h$ và nhiễu cộng $n(x,y)$: $g(x,y) = h(x,y)*f(x,y) + n(x,y)$. Cần dùng mô hình nhiễu để phân tích nguồn suy giảm và thiết kế bộ lọc khôi phục phù hợp.\n• **Phân biệt biên và nhiễu:** Cả hai đều có biến thiên mức xám lớn; tuy nhiên **biên** có tính liên tục, liên kết thành đường/vùng có hướng rõ ràng, còn **nhiễu** thường xuất hiện ngẫu nhiên, cô lập, không tạo cấu trúc liên tục."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Mô hình lưu trữ Vector vs Raster",
+          "parts": [
+            {
+              "heading": "Khái niệm, so sánh và lý do vẫn dùng Raster",
+              "text": "• **Mô hình vector:** Biểu diễn ảnh bằng các đối tượng hình học (điểm, đường, đa giác, đường cong) lưu dưới dạng tọa độ và phương trình toán học.\n• **Khác với raster:** Raster lưu lưới điểm ảnh (pixel) cố định nên phóng to bị vỡ hạt/răng cưa; vector tính lại hình học khi co giãn nên luôn sắc nét và dung lượng nhỏ với hình vẽ kỹ thuật/logo.\n• **Lý do chưa thay thế hoàn toàn raster:** Cảm biến máy ảnh thu nhận trực tiếp ảnh tự nhiên dưới dạng lưới pixel; ảnh chụp có màu sắc, ánh sáng và kết cấu quá phức tạp nên biểu diễn bằng phương trình vector rất khó và làm mất chi tiết thực."
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Co ảnh I₁ = I ⊖ B và giãn I₂ = I₁ ⊕ B với SE chữ thập",
+          "parts": [
+            {
+              "heading": "Kết quả phép co I₁ và phép giãn I₂ (phép mở I ∘ B)",
+              "text": "Lưu ý: hàng 4 trên bản in đề ghi 7 số (`0,1,0,1,1,1,0`) đã bổ sung 0 cuối để đủ 8 cột như 7 hàng còn lại. Với SE chữ thập $B$ đối xứng ($\\hat{B}=B$): điểm $(r,c)$ thuộc $I_1$ khi chính nó và 4 lân cận 4-liên thông đều bằng 1; điểm thuộc $I_2$ khi có ít nhất một điểm 1 của $I_1$ trùng với $B$.",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh sau phép co I₁ = I ⊖ B",
+                  "rows": [
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh sau phép giãn I₂ = I₁ ⊕ B",
+                  "rows": [
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      1,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      1,
+                      1,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      1,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Mã hóa Huffman cho ảnh I₃ theo khối 3×1 & tính tỷ số nén",
+          "parts": [
+            {
+              "heading": "a) Bảng tần suất và từ mã Huffman (21 khối 3×1)",
+              "text": "Lưu ý: hàng 5 và hàng 6 trên đề in ghi 6 số, bổ sung 0 cuối để đủ 7 cột như 7 hàng còn lại ($9\\times 7 = 63$ pixel, chia thành 21 khối $3\\times 1$).",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng tần suất và bộ từ mã Huffman cho 21 khối 3×1",
+                  "headers": [
+                    "Khối 3×1",
+                    "Tần suất",
+                    "Từ mã Huffman",
+                    "Độ dài (bit)",
+                    "Tổng bit"
+                  ],
+                  "rows": [
+                    [
+                      "110",
+                      "5",
+                      "01",
+                      "2",
+                      "10"
+                    ],
+                    [
+                      "011",
+                      "4",
+                      "111",
+                      "3",
+                      "12"
+                    ],
+                    [
+                      "101",
+                      "4",
+                      "00",
+                      "2",
+                      "8"
+                    ],
+                    [
+                      "001",
+                      "3",
+                      "101",
+                      "3",
+                      "9"
+                    ],
+                    [
+                      "010",
+                      "3",
+                      "110",
+                      "3",
+                      "9"
+                    ],
+                    [
+                      "100",
+                      "2",
+                      "100",
+                      "3",
+                      "6"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Dung lượng sau mã hóa và tỷ số nén",
+              "text": "Tổng số bit sau mã hóa Huffman: $n_2 = 54\\text{ bit} \\approx 6.75\\text{ Byte}$. Ảnh gốc $9\\times 7 = 63$ pixel, mỗi pixel 1 Byte (8 bit) $\\Rightarrow n_1 = 63 \\times 8 = 504\\text{ bit}$.",
+              "formula": "C_R = \\frac{n_1}{n_2} = \\frac{504}{54} \\approx 9.33"
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 8,
+      "pdfEndPage": 9,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-04-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-04-p2.png"
+      ]
+    },
+    {
+      "id": "de-05",
+      "number": 5,
+      "title": "Đề 05 — HK1 2020–2021 (Đề số 3 · D17ĐT)",
+      "term": "Học kỳ I, Năm học 2020 – 2021",
+      "duration": "90 phút",
+      "summary": "Phép giãn vs Phép co · Cân bằng lược đồ xám (6×6) · Nhân chập Prewitt · Phân ngưỡng >4 & LZW (3×1)",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-05-p1.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Bổ sung phần thiếu đối tượng dùng phép co hay giãn?",
+          "parts": [
+            {
+              "heading": "Phép giãn hình (Dilation) và tác dụng của phép co hình (Erosion)",
+              "text": "• Để **bổ sung phần thiếu / lấp lỗ khuyết nhỏ / nối đứt gãy** của đối tượng, dùng **phép giãn hình (Dilation)**: khi đặt tâm SE tại pixel nền mà SE chạm (hit) vào đối tượng thì pixel đó được đổi thành `1`, giúp mở rộng và lấp đầy phần khuyết.\n• **Tác dụng phép co hình (Erosion):** Thu hẹp kích thước đối tượng, xóa các điểm nhiễu trắng lẻ loi (nhiễu muối) và cắt đứt các cầu nối mảnh giữa hai vật thể."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Vẽ và cân bằng lược đồ xám ảnh I (6×6, L = 10)",
+          "parts": [
+            {
+              "heading": "a) & b) Bảng tần suất h(g), cân bằng theo giáo trình (TB = 36/10 = 3,6) và ảnh I*",
+              "text": "Mục đích cân bằng: trải đều mật độ mức xám trên $[0, 9]$ để tăng tương phản. Áp dụng công thức giáo trình $f(g) = \\max\\{0, \\operatorname{round}(t(g)/3{,}6) - 1\\}$ (Slide: $s(g)=\\operatorname{round}(9\\cdot t(g)/36) = [1, 2, 2, 4, 5, 6, 8, 8, 8, 9]$):",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng cân bằng lược đồ xám ảnh I (N = 36, L = 10)",
+                  "headers": [
+                    "g",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                  ],
+                  "rows": [
+                    [
+                      "h(g)",
+                      "4",
+                      "2",
+                      "3",
+                      "6",
+                      "6",
+                      "4",
+                      "5",
+                      "2",
+                      "1",
+                      "3"
+                    ],
+                    [
+                      "t(g)",
+                      "4",
+                      "6",
+                      "9",
+                      "15",
+                      "21",
+                      "25",
+                      "30",
+                      "32",
+                      "33",
+                      "36"
+                    ],
+                    [
+                      "f(g) (GT)",
+                      "0",
+                      "1",
+                      "1",
+                      "3",
+                      "5",
+                      "6",
+                      "7",
+                      "8",
+                      "8",
+                      "9"
+                    ],
+                    [
+                      "h*(g)",
+                      "4",
+                      "5",
+                      "0",
+                      "6",
+                      "0",
+                      "6",
+                      "4",
+                      "5",
+                      "3",
+                      "3"
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh I* sau cân bằng lược đồ xám",
+                  "rows": [
+                    [
+                      3,
+                      5,
+                      9,
+                      6,
+                      9,
+                      8
+                    ],
+                    [
+                      0,
+                      1,
+                      3,
+                      5,
+                      0,
+                      8
+                    ],
+                    [
+                      7,
+                      5,
+                      3,
+                      5,
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      3,
+                      6,
+                      7,
+                      1,
+                      5
+                    ],
+                    [
+                      6,
+                      7,
+                      7,
+                      6,
+                      7,
+                      9
+                    ],
+                    [
+                      3,
+                      0,
+                      1,
+                      3,
+                      5,
+                      8
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Phát hiện biên bằng đạo hàm & nhân chập Prewitt H = Iₓ + Iᵧ",
+          "parts": [
+            {
+              "heading": "a) Nguyên lý và ba loại mặt nạ dò biên",
+              "text": "Tại biên, mức xám biến thiên đột ngột nên độ lớn đạo hàm bậc nhất (Gradient) đạt cực đại cục bộ. Ba mặt nạ đạo hàm bậc nhất tiêu biểu: **Prewitt** (trọng số 1–1–1), **Sobel** (1–2–1) và **Frei–Chen** ($1$–$\\sqrt{2}$–$1$)."
+            },
+            {
+              "heading": "b) & c) Kết quả nhân chập Prewitt và đánh giá ảnh H",
+              "text": "**Ảnh H chưa phải ảnh biên nhị phân chuẩn** vì $H = I_x + I_y$ còn chứa giá trị âm, hai thành phần trái dấu có thể triệt tiêu nhau tại biên chéo, biên còn dày và có nhiễu viền do đệm 0. Cần tính độ lớn không âm $G = |I_x| + |I_y|$ (hoặc $\\sqrt{I_x^2 + I_y^2}$), sau đó đặt ngưỡng, làm mảnh và liên kết biên.",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Iₓ = I ⊗ Hₓ",
+                  "rows": [
+                    [
+                      5,
+                      9,
+                      4,
+                      -3,
+                      6,
+                      -9
+                    ],
+                    [
+                      9,
+                      6,
+                      4,
+                      -6,
+                      4,
+                      -9
+                    ],
+                    [
+                      8,
+                      3,
+                      6,
+                      -9,
+                      -1,
+                      -2
+                    ],
+                    [
+                      13,
+                      1,
+                      2,
+                      -6,
+                      0,
+                      -8
+                    ],
+                    [
+                      9,
+                      2,
+                      5,
+                      0,
+                      6,
+                      -12
+                    ],
+                    [
+                      6,
+                      -1,
+                      2,
+                      3,
+                      8,
+                      -10
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Iᵧ = I ⊗ Hᵧ",
+                  "rows": [
+                    [
+                      1,
+                      4,
+                      8,
+                      7,
+                      11,
+                      7
+                    ],
+                    [
+                      3,
+                      -3,
+                      -7,
+                      -16,
+                      -16,
+                      -15
+                    ],
+                    [
+                      4,
+                      6,
+                      6,
+                      6,
+                      1,
+                      -1
+                    ],
+                    [
+                      1,
+                      4,
+                      6,
+                      10,
+                      14,
+                      13
+                    ],
+                    [
+                      -2,
+                      -6,
+                      -10,
+                      -5,
+                      2,
+                      5
+                    ],
+                    [
+                      -11,
+                      -17,
+                      -17,
+                      -17,
+                      -20,
+                      -15
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "H = Iₓ + Iᵧ",
+                  "rows": [
+                    [
+                      6,
+                      13,
+                      12,
+                      4,
+                      17,
+                      -2
+                    ],
+                    [
+                      12,
+                      3,
+                      -3,
+                      -22,
+                      -12,
+                      -24
+                    ],
+                    [
+                      12,
+                      9,
+                      12,
+                      -3,
+                      0,
+                      -3
+                    ],
+                    [
+                      14,
+                      5,
+                      8,
+                      4,
+                      14,
+                      5
+                    ],
+                    [
+                      7,
+                      -4,
+                      -5,
+                      -5,
+                      8,
+                      -7
+                    ],
+                    [
+                      -5,
+                      -18,
+                      -15,
+                      -14,
+                      -12,
+                      -25
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Phân ngưỡng I₂ (I > 4) và mã hóa – giải mã LZW theo khối 3×1",
+          "parts": [
+            {
+              "heading": "a) Ảnh nhị phân I₂ sau phân ngưỡng I(i,j) > 4",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh nhị phân I₂ (6×6)",
+                  "rows": [
+                    [
+                      0,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Mã hóa và giải mã LZW theo khối 3×1 (12 khối)",
+              "text": "Chuỗi 12 khối $3\\times 1$: `001, 000, 100, 100, 100, 110, 010, 010, 110, 110, 010, 011`.\n**Dãy mã LZW:** `1, 0, 4, 10, 6, 2, 2, 6, 12, 3`.",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng mã hóa LZW (từ điển gốc 0..7, thêm mới từ 8)",
+                  "headers": [
+                    "Bước",
+                    "w",
+                    "k",
+                    "Mã xuất",
+                    "Thêm từ điển"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "001",
+                      "000",
+                      "1",
+                      "8 = 001 000"
+                    ],
+                    [
+                      "2",
+                      "000",
+                      "100",
+                      "0",
+                      "9 = 000 100"
+                    ],
+                    [
+                      "3",
+                      "100",
+                      "100",
+                      "4",
+                      "10 = 100 100"
+                    ],
+                    [
+                      "4",
+                      "100 100",
+                      "110",
+                      "10",
+                      "11 = 100 100 110"
+                    ],
+                    [
+                      "5",
+                      "110",
+                      "010",
+                      "6",
+                      "12 = 110 010"
+                    ],
+                    [
+                      "6",
+                      "010",
+                      "010",
+                      "2",
+                      "13 = 010 010"
+                    ],
+                    [
+                      "7",
+                      "010",
+                      "110",
+                      "2",
+                      "14 = 010 110"
+                    ],
+                    [
+                      "8",
+                      "110",
+                      "110",
+                      "6",
+                      "15 = 110 110"
+                    ],
+                    [
+                      "9",
+                      "110 010",
+                      "011",
+                      "12",
+                      "16 = 110 010 011"
+                    ],
+                    [
+                      "10",
+                      "011",
+                      "EOF",
+                      "3",
+                      "—"
+                    ]
+                  ]
+                },
+                {
+                  "type": "table",
+                  "caption": "Bảng giải mã LZW khôi phục nguyên vẹn 12 khối của I₂",
+                  "headers": [
+                    "Bước",
+                    "Mã đọc",
+                    "Chuỗi giải mã",
+                    "Thêm từ điển"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "1",
+                      "001",
+                      "—"
+                    ],
+                    [
+                      "2",
+                      "0",
+                      "000",
+                      "8 = 001 000"
+                    ],
+                    [
+                      "3",
+                      "4",
+                      "100",
+                      "9 = 000 100"
+                    ],
+                    [
+                      "4",
+                      "10",
+                      "100 100",
+                      "10 = 100 100"
+                    ],
+                    [
+                      "5",
+                      "6",
+                      "110",
+                      "11 = 100 100 110"
+                    ],
+                    [
+                      "6",
+                      "2",
+                      "010",
+                      "12 = 110 010"
+                    ],
+                    [
+                      "7",
+                      "2",
+                      "010",
+                      "13 = 010 010"
+                    ],
+                    [
+                      "8",
+                      "6",
+                      "110",
+                      "14 = 010 110"
+                    ],
+                    [
+                      "9",
+                      "12",
+                      "110 010",
+                      "15 = 110 110"
+                    ],
+                    [
+                      "10",
+                      "3",
+                      "011",
+                      "16 = 110 010 011"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 10,
+      "pdfEndPage": 12,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-05-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-05-p2.png",
+        "subjects/xu-ly-anh/exams/pages/de-05-p3.png"
+      ]
+    },
+    {
+      "id": "de-06",
+      "number": 6,
+      "title": "Đề 06 — HK1 2020–2021 (Đề số 4 · D17ĐT)",
+      "term": "Học kỳ I, Năm học 2020 – 2021",
+      "duration": "90 phút",
+      "summary": "Phép mở hình thái · Cân bằng lược đồ xám (L=11) · Nhân chập Sobel · Phân ngưỡng >5 & LZW (1×3)",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-06-p1.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Khái niệm và tác dụng phép mở ảnh f bởi SE s",
+          "parts": [
+            {
+              "heading": "Định nghĩa và công dụng của phép mở (Opening)",
+              "text": "• **Khái niệm:** Phép mở ảnh $f$ bởi phần tử cấu trúc $s$ được định nghĩa là phép co trước rồi giãn sau cùng một phần tử cấu trúc: $f \\circ s = (f \\ominus s) \\oplus s$.\n• **Tác dụng:** Làm trơn đường biên ngoài của đối tượng, loại bỏ các điểm nhiễu sáng lẻ loi nhỏ hơn SE (nhiễu muối), xóa các gai lồi mảnh và tách hai đối tượng dính nhau qua cầu nối hẹp mà vẫn bảo toàn gần như nguyên vẹn kích thước vật thể chính."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Vẽ và cân bằng lược đồ xám ảnh I (6×6, mức xám 0..10)",
+          "parts": [
+            {
+              "heading": "a) & b) Lược đồ h(g) và cân bằng với L = 11 (TB = 36/11 ≈ 3,273)",
+              "text": "Ảnh $I$ chứa mức xám lớn nhất là `10` nên số mức $L = 11$ ($0..10$). Công thức giáo trình $f(g) = \\max\\{0, \\operatorname{round}(t(g)/3{,}273)-1\\}$ (Slide: $s(g) = \\operatorname{round}(10\\cdot t(g)/36) = [1, 2, 2, 4, 6, 6, 7, 8, 9, 9, 10]$):",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng cân bằng lược đồ xám ảnh I (N = 36, L = 11)",
+                  "headers": [
+                    "g",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ],
+                  "rows": [
+                    [
+                      "h(g)",
+                      "4",
+                      "3",
+                      "1",
+                      "5",
+                      "7",
+                      "3",
+                      "2",
+                      "4",
+                      "3",
+                      "2",
+                      "2"
+                    ],
+                    [
+                      "t(g)",
+                      "4",
+                      "7",
+                      "8",
+                      "13",
+                      "20",
+                      "23",
+                      "25",
+                      "29",
+                      "32",
+                      "34",
+                      "36"
+                    ],
+                    [
+                      "f(g) (GT)",
+                      "0",
+                      "1",
+                      "1",
+                      "3",
+                      "5",
+                      "6",
+                      "7",
+                      "8",
+                      "9",
+                      "9",
+                      "10"
+                    ],
+                    [
+                      "h*(g)",
+                      "4",
+                      "4",
+                      "0",
+                      "5",
+                      "0",
+                      "7",
+                      "3",
+                      "2",
+                      "4",
+                      "5",
+                      "2"
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh I* sau cân bằng lược đồ xám",
+                  "rows": [
+                    [
+                      1,
+                      5,
+                      8,
+                      6,
+                      9,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      3,
+                      5,
+                      10,
+                      8
+                    ],
+                    [
+                      10,
+                      5,
+                      9,
+                      6,
+                      0,
+                      9
+                    ],
+                    [
+                      1,
+                      3,
+                      5,
+                      9,
+                      1,
+                      5
+                    ],
+                    [
+                      6,
+                      8,
+                      7,
+                      3,
+                      7,
+                      9
+                    ],
+                    [
+                      3,
+                      0,
+                      5,
+                      3,
+                      5,
+                      8
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Phát hiện biên bằng đạo hàm & nhân chập Sobel H = Iₓ + Iᵧ",
+          "parts": [
+            {
+              "heading": "a), b) & c) Ma trận Iₓ, Iᵧ, H = Iₓ + Iᵧ và nhận xét",
+              "text": "Nguyên lý đạo hàm bậc nhất (cực đại cục bộ gradient tại biên) với 3 mặt nạ Prewitt, Sobel, Frei–Chen. **Ảnh H chưa là ảnh biên** do có giá trị âm, nguy cơ triệt tiêu khi cộng đại số và biên còn dày; cần lấy độ lớn $G = |I_x|+|I_y|$ (hoặc $\\sqrt{I_x^2+I_y^2}$), phân ngưỡng và làm mảnh.",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Iₓ = I ⊗ Hₓ",
+                  "rows": [
+                    [
+                      -9,
+                      -15,
+                      -5,
+                      -11,
+                      7,
+                      28
+                    ],
+                    [
+                      -10,
+                      -10,
+                      -8,
+                      -8,
+                      -4,
+                      29
+                    ],
+                    [
+                      -12,
+                      -2,
+                      -10,
+                      11,
+                      -5,
+                      12
+                    ],
+                    [
+                      -17,
+                      -5,
+                      -7,
+                      12,
+                      -1,
+                      10
+                    ],
+                    [
+                      -17,
+                      -6,
+                      0,
+                      2,
+                      -12,
+                      18
+                    ],
+                    [
+                      -7,
+                      -3,
+                      -2,
+                      0,
+                      -14,
+                      14
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Iᵧ = I ⊗ Hᵧ",
+                  "rows": [
+                    [
+                      -1,
+                      -5,
+                      -11,
+                      -21,
+                      -31,
+                      -24
+                    ],
+                    [
+                      -18,
+                      -10,
+                      -2,
+                      8,
+                      10,
+                      -7
+                    ],
+                    [
+                      -4,
+                      -6,
+                      -8,
+                      -1,
+                      15,
+                      14
+                    ],
+                    [
+                      7,
+                      1,
+                      3,
+                      0,
+                      -11,
+                      -8
+                    ],
+                    [
+                      -1,
+                      4,
+                      8,
+                      8,
+                      -2,
+                      -8
+                    ],
+                    [
+                      17,
+                      25,
+                      22,
+                      18,
+                      24,
+                      24
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "H = Iₓ + Iᵧ",
+                  "rows": [
+                    [
+                      -10,
+                      -20,
+                      -16,
+                      -32,
+                      -24,
+                      4
+                    ],
+                    [
+                      -28,
+                      -20,
+                      -10,
+                      0,
+                      6,
+                      22
+                    ],
+                    [
+                      -16,
+                      -8,
+                      -18,
+                      10,
+                      10,
+                      26
+                    ],
+                    [
+                      -10,
+                      -4,
+                      -4,
+                      12,
+                      -12,
+                      2
+                    ],
+                    [
+                      -18,
+                      -2,
+                      8,
+                      10,
+                      -14,
+                      10
+                    ],
+                    [
+                      10,
+                      22,
+                      20,
+                      18,
+                      10,
+                      38
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Phân ngưỡng I₂ (I > 5) và mã hóa – giải mã LZW theo khối 1×3",
+          "parts": [
+            {
+              "heading": "a) Ảnh nhị phân I₂ sau phân ngưỡng I(i,j) > 5",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh nhị phân I₂ (6×6)",
+                  "rows": [
+                    [
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      1,
+                      0,
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      1,
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Mã hóa và giải mã LZW theo khối 1×3 (12 khối)",
+              "text": "Chuỗi 12 khối ngang $1\\times 3$: `001, 010, 000, 011, 101, 001, 000, 100, 011, 011, 000, 001`.\n**Dãy mã LZW:** `1, 2, 0, 3, 5, 1, 0, 4, 3, 3, 0, 1`.",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng mã hóa LZW (từ điển gốc 0..7, thêm mới từ 8)",
+                  "headers": [
+                    "Bước",
+                    "w",
+                    "k",
+                    "Mã xuất",
+                    "Thêm từ điển"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "001",
+                      "010",
+                      "1",
+                      "8 = 001 010"
+                    ],
+                    [
+                      "2",
+                      "010",
+                      "000",
+                      "2",
+                      "9 = 010 000"
+                    ],
+                    [
+                      "3",
+                      "000",
+                      "011",
+                      "0",
+                      "10 = 000 011"
+                    ],
+                    [
+                      "4",
+                      "011",
+                      "101",
+                      "3",
+                      "11 = 011 101"
+                    ],
+                    [
+                      "5",
+                      "101",
+                      "001",
+                      "5",
+                      "12 = 101 001"
+                    ],
+                    [
+                      "6",
+                      "001",
+                      "000",
+                      "1",
+                      "13 = 001 000"
+                    ],
+                    [
+                      "7",
+                      "000",
+                      "100",
+                      "0",
+                      "14 = 000 100"
+                    ],
+                    [
+                      "8",
+                      "100",
+                      "011",
+                      "4",
+                      "15 = 100 011"
+                    ],
+                    [
+                      "9",
+                      "011",
+                      "011",
+                      "3",
+                      "16 = 011 011"
+                    ],
+                    [
+                      "10",
+                      "011",
+                      "000",
+                      "3",
+                      "17 = 011 000"
+                    ],
+                    [
+                      "11",
+                      "000",
+                      "001",
+                      "0",
+                      "18 = 000 001"
+                    ],
+                    [
+                      "12",
+                      "001",
+                      "EOF",
+                      "1",
+                      "—"
+                    ]
+                  ]
+                },
+                {
+                  "type": "table",
+                  "caption": "Bảng giải mã LZW khôi phục nguyên vẹn 12 khối của I₂",
+                  "headers": [
+                    "Bước",
+                    "Mã đọc",
+                    "Chuỗi giải mã",
+                    "Thêm từ điển"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "1",
+                      "001",
+                      "—"
+                    ],
+                    [
+                      "2",
+                      "2",
+                      "010",
+                      "8 = 001 010"
+                    ],
+                    [
+                      "3",
+                      "0",
+                      "000",
+                      "9 = 010 000"
+                    ],
+                    [
+                      "4",
+                      "3",
+                      "011",
+                      "10 = 000 011"
+                    ],
+                    [
+                      "5",
+                      "5",
+                      "101",
+                      "11 = 011 101"
+                    ],
+                    [
+                      "6",
+                      "1",
+                      "001",
+                      "12 = 101 001"
+                    ],
+                    [
+                      "7",
+                      "0",
+                      "000",
+                      "13 = 001 000"
+                    ],
+                    [
+                      "8",
+                      "4",
+                      "100",
+                      "14 = 000 100"
+                    ],
+                    [
+                      "9",
+                      "3",
+                      "011",
+                      "15 = 100 011"
+                    ],
+                    [
+                      "10",
+                      "3",
+                      "011",
+                      "16 = 011 011"
+                    ],
+                    [
+                      "11",
+                      "0",
+                      "000",
+                      "17 = 011 000"
+                    ],
+                    [
+                      "12",
+                      "1",
+                      "001",
+                      "18 = 000 001"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 13,
+      "pdfEndPage": 15,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-06-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-06-p2.png",
+        "subjects/xu-ly-anh/exams/pages/de-06-p3.png"
+      ]
+    },
+    {
+      "id": "de-07",
+      "number": 7,
+      "title": "Đề 07 — HK1 2023–2024 (Đề số 2 · B20)",
+      "term": "Học kỳ I, Năm học 2023 – 2024",
+      "duration": "90 phút",
+      "summary": "Biên & nhiễu · Thuật toán ISODATA · Biểu đồ tần suất I'=|3I-6δ| · Nhân chập Sobel I₁ & Laplacian I₂ (7×7)",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-07-p1.jpg",
+        "subjects/xu-ly-anh/exams/orig/de-07-p2.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Khái niệm biên, nhiễu và cách phân biệt",
+          "parts": [
+            {
+              "heading": "Biên, nhiễu và dấu hiệu phân biệt",
+              "text": "• **Biên:** Tập hợp các điểm ảnh nơi mức xám thay đổi đột ngột, đánh dấu ranh giới giữa hai vùng đồng nhất khác nhau.\n• **Nhiễu:** Sai lệch ngẫu nhiên của giá trị điểm ảnh so với tín hiệu thực do cảm biến hoặc truyền dẫn.\n• **Phân biệt:** Biên có cấu trúc liên tục kéo dài thành đường/chu vi theo một hướng xác định; nhiễu thường cô lập, phân bố ngẫu nhiên, không tạo nét liên kết và giảm mạnh sau khi lọc làm trơn."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Thuật toán lặp ISODATA tìm ngưỡng toàn cục",
+          "parts": [
+            {
+              "heading": "Các bước thuật toán ISODATA",
+              "text": "1. Chọn ngưỡng khởi tạo $T_0$ (thường lấy trung bình mức xám toàn ảnh hoặc trung điểm $(g_{\\min}+g_{\\max})/2$).\n2. Phân ảnh thành hai nhóm theo ngưỡng $T_k$: $G_1 = \\{g \\le T_k\\}$ và $G_2 = \\{g > T_k\\}$.\n3. Tính mức xám trung bình $\\mu_1$ của $G_1$ và $\\mu_2$ của $G_2$.\n4. Cập nhật ngưỡng mới: $T_{k+1} = \\frac{\\mu_1 + \\mu_2}{2}$.\n5. Lặp lại bước 2–4 cho đến khi hội tụ $|T_{k+1} - T_k| \\le \\varepsilon$ (hoặc $T_{k+1} = T_k$)."
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Biểu đồ tần suất h(g) và h'(g) với I' = |3I - 6δ|",
+          "parts": [
+            {
+              "heading": "a) & b) Biểu đồ tần suất h(g) của I và h'(s) của I' = |3I - 6δ|",
+              "text": "Ánh xạ $s = |3g - 6|$: $0\\to 6$, $1\\to 3$, $2\\to 0$, $3\\to 3$, $4\\to 6$, $5\\to 9$, $6\\to 12$, $7\\to 15$, $8\\to 18$, $9\\to 21$. Cộng dồn các mức cùng $s$ (ví dụ $s=3 \\leftarrow g\\in\\{1,3\\}$; $s=6 \\leftarrow g\\in\\{0,4\\}$):",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Biểu đồ tần suất h(g) của ảnh I (N = 36)",
+                  "headers": [
+                    "g",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                  ],
+                  "rows": [
+                    [
+                      "h(g)",
+                      "2",
+                      "6",
+                      "7",
+                      "6",
+                      "4",
+                      "4",
+                      "4",
+                      "0",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                },
+                {
+                  "type": "table",
+                  "caption": "Biểu đồ tần suất h'(s) của ảnh I' = |3I - 6δ| (chỉ liệt kê mức có tần suất > 0)",
+                  "headers": [
+                    "s",
+                    "0",
+                    "3",
+                    "6",
+                    "9",
+                    "12",
+                    "18",
+                    "21"
+                  ],
+                  "rows": [
+                    [
+                      "h'(s)",
+                      "7",
+                      "12",
+                      "6",
+                      "4",
+                      "4",
+                      "1",
+                      "2"
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh kết quả I' = |3I - 6δ|",
+                  "rows": [
+                    [
+                      3,
+                      0,
+                      3,
+                      3,
+                      0,
+                      3
+                    ],
+                    [
+                      6,
+                      6,
+                      3,
+                      0,
+                      6,
+                      6
+                    ],
+                    [
+                      12,
+                      21,
+                      0,
+                      3,
+                      0,
+                      3
+                    ],
+                    [
+                      12,
+                      0,
+                      6,
+                      9,
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      6,
+                      3,
+                      9,
+                      3,
+                      9
+                    ],
+                    [
+                      9,
+                      12,
+                      18,
+                      21,
+                      3,
+                      12
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Nhân chập ảnh I (7×7) với Sobel (Hₓ, Hᵧ) và Laplacian (H_z)",
+          "parts": [
+            {
+              "heading": "a) Tính Iₓ, Iᵧ và I₁ = Iₓ + Iᵧ (đặt tâm, đệm biên 0)",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Iₓ = I ⊗ Hₓ",
+                  "rows": [
+                    [
+                      -6,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      6
+                    ],
+                    [
+                      -8,
+                      -13,
+                      -13,
+                      0,
+                      13,
+                      13,
+                      8
+                    ],
+                    [
+                      -8,
+                      -42,
+                      -41,
+                      2,
+                      41,
+                      40,
+                      8
+                    ],
+                    [
+                      -8,
+                      -58,
+                      -60,
+                      4,
+                      60,
+                      54,
+                      8
+                    ],
+                    [
+                      -8,
+                      -42,
+                      -49,
+                      2,
+                      49,
+                      40,
+                      8
+                    ],
+                    [
+                      -8,
+                      -13,
+                      -17,
+                      0,
+                      17,
+                      13,
+                      8
+                    ],
+                    [
+                      -6,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      6
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Iᵧ = I ⊗ Hᵧ",
+                  "rows": [
+                    [
+                      -6,
+                      -8,
+                      -8,
+                      -8,
+                      -8,
+                      -8,
+                      -6
+                    ],
+                    [
+                      0,
+                      -13,
+                      -39,
+                      -52,
+                      -39,
+                      -13,
+                      0
+                    ],
+                    [
+                      0,
+                      -16,
+                      -47,
+                      -60,
+                      -43,
+                      -14,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      -4,
+                      -8,
+                      -4,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      16,
+                      47,
+                      60,
+                      43,
+                      14,
+                      0
+                    ],
+                    [
+                      0,
+                      13,
+                      43,
+                      60,
+                      43,
+                      13,
+                      0
+                    ],
+                    [
+                      6,
+                      8,
+                      8,
+                      8,
+                      8,
+                      8,
+                      6
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "I₁ = Iₓ + Iᵧ",
+                  "rows": [
+                    [
+                      -12,
+                      -8,
+                      -8,
+                      -8,
+                      -8,
+                      -8,
+                      0
+                    ],
+                    [
+                      -8,
+                      -26,
+                      -52,
+                      -52,
+                      -26,
+                      0,
+                      8
+                    ],
+                    [
+                      -8,
+                      -58,
+                      -88,
+                      -58,
+                      -2,
+                      26,
+                      8
+                    ],
+                    [
+                      -8,
+                      -58,
+                      -64,
+                      -4,
+                      56,
+                      54,
+                      8
+                    ],
+                    [
+                      -8,
+                      -26,
+                      -2,
+                      62,
+                      92,
+                      54,
+                      8
+                    ],
+                    [
+                      -8,
+                      0,
+                      26,
+                      60,
+                      60,
+                      26,
+                      8
+                    ],
+                    [
+                      0,
+                      8,
+                      8,
+                      8,
+                      8,
+                      8,
+                      12
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Tính I₂ = I ⊗ H_z (mặt nạ Laplacian 4-lân cận)",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "I₂ = I ⊗ H_z",
+                  "rows": [
+                    [
+                      4,
+                      2,
+                      2,
+                      2,
+                      2,
+                      2,
+                      4
+                    ],
+                    [
+                      2,
+                      0,
+                      -13,
+                      -13,
+                      -13,
+                      0,
+                      2
+                    ],
+                    [
+                      2,
+                      -13,
+                      23,
+                      11,
+                      25,
+                      -13,
+                      2
+                    ],
+                    [
+                      2,
+                      -16,
+                      23,
+                      0,
+                      15,
+                      -14,
+                      2
+                    ],
+                    [
+                      2,
+                      -13,
+                      19,
+                      27,
+                      21,
+                      -13,
+                      2
+                    ],
+                    [
+                      2,
+                      0,
+                      -13,
+                      -17,
+                      -13,
+                      0,
+                      2
+                    ],
+                    [
+                      4,
+                      2,
+                      2,
+                      2,
+                      2,
+                      2,
+                      4
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "c) Ý nghĩa của I₁ và I₂",
+              "text": "• **$I_1 = I_x + I_y$ (Gradient bậc 1 — Sobel):** Phát hiện hướng và tốc độ thay đổi mức xám theo hai phương dọc–ngang quanh vùng vật thể sáng $3\\times 3$ ở giữa ảnh (tại vùng nền đồng nhất bằng 2 đáp ứng bằng 0; biên ảnh có giá trị khác 0 do đệm biên 0). Tuy nhiên để làm ảnh biên chuẩn cần dùng $|I_x|+|I_y|$ thay vì tổng đại số.\n• **$I_2 = I \\otimes H_z$ (Đạo hàm bậc 2 — Laplacian):** Nhạy đẳng hướng theo mọi phương, làm nổi bật rất mạnh đường viền chuyển tiếp (đổi dấu qua 0 — zero-crossing — giữa mặt trong dương và mặt ngoài âm của khối vuông $3\\times 3$) cũng như điểm cực đại cục bộ `19`, nhưng nhạy nhiễu hơn đạo hàm bậc 1."
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 16,
+      "pdfEndPage": 17,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-07-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-07-p2.png"
+      ]
+    },
+    {
+      "id": "de-08",
+      "number": 8,
+      "title": "Đề 08 — HK1 2023–2024 (Đề số 5 · B20)",
+      "term": "Học kỳ I, Năm học 2023 – 2024",
+      "duration": "90 phút",
+      "summary": "Nhận dạng/phân loại ảnh · Cây tứ phân · Huffman khối 2×2 (30 khối) · Tìm ngưỡng ISODATA & Otsu",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-08-p1.jpg",
+        "subjects/xu-ly-anh/exams/orig/de-08-p2.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Khái niệm nhận dạng/phân loại ảnh và ứng dụng",
+          "parts": [
+            {
+              "heading": "Khái niệm và các ứng dụng điển hình",
+              "text": "• **Khái niệm:** Nhận dạng/phân loại ảnh là quá trình trích chọn đặc trưng từ ảnh (hoặc đối tượng đã phân vùng) rồi gán nhãn cho đối tượng vào một trong các lớp đã biết trước (hoặc nhóm tương đồng).\n• **Ứng dụng điển hình:** Nhận dạng chữ viết/biển số xe (OCR), nhận diện khuôn mặt & vân tay, chẩn đoán ảnh y tế (X-quang, MRI), kiểm tra lỗi sản phẩm công nghiệp (AOI), xe tự hành phát hiện biển báo và người đi bộ."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Thuật toán phân vùng cây tứ phân & ví dụ minh họa",
+          "parts": [
+            {
+              "heading": "Thuật toán và ví dụ minh họa ảnh 4×4",
+              "text": "• **Thuật toán:** Bắt đầu từ toàn ảnh làm nút gốc. Kiểm tra tiêu chuẩn đồng nhất $P(R)$ (ví dụ $\\max(R) - \\min(R) \\le 1$). Nếu không thỏa, chia $R$ thành 4 góc phần tư (NW, NE, SW, SE) làm 4 nút con và lặp đệ quy tới khi mọi vùng lá đồng nhất hoặc kích thước $1\\times 1$. Sau đó gộp các vùng kề nhau cùng đồng nhất.\n• **Ví dụ minh họa:** Xét ảnh $4\\times 4$ gồm 3 góc phần tư (NW, SW, SE) toàn mức `1` và góc NE chứa `[[1, 9], [9, 9]]`. Gốc không đồng nhất → chia 4 vùng $2\\times 2$: NW, SW, SE đồng nhất (dừng); riêng NE không đồng nhất → chia tiếp thành 4 pixel $1\\times 1$ (đồng nhất, dừng). Cuối cùng hợp các vùng giá trị `1` kề nhau."
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Mã hóa Huffman ảnh nhị phân chia khối 2×2 (30 khối)",
+          "parts": [
+            {
+              "heading": "Bảng tần suất và từ mã Huffman (quy ước đọc khối 2×2 theo hàng: trái-trên, phải-trên, trái-dưới, phải-dưới)",
+              "text": "Tổng cộng có $3 \\times 10 = 30$ khối $2\\times 2$ thuộc 8 ký hiệu phân biệt. Tổng số bit sau nén: $n_2 = 84\\text{ bit}$ (so với ảnh gốc $30 \\times 4 = 120\\text{ bit}$ nhị phân, độ dài trung bình $L = 2.800\\text{ bit/khối}$).",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng tần suất và bộ từ mã Huffman cho 30 khối 2×2",
+                  "headers": [
+                    "Khối 2×2",
+                    "Tần suất",
+                    "Từ mã Huffman",
+                    "Độ dài (bit)",
+                    "Tổng bit"
+                  ],
+                  "rows": [
+                    [
+                      "1111",
+                      "9",
+                      "10",
+                      "2",
+                      "18"
+                    ],
+                    [
+                      "1001",
+                      "5",
+                      "111",
+                      "3",
+                      "15"
+                    ],
+                    [
+                      "0000",
+                      "4",
+                      "011",
+                      "3",
+                      "12"
+                    ],
+                    [
+                      "1110",
+                      "4",
+                      "110",
+                      "3",
+                      "12"
+                    ],
+                    [
+                      "1010",
+                      "3",
+                      "001",
+                      "3",
+                      "9"
+                    ],
+                    [
+                      "0011",
+                      "2",
+                      "0101",
+                      "4",
+                      "8"
+                    ],
+                    [
+                      "1100",
+                      "2",
+                      "000",
+                      "3",
+                      "6"
+                    ],
+                    [
+                      "0101",
+                      "1",
+                      "0100",
+                      "4",
+                      "4"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Tìm ngưỡng bằng ISODATA và Otsu từ biểu đồ tần suất (N = 760)",
+          "parts": [
+            {
+              "heading": "a) Thuật toán lặp ISODATA (khởi tạo T₀ = (0 + 9)/2 = 4,5)",
+              "text": "Lặp cập nhật $T_{k+1} = (\\mu_1 + \\mu_2)/2$ cho đến khi hội tụ tại $T^* \\approx 4.6710$ (chọn ngưỡng nguyên $T = 4$, tức nhóm 1: $\\{0..4\\}$, nhóm 2: $\\{5..9\\}$):",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Các bước lặp ISODATA",
+                  "headers": [
+                    "Vòng $k$",
+                    "$T_k$",
+                    "$\\mu_1\\;(g \\le T_k)$",
+                    "$\\mu_2\\;(g > T_k)$",
+                    "$T_{k+1} = (\\mu_1+\\mu_2)/2$"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "4.5000",
+                      "2.5238",
+                      "6.8182",
+                      "4.6710"
+                    ],
+                    [
+                      "2",
+                      "4.6710",
+                      "2.5238",
+                      "6.8182",
+                      "4.6710"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Thuật toán Otsu ($N = 760,\\; \\mu_T = 5{,}8684$)",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng tính phương sai giữa hai lớp theo Otsu",
+                  "headers": [
+                    "$t$",
+                    "$w_0(t)$",
+                    "$w_1(t)$",
+                    "$\\mu_0(t)$",
+                    "$\\mu_1(t)$",
+                    "$\\sigma_B^2(t)$"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "0.0263",
+                      "0.9737",
+                      "0.0000",
+                      "5.7838",
+                      "0.8572"
+                    ],
+                    [
+                      "1",
+                      "0.0789",
+                      "0.9211",
+                      "0.6667",
+                      "6.0571",
+                      "2.1129"
+                    ],
+                    [
+                      "2",
+                      "0.1184",
+                      "0.8816",
+                      "1.1111",
+                      "6.2388",
+                      "2.7450"
+                    ],
+                    [
+                      "3",
+                      "0.1842",
+                      "0.8158",
+                      "1.7857",
+                      "6.5000",
+                      "3.3398"
+                    ],
+                    [
+                      "4",
+                      "0.2763",
+                      "0.7237",
+                      "2.5238",
+                      "6.8182",
+                      "3.6877"
+                    ],
+                    [
+                      "5",
+                      "0.3553",
+                      "0.6447",
+                      "3.0741",
+                      "7.0408",
+                      "3.6041"
+                    ],
+                    [
+                      "6",
+                      "0.5132",
+                      "0.4868",
+                      "3.9744",
+                      "7.3784",
+                      "2.8948"
+                    ],
+                    [
+                      "7",
+                      "0.8421",
+                      "0.1579",
+                      "5.1562",
+                      "8.1667",
+                      "1.2050"
+                    ],
+                    [
+                      "8",
+                      "0.9737",
+                      "0.0263",
+                      "5.5405",
+                      "9.0000",
+                      "0.3067"
+                    ]
+                  ]
+                }
+              ],
+              "formula": "t_{\\text{Otsu}}^* = 4 \\quad (\\sigma_{B,\\max}^2 \\approx 3.6877)"
+            },
+            {
+              "heading": "c) Đánh giá các ngưỡng tìm được",
+              "text": "• Biểu đồ tần suất có 2 đỉnh rõ rệt: cụm tối quanh $g=4$ ($h=70$) và cụm sáng áp đảo quanh $g=7$ ($h=250$), ngăn cách bởi thung lũng nông tại $g=5$ ($h=60$).\n• Cả ISODATA ($T \\approx 4.67 \\Rightarrow$ tách tại mức `4`) và Otsu ($t^* = 4$) đều hội tụ về cùng ngưỡng nguyên tối ưu $t^* = 4$, tách gọn cụm sáng mạnh $\\{5..9\\}$ khỏi cụm tối $\\{0..4\\}$ ngay tại vùng chuyển tiếp giữa hai đỉnh."
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 18,
+      "pdfEndPage": 19,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-08-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-08-p2.png"
+      ]
+    },
+    {
+      "id": "de-09",
+      "number": 9,
+      "title": "Đề 09 — HK1 2023–2024 (Đề số 6 · B20)",
+      "term": "Học kỳ I, Năm học 2023 – 2024",
+      "duration": "90 phút",
+      "summary": "Lọc trung vị · Nén & giải nén Huffman · Co & Giãn SE bất đối xứng (8×8) · Mã hóa & giải mã LZW khối 1×2",
+      "origImages": [
+        "subjects/xu-ly-anh/exams/orig/de-09-p1.jpg",
+        "subjects/xu-ly-anh/exams/orig/de-09-p2.jpg"
+      ],
+      "questions": [
+        {
+          "num": 1,
+          "points": 1,
+          "title": "Nguyên lý lọc trung vị và ví dụ minh họa",
+          "parts": [
+            {
+              "heading": "Nguyên lý hoạt động và ví dụ 3×3",
+              "text": "• **Nguyên lý:** Tại mỗi điểm ảnh $(x,y)$, lấy toàn bộ mức xám trong cửa sổ lân cận (ví dụ $3\\times 3$ gồm 9 giá trị), sắp xếp tăng dần rồi chọn **giá trị đứng giữa (trung vị)** thay cho điểm tâm. Lọc trung vị là lọc phi tuyến, khử cực tốt **nhiễu muối tiêu (nhiễu xung)** mà vẫn giữ sắc nét biên ảnh.\n• **Ví dụ:** Cửa sổ $3\\times 3$ có giá trị `[10, 12, 11, 12, 255, 11, 10, 12, 13]` (điểm tâm `255` là nhiễu muối). Sắp xếp: `10, 10, 11, 11, 12, 12, 12, 13, 255` → trung vị là **12** (loại bỏ hoàn toàn điểm nhiễu `255`)."
+            }
+          ]
+        },
+        {
+          "num": 2,
+          "points": 2,
+          "title": "Nén ảnh là gì? Quy trình mã hóa và giải nén Huffman",
+          "parts": [
+            {
+              "heading": "Khái niệm, thuật toán mã hóa – giải nén & ví dụ",
+              "text": "• **Nén ảnh:** Quá trình giảm số bit cần thiết để lưu trữ/truyền tải ảnh bằng cách loại bỏ dư thừa mã hóa, dư thừa không gian và dư thừa thị giác.\n• **Mã hóa Huffman:** (1) Thống kê xác suất/tần suất từng ký hiệu; (2) Gộp lặp 2 nút có tần suất nhỏ nhất thành nút cha cho tới khi còn 1 cây duy nhất; (3) Gán nhánh `0`/`1` từ gốc xuống lá để thu bộ từ mã tiền tố (ký hiệu xuất hiện nhiều có mã ngắn).\n• **Giải nén Huffman:** Đọc luồng bit từ trái sang phải, đi từ gốc cây Huffman (nhánh `0`/`1`), gặp nút lá thì xuất ký hiệu tương ứng và quay lại gốc (giải mã tức thời, không mơ hồ).\n• **Ví dụ:** 3 ký hiệu `A(0,6), B(0,3), C(0,1)` → gộp `B+C=0,4`, gộp `A+(BC)=1,0` → mã `A=0, B=10, C=11`. Chuỗi bit `01011` giải mã ngay ra `ABC`."
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "points": 3,
+          "title": "Co (X₁) và Giãn (X₂) ảnh X (8×8) với SE bất đối xứng B",
+          "parts": [
+            {
+              "heading": "Phép co X₁ = X ⊖ B và phép giãn X₂ = X ⊕ B",
+              "text": "Vì $B = [[1,0,0],[0,1,0],[1,0,0]]$ **không đối xứng tâm**, các điểm `1` của $B$ nằm tại $(-1,-1), (0,0), (+1,-1)$. Khi co ($X \\ominus B$), kiểm tra fit trực tiếp $B$ tại $(r,c)$. Khi giãn chuẩn ($X \\oplus B = \\{z \\mid (\\hat{B})_z \\cap X \\ne \\emptyset\\}$), dùng phản xạ tâm $\\hat{B} = [[0,0,1],[0,1,0],[0,0,1]]$ (ghi kèm $X_{2,\\text{hit}}$ nếu giáo trình dùng quy ước dò hit trực tiếp không lật $B$).",
+              "blocks": [
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh co X₁ = X ⊖ B",
+                  "rows": [
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      1,
+                      0,
+                      0,
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Ảnh giãn chuẩn X₂ = X ⊕ B (dùng B̂)",
+                  "rows": [
+                    [
+                      1,
+                      1,
+                      1,
+                      0,
+                      1,
+                      1,
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "matrix",
+                  "caption": "Tham chiếu giãn kiểu hit trực tiếp (không lật B)",
+                  "rows": [
+                    [
+                      1,
+                      1,
+                      1,
+                      0,
+                      0,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "num": 4,
+          "points": 4,
+          "title": "Mã hóa và giải mã LZW ảnh I (4×8) theo khối 1×2",
+          "parts": [
+            {
+              "heading": "a) Mã hóa và giải mã LZW (16 khối 1×2, từ điển gốc 00→0 .. 11→3)",
+              "text": "Chuỗi 16 khối $1\\times 2$: `00, 00, 11, 00, 11, 10, 01, 11, 11, 00, 11, 01, 01, 11, 10, 10`.\n**Dãy mã đầu ra:** `0, 0, 3, 5, 2, 1, 3, 6, 3, 1, 9, 2, 2` (gồm 13 mã).",
+              "blocks": [
+                {
+                  "type": "table",
+                  "caption": "Bảng mã hóa LZW (thêm mới từ mã 4)",
+                  "headers": [
+                    "Bước",
+                    "w",
+                    "k",
+                    "Mã xuất",
+                    "Thêm từ điển"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "00",
+                      "00",
+                      "0",
+                      "4 = 00 00"
+                    ],
+                    [
+                      "2",
+                      "00",
+                      "11",
+                      "0",
+                      "5 = 00 11"
+                    ],
+                    [
+                      "3",
+                      "11",
+                      "00",
+                      "3",
+                      "6 = 11 00"
+                    ],
+                    [
+                      "4",
+                      "00 11",
+                      "10",
+                      "5",
+                      "7 = 00 11 10"
+                    ],
+                    [
+                      "5",
+                      "10",
+                      "01",
+                      "2",
+                      "8 = 10 01"
+                    ],
+                    [
+                      "6",
+                      "01",
+                      "11",
+                      "1",
+                      "9 = 01 11"
+                    ],
+                    [
+                      "7",
+                      "11",
+                      "11",
+                      "3",
+                      "10 = 11 11"
+                    ],
+                    [
+                      "8",
+                      "11 00",
+                      "11",
+                      "6",
+                      "11 = 11 00 11"
+                    ],
+                    [
+                      "9",
+                      "11",
+                      "01",
+                      "3",
+                      "12 = 11 01"
+                    ],
+                    [
+                      "10",
+                      "01",
+                      "01",
+                      "1",
+                      "13 = 01 01"
+                    ],
+                    [
+                      "11",
+                      "01 11",
+                      "10",
+                      "9",
+                      "14 = 01 11 10"
+                    ],
+                    [
+                      "12",
+                      "10",
+                      "10",
+                      "2",
+                      "15 = 10 10"
+                    ],
+                    [
+                      "13",
+                      "10",
+                      "EOF",
+                      "2",
+                      "—"
+                    ]
+                  ]
+                },
+                {
+                  "type": "table",
+                  "caption": "Bảng giải mã LZW khôi phục nguyên vẹn 16 khối của I",
+                  "headers": [
+                    "Bước",
+                    "Mã đọc",
+                    "Chuỗi giải mã",
+                    "Thêm từ điển"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "0",
+                      "00",
+                      "—"
+                    ],
+                    [
+                      "2",
+                      "0",
+                      "00",
+                      "4 = 00 00"
+                    ],
+                    [
+                      "3",
+                      "3",
+                      "11",
+                      "5 = 00 11"
+                    ],
+                    [
+                      "4",
+                      "5",
+                      "00 11",
+                      "6 = 11 00"
+                    ],
+                    [
+                      "5",
+                      "2",
+                      "10",
+                      "7 = 00 11 10"
+                    ],
+                    [
+                      "6",
+                      "1",
+                      "01",
+                      "8 = 10 01"
+                    ],
+                    [
+                      "7",
+                      "3",
+                      "11",
+                      "9 = 01 11"
+                    ],
+                    [
+                      "8",
+                      "6",
+                      "11 00",
+                      "10 = 11 11"
+                    ],
+                    [
+                      "9",
+                      "3",
+                      "11",
+                      "11 = 11 00 11"
+                    ],
+                    [
+                      "10",
+                      "1",
+                      "01",
+                      "12 = 11 01"
+                    ],
+                    [
+                      "11",
+                      "9",
+                      "01 11",
+                      "13 = 01 01"
+                    ],
+                    [
+                      "12",
+                      "2",
+                      "10",
+                      "14 = 01 11 10"
+                    ],
+                    [
+                      "13",
+                      "2",
+                      "10",
+                      "15 = 10 10"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "b) Ý tưởng, hạn chế và cách khắc phục LZW",
+              "text": "LZW xây dựng từ điển động các mẫu lặp lại mà không cần biết trước tần suất và không cần gửi kèm bảng mã. Hạn chế chính là từ điển tăng kích thước nhanh khi nén dữ liệu lớn và ngoại lệ giải mã `KwKwK`; khắc phục bằng giới hạn/xóa từ điển khi đầy (hoặc LRU) và quy ước `entry = w + first(w)` khi gặp mã chưa có."
+            }
+          ]
+        }
+      ],
+      "pdfStartPage": 20,
+      "pdfEndPage": 22,
+      "pages": [
+        "subjects/xu-ly-anh/exams/pages/de-09-p1.png",
+        "subjects/xu-ly-anh/exams/pages/de-09-p2.png",
+        "subjects/xu-ly-anh/exams/pages/de-09-p3.png"
+      ]
+    }
+  ],
+  "book": {
+    "pdf": "subjects/xu-ly-anh/exams/xu-ly-anh-9-de-thi-loi-giai.pdf",
+    "pages": 22,
+    "title": "Xử lý ảnh — Bài giải 9 đề thi"
+  }
+}

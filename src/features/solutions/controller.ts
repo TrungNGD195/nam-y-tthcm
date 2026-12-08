@@ -1,6 +1,6 @@
 import '../../shared/styles/solutions.css';
 import type { Subject } from '../../core/types.ts';
-import type { ReadingMark, Solutions, SolvedItem } from './types.ts';
+import type { ReadingMark, SolutionExam, Solutions, SolvedItem } from './types.ts';
 import { subjects } from '../../app/subjects.ts';
 import { resolveRoute, subjectHref } from '../../app/router.ts';
 import { catalogShell } from '../subjects/catalog.ts';
@@ -11,9 +11,11 @@ export function mountSolutions(subject: Subject, data: Solutions): {render:()=>v
   const app=document.querySelector<HTMLDivElement>('#app')!;
   let disposed=false, marks: Record<string, ReadingMark>={}, storageAvailable=true;
   try { marks=parseMarks(localStorage.getItem(readingKey(subject.id)),data.items); } catch { storageAvailable=false; }
-  let revealed=false,lastItem='',query='',kind='all',state='all',listContext='';
+  let revealed=false,lastItem='',examRevealed=false,lastExam='',query='',kind='all',state='all',listContext='';
   const href=(path='')=>subjectHref(subject.id,'#/'+path);
   const itemMap=new Map(data.items.map(item=>[item.id,item]));
+  const examsList: SolutionExam[]=data.exams?.exams??[];
+  const examMap=new Map(examsList.map(ex=>[ex.id,ex]));
   const chapterName=(n:number)=>data.chapters.find(c=>c.number===n)?.title??'';
   const areaName=(area:string)=>area==='bank'?'giải ngân hàng':'giải bài cô Uyên';
   const groupHref=(item:SolvedItem)=>item.area==='bank'?href(`ngan-hang/${item.points}`):href(`co-uyen/chuong/${item.chapter}`);
@@ -28,8 +30,9 @@ export function mountSolutions(subject: Subject, data: Solutions): {render:()=>v
   function landing():string {
     const known=data.items.filter(i=>marks[i.id]?.state==='known').length;
     const review=data.items.filter(i=>marks[i.id]?.state==='review').length;
+    const examCard=examsList.length?`<article class="solution-area"><span class="area-symbol">${icon('spark')}</span><span class="eyebrow">BỘ 03 · ${examsList.length} ĐỀ THI THẬT</span><h2>giải đề thi</h2><p>Đề thi cuối kỳ PTIT (2019–2024).<br>Có ảnh đề gốc và <strong>lời giải đầy đủ</strong>.</p>${link(href('giai-de'),'Vào giải đề thi '+icon('arrow'),'btn primary full')}</article>`:'';
     return `<div class="solution-intro"><span class="eyebrow">XỬ LÝ ẢNH · ÔN TỰ LUẬN</span><h1>Chọn bộ bài để bắt đầu học.</h1><p>Đọc đề, tự trả lời rồi mở lời giải. Mỗi bài tính đều có công thức, thay số và kết quả.</p></div>
-      <section class="solution-areas" aria-label="Hai khu vực ôn tập"><article class="solution-area"><span class="area-symbol">${icon('book')}</span><span class="eyebrow">BỘ 01 · ${data.coverage.bank} CÂU/BÀI</span><h2>giải ngân hàng</h2><p>Theo ngân hàng trong bộ Xử lý ảnh.<br>Chia riêng <strong>1 · 2 · 3 · 4 điểm</strong>.</p>${link(href('ngan-hang'),'Vào giải ngân hàng '+icon('arrow'),'btn primary full')}</article><article class="solution-area"><span class="area-symbol">${icon('layers')}</span><span class="eyebrow">BỘ 02 · ${data.coverage.uyen} CÂU/BÀI</span><h2>giải bài cô Uyên</h2><p>Theo bộ Ôn tập, chia theo chương.<br>Ưu tiên bài tập <strong>chương 3–7</strong>.</p>${link(href('co-uyen'),'Vào giải bài cô Uyên '+icon('arrow'),'btn primary full')}</article></section>
+      <section class="solution-areas" aria-label="Các khu vực ôn tập"><article class="solution-area"><span class="area-symbol">${icon('book')}</span><span class="eyebrow">BỘ 01 · ${data.coverage.bank} CÂU/BÀI</span><h2>giải ngân hàng</h2><p>Theo ngân hàng trong bộ Xử lý ảnh.<br>Chia riêng <strong>1 · 2 · 3 · 4 điểm</strong>.</p>${link(href('ngan-hang'),'Vào giải ngân hàng '+icon('arrow'),'btn primary full')}</article><article class="solution-area"><span class="area-symbol">${icon('layers')}</span><span class="eyebrow">BỘ 02 · ${data.coverage.uyen} CÂU/BÀI</span><h2>giải bài cô Uyên</h2><p>Theo bộ Ôn tập, chia theo chương.<br>Ưu tiên bài tập <strong>chương 3–7</strong>.</p>${link(href('co-uyen'),'Vào giải bài cô Uyên '+icon('arrow'),'btn primary full')}</article>${examCard}</section>
       ${exam()}<p class="course-scope">${esc(data.exam.note)}</p><div class="solution-shortcuts">${link(href('can-on'),`${icon('flag')} Cần ôn (${review})`,'btn')}<span>${known}/${data.items.length} bài đã tự đánh dấu nắm được</span>${link(href('nguon'),'Nguồn & quy ước tính','text-link')}</div><div class="solution-how">1. Chọn bộ / chương <span>→</span> 2. Tự làm trước <span>→</span> 3. Đối chiếu lời giải <span>→</span> 4. Đánh dấu để ôn lại</div>`;
   }
   function groups(area:'bank'|'uyen'):string {
@@ -94,22 +97,47 @@ export function mountSolutions(subject: Subject, data: Solutions): {render:()=>v
   function sourcesPage():string {
     return `${link(href(),icon('back')+' Trang Xử lý ảnh','text-link')}<h1>Nguồn & quy ước tính</h1><section class="source-panel"><h2>168 câu/bài từ đúng hai bộ tài liệu</h2><p>Ngân hàng: 51 mục; cô Uyên: 117 mục. Bản Theory Questions.pdf trùng 28 câu của Lý thuyết.pdf nên không tính hai lần.</p><p>Chương trên web theo slide và bộ cô Uyên. Số chương của giáo trình PTIT khác; mỗi lời giải ghi trang PDF để tra chính xác.</p><ul><li>Nhân chập thực hành: đặt tâm, không lật mặt nạ, ngoài ảnh bằng 0; giữ đáp ứng có dấu nếu đề yêu cầu cộng.</li><li>Khuếch tán lỗi: đặt lại sai số ở đầu dòng, dùng đúng ngưỡng của từng bài.</li><li>Cân bằng histogram: phân biệt công thức giáo trình và công thức slide.</li><li>Phân vị đối xứng nền: chương 3 lấy mức cuối không vượt p%; chương 5 lấy mức đầu đạt p%, theo quy ước ghi trong từng bộ.</li><li>SE không đối xứng: phân biệt giãn theo hit B và giãn chuẩn dùng B phản xạ.</li><li>RLC/Huffman/LZW: nêu quy ước, không tính chi phí bảng mã/header khi đề chưa yêu cầu.</li></ul><p>${esc(data.exam.note)}</p></section><section class="source-panel"><h2>Các mục có lưu ý nguồn</h2><ul>${data.items.filter(i=>i.note).map(i=>`<li><a href="${href('bai/'+i.id)}">${esc(i.id)} — ${esc(i.title)}</a><p>${esc(i.note)}</p></li>`).join('')}</ul></section><section class="source-panel"><h2>Danh mục tài liệu</h2>${data.sources.map(s=>`<p><strong>${esc(s.title)}</strong> · ${s.pages} trang <small>${esc(s.path)}</small></p>`).join('')}</section>`;
   }
+  function examListPage():string {
+    const book=data.exams?.book;
+    const url=(src:string)=>import.meta.env.BASE_URL+src;
+    return `<div class="solution-intro">${link(href(),icon('back')+' Trang Xử lý ảnh','text-link')}<h1>giải đề thi</h1><p>Tuyển tập ${examsList.length} đề thi cuối kỳ môn Xử lý ảnh (PTIT, 2019–2024). Mỗi đề gồm ảnh đề thi gốc và bài giải trình bày chuẩn giấy thi (đã kiểm chứng bằng Python).</p>${book?`<div class="document-toolbar"><a class="btn" href="${esc(url(book.pdf))}" target="_blank" rel="noopener">${icon('book')} Mở PDF tổng hợp (${book.pages} trang)</a><a class="btn" href="${esc(url(book.pdf))}" download="Xu-ly-anh-9-de-thi-loi-giai.pdf">Tải PDF ${examsList.length} đề</a></div>`:''}</div>
+      <section class="solution-groups" aria-label="Danh sách đề thi">${examsList.map(ex=>`<a class="solution-group" href="${href('giai-de/'+ex.id)}"><span class="group-number">Đề ${String(ex.number).padStart(2,'0')} · ${esc(ex.duration)}</span><h2>${esc(ex.title.replace(/^Đề \d+\s*—\s*/,''))}</h2><p>${esc(ex.summary)}</p><span class="group-start">Xem đề &amp; lời giải ${icon('arrow')}</span></a>`).join('')}</section>`;
+  }
+  function examDetailPage(ex:SolutionExam):string {
+    if(lastExam!==ex.id){examRevealed=false;lastExam=ex.id;}
+    const at=examsList.findIndex(e=>e.id===ex.id);
+    const url=(src:string)=>import.meta.env.BASE_URL+src;
+    const book=data.exams?.book;
+    const pages=ex.pages??[];
+    const answerHtml=pages.length
+      ? `<section class="worked-answer document-answer" id="exam-worked-answer" tabindex="-1" aria-label="Bài giải đề thi"><div class="answer-heading"><span class="eyebrow">BÀI GIẢI CHI TIẾT</span><h2>Trình bày chuẩn giấy thi</h2><p>${pages.length} trang bài giải · Bấm vào từng trang để phóng to.</p></div>${book?`<div class="document-toolbar"><a class="btn" href="${esc(url(book.pdf))}#page=${ex.pdfStartPage??1}" target="_blank" rel="noopener">${icon('book')} Xem PDF tại đề này</a><a class="btn" href="${esc(url(book.pdf))}" download="Xu-ly-anh-9-de-thi-loi-giai.pdf">Tải PDF ${examsList.length} đề</a></div>`:''}<div class="answer-document-pages">${pages.map((src,idx)=>`<figure class="answer-document-page"><a href="${esc(url(src))}" target="_blank" rel="noopener" title="Mở trang lời giải cỡ lớn"><img src="${esc(url(src))}" alt="Bài giải ${esc(ex.title)} — trang ${idx+1}/${pages.length}" loading="${idx?'lazy':'eager'}" decoding="async"></a><figcaption>Trang lời giải ${idx+1}/${pages.length}${ex.pdfStartPage?` · Trang ${ex.pdfStartPage+idx} trong PDF tổng hợp`:''}</figcaption></figure>`).join('')}</div></section>`
+      : `<section class="worked-answer" id="exam-worked-answer"><p>Chưa có trang lời giải cho đề này.</p></section>`;
+    return `<div class="solution-breadcrumb">${link(href('giai-de'),icon('back')+' giải đề thi','text-link')}<span>Đề ${at+1}/${examsList.length}</span></div>
+      <article class="solved-item" data-exam-id="${esc(ex.id)}"><div class="solved-heading">${pill('ĐỀ THI THẬT')}<span class="muted">${esc(ex.term)} · ${esc(ex.duration)}</span><h1>${esc(ex.title)}</h1></div>
+      <section class="original-problem" aria-label="Ảnh đề thi gốc"><h2>Đề thi gốc (${ex.origImages.length} trang)</h2><p class="small muted">${esc(ex.summary)}. Bấm vào ảnh để phóng to.</p><div class="exam-orig-grid">${ex.origImages.map((src,idx)=>`<figure><a href="${esc(url(src))}" target="_blank" rel="noopener" title="Phóng to ảnh đề gốc"><img src="${esc(url(src))}" alt="Đề gốc ${esc(ex.title)} — trang ${idx+1}/${ex.origImages.length}" ${idx?'loading="lazy"':''}></a><figcaption>Trang đề gốc ${idx+1}/${ex.origImages.length}</figcaption></figure>`).join('')}</div></section>
+      <div class="answer-toggle"><button class="btn primary" data-solution-action="exam-reveal" aria-expanded="${examRevealed}" aria-controls="exam-worked-answer">${icon(examRevealed?'eye':'book')} ${examRevealed?'Ẩn lời giải':'Mở lời giải'}</button><span>Tự bấm giờ làm thử 90 phút rồi đối chiếu lời giải.</span></div>
+      ${examRevealed?answerHtml:'<div id="exam-worked-answer" hidden></div>'}</article>
+      <nav class="item-pagination" aria-label="Đề trước và sau">${at>0?link(href('giai-de/'+examsList[at-1].id),icon('back')+' Đề trước','btn'):'<span></span>'}${link(href('giai-de'),'Danh sách đề','btn')}${at<examsList.length-1?link(href('giai-de/'+examsList[at+1].id),'Đề tiếp '+icon('arrow'),'btn primary'):'<span></span>'}</nav>`;
+  }
   function render():void {
     if(disposed)return;
     const path=route();let content='';let match:RegExpMatchArray|null;
     if(!path)content=landing();
     else if(path==='ngan-hang')content=groups('bank');
     else if(path==='co-uyen')content=groups('uyen');
+    else if(path==='giai-de'&&examsList.length)content=examListPage();
+    else if(path.startsWith('giai-de/')&&examMap.has(path.slice(8)))content=examDetailPage(examMap.get(path.slice(8))!);
     else if(path==='can-on')content=list('Những bài cần ôn lại',data.items,'review');
     else if(path==='nguon')content=sourcesPage();
     else if((match=path.match(/^ngan-hang\/([1-4])$/)))content=list(`giải ngân hàng · ${match[1]} điểm`,data.items.filter(i=>i.area==='bank'&&i.points===Number(match![1])),'bank'+match[1]);
     else if((match=path.match(/^co-uyen\/chuong\/(\d+)$/))&&data.chapters.some(c=>c.number===Number(match![1])))content=list(`Chương ${match[1]} · ${chapterName(Number(match[1]))}`,data.items.filter(i=>i.area==='uyen'&&i.chapter===Number(match![1])),'uyen'+match[1]);
     else if(path.startsWith('bai/')&&itemMap.has(path.slice(4)))content=itemPage(itemMap.get(path.slice(4))!);
     else content=`<div class="empty-state"><h1>Không tìm thấy phần này</h1>${link(href(),'Về môn Xử lý ảnh')}</div>`;
-    document.title=`${path.startsWith('bai/')?itemMap.get(path.slice(4))?.title+' — ':''}${subject.name} — Nắm ý`;
+    const activeExam=path.startsWith('giai-de/')?examMap.get(path.slice(8)):undefined;
+    document.title=`${path.startsWith('bai/')?itemMap.get(path.slice(4))?.title+' — ':activeExam?activeExam.title+' — ':''}${subject.name} — Nắm ý`;
     app.innerHTML=catalogShell(`<div class="solutions-page">${!storageAvailable?'<p class="storage-notice" role="status">Trình duyệt chưa lưu được tự đánh giá. Bạn vẫn đọc và làm bài bình thường.</p>':''}${content}</div>`,subjects,subject.id);
     const nav=app.querySelector('aside nav');
-    nav?.insertAdjacentHTML('beforeend',`<p class="nav-label">XỬ LÝ ẢNH</p><a class="nav-link ${path.startsWith('ngan-hang')?'active':''}" href="${href('ngan-hang')}">${icon('book')}giải ngân hàng</a><a class="nav-link ${path.startsWith('co-uyen')?'active':''}" href="${href('co-uyen')}">${icon('layers')}giải bài cô Uyên</a><a class="nav-link ${path==='can-on'?'active':''}" href="${href('can-on')}">${icon('flag')}Cần ôn lại</a>`);
+    nav?.insertAdjacentHTML('beforeend',`<p class="nav-label">XỬ LÝ ẢNH</p><a class="nav-link ${path.startsWith('ngan-hang')?'active':''}" href="${href('ngan-hang')}">${icon('book')}giải ngân hàng</a><a class="nav-link ${path.startsWith('co-uyen')?'active':''}" href="${href('co-uyen')}">${icon('layers')}giải bài cô Uyên</a>${examsList.length?`<a class="nav-link ${path.startsWith('giai-de')?'active':''}" href="${href('giai-de')}">${icon('spark')}giải đề thi</a>`:''}<a class="nav-link ${path==='can-on'?'active':''}" href="${href('can-on')}">${icon('flag')}Cần ôn lại</a>`);
     if(app.querySelector('[data-math]'))void import('../../shared/math.ts').then(m=>{if(!disposed)m.renderMath(app);});
   }
   function updateResults():void {
@@ -120,6 +148,11 @@ export function mountSolutions(subject: Subject, data: Solutions): {render:()=>v
     const target=(event.target as Element).closest<HTMLElement>('[data-solution-action],[data-action]');if(!target)return;
     if(target.dataset.action==='menu'){
       const sidebar=app.querySelector('.sidebar');const open=!sidebar?.classList.contains('open');sidebar?.classList.toggle('open',open);app.querySelector('.mobile-shade')?.classList.toggle('visible',open);app.querySelector('.menu-toggle')?.setAttribute('aria-expanded',String(open));return;
+    }
+    if(target.dataset.solutionAction==='exam-reveal'){
+      const y=window.scrollY;examRevealed=!examRevealed;render();window.scrollTo(0,y);
+      app.querySelector<HTMLElement>('[data-solution-action=exam-reveal]')?.focus({preventScroll:true});
+      return;
     }
     const item=itemMap.get(route().replace(/^bai\//,''));if(!item)return;
     if(target.dataset.solutionAction==='answer-part'){

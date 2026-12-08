@@ -17,6 +17,25 @@ export type Solutions = {
   coverage: { bank: number; uyen: number; theory: number; exercises: number; bankPoints: Record<string, number>; englishTheory: string };
   exam: { ethics: string; theory: string; exercises: string; note: string };
   documents?: SolutionDocuments;
+  exams?: SolutionExams;
+};
+export type SolutionExam = {
+  id: string;
+  number: number;
+  title: string;
+  term: string;
+  duration: string;
+  summary: string;
+  origImages: string[];
+  pages?: string[];
+  pdfStartPage?: number;
+  pdfEndPage?: number;
+};
+export type SolutionExams = {
+  subjectId: string;
+  version: string;
+  book?: { pdf: string; pages: number; title: string };
+  exams: SolutionExam[];
 };
 export type ReadingMark = { revision: number; state: 'known' | 'review' };
 export type SolutionDocuments = {
