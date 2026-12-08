@@ -32,7 +32,6 @@ function escapeHtml(str) {
 }
 
 function renderInlineRich(text) {
-  // Support $math$, **bold**, and `code`
   const parts = [];
   const regex = /\$([^$\n]+)\$/g;
   let last = 0;
@@ -58,9 +57,9 @@ function renderInlineRich(text) {
   return parts.join('');
 }
 
-function renderFormula(tex) {
+function renderEquation(tex) {
   const clean = String(tex).trim().replace(/^\$\$|\$\$$/g, '');
-  return `<div class="formula-box">${katex.renderToString(clean, {
+  return `<div class="equation">${katex.renderToString(clean, {
     displayMode: true,
     throwOnError: false,
     strict: 'ignore',
@@ -76,7 +75,7 @@ function renderTextLines(text) {
   let list = [];
   const flush = () => {
     if (list.length) {
-      out.push(`<ul>${list.map((li) => `<li>${li}</li>`).join('')}</ul>`);
+      out.push(`<ul class="bullet-points">${list.map((li) => `<li>${li}</li>`).join('')}</ul>`);
       list = [];
     }
   };
@@ -93,29 +92,88 @@ function renderTextLines(text) {
 }
 
 function renderTable(tbl) {
-  const label = tbl.label ? `<div class="block-label">${escapeHtml(tbl.label)}</div>` : '';
+  const cap = tbl.label ? `<figcaption>${escapeHtml(tbl.label)}</figcaption>` : '';
   const thead = tbl.headers?.length
     ? `<thead><tr>${tbl.headers.map((h) => `<th>${renderInlineRich(String(h))}</th>`).join('')}</tr></thead>`
     : '';
   const tbody = tbl.rows?.length
     ? `<tbody>${tbl.rows.map((r) => `<tr>${r.map((c) => `<td>${renderInlineRich(String(c))}</td>`).join('')}</tr>`).join('')}</tbody>`
     : '';
-  return `<div class="table-wrap">${label}<table class="data-table">${thead}${tbody}</table></div>`;
+  return `<figure class="data-table">${cap}<table>${thead}${tbody}</table></figure>`;
 }
 
-function renderBlock(block) {
-  if (!block) return '';
-  if (block.type === 'code') {
-    const label = block.label ? `<div class="block-label">${escapeHtml(block.label)}</div>` : '';
-    return `<div class="code-wrap">${label}<pre class="code-block"><code>${escapeHtml(block.content || '')}</code></pre></div>`;
+const PY_KEYWORDS = new Set([
+  'import', 'from', 'as', 'def', 'return', 'for', 'in', 'if', 'else', 'elif',
+  'while', 'lambda', 'not', 'and', 'or', 'True', 'False', 'None', 'with', 'pass',
+]);
+const PY_BUILTINS = new Set([
+  'print', 'len', 'sum', 'abs', 'round', 'sorted', 'range', 'tuple', 'list',
+  'dict', 'set', 'float', 'int', 'str', 'zip', 'enumerate', 'min', 'max',
+]);
+
+function highlightPython(code) {
+  // Tokenize comments, strings, numbers, identifiers cleanly
+  const tokenRe = /(#[^\n]*|f?'(?:\\.|[^'\\])*'|f?"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+  let out = '';
+  let last = 0;
+  let m;
+  while ((m = tokenRe.exec(code)) !== null) {
+    if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+    const tok = m[0];
+    if (tok.startsWith('#')) {
+      out += `<span class="py-cm">${escapeHtml(tok)}</span>`;
+    } else if (tok.startsWith("'") || tok.startsWith('"') || tok.startsWith("f'") || tok.startsWith('f"')) {
+      out += `<span class="py-str">${escapeHtml(tok)}</span>`;
+    } else if (/^\d/.test(tok)) {
+      out += `<span class="py-num">${escapeHtml(tok)}</span>`;
+    } else if (PY_KEYWORDS.has(tok)) {
+      out += `<span class="py-kw">${escapeHtml(tok)}</span>`;
+    } else if (PY_BUILTINS.has(tok)) {
+      out += `<span class="py-bi">${escapeHtml(tok)}</span>`;
+    } else {
+      out += escapeHtml(tok);
+    }
+    last = m.index + tok.length;
   }
-  if (block.type === 'table') return renderTable(block);
-  if (block.type === 'plot' && block.path && fs.existsSync(block.path)) {
-    const b64 = fs.readFileSync(block.path).toString('base64');
-    const cap = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : '';
-    return `<figure class="plot-figure"><img src="data:image/png;base64,${b64}" alt="Biểu đồ minh họa" />${cap}</figure>`;
+  if (last < code.length) out += escapeHtml(code.slice(last));
+  return out;
+}
+
+function renderColabBlocks(blocks = []) {
+  let html = '';
+  let cellNum = 0;
+  for (const block of blocks) {
+    if (!block) continue;
+    if (block.type === 'code') {
+      const isOutput = /output|kết quả chạy/i.test(block.label || '');
+      if (isOutput) {
+        html += `<div class="colab-output"><div class="colab-out-label">Output</div><pre class="colab-out-pre">${escapeHtml(block.content || '')}</pre></div>`;
+      } else {
+        cellNum += 1;
+        html += `<div class="colab-cell"><div class="colab-gutter"><span class="colab-play">&#9654;</span><span class="colab-idx">[${cellNum}]</span></div><pre class="colab-code"><code>${highlightPython(block.content || '')}</code></pre></div>`;
+      }
+    } else if (block.type === 'table') {
+      html += renderTable(block);
+    } else if (block.type === 'plot' && block.path && fs.existsSync(block.path)) {
+      const b64 = fs.readFileSync(block.path).toString('base64');
+      const cap = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : '';
+      html += `<figure class="colab-plot"><img src="data:image/png;base64,${b64}" alt="Biểu đồ minh họa" />${cap}</figure>`;
+    }
   }
-  return '';
+  return html;
+}
+
+function extractSubpartHeading(section = '') {
+  // Keep only real exam subpart headings like "Câu (a) — ...", "Ý 1 — ...", "Tính tích AB..."
+  // Strip procedural headings like "Bước 1 — ...", "Bước 2 — ..." so it reads like an exam paper!
+  const s = String(section || '').trim();
+  if (!s) return null;
+  if (/^(Câu\s*\([a-z]\)|Ý\s*\d+)/i.test(s)) {
+    // Strip " — Bước X:" inside a subpart
+    return s.replace(/\s*—\s*Bước\s*\d+\s*:\s*/i, ' — ').replace(/\s*—\s*Kết luận.*$/i, '');
+  }
+  if (/^Tính tích\s+(AB|BA)/i.test(s)) return s;
+  return null;
 }
 
 function buildInlineKatexCss() {
@@ -131,97 +189,131 @@ function buildInlineKatexCss() {
 
 const katexCss = buildInlineKatexCss();
 
-const SHARED_CSS = `
+// Exact XLA exam-paper aesthetic (Times New Roman 13pt, clean white paper, centered equations, crisp tables) + Google Colab light code cells
+const EXAM_CSS = `
   ${katexCss}
-  @page { size: A4; margin: 11mm 11mm 12mm 11mm; }
+  @page { size: A4; margin: 14mm 15mm 15mm 15mm; }
   * { box-sizing: border-box; }
+  html { background: #ffffff; color: #111111; }
   body {
     margin: 0; padding: 0;
-    font-family: "Segoe UI", "Inter", system-ui, sans-serif;
-    font-size: 11pt; line-height: 1.52; color: #1e293b; background: #ffffff;
+    font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+    font-size: 13pt; line-height: 1.46; color: #111111; background: #ffffff;
   }
-  .doc-item { break-after: page; page-break-after: always; }
+  .doc-item { position: relative; break-after: page; page-break-after: always; }
   .doc-item:last-child { break-after: auto; page-break-after: auto; }
-  .item-card {
-    border: 1.5px solid #cbd5e1; border-radius: 9px; overflow: hidden; background: #ffffff;
+  .hidden-marker {
+    position: absolute; top: 0; left: 0;
+    font-size: 1pt; line-height: 1pt; color: #ffffff; user-select: none;
   }
-  .item-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 14px; background: #eef2ff; border-bottom: 1.5px solid #c7d2fe;
+  .item-header { border-bottom: 1pt solid #555555; padding-bottom: 5pt; margin-bottom: 10pt; }
+  .item-area {
+    font-family: Arial, "Segoe UI", sans-serif; font-size: 9pt;
+    letter-spacing: 0.3pt; color: #3c5147; text-transform: uppercase; margin: 0 0 3pt 0;
   }
-  .item-head.python { background: #ecfdf5; border-bottom-color: #a7f3d0; }
-  .item-head-left { display: flex; align-items: center; gap: 9px; }
-  .item-badge {
-    font-size: 9pt; font-weight: 800; color: #ffffff; background: #3730a3;
-    border-radius: 5px; padding: 2px 8px; white-space: nowrap;
+  .item-header h1 { font-size: 15.5pt; line-height: 1.3; margin: 0; font-weight: bold; color: #111111; }
+  .answer-title {
+    text-align: center; font-size: 15.5pt; font-weight: bold;
+    margin: 0 0 10pt 0; letter-spacing: 0.2pt; color: #111111;
   }
-  .item-head.python .item-badge { background: #047857; }
-  .item-title { margin: 0; font-size: 11.6pt; font-weight: 700; color: #0f172a; }
-  .item-id-tag { font-size: 8pt; font-family: Consolas, monospace; color: #64748b; white-space: nowrap; }
-  .item-meta {
-    padding: 5px 14px; font-size: 9pt; color: #475569; background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
+  .part-heading {
+    font-size: 13.8pt; font-weight: bold; line-height: 1.35;
+    border-bottom: 0.8pt solid #555555; padding-bottom: 3pt;
+    margin: 11pt 0 7pt 0; break-after: avoid; color: #111111;
   }
-  .item-body { padding: 11px 14px 13px 14px; }
-  .prompt-box p { margin: 4px 0; }
-  .prompt-box ul { margin: 4px 0; padding-left: 20px; }
-  .prompt-box li { margin: 2.5px 0; }
-  .step-block { padding: 7px 0; border-bottom: 1px dashed #e2e8f0; break-inside: avoid; }
-  .step-block:last-child { border-bottom: none; padding-bottom: 0; }
-  .step-sec {
-    font-size: 8.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-    color: #0369a1; margin-bottom: 2px;
-  }
-  .step-lead { font-size: 10.6pt; font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
-  .step-body p { margin: 3px 0; }
-  .step-body ul { margin: 3px 0 4px 0; padding-left: 20px; }
-  .step-body li { margin: 2.5px 0; }
+  .part-heading:first-of-type { margin-top: 4pt; }
+  .answer-block { margin-bottom: 7pt; }
+  .lead-line { margin: 5pt 0 4pt 0; font-weight: bold; break-after: avoid; }
+  p { margin: 4.5pt 0; orphans: 3; widows: 3; }
+  .bullet-points { margin: 3pt 0 5pt 0; padding-left: 16pt; list-style: disc; }
+  .bullet-points li { margin: 2.5pt 0; line-height: 1.46; }
   .inline-code {
-    font-family: Consolas, monospace; font-size: 9.4pt; background: #f1f5f9;
-    padding: 0.5px 4px; border-radius: 3px; color: #0f172a;
+    font-family: Consolas, "Courier New", monospace; font-size: 10.8pt;
+    background: #f3f4f6; padding: 0.5pt 3pt; border-radius: 2pt;
   }
-  .formula-box {
-    margin: 6px 0; padding: 6px 10px; background: #f8fafc; border: 1px solid #e2e8f0;
-    border-radius: 6px; text-align: center; break-inside: avoid;
+  .equation {
+    text-align: center; font-size: 12.2pt; margin: 5pt 0 7pt 0; padding: 1pt 0;
+    break-inside: avoid;
   }
   .katex-display { margin: 0.2em 0 !important; }
   .katex { font-size: 1.02em; }
-  .block-label { font-size: 8.8pt; font-weight: 700; color: #475569; margin-bottom: 3px; }
-  .code-wrap { margin: 6px 0; break-inside: avoid; }
-  .code-block {
-    margin: 0; padding: 8px 10px; background: #0f172a; color: #e2e8f0;
-    border-radius: 6px; font-family: Consolas, "Cascadia Mono", monospace;
-    font-size: 8.8pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word;
+  .data-table { margin: 7pt 0 9pt 0; break-inside: avoid; }
+  .data-table figcaption {
+    font-style: italic; text-align: center; font-size: 11.2pt; margin-bottom: 4pt; color: #222222;
   }
-  .table-wrap { margin: 6px 0; break-inside: avoid; }
-  .data-table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  .data-table table {
+    border-collapse: collapse; margin: 0 auto; max-width: 100%; width: auto;
+    font-size: 11pt; text-align: center;
+  }
   .data-table th, .data-table td {
-    border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top;
+    border: 0.6pt solid #555555; padding: 2.8pt 5.5pt; overflow-wrap: anywhere;
   }
-  .data-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
-  .plot-figure { margin: 7px 0; text-align: center; break-inside: avoid; }
-  .plot-figure img { max-width: 92%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; }
-  .plot-figure figcaption { font-size: 8.6pt; color: #475569; margin-top: 3px; }
-  .note-box {
-    margin-top: 8px; padding: 6px 10px; background: #fffbeb; border: 1px solid #fde68a;
-    border-radius: 6px; font-size: 9.4pt; color: #78350f; break-inside: avoid;
+  .data-table th { background: #f2f2f2; font-weight: bold; }
+  .correction {
+    padding: 6pt 10pt; border-left: 2pt solid #555555; background: #f6f6f6;
+    font-size: 11.2pt; margin: 8pt 0; break-inside: avoid;
   }
-  .kw-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
-  .kw-chip {
-    font-size: 8.4pt; font-weight: 600; color: #1e40af; background: #eff6ff;
-    border: 1px solid #bfdbfe; border-radius: 4px; padding: 1.5px 7px;
+  .references {
+    font-size: 10pt; border-top: 0.5pt solid #aaaaaa; margin-top: 12pt; padding-top: 5pt; color: #333333;
   }
+
+  /* Google Colab Light-Theme Code & Output Cells */
+  .colab-cell {
+    display: flex; align-items: stretch;
+    background: #f7f7f7; border: 1px solid #dadce0; border-radius: 6px;
+    margin: 7pt 0 6pt 0; overflow: hidden; break-inside: avoid;
+  }
+  .colab-gutter {
+    width: 40px; flex-shrink: 0; background: #efefef; border-right: 1px solid #e0e0e0;
+    display: flex; flex-direction: column; align-items: center; padding-top: 8px; gap: 3px;
+    font-family: "Segoe UI", Arial, sans-serif; color: #5f6368;
+  }
+  .colab-play {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%; background: #3c4043; color: #ffffff;
+    font-size: 8.5px; padding-left: 1.5px;
+  }
+  .colab-idx { font-size: 8pt; font-family: Consolas, monospace; color: #5f6368; }
+  .colab-code {
+    margin: 0; padding: 9px 12px; flex: 1;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 9.8pt; line-height: 1.48; color: #202124;
+    white-space: pre-wrap; word-break: break-word; background: #f7f7f7;
+  }
+  .py-kw { color: #af00db; font-weight: 600; }
+  .py-bi { color: #795e26; }
+  .py-str { color: #a31515; }
+  .py-num { color: #098658; }
+  .py-cm { color: #008000; font-style: italic; }
+
+  .colab-output {
+    margin: 4pt 0 8pt 10px; padding: 6px 12px;
+    border-left: 3px solid #dadce0; background: #ffffff; break-inside: avoid;
+  }
+  .colab-out-label {
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em; color: #5f6368; margin-bottom: 3px;
+  }
+  .colab-out-pre {
+    margin: 0; font-family: Consolas, "Courier New", monospace;
+    font-size: 9.6pt; line-height: 1.45; color: #202124; white-space: pre-wrap;
+  }
+  .colab-plot {
+    margin: 7pt 0 9pt 0; text-align: center; break-inside: avoid;
+  }
+  .colab-plot img { max-width: 90%; height: auto; border: 1px solid #d1d5db; border-radius: 4px; }
+  .colab-plot figcaption { font-style: italic; font-size: 10.8pt; color: #333333; margin-top: 3pt; }
 `;
 
 const AUTO_SHRINK_SCRIPT = `
   <script>
-    for (const box of document.querySelectorAll('.formula-box')) {
+    for (const box of document.querySelectorAll('.equation')) {
       const el = box.querySelector('.katex-display, .katex');
       if (!el) continue;
-      const avail = box.clientWidth - 16;
+      const avail = box.clientWidth - 8;
       const actual = el.scrollWidth;
       if (actual > avail && avail > 0) {
-        const scale = Math.max(0.58, avail / actual);
+        const scale = Math.max(0.60, avail / actual);
         el.style.transformOrigin = 'center center';
         el.style.transform = 'scale(' + scale.toFixed(3) + ')';
       }
@@ -229,26 +321,20 @@ const AUTO_SHRINK_SCRIPT = `
   </script>
 `;
 
-// 1. Build combined Question HTML
+// 1. Clean Exam-Sheet Question HTML
 const qSections = data.items.map((item) => {
-  const isPy = item.area === 'python';
-  const areaLabel = isPy ? 'CODE PYTHON' : 'LÝ THUYẾT & BÀI TÍNH';
+  const areaLabel = item.area === 'python' ? 'BÀI CODE PYTHON' : 'LÝ THUYẾT & BÀI TÍNH';
   return `
     <article class="doc-item">
-      <div class="item-card">
-        <div class="item-head ${isPy ? 'python' : ''}">
-          <div class="item-head-left">
-            <span class="item-badge">Bài ${escapeHtml(item.code)}</span>
-            <h1 class="item-title">${escapeHtml(item.title)}</h1>
-          </div>
-          <span class="item-id-tag">QID:${escapeHtml(item.id)}</span>
-        </div>
-        <div class="item-meta">${areaLabel} &bull; Chương ${item.chapter}: ${escapeHtml(chapterTitle(item.chapter))}</div>
-        <div class="item-body prompt-box">
-          ${renderTextLines(item.prompt)}
-          ${item.promptLatex ? renderFormula(item.promptLatex) : ''}
-          ${item.promptTable ? renderTable(item.promptTable) : ''}
-        </div>
+      <div class="hidden-marker">QID:${escapeHtml(item.id)}</div>
+      <header class="item-header">
+        <p class="item-area">NHẬP MÔN KHOA HỌC DỮ LIỆU &middot; ${areaLabel} &middot; CHƯƠNG ${item.chapter}</p>
+        <h1>Bài ${escapeHtml(item.code)}. ${escapeHtml(item.title)}</h1>
+      </header>
+      <div class="problem-body">
+        ${renderTextLines(item.prompt)}
+        ${item.promptLatex ? renderEquation(item.promptLatex) : ''}
+        ${item.promptTable ? renderTable(item.promptTable) : ''}
       </div>
     </article>
   `;
@@ -256,49 +342,53 @@ const qSections = data.items.map((item) => {
 
 const qHtmlPath = path.join(TMP_DIR, 'questions.html');
 const qPdfPath = path.join(TMP_DIR, 'questions.pdf');
-fs.writeFileSync(qHtmlPath, `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${SHARED_CSS}</style></head><body>${qSections}${AUTO_SHRINK_SCRIPT}</body></html>`, 'utf8');
+fs.writeFileSync(qHtmlPath, `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${EXAM_CSS}</style></head><body>${qSections}${AUTO_SHRINK_SCRIPT}</body></html>`, 'utf8');
 
-// 2. Build combined Answer Book HTML
+// 2. Clean Exam-Sheet Answer HTML (matching XLA paper style + Google Colab light cells for Python)
 const aSections = data.items.map((item) => {
-  const isPy = item.area === 'python';
-  const areaLabel = isPy ? 'LỜI GIẢI CODE PYTHON' : 'LỜI GIẢI CHI TIẾT';
-  const stepsHtml = item.steps.map((s) => `
-    <section class="step-block">
-      ${s.section ? `<div class="step-sec">${escapeHtml(s.section)}</div>` : ''}
-      <div class="step-lead">${renderInlineRich(s.lead)}</div>
-      <div class="step-body">
+  // Group consecutive steps sharing the same exam subpart heading
+  const groups = [];
+  for (const s of item.steps) {
+    const sub = extractSubpartHeading(s.section);
+    if (groups.length === 0 || groups[groups.length - 1].heading !== sub) {
+      groups.push({ heading: sub, steps: [s] });
+    } else {
+      groups[groups.length - 1].steps.push(s);
+    }
+  }
+
+  const bodyHtml = groups.map((g) => {
+    const headingHtml = g.heading ? `<h3 class="part-heading">${escapeHtml(g.heading)}</h3>` : '';
+    const stepsHtml = g.steps.map((s) => {
+      // Skip redundant generic leads like "Kết luận", "Nhận xét", "Chương trình Python đầy đủ" when prose/code speaks for itself
+      const leadClean = String(s.lead || '').trim();
+      const skipLead = /^(Kết luận|Nhận xét|Giá trị định thức|Chương trình Python.*|Mã nguồn Python.*|Cài đặt bằng.*)$/i.test(leadClean);
+      const leadHtml = !skipLead && leadClean ? `<p class="lead-line">${renderInlineRich(leadClean)}</p>` : '';
+      return `<div class="answer-block">
+        ${leadHtml}
         ${s.text ? renderTextLines(s.text) : ''}
-        ${s.formula ? renderFormula(s.formula) : ''}
-        ${(s.blocks || []).map(renderBlock).join('')}
-      </div>
-    </section>
-  `).join('');
+        ${s.formula ? renderEquation(s.formula) : ''}
+        ${renderColabBlocks(s.blocks)}
+      </div>`;
+    }).join('');
+    return `<section>${headingHtml}${stepsHtml}</section>`;
+  }).join('');
+
   return `
     <article class="doc-item">
-      <div class="item-card">
-        <div class="item-head ${isPy ? 'python' : ''}">
-          <div class="item-head-left">
-            <span class="item-badge">Bài ${escapeHtml(item.code)}</span>
-            <h1 class="item-title">${escapeHtml(item.title)}</h1>
-          </div>
-          <span class="item-id-tag">AID:${escapeHtml(item.id)}</span>
-        </div>
-        <div class="item-meta">${areaLabel} &bull; Chương ${item.chapter}: ${escapeHtml(chapterTitle(item.chapter))}</div>
-        <div class="item-body">
-          ${stepsHtml}
-          ${item.note ? `<div class="note-box"><strong>Lưu ý:</strong> ${renderInlineRich(item.note)}</div>` : ''}
-          <div class="kw-row">${item.keywords.map((k) => `<span class="kw-chip">${escapeHtml(k)}</span>`).join('')}</div>
-        </div>
-      </div>
+      <div class="hidden-marker">AID:${escapeHtml(item.id)}</div>
+      <h2 class="answer-title">BÀI GIẢI &middot; Bài ${escapeHtml(item.code)}</h2>
+      ${item.note ? `<aside class="correction"><strong>Lưu ý:</strong> ${renderInlineRich(item.note)}</aside>` : ''}
+      ${bodyHtml}
+      <div class="references"><strong>Căn cứ:</strong> Bài giảng Nhập môn Khoa học dữ liệu (PTIT) &amp; Slide Chương ${item.chapter} (${escapeHtml(chapterTitle(item.chapter))}).</div>
     </article>
   `;
 }).join('\n');
 
 const aHtmlPath = path.join(TMP_DIR, 'answers.html');
 const aPdfPath = path.join(A_DIR, 'khoa-hoc-du-lieu-loi-giai.pdf');
-fs.writeFileSync(aHtmlPath, `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${SHARED_CSS}</style></head><body>${aSections}${AUTO_SHRINK_SCRIPT}</body></html>`, 'utf8');
+fs.writeFileSync(aHtmlPath, `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${EXAM_CSS}</style></head><body>${aSections}${AUTO_SHRINK_SCRIPT}</body></html>`, 'utf8');
 
-// Render both PDFs with Chrome headless
 for (const [inHtml, outPdf] of [[qHtmlPath, qPdfPath], [aHtmlPath, aPdfPath]]) {
   execFileSync(
     CHROME_PATH,
@@ -307,7 +397,6 @@ for (const [inHtml, outPdf] of [[qHtmlPath, qPdfPath], [aHtmlPath, aPdfPath]]) {
   );
 }
 
-// Rasterize both PDFs with PyMuPDF, crop bottom whitespace cleanly, verify zero clipping/errors, write txt & documents.json
 const pyScript = `
 import json, os, re, hashlib, pymupdf
 
@@ -337,6 +426,10 @@ def render_pdf_to_items(pdf_path, prefix_tag, out_dir, rel_prefix, suffix, crop_
     cur_id = None
     bad_chars = 0
     clipped = 0
+    # Clean old pngs in out_dir first
+    for f in os.listdir(out_dir):
+        if f.endswith('.png'):
+            os.remove(os.path.join(out_dir, f))
     for pno, page in enumerate(doc, 1):
         txt = page.get_text('text')
         if '\\ufffd' in txt:
@@ -350,7 +443,8 @@ def render_pdf_to_items(pdf_path, prefix_tag, out_dir, rel_prefix, suffix, crop_
         for b in page.get_text('dict')['blocks']:
             for line in b.get('lines', []):
                 for span in line.get('spans', []):
-                    if not span.get('text', '').strip():
+                    st = span.get('text', '').strip()
+                    if not st or st.startswith(f'{prefix_tag}:'):
                         continue
                     x0, y0, x1, y1 = span['bbox']
                     if x0 < 5 or x1 > w - 5:
@@ -363,7 +457,7 @@ def render_pdf_to_items(pdf_path, prefix_tag, out_dir, rel_prefix, suffix, crop_
                 max_y = bbox[3]
         clip_rect = page.rect
         if crop_bottom and max_y > 60:
-            crop_h = min(h, max_y + 38)
+            crop_h = min(h, max_y + 34)
             clip_rect = pymupdf.Rect(0, 0, w, crop_h)
         pix = page.get_pixmap(dpi=150, clip=clip_rect)
         idx = len(by_item.get(cur_id, [])) + 1
@@ -391,7 +485,6 @@ for iid in item_order:
     assert iid in q_map, f'Missing question pages for {iid}'
     assert iid in a_map, f'Missing answer pages for {iid}'
     it = item_by_id[iid]
-    # Write plain text transcript
     txt_lines = [f"Bài {it['code']}: {it['title']}", "", "ĐỀ BÀI:", it['prompt'], "", "LỜI GIẢI:"]
     for st in it['steps']:
         if st.get('section'):
