@@ -1,0 +1,10 @@
+Bài 1.25: Công thức Bayes cho 2 lô sản phẩm loại 1
+
+ĐỀ BÀI:
+Có hai lô sản phẩm. Lô thứ nhất có tỉ lệ sản phẩm loại 1 là 90%, lô thứ hai có tỉ lệ sản phẩm loại 1 là 70%. Chọn ngẫu nhiên một lô rồi từ lô đó lấy ngẫu nhiên ra 1 sản phẩm thì được sản phẩm loại 1. Tính xác suất để sản phẩm đó thuộc lô thứ nhất.
+
+LỜI GIẢI:
+## Tính P(A) và P(H₁ | A)
+Gọi H₁, H₂ là biến cố chọn lô 1, lô 2 (xác suất 0,5 mỗi lô)
+Xác suất lấy được sản phẩm loại 1: $P(A) = 0{,}5(0{,}9) + 0{,}5(0{,}7) = 0{,}8$.
+Công thức: P(H_1 \mid A) = \frac{0{,}5 \times 0{,}9}{0{,}8} = \frac{0{,}45}{0{,}8} = 0{,}5625 \; (56{,}25\%)

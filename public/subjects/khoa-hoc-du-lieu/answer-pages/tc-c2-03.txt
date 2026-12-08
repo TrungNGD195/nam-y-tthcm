@@ -1,0 +1,25 @@
+Bài 2.3: Phân tích thành phần chính (PCA) & phát hiện ngoại lai bằng khoảng 3s
+
+ĐỀ BÀI:
+a) Nêu ý tưởng và các bước thực hiện của phương pháp phân tích thành phần chính (PCA)?
+b) Cho dãy dữ liệu: 1, 3, 4, 7, 22, 25, 32, 33, 35, 37, 40, 41, 42, 45, 50, 70, 90, 110, 112, 125, 151, 163. Tính giá trị trung bình và phương sai của mẫu dữ liệu, sử dụng khoảng 3s xác định xem dữ liệu trên có giá trị ngoại lai hay không?
+
+LỜI GIẢI:
+## Câu (a) — Ý tưởng và các bước thực hiện PCA (Giáo trình mục 2.4)
+Giảm chiều dữ liệu bằng phép chiếu trực giao giữ lại phương sai lớn nhất
+• **Ý tưởng:** Biến đổi tuyến tính dữ liệu từ không gian $D$ chiều sang không gian mới $K$ chiều ($K < D$) gồm các trục trực giao (thành phần chính) không tương quan, sao cho phương sai dữ liệu sau chiếu (lượng thông tin giữ lại) là lớn nhất.
+• **Các bước thực hiện:**
+  1. Tính vector kỳ vọng $\bar{x}$ và chuẩn hóa (tâm hóa) dữ liệu: $\hat{X} = X - \bar{x}$.
+  2. Tính ma trận hiệp phương sai $S = \frac{1}{N}\hat{X}\hat{X}^T$ (hoặc $\frac{1}{N-1}\hat{X}^T\hat{X}$ tùy biểu diễn hàng/cột).
+  3. Tìm các trị riêng $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_D$ và vector riêng đơn vị tương ứng $u_1, \dots, u_D$ của $S$.
+  4. Chọn $K$ vector riêng ứng với $K$ trị riêng lớn nhất lập ma trận chiếu $U_K$, chiếu dữ liệu: $Z = U_K^T \hat{X}$.
+
+## Câu (b) — Tính trung bình, phương sai mẫu và khoảng 3s
+Với n = 22 quan sát, tổng ∑xᵢ = 1168
+• Trung bình mẫu: $\bar{x} = \frac{1168}{22} \approx 56.2727$.
+• Phương sai mẫu hiệu chỉnh: $s^2 = \frac{1}{21}\sum (x_i - \bar{x})^2 \approx 2306.3983 \Rightarrow s \approx 48.0250$.
+Công thức: (\bar{x} - 3s;\; \bar{x} + 3s) = (-87.8022;\; 200.3477)
+
+## Câu (b) — Kết luận ngoại lai
+So sánh min = 1 và max = 163 với khoảng (-88,52; 194,70)
+Tất cả 22 giá trị từ `1` đến `163` đều nằm gọn trong khoảng $(-87.80;\; 200.35)$ nên **dãy dữ liệu không có giá trị ngoại lai** theo quy tắc $3s$.

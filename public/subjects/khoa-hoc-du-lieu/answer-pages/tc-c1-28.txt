@@ -1,0 +1,10 @@
+Bài 1.28: Tỷ lệ chi tiết không đạt chuẩn theo quy tắc 2σ
+
+ĐỀ BÀI:
+Chiều dài của chi tiết gia công trên máy tự động tuân theo phân phối chuẩn với độ lệch chuẩn σ = 0,01 mm. Chi tiết đạt tiêu chuẩn nếu kích thước thực tế sai lệch so với trung bình không vượt quá 0,02 mm. Tính tỷ lệ chi tiết không đạt tiêu chuẩn.
+
+LỜI GIẢI:
+## Tính P(|X - μ| > 0,02)
+Đưa về biến chuẩn tắc Z = (X - μ)/σ
+Tỷ lệ đạt chuẩn là $P(|X - \mu| \le 0{,}02) = P(|Z| \le 2) = 2\Phi(2) - 1 \approx 0{,}9545$.
+Công thức: P(|X - \mu| > 0{,}02) = 1 - P(|Z| \le 2) = 2(1 - \Phi(2)) \approx 0.0455 \; (\approx 4{,}55\%)

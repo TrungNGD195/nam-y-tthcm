@@ -1,0 +1,34 @@
+Bài 6.2: Code Python: Lọc cộng tác User-User CF dự đoán xếp hạng Sách 3 cho Người A
+
+ĐỀ BÀI:
+Viết chương trình Python cài đặt User-User Collaborative Filtering theo công thức giáo trình (chuẩn hóa ma trận rating theo trung bình người dùng, tính Cosine similarity, chọn Top-2 lân cận và dự đoán điểm Người A cho Sách 3).
+
+LỜI GIẢI:
+## Chương trình Python và kết quả chạy
+Cài đặt đúng quy trình chuẩn hóa + công thức (6.10)
+Chương trình cho kết quả dự đoán $\hat{r}_{A,\text{Sách 3}} \approx 3.6429$, khớp hoàn toàn với kết quả tính tay.
+import numpy as np
+import pandas as pd
+
+ratings = pd.DataFrame({
+    'Sach1': [4, np.nan, 4, 3, np.nan],
+    'Sach2': [5, 5, np.nan, 2, 3],
+    'Sach3': [np.nan, 4, 3, 5, np.nan],
+    'Sach4': [2, 3, np.nan, 4, 5],
+    'Sach5': [3, np.nan, 5, np.nan, 4],
+}, index=['A', 'B', 'C', 'D', 'E'])
+
+means = ratings.mean(axis=1)
+normed = ratings.sub(means, axis=0).fillna(0.0)
+
+def cosine(u, v):
+    return float(np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v)))
+
+sims = {u: cosine(normed.loc['A'], normed.loc[u]) for u in ratings.index if u != 'A'}
+# Chọn k=2 lân cận gần nhất đã đánh giá Sach3
+cands = sorted([u for u in sims if not np.isnan(ratings.loc[u, 'Sach3'])], key=lambda u: sims[u], reverse=True)[:2]
+pred = means['A'] + sum(sims[u] * normed.loc[u, 'Sach3'] for u in cands) / sum(abs(sims[u]) for u in cands)
+print('Do tuong dong voi A:', {k: round(v, 4) for k, v in sims.items()})
+print('Top-2 lan can:', cands, '-> Du doan r(A, Sach3) =', round(pred, 4))
+Do tuong dong voi A: {'B': 0.9487, 'C': -0.1581, 'D': -0.6500, 'E': -0.9487}
+Top-2 lan can: ['B', 'C'] -> Du doan r(A, Sach3) = 3.6429

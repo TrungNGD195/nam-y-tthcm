@@ -1,0 +1,23 @@
+Bài 6.3: Lọc cộng tác User-User CF bằng tương đồng Pearson (Kỳ hè 2026)
+
+ĐỀ BÀI:
+Cho Utility matrix lưu đánh giá của 3 người dùng (A, B, C) với 4 sản phẩm (X, Y, Z, W) trên thang 5:
+a) Tính đánh giá trung bình (r̄_u) của từng người dùng A, B, C.
+b) Tính độ tương đồng Pearson sim(A, B) và sim(A, C).
+c) Dự đoán điểm đánh giá của người dùng A cho sản phẩm Z (p_AZ) theo công thức User-User CF.
+
+LỜI GIẢI:
+## Câu (a) — Đánh giá trung bình r̄_u của từng người dùng
+Tính trung bình trên các sản phẩm đã đánh giá
+Bỏ qua các ô `?` khi tính trung bình:
+Công thức: \bar{r}_A = \frac{5+3}{2} = 4, \qquad \bar{r}_B = \frac{4+2+4+2}{4} = 3, \qquad \bar{r}_C = \frac{2+4+2+4}{4} = 3
+
+## Câu (b) — Độ tương đồng Pearson sim(A, B) và sim(A, C)
+Tính trên tập sản phẩm chung I_AB = I_AC = {X, Y}
+• Vector lệch trung bình trên $\{X, Y\}$: $A: (5-4,\; 3-4) = (1, -1)$; $B: (4-3,\; 2-3) = (1, -1)$; $C: (2-3,\; 4-3) = (-1, 1)$.
+Công thức: \operatorname{sim}(A, B) = \frac{1(1) + (-1)(-1)}{\sqrt{1^2+(-1)^2}\sqrt{1^2+(-1)^2}} = \frac{2}{2} = +1, \qquad \operatorname{sim}(A, C) = \frac{1(-1) + (-1)(1)}{\sqrt{2}\sqrt{2}} = \frac{-2}{2} = -1
+
+## Câu (c) — Dự đoán điểm đánh giá p_AZ
+Thay vào công thức User-User CF có trị tuyệt đối ở mẫu
+Cả B (cùng sở thích, $\operatorname{sim}=+1$, chấm Z cao hơn trung bình $+1$) và C (ngược sở thích, $\operatorname{sim}=-1$, chấm Z thấp hơn trung bình $-1$) đều đồng thuận đẩy dự đoán của A cho Z lên mức tối đa **5,0**.
+Công thức: p_{AZ} = \bar{r}_A + \frac{\operatorname{sim}(A,B)(r_{BZ}-\bar{r}_B) + \operatorname{sim}(A,C)(r_{CZ}-\bar{r}_C)}{|\operatorname{sim}(A,B)| + |\operatorname{sim}(A,C)|} = 4 + \frac{1(4-3) + (-1)(2-3)}{|1| + |-1|} = 4 + \frac{2}{2} = 5{,}0

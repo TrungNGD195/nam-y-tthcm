@@ -1,0 +1,10 @@
+Bài 1.8: Công thức cộng xác suất (sinh viên giỏi Anh và Xác suất)
+
+ĐỀ BÀI:
+Một lớp có 100 sinh viên, trong đó có 30 sinh viên giỏi tiếng Anh, 40 sinh viên giỏi xác suất, 10 sinh viên giỏi cả tiếng Anh lẫn xác suất. Chọn ngẫu nhiên một sinh viên trong lớp. Tìm xác suất để sinh viên đó giỏi ít nhất 1 trong 2 môn trên.
+
+LỜI GIẢI:
+## Áp dụng công thức cộng xác suất
+Tính P(A ∪ B)
+Gọi $A$: giỏi tiếng Anh ($P(A)=0{,}3$), $B$: giỏi xác suất ($P(B)=0{,}4$), $AB$: giỏi cả hai ($P(AB)=0{,}1$).
+Công thức: P(A \cup B) = P(A) + P(B) - P(AB) = 0{,}3 + 0{,}4 - 0{,}1 = 0{,}6

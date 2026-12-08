@@ -1,0 +1,14 @@
+Bài 1.17: Kiểm định một phía (trọng lượng sản phẩm nghi tăng lên)
+
+ĐỀ BÀI:
+Nếu máy móc hoạt động bình thường thì trọng lượng sản phẩm có phân phối chuẩn N(μ, σ²) với μ₀ = 100 gam, σ = 2 gam. Nghi ngờ trọng lượng có xu hướng tăng lên, cân thử 100 sản phẩm thấy trung bình là 100,4 gam. Với mức ý nghĩa α = 5% hãy kết luận về điều nghi ngờ trên.
+
+LỜI GIẢI:
+## Bước 1 — Đặt giả thuyết phía phải và tính Z
+H₀: μ = 100; H₁: μ > 100
+Đã biết $\sigma = 2$, $n = 100$, $\bar{x} = 100{,}4$, $\alpha = 0{,}05$.
+Công thức: Z = \frac{100{,}4 - 100}{2 / \sqrt{100}} = \frac{0{,}4}{0{,}2} = 2.0
+
+## Bước 2 — Kết luận
+Miền bác bỏ phía phải: Z > z(0,95) = 1,645
+Vì $Z = 2{,}0 > 1{,}645$ nên **bác bỏ $H_0$, chấp nhận $H_1$**. Với mức ý nghĩa 5%, điều nghi ngờ trọng lượng sản phẩm tăng lên là có cơ sở.

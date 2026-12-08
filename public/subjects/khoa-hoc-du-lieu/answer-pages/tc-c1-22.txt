@@ -1,0 +1,10 @@
+Bài 1.22: Công thức nhân xác suất (sản phẩm X và Y)
+
+ĐỀ BÀI:
+Ở một thành phố, có 20,7% dân số dùng sản phẩm X, 50% dùng sản phẩm Y và trong số những người dùng Y có 36,5% dùng X. Phỏng vấn ngẫu nhiên một người dân, tính xác suất để người ấy dùng cả X và Y.
+
+LỜI GIẢI:
+## Tính P(XY)
+Áp dụng P(XY) = P(Y) · P(X | Y)
+Ta có $P(Y) = 0{,}5$ và $P(X \mid Y) = 0{,}365$.
+Công thức: P(XY) = P(Y)\cdot P(X \mid Y) = 0{,}5 \times 0{,}365 = 0{,}1825 \; (18{,}25\%)

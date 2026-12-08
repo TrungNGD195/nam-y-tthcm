@@ -1,0 +1,10 @@
+Bài 1.31: Khoảng tin cậy 95% cho kỳ vọng (chưa biết σ, n = 25)
+
+ĐỀ BÀI:
+Một tổng thể X có phân phối chuẩn. Quan sát mẫu ngẫu nhiên kích thước n = 25 tính được trung bình x̄ = 15 và độ lệch chuẩn mẫu s = 3. Ước lượng kỳ vọng của X bằng khoảng tin cậy 95%.
+
+LỜI GIẢI:
+## Áp dụng phân phối Student với df = n - 1 = 24
+Tra bảng t(0,025; 24) ≈ 2,064
+Vì chưa biết $\sigma$ và $n = 25 < 30$, dùng $t_{0{,}025; 24} \approx 2{,}064$.
+Công thức: \varepsilon = 2{,}064 \cdot \frac{3}{\sqrt{25}} \approx 1.2383 \;\Rightarrow\; \mu \in (13.7617;\; 16.2383)

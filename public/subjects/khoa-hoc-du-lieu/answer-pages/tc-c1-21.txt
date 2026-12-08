@@ -1,0 +1,12 @@
+Bài 1.21: Xác suất xảy ra đúng 2 trong 3 biến cố A, B, C
+
+ĐỀ BÀI:
+Cho ba biến cố A, B và C trong cùng một không gian xác suất có P(A) = 0,7; P(B) = 0,6; P(C) = 0,5; P(AB) = 0,4; P(BC) = 0,2; P(AC) = 0,3 và P(ABC) = 0,1. Tính xác suất để có đúng 2 trong 3 biến cố A, B và C xảy ra.
+
+LỜI GIẢI:
+## Phân tách thành 3 biến cố xung khắc đôi một
+Biến cố D = (AB C̄) ∪ (A B̄ C) ∪ (Ā BC)
+• $P(AB\bar{C}) = P(AB) - P(ABC) = 0{,}4 - 0{,}1 = 0{,}3$.
+• $P(A\bar{B}C) = P(AC) - P(ABC) = 0{,}3 - 0{,}1 = 0{,}2$.
+• $P(\bar{A}BC) = P(BC) - P(ABC) = 0{,}2 - 0{,}1 = 0{,}1$.
+Công thức: P(D) = P(AB) + P(BC) + P(AC) - 3P(ABC) = 0{,}4 + 0{,}2 + 0{,}3 - 3(0{,}1) = 0{,}6

@@ -1,0 +1,10 @@
+Bài 1.26: Công thức Bayes cho xét nghiệm HIV dương tính
+
+ĐỀ BÀI:
+Khi làm xét nghiệm X, người bị HIV có kết quả dương tính với xác suất 95%, người không bị HIV có kết quả dương tính với xác suất 1%. Làm xét nghiệm X cho một người đến từ địa phương có tỉ lệ nhiễm HIV là 1% thì được kết quả dương tính. Tính xác suất để người này thực sự nhiễm HIV.
+
+LỜI GIẢI:
+## Áp dụng công thức Bayes P(B | D)
+Sử dụng P(D) = 0,0194
+Do tỷ lệ nhiễm nền rất nhỏ (1%), gần một nửa số ca dương tính là dương tính giả.
+Công thức: P(B \mid D) = \frac{P(B)P(D\mid B)}{P(D)} = \frac{0{,}01 \times 0{,}95}{0{,}0194} = \frac{0{,}0095}{0{,}0194} \approx 0.4897 \; (\approx 48{,}97\%)

@@ -1,0 +1,10 @@
+Bài 1.23: Xác suất xét nghiệm HIV cho kết quả dương tính
+
+ĐỀ BÀI:
+Khi làm xét nghiệm X, người bị HIV có kết quả dương tính với xác suất 95%, người không bị HIV có kết quả dương tính với xác suất 1%. Làm xét nghiệm X cho một người đến từ địa phương có tỉ lệ nhiễm HIV là 1%. Tính xác suất kết quả là dương tính.
+
+LỜI GIẢI:
+## Áp dụng công thức xác suất đầy đủ
+Gọi B: bị HIV (0,01), B̄: không bị HIV (0,99), D: dương tính
+Ta có $P(D \mid B) = 0{,}95$ và $P(D \mid \bar{B}) = 0{,}01$.
+Công thức: P(D) = P(B)P(D\mid B) + P(\bar{B})P(D\mid \bar{B}) = 0{,}01(0{,}95) + 0{,}99(0{,}01) = 0.0194 \; (1{,}94\%)

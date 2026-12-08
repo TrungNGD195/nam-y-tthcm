@@ -1,0 +1,25 @@
+Bài 2.2: Tính Q1, Q2, Q3, IQR và vẽ biểu đồ hộp (Boxplot) bằng Python
+
+ĐỀ BÀI:
+Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Viết chương trình Python tính Q1, Q2, Q3, IQR, xác định giá trị ngoại lai và vẽ minh họa bằng biểu đồ hộp.
+
+LỜI GIẢI:
+## Chương trình Python và hình kết quả
+Tính tứ phân vị và vẽ biểu đồ hộp ngang với matplotlib
+Chương trình tính $Q_1=236, Q_2=278, Q_3=301, \mathrm{IQR}=65$, hai ngưỡng $[138{,}5;\; 398{,}5]$ và vẽ biểu đồ hộp xác nhận không có điểm ngoại lai.
+import numpy as np
+import matplotlib.pyplot as plt
+
+data = [199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371]
+q1, q2, q3 = np.percentile(data, [25, 50, 75])
+iqr = q3 - q1
+lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+outliers = [x for x in data if x < lower or x > upper]
+print(f'Q1={q1}, Q2={q2}, Q3={q3}, IQR={iqr}')
+print(f'Khoang hop le: [{lower}, {upper}], Ngoai lai: {outliers}')
+
+plt.boxplot(data, vert=False)
+plt.title('Bieu do hop day 11 so lieu')
+plt.xlabel('Gia tri')
+plt.grid(True, axis='x')
+plt.show()

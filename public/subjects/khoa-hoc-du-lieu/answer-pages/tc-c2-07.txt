@@ -1,0 +1,17 @@
+Bài 2.7: Tính Q1, Q2, Q3, IQR và kiểm tra ngoại lai bằng Boxplot (dãy 11 số)
+
+ĐỀ BÀI:
+Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Tính Q1, Q2, Q3, IQR và cho biết có giá trị ngoại lai không?
+
+LỜI GIẢI:
+## Bước 1 — Tính các tứ phân vị và IQR (n = 11)
+Dãy đã sắp xếp tăng dần
+• Trung vị $Q_2 = x_{(6)} = 278$.
+• Nửa dưới (5 số: `199, 201, 236, 269, 271`) $\Rightarrow Q_1 = 236$.
+• Nửa trên (5 số: `283, 291, 301, 303, 371`) $\Rightarrow Q_3 = 301$.
+• $\mathrm{IQR} = Q_3 - Q_1 = 301 - 236 = 65$.
+Công thức: L = 236 - 1{,}5(65) = 138.5, \qquad U = 301 + 1{,}5(65) = 398.5
+
+## Bước 2 — Kết luận ngoại lai
+So sánh dữ liệu với đoạn [138,5; 398,5]
+Vì toàn bộ 11 giá trị (`199` đến `371`) đều nằm trong $[138{,}5;\; 398{,}5]$ nên **không có giá trị ngoại lai**.

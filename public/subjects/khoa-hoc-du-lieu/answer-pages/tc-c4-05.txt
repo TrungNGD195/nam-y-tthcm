@@ -1,0 +1,17 @@
+Bài 4.5: Đánh giá mô hình phân loại nhị phân (2000 ảnh ung thư da)
+
+ĐỀ BÀI:
+Giả sử có 2000 ảnh cần phân loại bệnh nhân có bị bệnh ung thư da hay không (1800 ảnh mắc bệnh, 200 ảnh không mắc bệnh). Mô hình X dự đoán:
+• Trong 1800 ảnh mắc bệnh: 1600 dự đoán đúng, 200 dự đoán sai.
+• Trong 200 ảnh không mắc bệnh: 170 dự đoán đúng, 30 dự đoán sai.
+Tính các độ đo Accuracy, Precision, Recall, F1-score và nhận xét về độ chính xác của mô hình.
+
+LỜI GIẢI:
+## Bước 1 — Xác định TP, FN, TN, FP
+Chọn lớp Dương (Positive) = "Bị ung thư da"
+Ta có $TP = 1600$, $FN = 200$, $TN = 170$, $FP = 30$ (tổng $N = 2000$).
+
+## Bước 2 — Tính Accuracy, Precision, Recall, F1-score và nhận xét
+Thay số vào 4 công thức
+• **Nhận xét:** Tập dữ liệu bị **mất cân bằng mạnh** (90% bệnh vs 10% không bệnh). Mô hình có Precision rất cao ($98{,}16\%$) và F1-score tốt ($93{,}29\%$). Tuy nhiên trong bài toán y tế chẩn đoán ung thư, việc bỏ sót $FN = 200$ bệnh nhân (Recall $= 88{,}89\%$, tức còn $11{,}11\%$ ca bệnh bị đoán nhầm là bình thường) là rủi ro cao — cần ưu tiên tinh chỉnh ngưỡng để tăng **Recall**.
+Công thức: \mathrm{Acc} = \frac{1600+170}{2000} = 0.8850,\quad P = \frac{1600}{1630} \approx 0.9816,\quad R = \frac{1600}{1800} \approx 0.8889,\quad F_1 \approx 0.9329

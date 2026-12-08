@@ -1,0 +1,18 @@
+Bài 1.7: Xác suất rút thăm lần lượt không hoàn lại (4 que thăm)
+
+ĐỀ BÀI:
+Có 4 que thăm, trong đó có 3 que thăm dài bằng nhau và 1 que thăm ngắn hơn. Bốn người lần lượt lên rút ngẫu nhiên một que thăm. Tính xác suất người thứ i rút được thăm ngắn (i = 1, 2, 3, 4).
+
+LỜI GIẢI:
+## Tính lần lượt cho i = 1, 2, 3, 4
+Áp dụng công thức nhân xác suất có điều kiện
+Gọi $A_i$ là biến cố người thứ $i$ rút được que thăm ngắn.
+• Người 1: $P(A_1) = \frac{1}{4}$.
+• Người 2: $P(A_2) = P(\bar{A}_1) P(A_2 \mid \bar{A}_1) = \frac{3}{4} \cdot \frac{1}{3} = \frac{1}{4}$.
+• Người 3: $P(A_3) = \frac{3}{4} \cdot \frac{2}{3} \cdot \frac{1}{2} = \frac{1}{4}$.
+• Người 4: $P(A_4) = \frac{3}{4} \cdot \frac{2}{3} \cdot \frac{1}{2} \cdot 1 = \frac{1}{4}$.
+Công thức: P(A_i) = \frac{1}{4} = 0{,}25 \quad \forall i \in \{1, 2, 3, 4\}
+
+## Nhận xét
+Xác suất rút trúng thăm ngắn không phụ thuộc thứ tự rút
+Cả 4 người đều có cơ hội như nhau bằng $1/4$ (rút thăm không hoàn lại là hoàn toàn công bằng).

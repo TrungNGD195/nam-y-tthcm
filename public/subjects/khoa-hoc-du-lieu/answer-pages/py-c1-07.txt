@@ -1,0 +1,20 @@
+Bài 1.7: Kiểm nghiệm Python: Kiểm định t phía phải trọng lượng gà công nghiệp
+
+ĐỀ BÀI:
+Viết chương trình Python kiểm định giả thuyết H₀: μ = 2,8; H₁: μ > 2,8 với n = 25, x̄ = 3,2, s² = 0,25 ở mức ý nghĩa 5%.
+
+LỜI GIẢI:
+## Mã nguồn Python và kết quả chạy kiểm nghiệm
+Cài đặt bằng thư viện scipy.stats
+Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.
+import math
+from scipy.stats import t
+
+mu0, x_bar, s2, n, alpha = 2.8, 3.2, 0.25, 25, 0.05
+t_stat = (x_bar - mu0) / (math.sqrt(s2) / math.sqrt(n))
+t_crit = t.ppf(1 - alpha, df=n-1)
+p_val = t.sf(t_stat, df=n-1)
+print(f't = {t_stat:.4f}, t_crit = {t_crit:.4f}, p-value = {p_val:.6f}')
+print('Bac bo H0 -> Thuc an moi lam tang trong luong' if p_val < alpha else 'Chua bac bo H0')
+t = 4.0000, t_crit = 1.7109, p-value = 0.000263
+Bac bo H0 -> Thuc an moi lam tang trong luong

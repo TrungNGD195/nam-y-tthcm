@@ -1,0 +1,10 @@
+Bài 1.32: Khoảng tin cậy 95% tuổi thọ bóng đèn TV (mẫu lớn n = 100)
+
+ĐỀ BÀI:
+Kiểm tra tuổi thọ một loại bóng đèn hình TV trên mẫu ngẫu nhiên n = 100 bóng đèn tính được trung bình mẫu x̄ = 8900 giờ và độ lệch chuẩn mẫu s = 500 giờ. Tìm khoảng tin cậy 95% cho trung bình tổng thể.
+
+LỜI GIẢI:
+## Áp dụng công thức mẫu lớn n ≥ 30
+Thay z(0,975) = 1,96, s = 500, n = 100
+Vì $n = 100 \ge 30$, dùng xấp xỉ chuẩn $z_{0{,}975} = 1{,}96$ (hoặc $t_{0{,}025; 99} \approx 1{,}984$ cho $\varepsilon \approx 99{,}21$).
+Công thức: \varepsilon = 1{,}96 \cdot \frac{500}{\sqrt{100}} = 98.0 \;\Rightarrow\; \mu \in (8802.0;\; 8998.0)\text{ giờ}

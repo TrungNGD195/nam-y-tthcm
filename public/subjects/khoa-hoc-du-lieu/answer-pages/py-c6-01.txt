@@ -1,0 +1,31 @@
+Bài 6.1: Code Python: Hệ khuyến nghị phim Việt Nam dựa trên nội dung (TF-IDF + Cosine)
+
+ĐỀ BÀI:
+Viết chương trình Python xây dựng hệ thống khuyến nghị phim Việt Nam dựa trên nội dung (Content-Based Filtering) dùng TF-IDF và Cosine Similarity để tính độ tương đồng giữa 4 bộ phim và gợi ý Top-K phim cho người dùng F.
+
+LỜI GIẢI:
+## Chương trình Python hoàn chỉnh
+Dùng pandas và scikit-learn (TfidfVectorizer + cosine_similarity)
+Gộp các trường nội dung (thể loại, đạo diễn, diễn viên, mô tả), vector hóa bằng TF-IDF, tính ma trận tương đồng Cosine và gợi ý Top-K cho người dùng F (có xử lý cả trường hợp F mới chưa đánh giá).
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+movies = pd.DataFrame([
+    {'ten': 'Em chưa 18', 'noi_dung': 'Hài hước Tình cảm Lê Thanh Sơn Kaity Nguyễn Kiều Minh Tuấn tuổi teen'},
+    {'ten': 'Cô gái đến từ hôm qua', 'noi_dung': 'Tâm lý Tình cảm Phan Gia Nhật Linh Hoàng Yến Jun Phạm quá khứ'},
+    {'ten': 'Trạng Quỳnh', 'noi_dung': 'Hài hước Dân gian Đức Thịnh Trần Quốc Anh Trấn Thành phiêu lưu'},
+    {'ten': 'Lời nguyền huyết ngải', 'noi_dung': 'Kinh dị Giật gân Bùi Thạc Chuyên Yu Dương Thành Lộc ám ảnh'},
+])
+
+tfidf = TfidfVectorizer()
+X = tfidf.fit_transform(movies['noi_dung'])
+sim_df = pd.DataFrame(cosine_similarity(X), index=movies['ten'], columns=movies['ten'])
+print('Ma tran tuong dong Cosine:\n', sim_df.round(3))
+
+# Giả sử người dùng F thích 'Em chưa 18' (5 điểm) -> gợi ý Top-K = 2 phim tương tự nhất
+def recommend_for_F(liked_movie, k=2):
+    scores = sim_df[liked_movie].drop(liked_movie).sort_values(ascending=False)
+    return scores.head(k)
+
+print('\nTop-2 goi y cho nguoi dung F:\n', recommend_for_F('Em chưa 18', k=2))

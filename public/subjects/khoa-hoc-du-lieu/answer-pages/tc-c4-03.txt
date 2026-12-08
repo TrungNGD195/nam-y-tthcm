@@ -1,0 +1,19 @@
+Bài 4.3: Ma trận nhầm lẫn & các độ đo phân loại 3 lớp (200 ảnh phương tiện — Kỳ hè 2026)
+
+ĐỀ BÀI:
+Hệ thống phân loại 200 ảnh thành 3 lớp: Xe máy (100), Xe đạp (60), Xe đạp điện (40):
+- 100 Xe máy: 85 đúng, 5 nhầm Xe đạp, 10 nhầm Xe đạp điện.
+- 60 Xe đạp: 45 đúng, 5 nhầm Xe máy, 10 nhầm Xe đạp điện.
+- 40 Xe đạp điện: 30 đúng, 7 nhầm Xe máy, 3 nhầm Xe đạp.
+a) Lập Ma trận nhầm lẫn và xác định TP, TN, FP, FN cho từng lớp.
+b) Tính Accuracy, Precision, Recall và F1-score.
+
+LỜI GIẢI:
+## Câu (a) — Ma trận nhầm lẫn và TP, TN, FP, FN
+Lập bảng 3×3 (Hàng = Thực tế, Cột = Dự đoán)
+Với bài toán đa lớp, TP/TN/FP/FN được xác định theo từng lớp theo chiến lược One-vs-Rest:
+
+## Câu (b) — Tính Accuracy, Precision, Recall, F1-score
+Accuracy toàn cục = (85 + 45 + 30) / 200 = 0,8000 (80%)
+Tính từng lớp và trung bình Macro (Precision=0.7751, Recall=0.7833, F1=0.7754):
+Công thức: \mathrm{Accuracy} = \frac{85 + 45 + 30}{200} = \frac{160}{200} = 0.8000 \; (80\%)

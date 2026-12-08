@@ -1,0 +1,36 @@
+Bài 2.1: Chuẩn hóa Z-score và rời rạc hóa dữ liệu Arrhythmia (UCI)
+
+ĐỀ BÀI:
+Tải dữ liệu Arrhythmia từ UCI Machine Learning Repository. Chuẩn hóa các thuộc tính số để có trung bình bằng 0 và độ lệch chuẩn bằng 1. Rời rạc hóa mỗi thuộc tính số thành: (a) 10 đoạn độ rộng bằng nhau (equal-width) và (b) 10 đoạn độ sâu bằng nhau (equal-depth).
+
+LỜI GIẢI:
+## Chương trình Python đầy đủ
+Xử lý giá trị thiếu "?", chuẩn hóa Z-score và rời rạc hóa 10 bin
+Dùng `pandas` tải dữ liệu từ UCI, thay `?` bằng `NaN` và điền trung bình cột, chuẩn hóa bằng `StandardScaler` (Z-score), sau đó dùng `pd.cut(..., bins=10)` cho equal-width và `pd.qcut(..., q=10, duplicates="drop")` cho equal-depth.
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+# 1. Tải dữ liệu Arrhythmia từ UCI (giá trị thiếu ký hiệu '?')
+url = 'https://archive.ics.uci.edu/ml/machine-learning-databases/arrhythmia/arrhythmia.data'
+df = pd.read_csv(url, header=None, na_values='?')
+
+# Tách các thuộc tính số (bỏ cột nhãn cuối cùng)
+X = df.iloc[:, :-1].apply(pd.to_numeric, errors='coerce')
+X = X.fillna(X.mean())
+
+# 2. Chuẩn hóa Z-score (trung bình = 0, độ lệch chuẩn = 1)
+scaler = StandardScaler()
+X_scaled = pd.DataFrame(scaler.fit_transform(X), columns=X.columns)
+
+# 3a. Rời rạc hóa 10 đoạn độ rộng bằng nhau (Equal-Width)
+X_eq_width = X_scaled.apply(lambda col: pd.cut(col, bins=10, labels=False) if col.nunique() > 1 else 0)
+
+# 3b. Rời rạc hóa 10 đoạn độ sâu/tần suất bằng nhau (Equal-Depth)
+X_eq_depth = X_scaled.apply(lambda col: pd.qcut(col, q=10, labels=False, duplicates='drop') if col.nunique() > 1 else 0)
+
+print('Shape:', X_scaled.shape)
+print('Mean (first 3 cols):', X_scaled.iloc[:, :3].mean().round(4).to_dict())
+print('Std  (first 3 cols):', X_scaled.iloc[:, :3].std(ddof=0).round(4).to_dict())
+print(X_eq_width.iloc[:5, :5])
+print(X_eq_depth.iloc[:5, :5])

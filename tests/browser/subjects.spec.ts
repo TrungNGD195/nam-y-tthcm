@@ -10,7 +10,7 @@ test('entry page makes the available learning action visible without loading que
   const start=page.locator('[data-subject=tthcm]').getByRole('link',{name:'Vào học',exact:false});
   await expect(start).toBeVisible();const box=await start.boundingBox();expect(box!.y+box!.height).toBeLessThan(768);
   expect(requests.some(url=>/\/assets\/bank-/.test(url))).toBe(false);
-  await expect(page.locator('.awaiting-button')).toHaveCount(1);
+  await expect(page.locator('.awaiting-button')).toHaveCount(0);
   await page.screenshot({path:'test-results/subjects-desktop.png',fullPage:true});
   await start.click();await expect(page.locator('.chapter-card')).toHaveCount(6);
   await expect(page.locator('.chapter-cta').first()).toHaveText(/Học chương này/);
@@ -47,11 +47,11 @@ test('old URLs and saved data migrate, including an unfinished shuffled question
   expect(await page.evaluate(()=>localStorage.getItem('nam-y:progress:v1'))).toBe(JSON.stringify(legacy));
 });
 
-test('mobile catalog is usable and pending subjects have an honest empty state',async({page})=>{
+test('mobile catalog is usable and KHDL subject opens directly into its three study areas',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/');
   await expect(page.locator('.subject-card')).toHaveCount(3);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
-  await page.locator('[data-subject=khoa-hoc-du-lieu] .subject-info-link').click();
-  await expect(page.locator('.awaiting-panel')).toContainText('Chưa có câu hỏi để ôn');
-  await page.screenshot({path:'test-results/subject-pending-mobile.png',fullPage:true});
+  await page.locator('[data-subject=khoa-hoc-du-lieu]').getByRole('link',{name:'Vào học',exact:false}).click();
+  await expect(page.locator('.khdl-areas .solution-area')).toHaveCount(3);
+  await page.screenshot({path:'test-results/subject-khdl-mobile.png',fullPage:true});
 });

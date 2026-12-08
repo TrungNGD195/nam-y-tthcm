@@ -1,0 +1,26 @@
+Bài 6.1: Lọc cộng tác User-User CF (4 người × 5 sản phẩm — HK1 2025–2026)
+
+ĐỀ BÀI:
+a) Nêu ý tưởng của lọc cộng tác dựa trên người dùng (user-user collaborative filtering)?
+b) Cho Utility matrix đánh giá của 4 người dùng A, B, C, D với 5 sản phẩm. Tìm người dùng có độ tương đồng cao nhất với người dùng C và dự đoán đánh giá của người dùng C với sản phẩm 3.
+
+LỜI GIẢI:
+## Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)
+Gợi ý dựa trên những người dùng có hành vi đánh giá tương tự (Giáo trình mục 6.3)
+• **Ý tưởng cốt lõi:** Hai người dùng có lịch sử đánh giá tương đồng nhau trên các sản phẩm đã cùng xem thì có xu hướng đánh giá giống nhau trên các sản phẩm mới.
+• **Quy trình theo giáo trình (tr. 186–188):**
+  1. Tính trung bình đánh giá $\bar{r}_u$ của từng người dùng và chuẩn hóa ma trận bằng cách trừ $\bar{r}_u$ (ô thiếu điền $0$).
+  2. Tính độ tương đồng giữa người dùng mục tiêu với các người dùng khác bằng hàm Cosine trên vector đã chuẩn hóa (tương đương Pearson).
+  3. Chọn $k$ người dùng lân cận tương đồng nhất đã đánh giá sản phẩm $i$ và dự đoán theo trung bình có trọng số (6.10): $\hat{r}_{u,i} = \bar{r}_u + \frac{\sum_{v \in N(u,i)} \operatorname{sim}(u,v)(r_{v,i} - \bar{r}_v)}{\sum_{v \in N(u,i)} |\operatorname{sim}(u,v)|}$.
+
+## Câu (b) — Bước 1: Tính trung bình và chuẩn hóa Utility Matrix
+Trừ trung bình từng người dùng, điền 0 cho ô trống
+$\bar{r}_A = 3.50$, $\bar{r}_B = 3.50$, $\bar{r}_C = 4.00$, $\bar{r}_D = 3.75$.
+
+## Câu (b) — Bước 2: Tính độ tương đồng Cosine với người dùng C & dự đoán SP 3
+Người dùng tương đồng cao nhất với C là người dùng D
+• Độ tương đồng với C: $\operatorname{sim}(C,A) = -0.4743$, $\operatorname{sim}(C,B) = 0.0000$, $\operatorname{sim}(C,D) = 0.4264$.
+• Người dùng có độ tương đồng cao nhất với C là **D** ($\operatorname{sim}(C,D) = 0.4264$).
+• Dự đoán cho C với SP 3 dựa trên lân cận gần nhất (D): $\hat{r}_{C,3} = 4.00 + (-0.75) = 3.2500$.
+• *(Ghi chú: nếu dùng trọng số cả 3 người A, B, D theo công thức (6.10) thì $\hat{r}_{C,3} \approx 3.3817$.)*
+Công thức: \hat{r}_{C,\text{SP3}} = \bar{r}_C + \frac{\operatorname{sim}(C,D)\cdot \bar{y}_{D,3}}{|\operatorname{sim}(C,D)|} = 4.00 + (-0.75) = 3.2500

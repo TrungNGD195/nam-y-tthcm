@@ -1,0 +1,20 @@
+Bài 6.5: User-User CF kết hợp thông tin cá nhân (đề xuất sách cho Người A)
+
+ĐỀ BÀI:
+Cho Ma trận Rating 5 người (A–E) × 5 sách và bảng Thông tin cá nhân (Sở thích, Tuổi, Giới tính):
+1. Dự đoán xếp hạng Người A sẽ đánh giá cho Sách 3.
+2. Tính độ tương tự giữa Người A và các người dùng khác dựa trên thông tin cá nhân (Sở thích, Tuổi, Giới tính).
+
+LỜI GIẢI:
+## Ý 1 — Dự đoán xếp hạng của Người A cho Sách 3 từ Ma trận Rating
+Chuẩn hóa theo trung bình người dùng & dùng Top-2 lân cận (B và C)
+• Từ ma trận rating đã chuẩn hóa: $\bar{r}_A = 3{,}5$, $\operatorname{sim}(A,B) = 0.9487$, $\operatorname{sim}(A,C) = -0.1581$, $\operatorname{sim}(A,D) = -0.6500$, $\operatorname{sim}(A,E) = -0.9487$.
+• Dự đoán cho Người A với Sách 3 (dùng $k=2$ lân cận gần nhất B, C): $\hat{r}_{A,\text{Sách 3}} \approx 3.6429$.
+
+## Ý 2 — Tính độ tương tự dựa trên thông tin cá nhân
+Chuẩn hóa Min-Max cho Tuổi ∈ [22, 30] và One-hot cho Sở thích, Giới tính
+• Vector đặc trưng gồm: `Tuổi chuẩn hóa` $t = (\text{Tuổi} - 22)/8$, `Giới tính Nam` ($1/0$), và khớp `Sở thích` ($1$ nếu trùng Khoa học).
+• So khớp với A (`Khoa học, 25 tuổi, Nam`):
+  - **Người E** (`Khoa học, 27, Nữ`): cùng sở thích Khoa học và gần tuổi nhất ($|\Delta \text{tuổi}| = 2$) → **tương tự nhất về nhân khẩu học**.
+  - **Người C** (`Kinh doanh, 28, Nam`): cùng giới tính Nam và chênh 3 tuổi → **tương tự thứ hai**.
+  - **Người D** và **Người B**: khác cả sở thích lẫn giới tính → độ tương tự thấp hơn.

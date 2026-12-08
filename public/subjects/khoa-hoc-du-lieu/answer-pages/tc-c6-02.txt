@@ -1,0 +1,25 @@
+Bài 6.2: Lọc cộng tác User-User CF (5 người × 5 sách — Đề thi mẫu)
+
+ĐỀ BÀI:
+a) Nêu ý tưởng của lọc cộng tác dựa trên người dùng (user-user collaborative filtering)?
+b) Cho Utility matrix đánh giá của 5 người dùng A–E với 5 cuốn sách. Tìm 2 người dùng có sở thích tương tự nhất với người dùng A và dự đoán đánh giá của người dùng A với Sách 3.
+
+LỜI GIẢI:
+## Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)
+Gợi ý dựa trên những người dùng có hành vi đánh giá tương tự (Giáo trình mục 6.3)
+• **Ý tưởng cốt lõi:** Hai người dùng có lịch sử đánh giá tương đồng nhau trên các sản phẩm đã cùng xem thì có xu hướng đánh giá giống nhau trên các sản phẩm mới.
+• **Quy trình theo giáo trình (tr. 186–188):**
+  1. Tính trung bình đánh giá $\bar{r}_u$ của từng người dùng và chuẩn hóa ma trận bằng cách trừ $\bar{r}_u$ (ô thiếu điền $0$).
+  2. Tính độ tương đồng giữa người dùng mục tiêu với các người dùng khác bằng hàm Cosine trên vector đã chuẩn hóa (tương đương Pearson).
+  3. Chọn $k$ người dùng lân cận tương đồng nhất đã đánh giá sản phẩm $i$ và dự đoán theo trung bình có trọng số (6.10): $\hat{r}_{u,i} = \bar{r}_u + \frac{\sum_{v \in N(u,i)} \operatorname{sim}(u,v)(r_{v,i} - \bar{r}_v)}{\sum_{v \in N(u,i)} |\operatorname{sim}(u,v)|}$.
+
+## Câu (b) — Bước 1: Tính trung bình và chuẩn hóa Utility Matrix
+Tính r̄_u cho 5 người dùng A, B, C, D, E
+$\bar{r}_A = 3.50$, $\bar{r}_B = 4.00$, $\bar{r}_C = 4.00$, $\bar{r}_D = 3.50$, $\bar{r}_E = 4.00$.
+
+## Câu (b) — Bước 2: Độ tương đồng với A & dự đoán Sách 3 từ 2 người gần nhất
+Hai người tương tự nhất với A đã đánh giá Sách 3: B và C
+• Độ tương đồng với A: $\operatorname{sim}(A,B) = 0.9487$, $\operatorname{sim}(A,C) = -0.1581$, $\operatorname{sim}(A,D) = -0.6500$, $\operatorname{sim}(A,E) = -0.9487$.
+• Xếp hạng giảm dần trong các người đã đánh giá Sách 3 (B, C, D): **B** ($0.9487$) và **C** ($-0.1581$).
+• Áp dụng công thức (6.10) với $k = 2$ lân cận $\{B, C\}$:
+Công thức: \hat{r}_{A,\text{Sách 3}} = 3.50 + \frac{(0.9487)(0.00) + (-0.1581)(-1.00)}{|0.9487| + |-0.1581|} \approx 3.6429

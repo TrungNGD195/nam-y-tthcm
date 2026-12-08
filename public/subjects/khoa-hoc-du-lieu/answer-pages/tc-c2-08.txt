@@ -1,0 +1,10 @@
+Bài 2.8: Chuẩn hóa Z-score mẫu dữ liệu phân phối chuẩn (13 giá trị)
+
+ĐỀ BÀI:
+Giả sử mẫu dữ liệu sau: 13, 16, 19, 22, 23, 38, 47, 56, 58, 63, 65, 70, 71 được trích ra từ biến ngẫu nhiên có phân phối chuẩn với kỳ vọng μ = 43,15 và độ lệch chuẩn σ = 22,13. Chuẩn hóa mẫu dữ liệu đã cho.
+
+LỜI GIẢI:
+## Áp dụng công thức chuẩn hóa Z-score
+zᵢ = (xᵢ - μ) / σ với μ = 43,15 và σ = 22,13
+Thay lần lượt từng giá trị $x_i$ vào công thức để đưa về thang chuẩn tắc $N(0, 1)$:
+Công thức: z_i = \frac{x_i - 43{,}15}{22{,}13}

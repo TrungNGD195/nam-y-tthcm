@@ -1,0 +1,14 @@
+Bài 1.33: Kiểm định phía trái (trọng lượng sản phẩm nghi giảm đi)
+
+ĐỀ BÀI:
+Trọng lượng sản phẩm theo quy định là 6 kg. Nghi ngờ trọng lượng giảm đi, kiểm tra 121 sản phẩm thấy trung bình mẫu 5,975 kg và phương sai mẫu hiệu chỉnh s² = 5,7596 kg². Với mức ý nghĩa 5%, hãy kết luận về nghi ngờ nói trên.
+
+LỜI GIẢI:
+## Bước 1 — Đặt giả thuyết và tính giá trị kiểm định
+H₀: μ = 6; H₁: μ < 6 (kiểm định phía trái)
+Độ lệch chuẩn mẫu $s = \sqrt{5{,}7596} \approx 2.3999$, $n = 121 \ge 30$.
+Công thức: Z = \frac{5{,}975 - 6}{2.3999 / \sqrt{121}} = \frac{-0{,}025}{0.2182} \approx -0.1146
+
+## Bước 2 — Kết luận ở α = 5%
+Miền bác bỏ phía trái: Z < -z(0,95) = -1,645
+Vì $Z = -0.1146 > -1{,}645$ nên **chưa bác bỏ $H_0$**. Chưa đủ cơ sở kết luận trọng lượng sản phẩm bị giảm đi.

@@ -1,0 +1,33 @@
+Bài 6.3: Code Python: Lọc cộng tác Item-Item CF dự đoán Sản phẩm 2 cho Người D
+
+ĐỀ BÀI:
+Viết chương trình Python cài đặt Item-Item Collaborative Filtering trên ma trận 5 người dùng × 5 sản phẩm để: (1) dự đoán xếp hạng Người D cho Sản phẩm 2 và (2) tính độ tương đồng giữa Sản phẩm 4 với các sản phẩm còn lại.
+
+LỜI GIẢI:
+## Chương trình Python và kết quả chạy
+Chuyển vị ma trận (hàng = sản phẩm) và áp dụng chuẩn hóa + Cosine
+Chương trình cho $\hat{r}_{D,\text{SP2}} \approx 3.4914$ và in bảng độ tương đồng của Sản phẩm 4 với các sản phẩm khác.
+import numpy as np
+import pandas as pd
+
+R = pd.DataFrame({
+    'SP1': [5, np.nan, 3, 4, 3],
+    'SP2': [4, 3, 2, np.nan, np.nan],
+    'SP3': [np.nan, 5, 5, 3, 5],
+    'SP4': [2, 4, 4, np.nan, 4],
+    'SP5': [3, np.nan, np.nan, 5, np.nan],
+}, index=['A', 'B', 'C', 'D', 'E'])
+
+items_df = R.T
+means = items_df.mean(axis=1)
+normed = items_df.sub(means, axis=0).fillna(0.0)
+cos = lambda a, b: float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
+
+sims_sp2 = {it: cos(normed.loc['SP2'], normed.loc[it]) for it in items_df.index if it != 'SP2'}
+cands = sorted([it for it in sims_sp2 if not np.isnan(R.loc['D', it])], key=lambda it: sims_sp2[it], reverse=True)[:2]
+pred_d_sp2 = means['SP2'] + sum(sims_sp2[it] * normed.loc[it, 'D'] for it in cands) / sum(abs(sims_sp2[it]) for it in cands)
+sims_sp4 = {it: round(cos(normed.loc['SP4'], normed.loc[it]), 4) for it in items_df.index if it != 'SP4'}
+print('Du doan r(D, SP2) =', round(pred_d_sp2, 4), 'tu', cands)
+print('Do tuong dong cua SP4:', sims_sp4)
+Du doan r(D, SP2) = 3.4914 tu ['SP1', 'SP3']
+Do tuong dong cua SP4: {'SP1': -0.9139, 'SP2': -0.8165, 'SP3': 0.2500, 'SP5': 0.6124}

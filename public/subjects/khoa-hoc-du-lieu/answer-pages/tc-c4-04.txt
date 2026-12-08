@@ -1,0 +1,17 @@
+Bài 4.4: Từ điển Bigrams và vector đặc trưng Bag-of-Bigrams (Kỳ hè 2026)
+
+ĐỀ BÀI:
+Cho đoạn văn sau:
+"We often play football on Sunday. They often play football on Monday. We often watch football on Sunday. They often watch tennis on Monday."
+a) Hãy xác định từ điển gồm các bigrams cho đoạn văn trên và sắp xếp theo thứ tự bảng chữ cái.
+b) Xác định các vector đặc trưng cho mỗi câu trong đoạn trên bằng phương pháp "bag-of-bigrams", với từ điển ở câu a).
+
+LỜI GIẢI:
+## Câu (a) — Từ điển các Bigrams sắp xếp theo thứ tự bảng chữ cái
+Chuẩn hóa chữ thường, bỏ dấu câu → thu được 11 bigrams duy nhất
+Tách từng cặp 2 từ liên tiếp trong mỗi câu rồi loại trùng và sắp xếp A → Z:
+`1. football on`, `2. often play`, `3. often watch`, `4. on monday`, `5. on sunday`, `6. play football`, `7. tennis on`, `8. they often`, `9. watch football`, `10. watch tennis`, `11. we often`.
+
+## Câu (b) — Vector đặc trưng Bag-of-Bigrams cho 4 câu
+Mỗi câu biểu diễn thành vector 11 chiều đếm tần suất xuất hiện của từng bigram
+Ký hiệu các cột từ `1` đến `11` tương ứng đúng thứ tự từ điển câu (a):

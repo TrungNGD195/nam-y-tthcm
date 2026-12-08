@@ -1,0 +1,22 @@
+Bài 4.2: Đánh giá mô hình hồi quy bằng MSE và MAE (bảng 11 sinh viên — Đề thi mẫu)
+
+ĐỀ BÀI:
+a) Nêu các độ đo đánh giá mô hình hồi quy: MSE và MAE?
+b) Cho bảng dữ liệu 11 sinh viên (Giới tính: 1=nữ, 2=nam; Giờ ôn tập; Điểm thi cuối kỳ). Mô hình dự đoán: Diemthi = 42.5 + 7.942*(Giới tính) + 3.235*(Giờ ôn tập). Tính các độ đo MSE và MAE cho mô hình và nhận xét.
+
+LỜI GIẢI:
+## Câu (a) — Định nghĩa và công thức MSE, MAE (Giáo trình tr. 138)
+Mean Absolute Error (MAE) và Mean Squared Error (MSE)
+• **MAE:** Trung bình cộng giá trị tuyệt đối sai số giữa giá trị thực $y_i$ và dự đoán $\hat{y}_i$. Ưu điểm: cùng đơn vị gốc, ít nhạy cảm với ngoại lai.
+• **MSE:** Trung bình cộng bình phương sai số. Ưu điểm: phạt nặng các sai số lớn, khả vi thuận tiện tối ưu hóa; nhược điểm: đơn vị là bình phương đơn vị gốc.
+Công thức: \mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i|, \qquad \mathrm{MSE} = \frac{1}{n}\sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+
+## Câu (b) — Bảng tính sai số từng sinh viên
+Tính ŷᵢ = 42,5 + 7,942·(Giới tính) + 3,235·(Giờ ôn tập)
+Tổng $|y_i - \hat{y}_i| = 62.976$, tổng $(y_i - \hat{y}_i)^2 = 492.2410$ với $n = 11$.
+
+## Câu (b) — Kết quả MSE, MAE và nhận xét
+Thay tổng vào công thức với n = 11
+• Sai số tuyệt đối trung bình $\mathrm{MAE} \approx 5.7251$ điểm (trên thang 100 điểm, tương đương sai lệch trung bình khoảng $4{,}4\%$), $\mathrm{RMSE} = \sqrt{\mathrm{MSE}} \approx 6.6895$ điểm.
+• Nhận xét: Mô hình hồi quy dự đoán điểm thi khá sát thực tế ở đa số sinh viên, nhưng có một vài điểm lệch mạnh (STT 11 lệch $+13{,}088$ điểm, STT 7 lệch $-5{,}264$ điểm) làm cho $\mathrm{MSE}$ lớn hơn đáng kể so với $\mathrm{MAE}^2$.
+Công thức: \mathrm{MAE} = \frac{62.976}{11} \approx 5.7251, \qquad \mathrm{MSE} = \frac{492.2410}{11} \approx 44.7492

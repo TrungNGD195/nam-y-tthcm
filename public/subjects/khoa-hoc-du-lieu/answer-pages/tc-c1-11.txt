@@ -1,0 +1,25 @@
+Bài 1.11: Tổng hợp 3 bài xác suất theo slide (Bao hàm–Loại trừ, Đầy đủ, Bayes)
+
+ĐỀ BÀI:
+1. Tính xác suất để chọn được 1 số trong đoạn từ 1 đến 10000 thỏa mãn điều kiện không chia hết cho bất kỳ số nào trong ba số 4, 6 và 9?
+2. Xét lô sản phẩm rất lớn: phân xưởng I chiếm 20% (phế phẩm 0,001), phân xưởng II chiếm 30% (phế phẩm 0,005), phân xưởng III chiếm 50% (phế phẩm 0,006). Tìm xác suất lấy ngẫu nhiên 1 sản phẩm là phế phẩm và nêu ý nghĩa.
+3. Nhà máy bóng đèn có tỉ lệ tốt 90%. Bóng tốt có xác suất 0,9 được công nhận tốt; bóng hỏng có xác suất 0,95 bị loại bỏ. Tính tỉ lệ bóng qua được kiểm tra chất lượng mà lại là bóng hỏng.
+
+LỜI GIẢI:
+## Ý 1 — Số từ 1 đến 10000 không chia hết cho 4, 6, 9
+Áp dụng công thức cộng mở rộng (bao hàm – loại trừ)
+• $|A_4| = 2500$, $|A_6| = 1666$, $|A_9| = 1111$.
+• $\operatorname{BCNN}(4,6)=12 \Rightarrow |A_4\cap A_6|=833$; $\operatorname{BCNN}(6,9)=18 \Rightarrow |A_6\cap A_9|=555$; $\operatorname{BCNN}(4,9)=\operatorname{BCNN}(4,6,9)=36 \Rightarrow |A_4\cap A_9|=|A_4\cap A_6\cap A_9|=277$.
+• Số lượng chia hết ít nhất 1 trong 3 số: $2500+1666+1111-833-555-277+277 = 3889$.
+Công thức: P = 1 - \frac{3889}{10000} = \frac{6111}{10000} = 0.6111
+
+## Ý 2 — Tỷ lệ phế phẩm toàn lô hàng
+Áp dụng công thức xác suất đầy đủ
+Ý nghĩa: Trung bình cứ 1000 sản phẩm của lô hàng thì có khoảng 4,7 sản phẩm là phế phẩm (tỷ lệ phế phẩm chung là 0,47%).
+Công thức: P(E) = 0{,}2(0{,}001) + 0{,}3(0{,}005) + 0{,}5(0{,}006) = 0.0047
+
+## Ý 3 — Tỷ lệ bóng qua kiểm tra nhưng thực chất là bóng hỏng
+Áp dụng công thức Bayes
+Gọi $T$: bóng tốt ($0{,}9$), $H$: bóng hỏng ($0{,}1$), $Q$: qua được kiểm tra.
+Ta có $P(Q\mid T) = 0{,}9$, $P(Q\mid H) = 1 - 0{,}95 = 0{,}05$.
+Công thức: P(Q) = 0{,}9(0{,}9) + 0{,}1(0{,}05) = 0.815 \;\Rightarrow\; P(H \mid Q) = \frac{0{,}1 \times 0{,}05}{0.815} \approx 0.0061 \;(\approx 0{,}61\%)

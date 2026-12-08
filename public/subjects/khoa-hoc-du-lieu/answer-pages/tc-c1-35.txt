@@ -1,0 +1,14 @@
+Bài 1.35: Kiểm định t phía phải (trọng lượng gà công nghiệp với thức ăn mới)
+
+ĐỀ BÀI:
+Trọng lượng một loại gà công nghiệp có phân phối chuẩn, trung bình năm trước là 2,8 kg/con. Năm nay dùng thức ăn mới, cân thử 25 con thấy trung bình mẫu 3,2 kg và phương sai mẫu hiệu chỉnh 0,25 kg². Với mức ý nghĩa 5%, loại thức ăn mới có thực sự làm tăng trọng lượng trung bình không?
+
+LỜI GIẢI:
+## Bước 1 — Đặt giả thuyết và tính thống kê t
+H₀: μ = 2,8; H₁: μ > 2,8 (tăng trọng lượng)
+Ta có $n = 25$, $\bar{x} = 3{,}2$, $s = \sqrt{0{,}25} = 0{,}5$.
+Công thức: t = \frac{3{,}2 - 2{,}8}{0{,}5 / \sqrt{25}} = \frac{0{,}4}{0{,}1} = 4.0
+
+## Bước 2 — Kết luận ở α = 5%
+So sánh với t(0,05; 24) ≈ 1,711
+Vì $t = 4{,}0 > 1{,}711$ nên **bác bỏ $H_0$, chấp nhận $H_1$**. Loại thức ăn mới thực sự làm tăng trọng lượng trung bình của đàn gà.

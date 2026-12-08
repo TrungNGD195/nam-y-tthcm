@@ -1,0 +1,15 @@
+Bài 2.10: Áp dụng PCA giảm chiều 3D → 2D cho bộ dữ liệu BMI
+
+ĐỀ BÀI:
+Cho dữ liệu quan sát về chiều cao (cm), cân nặng (kg) và chỉ số BMI của 5 người A, B, C, D, E. Sử dụng PCA, giảm chiều dữ liệu gốc từ 3 chiều về 2 chiều.
+
+LỜI GIẢI:
+## Bước 1 — Tính vector trung bình và ma trận hiệp phương sai S
+x̄ = (170; 66; 22,72)
+Tâm hóa $\hat{X} = X - \bar{x}$ rồi tính $S = \frac{1}{4}\hat{X}^T\hat{X}$:
+Công thức: S = \begin{bmatrix}62.500 & 75.000 & 9.125\\ 75.000 & 92.500 & 11.600\\ 9.125 & 11.600 & 1.502\end{bmatrix}
+
+## Bước 2 — Trị riêng, vector riêng và tọa độ 2D sau chiếu
+Giữ 2 thành phần chính (PC1 + PC2 giải thích 100.00% phương sai)
+• Các trị riêng: $\lambda_1 \approx 155.4001$ (99.30%), $\lambda_2 \approx 1.1012$ (0.70%), $\lambda_3 \approx 0.0007$ (0.00%).
+• $u_1 \approx (0.6310,\; 0.7699,\; 0.0954)^T$; $u_2 \approx (0.7594,\; -0.5877,\; -0.2791)^T$.

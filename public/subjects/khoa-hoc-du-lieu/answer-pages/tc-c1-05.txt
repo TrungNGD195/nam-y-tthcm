@@ -1,0 +1,17 @@
+Bài 1.5: Tìm ma trận nghịch đảo của ma trận cấp 3
+
+ĐỀ BÀI:
+Tìm ma trận nghịch đảo của A = [[1, 1, 3], [1, 0, 5], [3, 1, 2]].
+
+LỜI GIẢI:
+## Bước 1 — Kiểm tra khả nghịch và tính các phần bù đại số
+Tính det(A) = 11 và ma trận phần bù đại số C
+• Từ bài trước: $\det(A) = 11 \ne 0 \Rightarrow$ tồn tại $A^{-1} = \frac{1}{\det(A)} C^T$.
+• Các phần bù đại số $C_{ij} = (-1)^{i+j} M_{ij}$:
+  $C_{11} = -5,\; C_{12} = 13,\; C_{13} = 1$; $C_{21} = 1,\; C_{22} = -7,\; C_{23} = 2$; $C_{31} = 5,\; C_{32} = -2,\; C_{33} = -1$.
+Công thức: C = \begin{bmatrix}-5 & 13 & 1\\ 1 & -7 & 2\\ 5 & -2 & -1\end{bmatrix} \Rightarrow \operatorname{adj}(A) = C^T = \begin{bmatrix}-5 & 1 & 5\\ 13 & -7 & -2\\ 1 & 2 & -1\end{bmatrix}
+
+## Bước 2 — Tính ma trận nghịch đảo A⁻¹
+Chia ma trận phụ hợp cho det(A) = 11
+Kiểm chứng nhanh: $A \cdot A^{-1} = I_3$.
+Công thức: A^{-1} = \frac{1}{11}\begin{bmatrix}-5 & 1 & 5\\ 13 & -7 & -2\\ 1 & 2 & -1\end{bmatrix}

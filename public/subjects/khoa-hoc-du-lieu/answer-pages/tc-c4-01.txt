@@ -1,0 +1,28 @@
+Bài 4.1: Đánh giá mô hình phân loại 3 lớp (1000 ảnh gà, vịt, ngan — HK1 2025–2026)
+
+ĐỀ BÀI:
+a) Mục tiêu của việc đánh giá mô hình là gì? Nêu các độ đo đánh giá cho mô hình phân loại: Accuracy, Precision, Recall, F1-score?
+b) Giả sử có 1000 ảnh cần phân loại: gà (300), vịt (350), ngan (350). Kết quả dự đoán của mô hình X:
+- 300 ảnh gà: 250 đúng, 20 nhầm vịt, 30 nhầm ngan.
+- 350 ảnh vịt: 300 đúng, 10 nhầm gà, 40 nhầm ngan.
+- 350 ảnh ngan: 305 đúng, 15 nhầm gà, 30 nhầm vịt.
+Lập ma trận nhầm lẫn, tính Accuracy, Precision, Recall, F1-score và nhận xét.
+
+LỜI GIẢI:
+## Câu (a) — Mục tiêu đánh giá mô hình và các độ đo phân loại (Giáo trình tr. 136–137)
+Mục tiêu và 4 độ đo chuẩn
+• **Mục tiêu đánh giá mô hình:** Đo lường mức độ chính xác và khả năng tổng quát hóa của mô hình trên dữ liệu mới, phát hiện hiện tượng quá khớp (overfitting)/chưa khớp (underfitting), và làm cơ sở so sánh, lựa chọn mô hình tối ưu.
+• **Accuracy:** Tỷ lệ dự đoán đúng trên tổng số mẫu (phù hợp khi các lớp cân bằng).
+• **Precision:** Trong các mẫu mô hình dự đoán là dương, bao nhiêu phần trăm thực sự dương (giảm báo động giả FP).
+• **Recall:** Trong các mẫu thực sự dương, mô hình phát hiện đúng được bao nhiêu phần trăm (giảm bỏ sót FN).
+• **F1-score:** Trung bình điều hòa giữa Precision và Recall, cân bằng cả hai tiêu chí.
+Công thức: \mathrm{Acc}=\frac{TP+TN}{N},\quad P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}
+
+## Câu (b) — Ma trận nhầm lẫn và các độ đo từng lớp
+Hàng = Nhãn thực tế, Cột = Nhãn dự đoán
+Tổng số dự đoán đúng $= 250 + 300 + 305 = 855$ trên $1000$ ảnh $\Rightarrow \mathrm{Accuracy} = \frac{855}{1000} = 0.8550\; (85{,}5\%)$.
+
+## Câu (b) — Nhận xét độ chính xác của mô hình
+Đánh giá tổng quan
+• Mô hình đạt độ chính xác tổng thể khá tốt ($85{,}5\%$, Macro-F1 $\approx 85{,}76\%$), các lớp phân bố cân bằng và đều có $F_1 > 84\%$.
+• Lớp Gà có Precision cao nhất ($90{,}91\%$) nhưng Recall thấp nhất ($83{,}33\%$); nhầm lẫn nhiều nhất xảy ra giữa Vịt và Ngan (40 Vịt → Ngan và 30 Ngan → Vịt).

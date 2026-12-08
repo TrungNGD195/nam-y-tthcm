@@ -1,0 +1,11 @@
+Bài 1.9: Công thức xác suất đầy đủ (3 hộp đựng bi)
+
+ĐỀ BÀI:
+Có 3 hộp đựng bi. Hộp I đựng 4 bi trắng và 6 bi đen, hộp II đựng 3 bi trắng và 6 bi đen, hộp III đựng 5 bi trắng và 3 bi đen. Lấy ngẫu nhiên một hộp, rồi từ hộp đó lấy ngẫu nhiên một viên bi. Tìm xác suất để được bi trắng.
+
+LỜI GIẢI:
+## Lập hệ đầy đủ và thay công thức
+Gọi H₁, H₂, H₃ là biến cố chọn hộp I, II, III
+• $P(H_1) = P(H_2) = P(H_3) = \frac{1}{3}$.
+• Gọi $T$ là biến cố lấy được bi trắng: $P(T\mid H_1) = \frac{4}{10} = \frac{2}{5}$, $P(T\mid H_2) = \frac{3}{9} = \frac{1}{3}$, $P(T\mid H_3) = \frac{5}{8}$.
+Công thức: P(T) = \sum_{i=1}^3 P(H_i)P(T\mid H_i) = \frac{1}{3}\left(\frac{2}{5} + \frac{1}{3} + \frac{5}{8}\right) = \frac{1}{3}\cdot\frac{163}{120} = \frac{163}{360} \approx 0.4528

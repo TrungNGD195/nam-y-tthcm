@@ -1,0 +1,12 @@
+Bài 1.24: Xác suất đầy đủ kết hợp phân phối nhị thức (3 lô thuốc)
+
+ĐỀ BÀI:
+Ba lô thuốc A, B và C chứa rất nhiều chai thuốc. Tỉ lệ chai thuốc hỏng ở mỗi lô lần lượt là 0,1; 0,08 và 0,05. Chọn ngẫu nhiên một trong 3 lô rồi từ đó lấy ra 3 chai. Tính xác suất để được 2 chai tốt và 1 chai hỏng.
+
+LỜI GIẢI:
+## Tính xác suất có điều kiện tại mỗi lô theo Bernoulli
+Xác suất được 1 hỏng, 2 tốt trong 3 chai: C(3,1) · p · (1 - p)²
+• Lô A ($p=0{,}1$): $P(E\mid A) = 3(0{,}1)(0{,}9)^2 = 0.243000$.
+• Lô B ($p=0{,}08$): $P(E\mid B) = 3(0{,}08)(0{,}92)^2 = 0.203136$.
+• Lô C ($p=0{,}05$): $P(E\mid C) = 3(0{,}05)(0{,}95)^2 = 0.135375$.
+Công thức: P(E) = \frac{1}{3}\bigl(0{,}243 + 0{,}203136 + 0{,}135375\bigr) \approx 0.1938

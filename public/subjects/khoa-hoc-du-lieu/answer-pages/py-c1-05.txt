@@ -1,0 +1,20 @@
+Bài 1.5: Kiểm nghiệm Python: Kiểm định phía trái trọng lượng sản phẩm (n = 121)
+
+ĐỀ BÀI:
+Viết chương trình Python kiểm định giả thuyết H₀: μ = 6, H₁: μ < 6 với n = 121, x̄ = 5,975, s² = 5,7596 ở mức ý nghĩa α = 5%.
+
+LỜI GIẢI:
+## Mã nguồn Python và kết quả chạy kiểm nghiệm
+Cài đặt bằng thư viện scipy.stats
+Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.
+import math
+from scipy.stats import norm
+
+mu0, x_bar, s2, n, alpha = 6.0, 5.975, 5.7596, 121, 0.05
+s = math.sqrt(s2)
+z_stat = (x_bar - mu0) / (s / math.sqrt(n))
+p_val = norm.cdf(z_stat)  # kiểm định phía trái
+print(f'z = {z_stat:.4f}, p-value = {p_val:.4f}')
+print('Bac bo H0' if p_val < alpha else 'Chua du co so bac bo H0')
+z = -0.1146, p-value = 0.4544
+Chua du co so bac bo H0

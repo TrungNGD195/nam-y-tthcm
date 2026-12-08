@@ -60,13 +60,17 @@
   },
   {
     "id": "khoa-hoc-du-lieu",
-    "name": "Khoa học dữ liệu",
+    "name": "Nhập môn Khoa học dữ liệu",
     "shortName": "Khoa học dữ liệu",
-    "description": "Không gian ôn tập riêng, bám giáo trình và ngân hàng của môn.",
+    "description": "Giải trọn bộ ngân hàng theo giáo trình & slide: khu Lý thuyết & Bài tính, khu Code Python và khu Luyện đề 90 phút.",
     "icon": "chart",
     "accent": "#4d6181",
     "accentLight": "#e6eaf0",
-    "status": "awaiting-materials",
+    "status": "ready",
+    "learningMode": "solutions",
+    "solutionPresentation": "khdl-documents",
+    "questionCount": 72,
+    "chapterCount": 5,
     "collections": []
   }
 ]

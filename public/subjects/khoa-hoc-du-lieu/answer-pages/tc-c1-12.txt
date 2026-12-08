@@ -1,0 +1,23 @@
+Bài 1.12: Tính xác suất phân phối chuẩn độ dài chi tiết máy N(20; 0,5²)
+
+ĐỀ BÀI:
+Giả sử độ dài một chi tiết máy tuân theo phân bố chuẩn với giá trị trung bình là 20cm và độ lệch chuẩn là 0,5cm. Tính xác suất khi chọn ngẫu nhiên ra một chi tiết thì độ dài của nó:
+1. Lớn hơn 20cm
+2. Bé hơn 19,5cm
+3. Nằm trong khoảng 19cm đến 21cm.
+
+LỜI GIẢI:
+## Ý 1 — P(X > 20)
+Do phân phối chuẩn đối xứng quanh μ = 20
+Chuẩn hóa $Z = (X - 20)/0{,}5 \sim N(0, 1)$.
+Công thức: P(X > 20) = P(Z > 0) = 1 - \Phi(0) = 0{,}5
+
+## Ý 2 — P(X < 19,5)
+Đổi về z = (19,5 - 20)/0,5 = -1
+Tra bảng chuẩn tắc với $\Phi(-1) = 1 - \Phi(1) \approx 1 - 0{,}8413$.
+Công thức: P(X < 19{,}5) = \Phi(-1) \approx 0.1587
+
+## Ý 3 — P(19 ≤ X ≤ 21)
+Khoảng ±2σ quanh trung bình
+Ta có $z_1 = (19-20)/0{,}5 = -2$, $z_2 = (21-20)/0{,}5 = 2$.
+Công thức: P(19 \le X \le 21) = \Phi(2) - \Phi(-2) = 2\Phi(2) - 1 \approx 0.9545

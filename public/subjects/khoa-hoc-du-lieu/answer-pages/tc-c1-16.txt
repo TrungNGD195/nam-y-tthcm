@@ -1,0 +1,14 @@
+Bài 1.16: Kiểm định giả thuyết trung bình (hãng bảo hiểm ô tô)
+
+ĐỀ BÀI:
+Một hãng bảo hiểm thông báo rằng số tiền trung bình hãng chi trả cho khách hàng bị tai nạn ô tô là 8500 USD. Kiểm tra ngẫu nhiên 25 khách hàng thấy trung bình là 8900 USD. Giả sử số tiền chi trả tuân theo phân phối chuẩn với độ lệch chuẩn σ = 2600 USD. Kiểm định thông báo của hãng với mức ý nghĩa 5%.
+
+LỜI GIẢI:
+## Bước 1 — Đặt giả thuyết và chọn tiêu chuẩn kiểm định
+Kiểm định hai phía với σ đã biết
+Đặt $H_0: \mu = 8500$ (thông báo đúng) và $H_1: \mu \ne 8500$. Vì $X \sim N(\mu, \sigma^2)$ và đã biết $\sigma = 2600$, dùng tiêu chuẩn $Z$.
+Công thức: Z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} = \frac{8900 - 8500}{2600 / \sqrt{25}} = \frac{400}{520} \approx 0.7692
+
+## Bước 2 — Kết luận ở mức ý nghĩa α = 5%
+So sánh |Z| với z(0,975) = 1,96
+Vì $|Z| = 0.7692 < 1{,}96$ nên chưa bác bỏ $H_0$. Ở mức ý nghĩa 5%, thông báo của hãng bảo hiểm là chấp nhận được.

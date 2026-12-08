@@ -1,0 +1,10 @@
+Bài 1.30: Khoảng tin cậy 95% tuổi thọ bóng đèn TV (đã biết σ, n = 15)
+
+ĐỀ BÀI:
+Tuổi thọ một loại bóng đèn hình TV tuân theo phân phối chuẩn với σ = 500 giờ (chưa biết μ). Khảo sát mẫu ngẫu nhiên n = 15 bóng được trung bình x̄ = 8900 giờ. Tìm khoảng tin cậy 95% cho tuổi thọ trung bình.
+
+LỜI GIẢI:
+## Áp dụng công thức khoảng tin cậy khi đã biết σ
+Tính sai số ε và khoảng tin cậy
+Vì tổng thể chuẩn và **đã biết $\sigma = 500$**, dùng $z_{0{,}975} = 1{,}96$ dù $n = 15$.
+Công thức: \varepsilon = 1{,}96 \cdot \frac{500}{\sqrt{15}} \approx 253.03 \;\Rightarrow\; \mu \in (8646.97;\; 9153.03)\text{ giờ}

@@ -1,0 +1,3587 @@
+{
+  "subjectId": "khoa-hoc-du-lieu",
+  "version": "2026.12.08-khdl-1",
+  "updatedAt": "2026-12-08",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Kiến thức cơ sở (Đại số tuyến tính, Xác suất & Thống kê)"
+    },
+    {
+      "number": 2,
+      "title": "Chuẩn bị dữ liệu (Ngoại lai, Chuẩn hóa & PCA)"
+    },
+    {
+      "number": 3,
+      "title": "Trực quan hóa dữ liệu (Python Matplotlib)"
+    },
+    {
+      "number": 4,
+      "title": "Học máy (Đánh giá mô hình & Đặc trưng văn bản)"
+    },
+    {
+      "number": 6,
+      "title": "Hệ khuyến nghị (Content-Based & Collaborative Filtering)"
+    }
+  ],
+  "items": [
+    {
+      "id": "tc-c1-01",
+      "revision": 1,
+      "code": "1.1",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định giả thuyết trung bình chi tiêu công nhân KCN A và B",
+      "prompt": "Điều tra chi tiêu hàng năm của 40 công nhân khu công nghiệp A thấy trung bình mẫu là 34 triệu đồng và độ lệch chuẩn mẫu là 5,8 triệu đồng.\nĐiều tra công nhân tại khu công nghiệp B thì chi tiêu trung bình là 35 triệu đồng và độ lệch chuẩn là 5 triệu đồng.\nVới mức ý nghĩa 5%, có thể cho rằng chi tiêu trung bình của công nhân khu công nghiệp A và B là như nhau không?\nCho biết: z(0.975) ≈ 1.96; z(0.95) ≈ 1.65; t(0.025; 39) ≈ 2.042; t(0.025; 40) ≈ 2.021.",
+      "keywords": [
+        "Kiểm định hai phía",
+        "Trung bình mẫu",
+        "t-test / z-test",
+        "Mức ý nghĩa 5%"
+      ],
+      "note": "Đề chỉ cho cỡ mẫu n = 40 của KCN A và không cho cỡ mẫu của KCN B (coi μ₀ = 35 là chuẩn đối chiếu của KCN B). Vì n = 40 ≥ 30, dùng thống kê kiểm định z hoặc t (df = 39) đều cho cùng kết luận.",
+      "steps": [
+        {
+          "section": "Bước 1 — Đặt cặp giả thuyết",
+          "lead": "Đặt giả thuyết H₀ và đối thuyết H₁ (kiểm định hai phía)",
+          "text": "Gọi $\\mu_A$ là chi tiêu trung bình thực sự của công nhân KCN A, đối chiếu với mức trung bình $\\mu_0 = 35$ (triệu đồng) của KCN B ở mức ý nghĩa $\\alpha = 0{,}05$.",
+          "formula": "H_0: \\mu_A = 35 \\quad ; \\quad H_1: \\mu_A \\ne 35"
+        },
+        {
+          "section": "Bước 2 — Tính giá trị thống kê kiểm định",
+          "lead": "Thay số vào công thức tiêu chuẩn kiểm định",
+          "text": "Ta có mẫu KCN A: $n = 40$, $\\bar{x} = 34$, $s = 5.8$.",
+          "formula": "T = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} = \\frac{34 - 35}{5{,}8 / \\sqrt{40}} \\approx -1.0904"
+        },
+        {
+          "section": "Bước 3 — So sánh miền bác bỏ và kết luận",
+          "lead": "So sánh |T| với giá trị tới hạn",
+          "text": "• Với kiểm định hai phía $\\alpha = 0{,}05$: giá trị tới hạn $z_{0{,}975} \\approx 1{,}96$ (hoặc $t_{0{,}025; 39} \\approx 2{,}042$ theo đề cho).\n• Vì $|T| = 1.0904 < 1{,}96$ (và $< 2{,}042$) nên $T$ không rơi vào miền bác bỏ $H_0$.\n• Kết luận: Chưa đủ cơ sở bác bỏ $H_0$. Với mức ý nghĩa 5%, có thể cho rằng chi tiêu trung bình của công nhân KCN A và KCN B là như nhau."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-02",
+      "revision": 1,
+      "code": "1.2",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Ước lượng khoảng tin cậy tỷ lệ khách hàng & cỡ mẫu cần thiết",
+      "prompt": "Một xí nghiệp hỏi 310 khách hàng về một loại sản phẩm; kết quả có 93 người đánh giá cao sản phẩm. Với độ tin cậy 0,95 hãy:\na) Ước lượng xác suất khách hàng ưa chuộng sản phẩm bằng khoảng tin cậy.\nb) Cần hỏi bao nhiêu khách hàng để sai số của xác suất trên không vượt quá 0,03.",
+      "keywords": [
+        "Khoảng tin cậy tỷ lệ",
+        "Tần suất mẫu f",
+        "Sai số ước lượng",
+        "Cỡ mẫu tối thiểu"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Khoảng tin cậy 95% cho tỷ lệ p",
+          "lead": "Tính tần suất mẫu và bán kính sai số ε",
+          "text": "Cỡ mẫu $n = 310$, số khách hàng đánh giá cao $k = 93$, độ tin cậy $1 - \\alpha = 0{,}95 \\Rightarrow z_{0{,}975} \\approx 1{,}96$.",
+          "formula": "f = \\frac{93}{310} = 0{,}3, \\qquad \\varepsilon = z_{0{,}975}\\sqrt{\\frac{f(1-f)}{n}} = 1{,}96\\sqrt{\\frac{0{,}3 \\cdot 0{,}7}{310}} \\approx 0.0510"
+        },
+        {
+          "section": "Câu (a) — Khoảng tin cậy 95% cho tỷ lệ p",
+          "lead": "Khoảng tin cậy cần tìm",
+          "text": "Khoảng tin cậy 95% cho xác suất khách hàng ưa chuộng sản phẩm là:",
+          "formula": "p \\in (f - \\varepsilon;\\; f + \\varepsilon) = (0.2490;\\; 0.3510) \\approx (24{,}90\\%;\\; 35{,}10\\%)"
+        },
+        {
+          "section": "Câu (b) — Tìm cỡ mẫu tối thiểu",
+          "lead": "Giải bất đẳng thức sai số ε ≤ 0,03",
+          "text": "Để sai số không vượt quá $\\varepsilon_0 = 0{,}03$, sử dụng $f = 0{,}3$ (hoặc trường hợp an toàn nhất $f(1-f) \\le 0{,}25$):",
+          "formula": "n \\ge \\frac{z_{0{,}975}^2 \\cdot f(1-f)}{\\varepsilon_0^2} = \\frac{1{,}96^2 \\cdot 0{,}3 \\cdot 0{,}7}{0{,}03^2} \\approx 896.37 \\Rightarrow n \\ge 897"
+        },
+        {
+          "section": "Câu (b) — Tìm cỡ mẫu tối thiểu",
+          "lead": "Kết luận",
+          "text": "Cần hỏi ít nhất **897 khách hàng** (nếu tính theo cận trên an toàn $p(1-p) \\le 0{,}25$ thì $n \\ge 1068$ khách hàng)."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-03",
+      "revision": 1,
+      "code": "1.3",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Nhân hai ma trận AB và BA",
+      "prompt": "Cho hai ma trận:\nA = [[1, 1, 3], [2, -1, -2]] (cỡ 2×3) và B = [[1, -2], [-2, 1], [1, 2]] (cỡ 3×2).\nTính tích ma trận AB và BA.",
+      "promptLatex": "A = \\begin{bmatrix}1 & 1 & 3\\\\ 2 & -1 & -2\\end{bmatrix}, \\quad B = \\begin{bmatrix}1 & -2\\\\ -2 & 1\\\\ 1 & 2\\end{bmatrix}. \\text{ Tính } AB, \\; BA.",
+      "keywords": [
+        "Nhân ma trận",
+        "Kích thước tương thích",
+        "Không giao hoán"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Tính tích AB (cỡ 2×2)",
+          "lead": "Nhân từng hàng của A với từng cột của B",
+          "text": "• $(AB)_{11} = 1\\cdot 1 + 1\\cdot(-2) + 3\\cdot 1 = 2$; $(AB)_{12} = 1\\cdot(-2) + 1\\cdot 1 + 3\\cdot 2 = 5$.\n• $(AB)_{21} = 2\\cdot 1 + (-1)\\cdot(-2) + (-2)\\cdot 1 = 2$; $(AB)_{22} = 2\\cdot(-2) + (-1)\\cdot 1 + (-2)\\cdot 2 = -9$.",
+          "formula": "AB = \\begin{bmatrix}2 & 5 \\\\ 2 & -9\\end{bmatrix}"
+        },
+        {
+          "section": "Tính tích BA (cỡ 3×3)",
+          "lead": "Nhân từng hàng của B với từng cột của A",
+          "text": "• Hàng 1: $(1\\cdot 1 + (-2)\\cdot 2,\\; 1\\cdot 1 + (-2)(-1),\\; 1\\cdot 3 + (-2)(-2)) = (-3,\\; 3,\\; 7)$.\n• Hàng 2: $((-2)\\cdot 1 + 1\\cdot 2,\\; (-2)\\cdot 1 + 1(-1),\\; (-2)\\cdot 3 + 1(-2)) = (0,\\; -3,\\; -8)$.\n• Hàng 3: $(1\\cdot 1 + 2\\cdot 2,\\; 1\\cdot 1 + 2(-1),\\; 1\\cdot 3 + 2(-2)) = (5,\\; -1,\\; -1)$.",
+          "formula": "BA = \\begin{bmatrix}-3 & 3 & 7 \\\\ 0 & -3 & -8 \\\\ 5 & -1 & -1\\end{bmatrix}"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-04",
+      "revision": 1,
+      "code": "1.4",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Tính định thức của ma trận vuông cấp 3",
+      "prompt": "Tính định thức của ma trận A = [[1, 1, 3], [1, 0, 5], [3, 1, 2]].",
+      "promptLatex": "\\text{Tính định thức của ma trận } A = \\begin{bmatrix}1 & 1 & 3\\\\ 1 & 0 & 5\\\\ 3 & 1 & 2\\end{bmatrix}.",
+      "keywords": [
+        "Định thức ma trận",
+        "Quy tắc Sarrus",
+        "Khai triển Laplace"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Khai triển theo hàng 2 (có phần tử 0)",
+          "lead": "Áp dụng công thức khai triển định thức cấp 3",
+          "text": "Khai triển theo hàng 2 ($a_{21}=1, a_{22}=0, a_{23}=5$):",
+          "formula": "\\det(A) = -1\\cdot\\begin{vmatrix}1 & 3\\\\ 1 & 2\\end{vmatrix} + 0 - 5\\cdot\\begin{vmatrix}1 & 1\\\\ 3 & 1\\end{vmatrix} = -1(2 - 3) - 5(1 - 3) = 1 + 10 = 11"
+        },
+        {
+          "section": "Kết luận",
+          "lead": "Giá trị định thức",
+          "text": "Định thức $\\det(A) = 11 \\ne 0$ nên ma trận $A$ khả nghịch."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-05",
+      "revision": 1,
+      "code": "1.5",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Tìm ma trận nghịch đảo của ma trận cấp 3",
+      "prompt": "Tìm ma trận nghịch đảo của A = [[1, 1, 3], [1, 0, 5], [3, 1, 2]].",
+      "promptLatex": "\\text{Tìm ma trận nghịch đảo của } A = \\begin{bmatrix}1 & 1 & 3\\\\ 1 & 0 & 5\\\\ 3 & 1 & 2\\end{bmatrix}.",
+      "keywords": [
+        "Ma trận nghịch đảo",
+        "Ma trận phụ hợp",
+        "Định thức khác 0"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Kiểm tra khả nghịch và tính các phần bù đại số",
+          "lead": "Tính det(A) = 11 và ma trận phần bù đại số C",
+          "text": "• Từ bài trước: $\\det(A) = 11 \\ne 0 \\Rightarrow$ tồn tại $A^{-1} = \\frac{1}{\\det(A)} C^T$.\n• Các phần bù đại số $C_{ij} = (-1)^{i+j} M_{ij}$:\n  $C_{11} = -5,\\; C_{12} = 13,\\; C_{13} = 1$; $C_{21} = 1,\\; C_{22} = -7,\\; C_{23} = 2$; $C_{31} = 5,\\; C_{32} = -2,\\; C_{33} = -1$.",
+          "formula": "C = \\begin{bmatrix}-5 & 13 & 1\\\\ 1 & -7 & 2\\\\ 5 & -2 & -1\\end{bmatrix} \\Rightarrow \\operatorname{adj}(A) = C^T = \\begin{bmatrix}-5 & 1 & 5\\\\ 13 & -7 & -2\\\\ 1 & 2 & -1\\end{bmatrix}"
+        },
+        {
+          "section": "Bước 2 — Tính ma trận nghịch đảo A⁻¹",
+          "lead": "Chia ma trận phụ hợp cho det(A) = 11",
+          "text": "Kiểm chứng nhanh: $A \\cdot A^{-1} = I_3$.",
+          "formula": "A^{-1} = \\frac{1}{11}\\begin{bmatrix}-5 & 1 & 5\\\\ 13 & -7 & -2\\\\ 1 & 2 & -1\\end{bmatrix}"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-06",
+      "revision": 1,
+      "code": "1.6",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất có điều kiện với ngân hàng đề thi",
+      "prompt": "Một ngân hàng đề thi có cấu trúc: Lý thuyết (20 Dễ, 10 Khó); Bài tập (30 Dễ, 40 Khó). Bốc ngẫu nhiên một câu hỏi. Tính xác suất bốc trúng câu dễ. Nếu biết bốc được câu bài tập, tính xác suất bốc được câu dễ.",
+      "promptTable": {
+        "headers": [
+          "Loại câu",
+          "Dễ",
+          "Khó",
+          "Tổng"
+        ],
+        "rows": [
+          [
+            "Lý thuyết",
+            "20",
+            "10",
+            "30"
+          ],
+          [
+            "Bài tập",
+            "30",
+            "40",
+            "70"
+          ],
+          [
+            "Tổng",
+            "50",
+            "50",
+            "100"
+          ]
+        ]
+      },
+      "keywords": [
+        "Xác suất cổ điển",
+        "Xác suất có điều kiện",
+        "P(A|B)"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Ý 1 — Xác suất bốc trúng câu dễ",
+          "lead": "Tính P(D)",
+          "text": "Tổng số câu hỏi là $20 + 10 + 30 + 40 = 100$. Số câu dễ là $20 + 30 = 50$.",
+          "formula": "P(D) = \\frac{50}{100} = 0{,}5"
+        },
+        {
+          "section": "Ý 2 — Xác suất bốc được câu dễ khi biết là câu bài tập",
+          "lead": "Áp dụng công thức P(D | B) = P(D ∩ B) / P(B)",
+          "text": "Số câu bài tập là $30 + 40 = 70$, trong đó có $30$ câu bài tập dễ.",
+          "formula": "P(D \\mid B) = \\frac{30}{70} = \\frac{3}{7} \\approx 0{,}4286"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-07",
+      "revision": 1,
+      "code": "1.7",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất rút thăm lần lượt không hoàn lại (4 que thăm)",
+      "prompt": "Có 4 que thăm, trong đó có 3 que thăm dài bằng nhau và 1 que thăm ngắn hơn. Bốn người lần lượt lên rút ngẫu nhiên một que thăm. Tính xác suất người thứ i rút được thăm ngắn (i = 1, 2, 3, 4).",
+      "keywords": [
+        "Công thức nhân xác suất",
+        "Rút không hoàn lại",
+        "Tính công bằng"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Tính lần lượt cho i = 1, 2, 3, 4",
+          "lead": "Áp dụng công thức nhân xác suất có điều kiện",
+          "text": "Gọi $A_i$ là biến cố người thứ $i$ rút được que thăm ngắn.\n• Người 1: $P(A_1) = \\frac{1}{4}$.\n• Người 2: $P(A_2) = P(\\bar{A}_1) P(A_2 \\mid \\bar{A}_1) = \\frac{3}{4} \\cdot \\frac{1}{3} = \\frac{1}{4}$.\n• Người 3: $P(A_3) = \\frac{3}{4} \\cdot \\frac{2}{3} \\cdot \\frac{1}{2} = \\frac{1}{4}$.\n• Người 4: $P(A_4) = \\frac{3}{4} \\cdot \\frac{2}{3} \\cdot \\frac{1}{2} \\cdot 1 = \\frac{1}{4}$.",
+          "formula": "P(A_i) = \\frac{1}{4} = 0{,}25 \\quad \\forall i \\in \\{1, 2, 3, 4\\}"
+        },
+        {
+          "section": "Nhận xét",
+          "lead": "Xác suất rút trúng thăm ngắn không phụ thuộc thứ tự rút",
+          "text": "Cả 4 người đều có cơ hội như nhau bằng $1/4$ (rút thăm không hoàn lại là hoàn toàn công bằng)."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-08",
+      "revision": 1,
+      "code": "1.8",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Công thức cộng xác suất (sinh viên giỏi Anh và Xác suất)",
+      "prompt": "Một lớp có 100 sinh viên, trong đó có 30 sinh viên giỏi tiếng Anh, 40 sinh viên giỏi xác suất, 10 sinh viên giỏi cả tiếng Anh lẫn xác suất. Chọn ngẫu nhiên một sinh viên trong lớp. Tìm xác suất để sinh viên đó giỏi ít nhất 1 trong 2 môn trên.",
+      "keywords": [
+        "Công thức cộng",
+        "Biến cố hợp A ∪ B"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Áp dụng công thức cộng xác suất",
+          "lead": "Tính P(A ∪ B)",
+          "text": "Gọi $A$: giỏi tiếng Anh ($P(A)=0{,}3$), $B$: giỏi xác suất ($P(B)=0{,}4$), $AB$: giỏi cả hai ($P(AB)=0{,}1$).",
+          "formula": "P(A \\cup B) = P(A) + P(B) - P(AB) = 0{,}3 + 0{,}4 - 0{,}1 = 0{,}6"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-09",
+      "revision": 1,
+      "code": "1.9",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Công thức xác suất đầy đủ (3 hộp đựng bi)",
+      "prompt": "Có 3 hộp đựng bi. Hộp I đựng 4 bi trắng và 6 bi đen, hộp II đựng 3 bi trắng và 6 bi đen, hộp III đựng 5 bi trắng và 3 bi đen. Lấy ngẫu nhiên một hộp, rồi từ hộp đó lấy ngẫu nhiên một viên bi. Tìm xác suất để được bi trắng.",
+      "keywords": [
+        "Hệ đầy đủ biến cố",
+        "Công thức xác suất đầy đủ"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Lập hệ đầy đủ và thay công thức",
+          "lead": "Gọi H₁, H₂, H₃ là biến cố chọn hộp I, II, III",
+          "text": "• $P(H_1) = P(H_2) = P(H_3) = \\frac{1}{3}$.\n• Gọi $T$ là biến cố lấy được bi trắng: $P(T\\mid H_1) = \\frac{4}{10} = \\frac{2}{5}$, $P(T\\mid H_2) = \\frac{3}{9} = \\frac{1}{3}$, $P(T\\mid H_3) = \\frac{5}{8}$.",
+          "formula": "P(T) = \\sum_{i=1}^3 P(H_i)P(T\\mid H_i) = \\frac{1}{3}\\left(\\frac{2}{5} + \\frac{1}{3} + \\frac{5}{8}\\right) = \\frac{1}{3}\\cdot\\frac{163}{120} = \\frac{163}{360} \\approx 0.4528"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-10",
+      "revision": 1,
+      "code": "1.10",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất đầy đủ và công thức Bayes (hai xạ thủ)",
+      "prompt": "Hai xạ thủ bắn mỗi người một phát đạn vào mục tiêu. Xác suất bắn trúng của từng người lần lượt là 0,6 và 0,7. Xác suất mục tiêu bị tiêu diệt khi trúng 1 phát đạn là 0,5 và khi trúng 2 phát là 0,8.\na) Tính xác suất mục tiêu bị tiêu diệt.\nb) Giả sử mục tiêu bị diệt. Tính xác suất chỉ có một xạ thủ bắn trúng.",
+      "keywords": [
+        "Xác suất đầy đủ",
+        "Công thức Bayes",
+        "Biến cố độc lập"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Xác suất mục tiêu bị tiêu diệt",
+          "lead": "Tính xác suất số phát trúng H₀, H₁, H₂ và áp dụng công thức xác suất đầy đủ",
+          "text": "• $P(H_0) = 0{,}4 \\times 0{,}3 = 0.12$; $P(H_1) = 0{,}6 \\times 0{,}3 + 0{,}4 \\times 0{,}7 = 0.46$; $P(H_2) = 0{,}6 \\times 0{,}7 = 0.42$.\n• Với $D$ là biến cố mục tiêu bị diệt: $P(D\\mid H_0)=0,\\; P(D\\mid H_1)=0{,}5,\\; P(D\\mid H_2)=0{,}8$.",
+          "formula": "P(D) = 0{,}12(0) + 0{,}46(0{,}5) + 0{,}42(0{,}8) = 0{,}23 + 0{,}336 = 0.566"
+        },
+        {
+          "section": "Câu (b) — Xác suất chỉ có 1 xạ thủ bắn trúng biết mục tiêu bị diệt",
+          "lead": "Áp dụng công thức Bayes P(H₁ | D)",
+          "text": "Thay kết quả $P(D) = 0{,}566$ vào công thức Bayes:",
+          "formula": "P(H_1 \\mid D) = \\frac{P(H_1)P(D \\mid H_1)}{P(D)} = \\frac{0{,}46 \\times 0{,}5}{0{,}566} = \\frac{0{,}23}{0{,}566} \\approx 0.4064"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-11",
+      "revision": 1,
+      "code": "1.11",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Tổng hợp 3 bài xác suất theo slide (Bao hàm–Loại trừ, Đầy đủ, Bayes)",
+      "prompt": "1. Tính xác suất để chọn được 1 số trong đoạn từ 1 đến 10000 thỏa mãn điều kiện không chia hết cho bất kỳ số nào trong ba số 4, 6 và 9?\n2. Xét lô sản phẩm rất lớn: phân xưởng I chiếm 20% (phế phẩm 0,001), phân xưởng II chiếm 30% (phế phẩm 0,005), phân xưởng III chiếm 50% (phế phẩm 0,006). Tìm xác suất lấy ngẫu nhiên 1 sản phẩm là phế phẩm và nêu ý nghĩa.\n3. Nhà máy bóng đèn có tỉ lệ tốt 90%. Bóng tốt có xác suất 0,9 được công nhận tốt; bóng hỏng có xác suất 0,95 bị loại bỏ. Tính tỉ lệ bóng qua được kiểm tra chất lượng mà lại là bóng hỏng.",
+      "keywords": [
+        "Nguyên lý bao hàm–loại trừ",
+        "Xác suất đầy đủ",
+        "Công thức Bayes"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Ý 1 — Số từ 1 đến 10000 không chia hết cho 4, 6, 9",
+          "lead": "Áp dụng công thức cộng mở rộng (bao hàm – loại trừ)",
+          "text": "• $|A_4| = 2500$, $|A_6| = 1666$, $|A_9| = 1111$.\n• $\\operatorname{BCNN}(4,6)=12 \\Rightarrow |A_4\\cap A_6|=833$; $\\operatorname{BCNN}(6,9)=18 \\Rightarrow |A_6\\cap A_9|=555$; $\\operatorname{BCNN}(4,9)=\\operatorname{BCNN}(4,6,9)=36 \\Rightarrow |A_4\\cap A_9|=|A_4\\cap A_6\\cap A_9|=277$.\n• Số lượng chia hết ít nhất 1 trong 3 số: $2500+1666+1111-833-555-277+277 = 3889$.",
+          "formula": "P = 1 - \\frac{3889}{10000} = \\frac{6111}{10000} = 0.6111"
+        },
+        {
+          "section": "Ý 2 — Tỷ lệ phế phẩm toàn lô hàng",
+          "lead": "Áp dụng công thức xác suất đầy đủ",
+          "text": "Ý nghĩa: Trung bình cứ 1000 sản phẩm của lô hàng thì có khoảng 4,7 sản phẩm là phế phẩm (tỷ lệ phế phẩm chung là 0,47%).",
+          "formula": "P(E) = 0{,}2(0{,}001) + 0{,}3(0{,}005) + 0{,}5(0{,}006) = 0.0047"
+        },
+        {
+          "section": "Ý 3 — Tỷ lệ bóng qua kiểm tra nhưng thực chất là bóng hỏng",
+          "lead": "Áp dụng công thức Bayes",
+          "text": "Gọi $T$: bóng tốt ($0{,}9$), $H$: bóng hỏng ($0{,}1$), $Q$: qua được kiểm tra.\nTa có $P(Q\\mid T) = 0{,}9$, $P(Q\\mid H) = 1 - 0{,}95 = 0{,}05$.",
+          "formula": "P(Q) = 0{,}9(0{,}9) + 0{,}1(0{,}05) = 0.815 \\;\\Rightarrow\\; P(H \\mid Q) = \\frac{0{,}1 \\times 0{,}05}{0.815} \\approx 0.0061 \\;(\\approx 0{,}61\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-12",
+      "revision": 1,
+      "code": "1.12",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Tính xác suất phân phối chuẩn độ dài chi tiết máy N(20; 0,5²)",
+      "prompt": "Giả sử độ dài một chi tiết máy tuân theo phân bố chuẩn với giá trị trung bình là 20cm và độ lệch chuẩn là 0,5cm. Tính xác suất khi chọn ngẫu nhiên ra một chi tiết thì độ dài của nó:\n1. Lớn hơn 20cm\n2. Bé hơn 19,5cm\n3. Nằm trong khoảng 19cm đến 21cm.",
+      "keywords": [
+        "Phân phối chuẩn",
+        "Chuẩn hóa Z",
+        "Hàm phân phối chuẩn tắc Φ(z)"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Ý 1 — P(X > 20)",
+          "lead": "Do phân phối chuẩn đối xứng quanh μ = 20",
+          "text": "Chuẩn hóa $Z = (X - 20)/0{,}5 \\sim N(0, 1)$.",
+          "formula": "P(X > 20) = P(Z > 0) = 1 - \\Phi(0) = 0{,}5"
+        },
+        {
+          "section": "Ý 2 — P(X < 19,5)",
+          "lead": "Đổi về z = (19,5 - 20)/0,5 = -1",
+          "text": "Tra bảng chuẩn tắc với $\\Phi(-1) = 1 - \\Phi(1) \\approx 1 - 0{,}8413$.",
+          "formula": "P(X < 19{,}5) = \\Phi(-1) \\approx 0.1587"
+        },
+        {
+          "section": "Ý 3 — P(19 ≤ X ≤ 21)",
+          "lead": "Khoảng ±2σ quanh trung bình",
+          "text": "Ta có $z_1 = (19-20)/0{,}5 = -2$, $z_2 = (21-20)/0{,}5 = 2$.",
+          "formula": "P(19 \\le X \\le 21) = \\Phi(2) - \\Phi(-2) = 2\\Phi(2) - 1 \\approx 0.9545"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-13",
+      "revision": 1,
+      "code": "1.13",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Phân phối chuẩn thời gian sử dụng pin laptop N(260; 50²)",
+      "prompt": "Thời gian sử dụng pin cho máy tính xách tay có phân phối chuẩn với giá trị trung bình là 260 phút và độ lệch chuẩn là 50 phút.\na) Tính xác suất để thời gian sử dụng pin là hơn bốn giờ?\nb) Thời gian sử dụng pin tối thiểu bằng bao nhiêu để có xác suất là 95%?",
+      "keywords": [
+        "Phân phối chuẩn",
+        "Phân vị chuẩn tắc",
+        "Z-score"
+      ],
+      "note": "Ý (c) vẽ đồ thị phân phối chuẩn bằng Python được trình bày riêng đầy đủ mã nguồn và hình minh họa tại khu Bài code Python (Chương 1 — Bài 1.1).",
+      "steps": [
+        {
+          "section": "Câu (a) — Xác suất pin dùng hơn 4 giờ (240 phút)",
+          "lead": "Chuẩn hóa x = 240 phút",
+          "text": "Đổi $4\\text{ giờ} = 240\\text{ phút}$. Giá trị chuẩn hóa $z = (240 - 260)/50 = -0{,}4$.",
+          "formula": "P(X > 240) = P(Z > -0{,}4) = \\Phi(0{,}4) \\approx 0.6554 \\;(\\approx 65{,}54\\%)"
+        },
+        {
+          "section": "Câu (b) — Thời gian tối thiểu để xác suất đạt 95%",
+          "lead": "Tìm t₀ sao cho P(X ≥ t₀) = 0,95",
+          "text": "Ta cần $P(X < t_0) = 0{,}05 \\Rightarrow z_0 = -z_{0{,}95} \\approx -1{,}645$.",
+          "formula": "\\frac{t_0 - 260}{50} = -1{,}645 \\;\\Rightarrow\\; t_0 = 260 - 1{,}645 \\times 50 \\approx 177.76\\text{ phút}"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-14",
+      "revision": 1,
+      "code": "1.14",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Ước lượng khoảng tin cậy 95% chiều cao trung bình (22 cây)",
+      "prompt": "Ước lượng bằng khoảng tin cậy 95% chiều cao trung bình của một tổng thể cây dựa vào mẫu quan sát gồm độ cao của 22 cây sau:\n11, 12, 12.5, 13, 13, 15.5, 16, 17, 22, 23, 25, 26, 27, 28, 28, 29, 30, 32, 33, 33, 34, 34.",
+      "keywords": [
+        "Khoảng tin cậy trung bình",
+        "Phân phối Student t",
+        "Mẫu nhỏ n < 30"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Tính trung bình mẫu và độ lệch chuẩn mẫu",
+          "lead": "Tính x̄ và s (với n - 1 = 21)",
+          "text": "Tổng $\\sum x_i = 514.0$, cỡ mẫu $n = 22$.",
+          "formula": "\\bar{x} = \\frac{514.0}{22} \\approx 23.3636, \\qquad s = \\sqrt{\\frac{1}{21}\\sum (x_i - \\bar{x})^2} \\approx 8.1696"
+        },
+        {
+          "section": "Bước 2 — Tính khoảng tin cậy 95% theo phân phối Student",
+          "lead": "Vì chưa biết σ và n = 22 < 30, dùng t(0,025; 21) ≈ 2,080",
+          "text": "Bán kính khoảng tin cậy $\\varepsilon = t_{0{,}025; 21} \\cdot \\frac{s}{\\sqrt{22}} \\approx 3.6222$.",
+          "formula": "\\mu \\in (19.7415;\\; 26.9858)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-15",
+      "revision": 1,
+      "code": "1.15",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Ước lượng khoảng tin cậy 95% chiều cao trung bình (33 cây)",
+      "prompt": "Ước lượng bằng khoảng tin cậy 95% chiều cao trung bình của một tổng thể cây dựa vào mẫu quan sát gồm độ cao của 33 cây sau:\n11, 11, 11.5, 11.5, 11.5, 12, 12, 12, 12.5, 13, 13, 15.5, 16, 17, 22, 23, 25, 26, 27, 28, 28, 29, 30, 32, 33, 33, 34, 34, 35, 35, 35.5, 35.5, 36.",
+      "keywords": [
+        "Khoảng tin cậy trung bình",
+        "Mẫu lớn n ≥ 30",
+        "z = 1,96"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Tính trung bình mẫu và độ lệch chuẩn mẫu",
+          "lead": "Tính x̄ và s (với n = 33)",
+          "text": "Tổng $\\sum x_i = 760.5$, cỡ mẫu $n = 33 \\ge 30$.",
+          "formula": "\\bar{x} = \\frac{760.5}{33} \\approx 23.0455, \\qquad s \\approx 9.6123"
+        },
+        {
+          "section": "Bước 2 — Tính khoảng tin cậy 95%",
+          "lead": "Dùng xấp xỉ chuẩn z(0,975) = 1,96 (vì n ≥ 30)",
+          "text": "• Theo xấp xỉ chuẩn: $\\varepsilon = 1{,}96 \\cdot \\frac{9.6123}{\\sqrt{33}} \\approx 3.2796$.\n• (Nếu dùng phân phối Student $t_{0{,}025; 32} \\approx 2{,}037$ thì $\\varepsilon \\approx 3.4083$, khoảng $(19.6371;\\; 26.4538)$.)",
+          "formula": "\\mu \\in (19.7658;\\; 26.3251)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-16",
+      "revision": 1,
+      "code": "1.16",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định giả thuyết trung bình (hãng bảo hiểm ô tô)",
+      "prompt": "Một hãng bảo hiểm thông báo rằng số tiền trung bình hãng chi trả cho khách hàng bị tai nạn ô tô là 8500 USD. Kiểm tra ngẫu nhiên 25 khách hàng thấy trung bình là 8900 USD. Giả sử số tiền chi trả tuân theo phân phối chuẩn với độ lệch chuẩn σ = 2600 USD. Kiểm định thông báo của hãng với mức ý nghĩa 5%.",
+      "keywords": [
+        "Kiểm định hai phía",
+        "Đã biết σ",
+        "Thống kê Z"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Đặt giả thuyết và chọn tiêu chuẩn kiểm định",
+          "lead": "Kiểm định hai phía với σ đã biết",
+          "text": "Đặt $H_0: \\mu = 8500$ (thông báo đúng) và $H_1: \\mu \\ne 8500$. Vì $X \\sim N(\\mu, \\sigma^2)$ và đã biết $\\sigma = 2600$, dùng tiêu chuẩn $Z$.",
+          "formula": "Z = \\frac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}} = \\frac{8900 - 8500}{2600 / \\sqrt{25}} = \\frac{400}{520} \\approx 0.7692"
+        },
+        {
+          "section": "Bước 2 — Kết luận ở mức ý nghĩa α = 5%",
+          "lead": "So sánh |Z| với z(0,975) = 1,96",
+          "text": "Vì $|Z| = 0.7692 < 1{,}96$ nên chưa bác bỏ $H_0$. Ở mức ý nghĩa 5%, thông báo của hãng bảo hiểm là chấp nhận được."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-17",
+      "revision": 1,
+      "code": "1.17",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định một phía (trọng lượng sản phẩm nghi tăng lên)",
+      "prompt": "Nếu máy móc hoạt động bình thường thì trọng lượng sản phẩm có phân phối chuẩn N(μ, σ²) với μ₀ = 100 gam, σ = 2 gam. Nghi ngờ trọng lượng có xu hướng tăng lên, cân thử 100 sản phẩm thấy trung bình là 100,4 gam. Với mức ý nghĩa α = 5% hãy kết luận về điều nghi ngờ trên.",
+      "keywords": [
+        "Kiểm định phía phải",
+        "Đã biết σ",
+        "z(0,95) = 1,645"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Đặt giả thuyết phía phải và tính Z",
+          "lead": "H₀: μ = 100; H₁: μ > 100",
+          "text": "Đã biết $\\sigma = 2$, $n = 100$, $\\bar{x} = 100{,}4$, $\\alpha = 0{,}05$.",
+          "formula": "Z = \\frac{100{,}4 - 100}{2 / \\sqrt{100}} = \\frac{0{,}4}{0{,}2} = 2.0"
+        },
+        {
+          "section": "Bước 2 — Kết luận",
+          "lead": "Miền bác bỏ phía phải: Z > z(0,95) = 1,645",
+          "text": "Vì $Z = 2{,}0 > 1{,}645$ nên **bác bỏ $H_0$, chấp nhận $H_1$**. Với mức ý nghĩa 5%, điều nghi ngờ trọng lượng sản phẩm tăng lên là có cơ sở."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-18",
+      "revision": 1,
+      "code": "1.18",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định phía phải (hệ thống máy tính xử lý hóa đơn)",
+      "prompt": "Một công ty có hệ thống máy tính xử lý 1200 hóa đơn/giờ. Hệ thống mới chạy kiểm tra trong 40 giờ xử lý trung bình 1260 hóa đơn/giờ với độ lệch chuẩn hiệu chỉnh 215. Với mức ý nghĩa 5%, hệ thống mới có tốt hơn hệ thống cũ không?",
+      "keywords": [
+        "Kiểm định phía phải",
+        "Mẫu lớn n = 40",
+        "Độ lệch chuẩn hiệu chỉnh s"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Đặt giả thuyết và tính giá trị kiểm định",
+          "lead": "H₀: μ = 1200; H₁: μ > 1200 (hệ thống mới tốt hơn)",
+          "text": "Ta có $n = 40 \\ge 30$, $\\bar{x} = 1260$, $s = 215$, $\\alpha = 0{,}05$.",
+          "formula": "T = \\frac{1260 - 1200}{215 / \\sqrt{40}} = \\frac{60}{33{,}9945} \\approx 1.7650"
+        },
+        {
+          "section": "Bước 2 — Kết luận",
+          "lead": "So sánh với z(0,95) = 1,645 (và t(0,05; 39) = 1,685)",
+          "text": "Vì $T = 1.7650 > 1{,}645$ (và $> 1{,}685$) nên **bác bỏ $H_0$, chấp nhận $H_1$**. Ở mức ý nghĩa 5%, hệ thống mới thực sự tốt hơn hệ thống cũ."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-19",
+      "revision": 1,
+      "code": "1.19",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định t mẫu nhỏ (khối lượng 10 quả táo)",
+      "prompt": "Giả sử có một mẫu dữ liệu gồm khối lượng (gam) của 10 quả táo: 98, 102, 95, 105, 99, 101, 97, 103, 100, 98. Hãy kiểm tra xem khối lượng trung bình của những quả táo có sai khác 100 gam hay không (mức ý nghĩa 5%)?",
+      "keywords": [
+        "Kiểm định t một mẫu",
+        "Mẫu nhỏ n = 10",
+        "Kiểm định hai phía"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Tính trung bình mẫu và độ lệch chuẩn mẫu",
+          "lead": "Tính x̄ và s với n = 10",
+          "text": "Tổng $\\sum x_i = 998$, $n = 10$.",
+          "formula": "\\bar{x} = 99.80, \\qquad s = \\sqrt{\\frac{1}{9}\\sum (x_i - 99.8)^2} \\approx 3.0111"
+        },
+        {
+          "section": "Bước 2 — Tính thống kê t và kết luận",
+          "lead": "Đặt H₀: μ = 100; H₁: μ ≠ 100 với t(0,025; 9) ≈ 2,262",
+          "text": "Vì $|t| = 0.2100 < 2{,}262$ nên chưa bác bỏ $H_0$. Chưa có cơ sở cho rằng khối lượng trung bình khác 100 gam.",
+          "formula": "t = \\frac{99.80 - 100}{3.0111 / \\sqrt{10}} \\approx -0.2100"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-20",
+      "revision": 1,
+      "code": "1.20",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất hệ thống bơm ngừng hoạt động (công thức cộng)",
+      "prompt": "Một hệ thống bơm trong sản xuất nông nghiệp sẽ ngừng hoạt động khi máy bơm bị hỏng hoặc các chỗ nối bị rò rỉ. Xác suất hỏng bơm là 0,07, xác suất rò rỉ là 0,1, xác suất hỏng bơm và rò rỉ là 0,03. Tính xác suất hệ thống bơm ngừng hoạt động.",
+      "keywords": [
+        "Công thức cộng xác suất",
+        "P(A ∪ B)"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Tính P(A ∪ B)",
+          "lead": "Gọi A: hỏng bơm (0,07), B: rò rỉ (0,1), AB: cả hai (0,03)",
+          "text": "Hệ thống ngừng hoạt động khi xảy ra biến cố $A \\cup B$.",
+          "formula": "P(A \\cup B) = P(A) + P(B) - P(AB) = 0{,}07 + 0{,}1 - 0{,}03 = 0{,}14"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-21",
+      "revision": 1,
+      "code": "1.21",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất xảy ra đúng 2 trong 3 biến cố A, B, C",
+      "prompt": "Cho ba biến cố A, B và C trong cùng một không gian xác suất có P(A) = 0,7; P(B) = 0,6; P(C) = 0,5; P(AB) = 0,4; P(BC) = 0,2; P(AC) = 0,3 và P(ABC) = 0,1. Tính xác suất để có đúng 2 trong 3 biến cố A, B và C xảy ra.",
+      "keywords": [
+        "Biến cố giao",
+        "Biểu đồ Venn",
+        "Đúng 2 biến cố"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Phân tách thành 3 biến cố xung khắc đôi một",
+          "lead": "Biến cố D = (AB C̄) ∪ (A B̄ C) ∪ (Ā BC)",
+          "text": "• $P(AB\\bar{C}) = P(AB) - P(ABC) = 0{,}4 - 0{,}1 = 0{,}3$.\n• $P(A\\bar{B}C) = P(AC) - P(ABC) = 0{,}3 - 0{,}1 = 0{,}2$.\n• $P(\\bar{A}BC) = P(BC) - P(ABC) = 0{,}2 - 0{,}1 = 0{,}1$.",
+          "formula": "P(D) = P(AB) + P(BC) + P(AC) - 3P(ABC) = 0{,}4 + 0{,}2 + 0{,}3 - 3(0{,}1) = 0{,}6"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-22",
+      "revision": 1,
+      "code": "1.22",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Công thức nhân xác suất (sản phẩm X và Y)",
+      "prompt": "Ở một thành phố, có 20,7% dân số dùng sản phẩm X, 50% dùng sản phẩm Y và trong số những người dùng Y có 36,5% dùng X. Phỏng vấn ngẫu nhiên một người dân, tính xác suất để người ấy dùng cả X và Y.",
+      "keywords": [
+        "Công thức nhân xác suất",
+        "Xác suất có điều kiện"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Tính P(XY)",
+          "lead": "Áp dụng P(XY) = P(Y) · P(X | Y)",
+          "text": "Ta có $P(Y) = 0{,}5$ và $P(X \\mid Y) = 0{,}365$.",
+          "formula": "P(XY) = P(Y)\\cdot P(X \\mid Y) = 0{,}5 \\times 0{,}365 = 0{,}1825 \\; (18{,}25\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-23",
+      "revision": 1,
+      "code": "1.23",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất xét nghiệm HIV cho kết quả dương tính",
+      "prompt": "Khi làm xét nghiệm X, người bị HIV có kết quả dương tính với xác suất 95%, người không bị HIV có kết quả dương tính với xác suất 1%. Làm xét nghiệm X cho một người đến từ địa phương có tỉ lệ nhiễm HIV là 1%. Tính xác suất kết quả là dương tính.",
+      "keywords": [
+        "Xác suất đầy đủ",
+        "Độ nhạy",
+        "Dương tính giả"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Áp dụng công thức xác suất đầy đủ",
+          "lead": "Gọi B: bị HIV (0,01), B̄: không bị HIV (0,99), D: dương tính",
+          "text": "Ta có $P(D \\mid B) = 0{,}95$ và $P(D \\mid \\bar{B}) = 0{,}01$.",
+          "formula": "P(D) = P(B)P(D\\mid B) + P(\\bar{B})P(D\\mid \\bar{B}) = 0{,}01(0{,}95) + 0{,}99(0{,}01) = 0.0194 \\; (1{,}94\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-24",
+      "revision": 1,
+      "code": "1.24",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất đầy đủ kết hợp phân phối nhị thức (3 lô thuốc)",
+      "prompt": "Ba lô thuốc A, B và C chứa rất nhiều chai thuốc. Tỉ lệ chai thuốc hỏng ở mỗi lô lần lượt là 0,1; 0,08 và 0,05. Chọn ngẫu nhiên một trong 3 lô rồi từ đó lấy ra 3 chai. Tính xác suất để được 2 chai tốt và 1 chai hỏng.",
+      "keywords": [
+        "Xác suất đầy đủ",
+        "Công thức Bernoulli",
+        "Lấy mẫu lô lớn"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Tính xác suất có điều kiện tại mỗi lô theo Bernoulli",
+          "lead": "Xác suất được 1 hỏng, 2 tốt trong 3 chai: C(3,1) · p · (1 - p)²",
+          "text": "• Lô A ($p=0{,}1$): $P(E\\mid A) = 3(0{,}1)(0{,}9)^2 = 0.243000$.\n• Lô B ($p=0{,}08$): $P(E\\mid B) = 3(0{,}08)(0{,}92)^2 = 0.203136$.\n• Lô C ($p=0{,}05$): $P(E\\mid C) = 3(0{,}05)(0{,}95)^2 = 0.135375$.",
+          "formula": "P(E) = \\frac{1}{3}\\bigl(0{,}243 + 0{,}203136 + 0{,}135375\\bigr) \\approx 0.1938"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-25",
+      "revision": 1,
+      "code": "1.25",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Công thức Bayes cho 2 lô sản phẩm loại 1",
+      "prompt": "Có hai lô sản phẩm. Lô thứ nhất có tỉ lệ sản phẩm loại 1 là 90%, lô thứ hai có tỉ lệ sản phẩm loại 1 là 70%. Chọn ngẫu nhiên một lô rồi từ lô đó lấy ngẫu nhiên ra 1 sản phẩm thì được sản phẩm loại 1. Tính xác suất để sản phẩm đó thuộc lô thứ nhất.",
+      "keywords": [
+        "Công thức Bayes",
+        "Xác suất hậu nghiệm"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Tính P(A) và P(H₁ | A)",
+          "lead": "Gọi H₁, H₂ là biến cố chọn lô 1, lô 2 (xác suất 0,5 mỗi lô)",
+          "text": "Xác suất lấy được sản phẩm loại 1: $P(A) = 0{,}5(0{,}9) + 0{,}5(0{,}7) = 0{,}8$.",
+          "formula": "P(H_1 \\mid A) = \\frac{0{,}5 \\times 0{,}9}{0{,}8} = \\frac{0{,}45}{0{,}8} = 0{,}5625 \\; (56{,}25\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-26",
+      "revision": 1,
+      "code": "1.26",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Công thức Bayes cho xét nghiệm HIV dương tính",
+      "prompt": "Khi làm xét nghiệm X, người bị HIV có kết quả dương tính với xác suất 95%, người không bị HIV có kết quả dương tính với xác suất 1%. Làm xét nghiệm X cho một người đến từ địa phương có tỉ lệ nhiễm HIV là 1% thì được kết quả dương tính. Tính xác suất để người này thực sự nhiễm HIV.",
+      "keywords": [
+        "Công thức Bayes",
+        "Tỷ lệ hiện mắc",
+        "Nghịch lý dương tính giả"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Áp dụng công thức Bayes P(B | D)",
+          "lead": "Sử dụng P(D) = 0,0194",
+          "text": "Do tỷ lệ nhiễm nền rất nhỏ (1%), gần một nửa số ca dương tính là dương tính giả.",
+          "formula": "P(B \\mid D) = \\frac{P(B)P(D\\mid B)}{P(D)} = \\frac{0{,}01 \\times 0{,}95}{0{,}0194} = \\frac{0{,}0095}{0{,}0194} \\approx 0.4897 \\; (\\approx 48{,}97\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-27",
+      "revision": 1,
+      "code": "1.27",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Tỷ lệ sản phẩm phải bảo hành theo phân phối chuẩn N(1000, 100)",
+      "prompt": "Tuổi thọ của một loại sản phẩm là biến ngẫu nhiên X (giờ) với X ~ N(1000, 100). Nếu thời gian bảo hành là 980 giờ thì tỷ lệ sản phẩm phải bảo hành là bao nhiêu?",
+      "keywords": [
+        "Phân phối chuẩn N(μ, σ²)",
+        "Tỷ lệ bảo hành"
+      ],
+      "note": "Theo ký hiệu chuẩn của giáo trình X ~ N(μ, σ²), ta có μ = 1000 và σ² = 100 ⇒ σ = 10 giờ.",
+      "steps": [
+        {
+          "section": "Tính P(X < 980)",
+          "lead": "Chuẩn hóa với μ = 1000, σ = 10",
+          "text": "Sản phẩm phải bảo hành khi $X < 980$. Ta có $z = (980 - 1000)/10 = -2$.",
+          "formula": "P(X < 980) = \\Phi(-2) = 1 - \\Phi(2) \\approx 0.0228 \\; (\\approx 2{,}28\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-28",
+      "revision": 1,
+      "code": "1.28",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Tỷ lệ chi tiết không đạt chuẩn theo quy tắc 2σ",
+      "prompt": "Chiều dài của chi tiết gia công trên máy tự động tuân theo phân phối chuẩn với độ lệch chuẩn σ = 0,01 mm. Chi tiết đạt tiêu chuẩn nếu kích thước thực tế sai lệch so với trung bình không vượt quá 0,02 mm. Tính tỷ lệ chi tiết không đạt tiêu chuẩn.",
+      "keywords": [
+        "Phân phối chuẩn",
+        "Khoảng ±2σ",
+        "Tỷ lệ phế phẩm"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Tính P(|X - μ| > 0,02)",
+          "lead": "Đưa về biến chuẩn tắc Z = (X - μ)/σ",
+          "text": "Tỷ lệ đạt chuẩn là $P(|X - \\mu| \\le 0{,}02) = P(|Z| \\le 2) = 2\\Phi(2) - 1 \\approx 0{,}9545$.",
+          "formula": "P(|X - \\mu| > 0{,}02) = 1 - P(|Z| \\le 2) = 2(1 - \\Phi(2)) \\approx 0.0455 \\; (\\approx 4{,}55\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-29",
+      "revision": 1,
+      "code": "1.29",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Xác suất thời gian sản xuất nằm trong [9, 12] phút",
+      "prompt": "Thời gian sản xuất một sản phẩm loại A tuân theo phân phối chuẩn với μ = 10 và σ = 1 (phút). Tính xác suất để một sản phẩm loại A được sản xuất trong khoảng từ 9 phút đến 12 phút.",
+      "keywords": [
+        "Phân phối chuẩn",
+        "Φ(2) - Φ(-1)"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Chuẩn hóa hai cận 9 và 12",
+          "lead": "z₁ = -1 và z₂ = 2",
+          "text": "Ta có $\\Phi(2) \\approx 0{,}9772$ và $\\Phi(-1) = 1 - \\Phi(1) \\approx 0{,}1587$.",
+          "formula": "P(9 \\le X \\le 12) = \\Phi(2) - \\Phi(-1) \\approx 0.8186 \\; (\\approx 81{,}86\\%)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-30",
+      "revision": 1,
+      "code": "1.30",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Khoảng tin cậy 95% tuổi thọ bóng đèn TV (đã biết σ, n = 15)",
+      "prompt": "Tuổi thọ một loại bóng đèn hình TV tuân theo phân phối chuẩn với σ = 500 giờ (chưa biết μ). Khảo sát mẫu ngẫu nhiên n = 15 bóng được trung bình x̄ = 8900 giờ. Tìm khoảng tin cậy 95% cho tuổi thọ trung bình.",
+      "keywords": [
+        "Khoảng tin cậy trung bình",
+        "Đã biết σ",
+        "z = 1,96"
+      ],
+      "note": "Phần viết chương trình Python kiểm nghiệm được tách riêng tại khu Bài code Python (Chương 1 — Bài 1.2).",
+      "steps": [
+        {
+          "section": "Áp dụng công thức khoảng tin cậy khi đã biết σ",
+          "lead": "Tính sai số ε và khoảng tin cậy",
+          "text": "Vì tổng thể chuẩn và **đã biết $\\sigma = 500$**, dùng $z_{0{,}975} = 1{,}96$ dù $n = 15$.",
+          "formula": "\\varepsilon = 1{,}96 \\cdot \\frac{500}{\\sqrt{15}} \\approx 253.03 \\;\\Rightarrow\\; \\mu \\in (8646.97;\\; 9153.03)\\text{ giờ}"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-31",
+      "revision": 1,
+      "code": "1.31",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Khoảng tin cậy 95% cho kỳ vọng (chưa biết σ, n = 25)",
+      "prompt": "Một tổng thể X có phân phối chuẩn. Quan sát mẫu ngẫu nhiên kích thước n = 25 tính được trung bình x̄ = 15 và độ lệch chuẩn mẫu s = 3. Ước lượng kỳ vọng của X bằng khoảng tin cậy 95%.",
+      "keywords": [
+        "Khoảng tin cậy Student",
+        "Chưa biết σ",
+        "df = 24"
+      ],
+      "note": "Phần viết chương trình Python kiểm nghiệm được tách riêng tại khu Bài code Python (Chương 1 — Bài 1.3).",
+      "steps": [
+        {
+          "section": "Áp dụng phân phối Student với df = n - 1 = 24",
+          "lead": "Tra bảng t(0,025; 24) ≈ 2,064",
+          "text": "Vì chưa biết $\\sigma$ và $n = 25 < 30$, dùng $t_{0{,}025; 24} \\approx 2{,}064$.",
+          "formula": "\\varepsilon = 2{,}064 \\cdot \\frac{3}{\\sqrt{25}} \\approx 1.2383 \\;\\Rightarrow\\; \\mu \\in (13.7617;\\; 16.2383)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-32",
+      "revision": 1,
+      "code": "1.32",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Khoảng tin cậy 95% tuổi thọ bóng đèn TV (mẫu lớn n = 100)",
+      "prompt": "Kiểm tra tuổi thọ một loại bóng đèn hình TV trên mẫu ngẫu nhiên n = 100 bóng đèn tính được trung bình mẫu x̄ = 8900 giờ và độ lệch chuẩn mẫu s = 500 giờ. Tìm khoảng tin cậy 95% cho trung bình tổng thể.",
+      "keywords": [
+        "Khoảng tin cậy mẫu lớn",
+        "n = 100",
+        "z = 1,96"
+      ],
+      "note": "Phần viết chương trình Python kiểm nghiệm được tách riêng tại khu Bài code Python (Chương 1 — Bài 1.4).",
+      "steps": [
+        {
+          "section": "Áp dụng công thức mẫu lớn n ≥ 30",
+          "lead": "Thay z(0,975) = 1,96, s = 500, n = 100",
+          "text": "Vì $n = 100 \\ge 30$, dùng xấp xỉ chuẩn $z_{0{,}975} = 1{,}96$ (hoặc $t_{0{,}025; 99} \\approx 1{,}984$ cho $\\varepsilon \\approx 99{,}21$).",
+          "formula": "\\varepsilon = 1{,}96 \\cdot \\frac{500}{\\sqrt{100}} = 98.0 \\;\\Rightarrow\\; \\mu \\in (8802.0;\\; 8998.0)\\text{ giờ}"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-33",
+      "revision": 1,
+      "code": "1.33",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định phía trái (trọng lượng sản phẩm nghi giảm đi)",
+      "prompt": "Trọng lượng sản phẩm theo quy định là 6 kg. Nghi ngờ trọng lượng giảm đi, kiểm tra 121 sản phẩm thấy trung bình mẫu 5,975 kg và phương sai mẫu hiệu chỉnh s² = 5,7596 kg². Với mức ý nghĩa 5%, hãy kết luận về nghi ngờ nói trên.",
+      "keywords": [
+        "Kiểm định phía trái",
+        "Mẫu lớn n = 121",
+        "Phương sai hiệu chỉnh"
+      ],
+      "note": "Phần viết chương trình Python kiểm nghiệm được tách riêng tại khu Bài code Python (Chương 1 — Bài 1.5).",
+      "steps": [
+        {
+          "section": "Bước 1 — Đặt giả thuyết và tính giá trị kiểm định",
+          "lead": "H₀: μ = 6; H₁: μ < 6 (kiểm định phía trái)",
+          "text": "Độ lệch chuẩn mẫu $s = \\sqrt{5{,}7596} \\approx 2.3999$, $n = 121 \\ge 30$.",
+          "formula": "Z = \\frac{5{,}975 - 6}{2.3999 / \\sqrt{121}} = \\frac{-0{,}025}{0.2182} \\approx -0.1146"
+        },
+        {
+          "section": "Bước 2 — Kết luận ở α = 5%",
+          "lead": "Miền bác bỏ phía trái: Z < -z(0,95) = -1,645",
+          "text": "Vì $Z = -0.1146 > -1{,}645$ nên **chưa bác bỏ $H_0$**. Chưa đủ cơ sở kết luận trọng lượng sản phẩm bị giảm đi."
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-34",
+      "revision": 1,
+      "code": "1.34",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định t hai phía (năng suất giống cây trồng — 16 vườn)",
+      "prompt": "Một công ty hạt giống tuyên bố giống mới có năng suất trung bình 21,5 tạ/ha. Gieo thử tại 16 vườn thí nghiệm thu được: 19.2, 18.7, 22.4, 20.3, 16.8, 25.1, 17.0, 15.8, 21.0, 18.6, 23.7, 24.1, 23.4, 19.8, 21.7, 18.9. Với mức ý nghĩa α = 5%, xác nhận quảng cáo có đúng không (biết năng suất có phân phối chuẩn)?",
+      "keywords": [
+        "Kiểm định t hai phía",
+        "df = 15",
+        "t(0,025; 15) = 2,131"
+      ],
+      "note": "Phần viết chương trình Python kiểm nghiệm được tách riêng tại khu Bài code Python (Chương 1 — Bài 1.6).",
+      "steps": [
+        {
+          "section": "Bước 1 — Tính trung bình và độ lệch chuẩn mẫu",
+          "lead": "Với n = 16 vườn thí nghiệm",
+          "text": "Tổng $\\sum x_i = 326.5$.",
+          "formula": "\\bar{x} = 20.4062, \\qquad s = \\sqrt{\\frac{1}{15}\\sum (x_i - \\bar{x})^2} \\approx 2.7999"
+        },
+        {
+          "section": "Bước 2 — Tính thống kê t và kết luận",
+          "lead": "H₀: μ = 21,5; H₁: μ ≠ 21,5 với t(0,025; 15) ≈ 2,131",
+          "text": "Vì $|t| = 1.5626 < 2{,}131$ nên **chưa bác bỏ $H_0$**. Với mức ý nghĩa 5%, tuyên bố của công ty hạt giống là chấp nhận được.",
+          "formula": "t = \\frac{20.4062 - 21{,}5}{2.7999 / \\sqrt{16}} \\approx -1.5626"
+        }
+      ]
+    },
+    {
+      "id": "tc-c1-35",
+      "revision": 1,
+      "code": "1.35",
+      "area": "theory-calc",
+      "chapter": 1,
+      "title": "Kiểm định t phía phải (trọng lượng gà công nghiệp với thức ăn mới)",
+      "prompt": "Trọng lượng một loại gà công nghiệp có phân phối chuẩn, trung bình năm trước là 2,8 kg/con. Năm nay dùng thức ăn mới, cân thử 25 con thấy trung bình mẫu 3,2 kg và phương sai mẫu hiệu chỉnh 0,25 kg². Với mức ý nghĩa 5%, loại thức ăn mới có thực sự làm tăng trọng lượng trung bình không?",
+      "keywords": [
+        "Kiểm định t phía phải",
+        "df = 24",
+        "t(0,05; 24) = 1,711"
+      ],
+      "note": "Trong file ngân hàng, Bài tập 1.22 trùng nguyên văn với Bài tập 1.21 nên được gộp chung vào 1 bài. Phần code Python kiểm nghiệm nằm tại khu Bài code Python (Chương 1 — Bài 1.7).",
+      "steps": [
+        {
+          "section": "Bước 1 — Đặt giả thuyết và tính thống kê t",
+          "lead": "H₀: μ = 2,8; H₁: μ > 2,8 (tăng trọng lượng)",
+          "text": "Ta có $n = 25$, $\\bar{x} = 3{,}2$, $s = \\sqrt{0{,}25} = 0{,}5$.",
+          "formula": "t = \\frac{3{,}2 - 2{,}8}{0{,}5 / \\sqrt{25}} = \\frac{0{,}4}{0{,}1} = 4.0"
+        },
+        {
+          "section": "Bước 2 — Kết luận ở α = 5%",
+          "lead": "So sánh với t(0,05; 24) ≈ 1,711",
+          "text": "Vì $t = 4{,}0 > 1{,}711$ nên **bác bỏ $H_0$, chấp nhận $H_1$**. Loại thức ăn mới thực sự làm tăng trọng lượng trung bình của đàn gà."
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-01",
+      "revision": 1,
+      "code": "2.1",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Giá trị ngoại lai & biểu đồ hộp (dãy 16 số — HK1 2025–2026)",
+      "prompt": "Trình bày và tính toán:\na) Thế nào là giá trị ngoại lai? Nêu cách sử dụng biểu đồ hộp phát hiện giá trị ngoại lai?\nb) Cho dãy dữ liệu: 1, 7, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 70, 90, 110, 150. Tính Q1, Q2, Q3, IQR và cho biết dữ liệu trên có giá trị ngoại lai hay không? Vẽ minh họa bằng biểu đồ hộp.",
+      "keywords": [
+        "Giá trị ngoại lai",
+        "Biểu đồ hộp (Boxplot)",
+        "Q1, Q2, Q3, IQR"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Khái niệm giá trị ngoại lai & cách dùng biểu đồ hộp",
+          "lead": "Định nghĩa ngoại lai và quy tắc 1,5 × IQR của biểu đồ hộp (Giáo trình tr. 61)",
+          "text": "• **Giá trị ngoại lai (Outlier):** là các điểm dữ liệu (quan sát) có giá trị khác biệt rất lớn (bất thường) so với phần lớn các quan sát còn lại trong tập dữ liệu.\n• **Cách dùng biểu đồ hộp (Boxplot) phát hiện ngoại lai:**\n  1. Sắp xếp dãy dữ liệu tăng dần và tính ba điểm tứ phân vị $Q_1, Q_2, Q_3$ và khoảng tứ phân vị $\\mathrm{IQR} = Q_3 - Q_1$.\n  2. Tính hai hàng rào (cận râu): cận dưới $L = Q_1 - 1{,}5\\cdot\\mathrm{IQR}$ và cận trên $U = Q_3 + 1{,}5\\cdot\\mathrm{IQR}$.\n  3. Mọi điểm dữ liệu nằm ngoài đoạn $[L,\\; U]$ (tức $x < L$ hoặc $x > U$) đều được xác định là **giá trị ngoại lai** và vẽ bằng các chấm tròn rời ngoài hai đầu râu."
+        },
+        {
+          "section": "Câu (b) — Tính Q1, Q2, Q3, IQR và xác định ngoại lai",
+          "lead": "Dãy đã sắp xếp gồm n = 16 phần tử (chia đều 2 nửa 8 phần tử)",
+          "text": "• Nửa dưới (8 số): `1, 7, 22, 25, 33, 35, 37, 40` $\\Rightarrow Q_1 = (25 + 33)/2 = 29$.\n• Trung vị $Q_2 = (40 + 41)/2 = 40.5$.\n• Nửa trên (8 số): `41, 42, 45, 50, 70, 90, 110, 150` $\\Rightarrow Q_3 = (50 + 70)/2 = 60$.\n• $\\mathrm{IQR} = Q_3 - Q_1 = 60 - 29 = 31$.",
+          "formula": "L = Q_1 - 1{,}5\\cdot\\mathrm{IQR} = -17.5, \\qquad U = Q_3 + 1{,}5\\cdot\\mathrm{IQR} = 106.5"
+        },
+        {
+          "section": "Câu (b) — Kết luận ngoại lai & biểu đồ hộp",
+          "lead": "Đối chiếu các phần tử với đoạn [-17,5; 106,5]",
+          "text": "Vì `110 > 106,5` và `150 > 106,5`, dãy dữ liệu **có 2 giá trị ngoại lai là [110, 150]**. Hai đầu râu không ngoại lai dừng tại `1` và `90`.",
+          "blocks": [
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch2_bp16.png",
+              "caption": "Biểu đồ hộp minh họa cho dãy 16 giá trị (chấm đỏ là 2 ngoại lai 110 và 150)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-02",
+      "revision": 1,
+      "code": "2.2",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Giá trị ngoại lai & biểu đồ hộp (dãy 12 số — Đề thi mẫu)",
+      "prompt": "Trình bày và tính toán:\na) Thế nào là giá trị ngoại lai? Nêu cách sử dụng biểu đồ hộp phát hiện giá trị ngoại lai?\nb) Cho dãy dữ liệu: 7, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 70. Tính Q1, Q2, Q3, IQR và cho biết dữ liệu trên có giá trị ngoại lai hay không? Vẽ minh họa bằng biểu đồ hộp.",
+      "keywords": [
+        "Giá trị ngoại lai",
+        "Biểu đồ hộp (Boxplot)",
+        "Q1, Q2, Q3, IQR"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Khái niệm giá trị ngoại lai & cách dùng biểu đồ hộp",
+          "lead": "Định nghĩa ngoại lai và quy tắc 1,5 × IQR của biểu đồ hộp (Giáo trình tr. 61)",
+          "text": "• **Giá trị ngoại lai (Outlier):** là các điểm dữ liệu (quan sát) có giá trị khác biệt rất lớn (bất thường) so với phần lớn các quan sát còn lại trong tập dữ liệu.\n• **Cách dùng biểu đồ hộp (Boxplot) phát hiện ngoại lai:**\n  1. Sắp xếp dãy dữ liệu tăng dần và tính ba điểm tứ phân vị $Q_1, Q_2, Q_3$ và khoảng tứ phân vị $\\mathrm{IQR} = Q_3 - Q_1$.\n  2. Tính hai hàng rào (cận râu): cận dưới $L = Q_1 - 1{,}5\\cdot\\mathrm{IQR}$ và cận trên $U = Q_3 + 1{,}5\\cdot\\mathrm{IQR}$.\n  3. Mọi điểm dữ liệu nằm ngoài đoạn $[L,\\; U]$ (tức $x < L$ hoặc $x > U$) đều được xác định là **giá trị ngoại lai** và vẽ bằng các chấm tròn rời ngoài hai đầu râu."
+        },
+        {
+          "section": "Câu (b) — Tính Q1, Q2, Q3, IQR và xác định ngoại lai",
+          "lead": "Dãy đã sắp xếp gồm n = 12 phần tử (chia 2 nửa 6 phần tử)",
+          "text": "• Nửa dưới (6 số): `7, 22, 25, 33, 35, 37` $\\Rightarrow Q_1 = (25 + 33)/2 = 29$.\n• Trung vị $Q_2 = (37 + 40)/2 = 38.5$.\n• Nửa trên (6 số): `40, 41, 42, 45, 50, 70` $\\Rightarrow Q_3 = (42 + 45)/2 = 43.5$.\n• $\\mathrm{IQR} = Q_3 - Q_1 = 43.5 - 29 = 14.5$.",
+          "formula": "L = Q_1 - 1{,}5\\cdot\\mathrm{IQR} = 7.25, \\qquad U = Q_3 + 1{,}5\\cdot\\mathrm{IQR} = 65.25"
+        },
+        {
+          "section": "Câu (b) — Kết luận ngoại lai & biểu đồ hộp",
+          "lead": "Đối chiếu các phần tử với đoạn [7,25; 65,25]",
+          "text": "Vì `7 < 7,25` và `70 > 65,25`, dãy dữ liệu **có 2 giá trị ngoại lai là [7, 70]**. Hai đầu râu dừng tại `22` và `50`.",
+          "blocks": [
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch2_bp12.png",
+              "caption": "Biểu đồ hộp minh họa cho dãy 12 giá trị (2 ngoại lai 7 và 70)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-03",
+      "revision": 1,
+      "code": "2.3",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Phân tích thành phần chính (PCA) & phát hiện ngoại lai bằng khoảng 3s",
+      "prompt": "a) Nêu ý tưởng và các bước thực hiện của phương pháp phân tích thành phần chính (PCA)?\nb) Cho dãy dữ liệu: 1, 3, 4, 7, 22, 25, 32, 33, 35, 37, 40, 41, 42, 45, 50, 70, 90, 110, 112, 125, 151, 163. Tính giá trị trung bình và phương sai của mẫu dữ liệu, sử dụng khoảng 3s xác định xem dữ liệu trên có giá trị ngoại lai hay không?",
+      "keywords": [
+        "PCA",
+        "Giảm chiều dữ liệu",
+        "Trung bình mẫu",
+        "Khoảng (x̄ - 3s, x̄ + 3s)"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Ý tưởng và các bước thực hiện PCA (Giáo trình mục 2.4)",
+          "lead": "Giảm chiều dữ liệu bằng phép chiếu trực giao giữ lại phương sai lớn nhất",
+          "text": "• **Ý tưởng:** Biến đổi tuyến tính dữ liệu từ không gian $D$ chiều sang không gian mới $K$ chiều ($K < D$) gồm các trục trực giao (thành phần chính) không tương quan, sao cho phương sai dữ liệu sau chiếu (lượng thông tin giữ lại) là lớn nhất.\n• **Các bước thực hiện:**\n  1. Tính vector kỳ vọng $\\bar{x}$ và chuẩn hóa (tâm hóa) dữ liệu: $\\hat{X} = X - \\bar{x}$.\n  2. Tính ma trận hiệp phương sai $S = \\frac{1}{N}\\hat{X}\\hat{X}^T$ (hoặc $\\frac{1}{N-1}\\hat{X}^T\\hat{X}$ tùy biểu diễn hàng/cột).\n  3. Tìm các trị riêng $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_D$ và vector riêng đơn vị tương ứng $u_1, \\dots, u_D$ của $S$.\n  4. Chọn $K$ vector riêng ứng với $K$ trị riêng lớn nhất lập ma trận chiếu $U_K$, chiếu dữ liệu: $Z = U_K^T \\hat{X}$."
+        },
+        {
+          "section": "Câu (b) — Tính trung bình, phương sai mẫu và khoảng 3s",
+          "lead": "Với n = 22 quan sát, tổng ∑xᵢ = 1168",
+          "text": "• Trung bình mẫu: $\\bar{x} = \\frac{1168}{22} \\approx 56.2727$.\n• Phương sai mẫu hiệu chỉnh: $s^2 = \\frac{1}{21}\\sum (x_i - \\bar{x})^2 \\approx 2306.3983 \\Rightarrow s \\approx 48.0250$.",
+          "formula": "(\\bar{x} - 3s;\\; \\bar{x} + 3s) = (-87.8022;\\; 200.3477)"
+        },
+        {
+          "section": "Câu (b) — Kết luận ngoại lai",
+          "lead": "So sánh min = 1 và max = 163 với khoảng (-88,52; 194,70)",
+          "text": "Tất cả 22 giá trị từ `1` đến `163` đều nằm gọn trong khoảng $(-87.80;\\; 200.35)$ nên **dãy dữ liệu không có giá trị ngoại lai** theo quy tắc $3s$."
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-04",
+      "revision": 1,
+      "code": "2.4",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Nội suy tuyến tính giá trị bị thiếu trong chuỗi thời gian",
+      "prompt": "Xét chuỗi thời gian (-3, -1, 1, 3, 5, 7, *). Ở đây dấu * là một phần tử bị thiếu. Đánh giá giá trị của phần tử bị thiếu bằng phép nội suy tuyến tính trên một ô kích thước 3.",
+      "keywords": [
+        "Xử lý dữ liệu thiếu",
+        "Chuỗi thời gian",
+        "Nội suy tuyến tính"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Xác định cửa sổ 3 điểm gần nhất",
+          "lead": "Lấy 3 quan sát liên tiếp ngay trước vị trí t = 7 là (t=4, y=3), (t=5, y=5), (t=6, y=7)",
+          "text": "Nhận thấy độ dốc (sai phân bậc nhất) trên cửa sổ kích thước 3 đều không đổi: $y_5 - y_4 = 5 - 3 = 2$ và $y_6 - y_5 = 7 - 5 = 2$.",
+          "formula": "y(t) = 2t - 5 \\;\\Rightarrow\\; y(7) = 2(7) - 5 = 9"
+        },
+        {
+          "section": "Kết luận",
+          "lead": "Giá trị bị thiếu * = 9",
+          "text": "Phương trình đường thẳng khớp chính xác qua cả 3 điểm trong cửa sổ $(4,3), (5,5), (6,7)$ cho giá trị dự đoán tại vị trí bị thiếu là **9**."
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-05",
+      "revision": 1,
+      "code": "2.5",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Công nghệ nhận diện tên cá nhân trong văn bản (NER)",
+      "prompt": "Giả sử bạn có một loạt tài liệu văn bản và bạn muốn xác định tất cả các cá nhân được đề cập trong các tài liệu này. Bạn sẽ sử dụng loại công nghệ nào để đạt được mục tiêu này?",
+      "keywords": [
+        "NER",
+        "Named Entity Recognition",
+        "Xử lý ngôn ngữ tự nhiên (NLP)",
+        "Khai phá văn bản"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Công nghệ phù hợp",
+          "lead": "Sử dụng Nhận diện thực thể có tên (NER — Named Entity Recognition) trong NLP",
+          "text": "• **Công nghệ cốt lõi:** **Named Entity Recognition (NER)** thuộc lĩnh vực Xử lý ngôn ngữ tự nhiên (NLP) / Trích xuất thông tin (Information Extraction).\n• **Cách hoạt động:** Phân tách từ (tokenization), gán nhãn từ loại (POS tagging) và phân loại các cụm từ thành các nhóm thực thể chuẩn như `PERSON` (tên cá nhân), `ORG` (tổ chức), `LOC` (địa điểm)... rồi lọc riêng nhãn `PERSON`.\n• **Công cụ/thư viện thực tế:** `spaCy`, `NLTK`, `Stanford CoreNLP`, `Underthesea` / `PhoBERT` (cho tiếng Việt), hoặc các mô hình Transformer fine-tuned cho NER."
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-06",
+      "revision": 1,
+      "code": "2.6",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Phát hiện bất thường bằng khoảng 2s và 3s (dãy 11 số)",
+      "prompt": "Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Xác định bất thường của dãy số liệu trên sử dụng khoảng (x̄ - 2s, x̄ + 2s) và khoảng (x̄ - 3s, x̄ + 3s).",
+      "keywords": [
+        "Trung bình mẫu x̄",
+        "Độ lệch chuẩn mẫu s",
+        "Khoảng 2s và 3s"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Tính x̄ và s (n = 11)",
+          "lead": "Tổng ∑xᵢ = 3003",
+          "text": "Ta có $\\bar{x} = \\frac{3003}{11} = 273.00$ và độ lệch chuẩn mẫu $s = \\sqrt{\\frac{1}{10}\\sum (x_i - \\bar{x})^2} \\approx 48.7709$.",
+          "formula": "\\bar{x} = 273, \\qquad s \\approx 48.7709"
+        },
+        {
+          "section": "Bước 2 — Kiểm tra khoảng (x̄ - 2s, x̄ + 2s)",
+          "lead": "Xác định giá trị nằm ngoài khoảng 4s",
+          "text": "Khoảng $(175.46;\\; 370.54)$. Giá trị nằm ngoài khoảng này: **[371]** (vì $371 > 370.54$).",
+          "formula": "(\\bar{x} - 2s;\\; \\bar{x} + 2s) = (175.4582;\\; 370.5418)"
+        },
+        {
+          "section": "Bước 3 — Kiểm tra khoảng (x̄ - 3s, x̄ + 3s)",
+          "lead": "Xác định giá trị nằm ngoài khoảng 6s",
+          "text": "Khoảng $(126.69;\\; 419.31)$. Mọi phần tử từ `199` đến `371` đều thuộc khoảng này $\\Rightarrow$ **không có giá trị bất thường** theo quy tắc $3s$.",
+          "formula": "(\\bar{x} - 3s;\\; \\bar{x} + 3s) = (126.6873;\\; 419.3127)"
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-07",
+      "revision": 1,
+      "code": "2.7",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Tính Q1, Q2, Q3, IQR và kiểm tra ngoại lai bằng Boxplot (dãy 11 số)",
+      "prompt": "Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Tính Q1, Q2, Q3, IQR và cho biết có giá trị ngoại lai không?",
+      "keywords": [
+        "Tứ phân vị Q1, Q2, Q3",
+        "IQR",
+        "Biểu đồ hộp"
+      ],
+      "note": "Phần viết chương trình Python vẽ biểu đồ hộp cho bài này được trình bày tại khu Bài code Python (Chương 2 — Bài 2.2).",
+      "steps": [
+        {
+          "section": "Bước 1 — Tính các tứ phân vị và IQR (n = 11)",
+          "lead": "Dãy đã sắp xếp tăng dần",
+          "text": "• Trung vị $Q_2 = x_{(6)} = 278$.\n• Nửa dưới (5 số: `199, 201, 236, 269, 271`) $\\Rightarrow Q_1 = 236$.\n• Nửa trên (5 số: `283, 291, 301, 303, 371`) $\\Rightarrow Q_3 = 301$.\n• $\\mathrm{IQR} = Q_3 - Q_1 = 301 - 236 = 65$.",
+          "formula": "L = 236 - 1{,}5(65) = 138.5, \\qquad U = 301 + 1{,}5(65) = 398.5"
+        },
+        {
+          "section": "Bước 2 — Kết luận ngoại lai",
+          "lead": "So sánh dữ liệu với đoạn [138,5; 398,5]",
+          "text": "Vì toàn bộ 11 giá trị (`199` đến `371`) đều nằm trong $[138{,}5;\\; 398{,}5]$ nên **không có giá trị ngoại lai**.",
+          "blocks": [
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch2_bp11.png",
+              "caption": "Biểu đồ hộp dãy 11 số liệu (không có điểm ngoại lai)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-08",
+      "revision": 1,
+      "code": "2.8",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Chuẩn hóa Z-score mẫu dữ liệu phân phối chuẩn (13 giá trị)",
+      "prompt": "Giả sử mẫu dữ liệu sau: 13, 16, 19, 22, 23, 38, 47, 56, 58, 63, 65, 70, 71 được trích ra từ biến ngẫu nhiên có phân phối chuẩn với kỳ vọng μ = 43,15 và độ lệch chuẩn σ = 22,13. Chuẩn hóa mẫu dữ liệu đã cho.",
+      "keywords": [
+        "Chuẩn hóa Z-score",
+        "Kỳ vọng μ",
+        "Độ lệch chuẩn σ"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Áp dụng công thức chuẩn hóa Z-score",
+          "lead": "zᵢ = (xᵢ - μ) / σ với μ = 43,15 và σ = 22,13",
+          "text": "Thay lần lượt từng giá trị $x_i$ vào công thức để đưa về thang chuẩn tắc $N(0, 1)$:",
+          "formula": "z_i = \\frac{x_i - 43{,}15}{22{,}13}",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Bảng kết quả chuẩn hóa Z-score (làm tròn 4 chữ số thập phân)",
+              "headers": [
+                "xᵢ",
+                "13",
+                "16",
+                "19",
+                "22",
+                "23",
+                "38",
+                "47"
+              ],
+              "rows": [
+                [
+                  "zᵢ",
+                  "-1.3624",
+                  "-1.2268",
+                  "-1.0913",
+                  "-0.9557",
+                  "-0.9105",
+                  "-0.2327",
+                  "0.1740"
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "xᵢ",
+                "56",
+                "58",
+                "63",
+                "65",
+                "70",
+                "71"
+              ],
+              "rows": [
+                [
+                  "zᵢ",
+                  "0.5807",
+                  "0.6710",
+                  "0.8970",
+                  "0.9873",
+                  "1.2133",
+                  "1.2585"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-09",
+      "revision": 1,
+      "code": "2.9",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Áp dụng thuật toán PCA giảm chiều 2D → 1D (6 điểm)",
+      "prompt": "Áp dụng thuật toán PCA giảm chiều (2D → 1D) cho bộ dữ liệu: x₁=(1,1), x₂=(2,2), x₃=(2,4), x₄=(4,4), x₅=(4,2), x₆=(5,5).",
+      "keywords": [
+        "PCA 2D→1D",
+        "Ma trận hiệp phương sai",
+        "Trị riêng & vector riêng"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Tâm hóa dữ liệu (trừ vector trung bình)",
+          "lead": "Vector trung bình x̄ = (3, 3)",
+          "text": "• $\\bar{x} = (\\frac{1+2+2+4+4+5}{6},\\; \\frac{1+2+4+4+2+5}{6}) = (3,\\; 3)$.\n• Các điểm sau khi tâm hóa $\\hat{x}_i = x_i - (3,3)$: $(-2,-2), (-1,-1), (-1,1), (1,1), (1,-1), (2,2)$."
+        },
+        {
+          "section": "Bước 2 — Tính ma trận hiệp phương sai S",
+          "lead": "S = (1/(n-1)) X̂ᵀ X̂ với n - 1 = 5",
+          "text": "Ta có $\\sum \\hat{x}_{i1}^2 = 12$, $\\sum \\hat{x}_{i2}^2 = 12$, $\\sum \\hat{x}_{i1}\\hat{x}_{i2} = 8$.",
+          "formula": "S = \\frac{1}{5}\\begin{bmatrix}12 & 8\\\\ 8 & 12\\end{bmatrix} = \\begin{bmatrix}2{,}4 & 1{,}6\\\\ 1{,}6 & 2{,}4\\end{bmatrix}"
+        },
+        {
+          "section": "Bước 3 — Tìm trị riêng, vector riêng và chiếu về 1D",
+          "lead": "λ₁ = 4,0 (giữ 83,33% phương sai) và λ₂ = 0,8",
+          "text": "• Phương trình đặc trưng: $(2{,}4 - \\lambda)^2 - 1{,}6^2 = 0 \\Rightarrow \\lambda_1 = 4{,}0,\\; \\lambda_2 = 0{,}8$.\n• Vector riêng đơn vị ứng với $\\lambda_1 = 4{,}0$: $u_1 = (\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}) \\approx (0.7071,\\; 0.7071)$.\n• Tọa độ 1D mới $z_i = u_1^T \\hat{x}_i$: $z_1=-2.828$, $z_2=-1.414$, $z_3=0.000$, $z_4=1.414$, $z_5=0.000$, $z_6=2.828$.",
+          "formula": "z_i = \\frac{\\hat{x}_{i1} + \\hat{x}_{i2}}{\\sqrt{2}} \\;\\Rightarrow\\; Z = (-2\\sqrt{2},\\; -\\sqrt{2},\\; 0,\\; \\sqrt{2},\\; 0,\\; 2\\sqrt{2})"
+        }
+      ]
+    },
+    {
+      "id": "tc-c2-10",
+      "revision": 1,
+      "code": "2.10",
+      "area": "theory-calc",
+      "chapter": 2,
+      "title": "Áp dụng PCA giảm chiều 3D → 2D cho bộ dữ liệu BMI",
+      "prompt": "Cho dữ liệu quan sát về chiều cao (cm), cân nặng (kg) và chỉ số BMI của 5 người A, B, C, D, E. Sử dụng PCA, giảm chiều dữ liệu gốc từ 3 chiều về 2 chiều.",
+      "promptTable": {
+        "headers": [
+          "Tên",
+          "Chiều cao (cm)",
+          "Cân nặng (kg)",
+          "BMI"
+        ],
+        "rows": [
+          [
+            "A",
+            "160",
+            "55",
+            "21.5"
+          ],
+          [
+            "B",
+            "170",
+            "65",
+            "22.5"
+          ],
+          [
+            "C",
+            "180",
+            "80",
+            "24.7"
+          ],
+          [
+            "D",
+            "175",
+            "70",
+            "22.9"
+          ],
+          [
+            "E",
+            "165",
+            "60",
+            "22.0"
+          ]
+        ]
+      },
+      "keywords": [
+        "PCA 3D→2D",
+        "Ma trận hiệp phương sai 3×3",
+        "Tỷ lệ phương sai giữ lại"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Tính vector trung bình và ma trận hiệp phương sai S",
+          "lead": "x̄ = (170; 66; 22,72)",
+          "text": "Tâm hóa $\\hat{X} = X - \\bar{x}$ rồi tính $S = \\frac{1}{4}\\hat{X}^T\\hat{X}$:",
+          "formula": "S = \\begin{bmatrix}62.500 & 75.000 & 9.125\\\\ 75.000 & 92.500 & 11.600\\\\ 9.125 & 11.600 & 1.502\\end{bmatrix}"
+        },
+        {
+          "section": "Bước 2 — Trị riêng, vector riêng và tọa độ 2D sau chiếu",
+          "lead": "Giữ 2 thành phần chính (PC1 + PC2 giải thích 100.00% phương sai)",
+          "text": "• Các trị riêng: $\\lambda_1 \\approx 155.4001$ (99.30%), $\\lambda_2 \\approx 1.1012$ (0.70%), $\\lambda_3 \\approx 0.0007$ (0.00%).\n• $u_1 \\approx (0.6310,\\; 0.7699,\\; 0.0954)^T$; $u_2 \\approx (0.7594,\\; -0.5877,\\; -0.2791)^T$.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Dữ liệu sau khi chiếu xuống không gian 2 chiều Z = X̂ · [u₁, u₂]",
+              "headers": [
+                "Người",
+                "PC1 (z₁)",
+                "PC2 (z₂)"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "-14.8952",
+                  "-0.7885"
+                ],
+                [
+                  "B",
+                  "-0.7909",
+                  "0.6491"
+                ],
+                [
+                  "C",
+                  "17.2775",
+                  "-1.1868"
+                ],
+                [
+                  "D",
+                  "6.2517",
+                  "1.3959"
+                ],
+                [
+                  "E",
+                  "-7.8431",
+                  "-0.0697"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c4-01",
+      "revision": 1,
+      "code": "4.1",
+      "area": "theory-calc",
+      "chapter": 4,
+      "title": "Đánh giá mô hình phân loại 3 lớp (1000 ảnh gà, vịt, ngan — HK1 2025–2026)",
+      "prompt": "a) Mục tiêu của việc đánh giá mô hình là gì? Nêu các độ đo đánh giá cho mô hình phân loại: Accuracy, Precision, Recall, F1-score?\nb) Giả sử có 1000 ảnh cần phân loại: gà (300), vịt (350), ngan (350). Kết quả dự đoán của mô hình X:\n- 300 ảnh gà: 250 đúng, 20 nhầm vịt, 30 nhầm ngan.\n- 350 ảnh vịt: 300 đúng, 10 nhầm gà, 40 nhầm ngan.\n- 350 ảnh ngan: 305 đúng, 15 nhầm gà, 30 nhầm vịt.\nLập ma trận nhầm lẫn, tính Accuracy, Precision, Recall, F1-score và nhận xét.",
+      "keywords": [
+        "Confusion Matrix",
+        "Accuracy",
+        "Precision",
+        "Recall",
+        "F1-score"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Mục tiêu đánh giá mô hình và các độ đo phân loại (Giáo trình tr. 136–137)",
+          "lead": "Mục tiêu và 4 độ đo chuẩn",
+          "text": "• **Mục tiêu đánh giá mô hình:** Đo lường mức độ chính xác và khả năng tổng quát hóa của mô hình trên dữ liệu mới, phát hiện hiện tượng quá khớp (overfitting)/chưa khớp (underfitting), và làm cơ sở so sánh, lựa chọn mô hình tối ưu.\n• **Accuracy:** Tỷ lệ dự đoán đúng trên tổng số mẫu (phù hợp khi các lớp cân bằng).\n• **Precision:** Trong các mẫu mô hình dự đoán là dương, bao nhiêu phần trăm thực sự dương (giảm báo động giả FP).\n• **Recall:** Trong các mẫu thực sự dương, mô hình phát hiện đúng được bao nhiêu phần trăm (giảm bỏ sót FN).\n• **F1-score:** Trung bình điều hòa giữa Precision và Recall, cân bằng cả hai tiêu chí.",
+          "formula": "\\mathrm{Acc}=\\frac{TP+TN}{N},\\quad P=\\frac{TP}{TP+FP},\\quad R=\\frac{TP}{TP+FN},\\quad F_1=\\frac{2PR}{P+R}"
+        },
+        {
+          "section": "Câu (b) — Ma trận nhầm lẫn và các độ đo từng lớp",
+          "lead": "Hàng = Nhãn thực tế, Cột = Nhãn dự đoán",
+          "text": "Tổng số dự đoán đúng $= 250 + 300 + 305 = 855$ trên $1000$ ảnh $\\Rightarrow \\mathrm{Accuracy} = \\frac{855}{1000} = 0.8550\\; (85{,}5\\%)$.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Ma trận nhầm lẫn (Confusion Matrix)",
+              "headers": [
+                "Thực tế \\ Dự đoán",
+                "Gà",
+                "Vịt",
+                "Ngan",
+                "Tổng thực tế"
+              ],
+              "rows": [
+                [
+                  "Gà",
+                  "250",
+                  "20",
+                  "30",
+                  "300"
+                ],
+                [
+                  "Vịt",
+                  "10",
+                  "300",
+                  "40",
+                  "350"
+                ],
+                [
+                  "Ngan",
+                  "15",
+                  "30",
+                  "305",
+                  "350"
+                ],
+                [
+                  "Tổng dự đoán",
+                  "275",
+                  "350",
+                  "375",
+                  "1000"
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "label": "Các độ đo theo từng lớp (One-vs-Rest) và trung bình Macro",
+              "headers": [
+                "Lớp",
+                "TP",
+                "FP",
+                "FN",
+                "TN",
+                "Precision",
+                "Recall",
+                "F1-score"
+              ],
+              "rows": [
+                [
+                  "Gà",
+                  "250",
+                  "25",
+                  "50",
+                  "675",
+                  "0.9091",
+                  "0.8333",
+                  "0.8696"
+                ],
+                [
+                  "Vịt",
+                  "300",
+                  "50",
+                  "50",
+                  "600",
+                  "0.8571",
+                  "0.8571",
+                  "0.8571"
+                ],
+                [
+                  "Ngan",
+                  "305",
+                  "70",
+                  "45",
+                  "580",
+                  "0.8133",
+                  "0.8714",
+                  "0.8414"
+                ],
+                [
+                  "Macro-avg",
+                  "—",
+                  "—",
+                  "—",
+                  "—",
+                  "0.8599",
+                  "0.8540",
+                  "0.8560"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Câu (b) — Nhận xét độ chính xác của mô hình",
+          "lead": "Đánh giá tổng quan",
+          "text": "• Mô hình đạt độ chính xác tổng thể khá tốt ($85{,}5\\%$, Macro-F1 $\\approx 85{,}76\\%$), các lớp phân bố cân bằng và đều có $F_1 > 84\\%$.\n• Lớp Gà có Precision cao nhất ($90{,}91\\%$) nhưng Recall thấp nhất ($83{,}33\\%$); nhầm lẫn nhiều nhất xảy ra giữa Vịt và Ngan (40 Vịt → Ngan và 30 Ngan → Vịt)."
+        }
+      ]
+    },
+    {
+      "id": "tc-c4-02",
+      "revision": 1,
+      "code": "4.2",
+      "area": "theory-calc",
+      "chapter": 4,
+      "title": "Đánh giá mô hình hồi quy bằng MSE và MAE (bảng 11 sinh viên — Đề thi mẫu)",
+      "prompt": "a) Nêu các độ đo đánh giá mô hình hồi quy: MSE và MAE?\nb) Cho bảng dữ liệu 11 sinh viên (Giới tính: 1=nữ, 2=nam; Giờ ôn tập; Điểm thi cuối kỳ). Mô hình dự đoán: Diemthi = 42.5 + 7.942*(Giới tính) + 3.235*(Giờ ôn tập). Tính các độ đo MSE và MAE cho mô hình và nhận xét.",
+      "promptTable": {
+        "headers": [
+          "STT",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "rows": [
+          [
+            "Giới tính",
+            "1",
+            "2",
+            "1",
+            "2",
+            "2",
+            "1",
+            "2",
+            "2",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "Giờ ôn tập",
+            "5",
+            "10",
+            "5",
+            "3",
+            "8",
+            "5",
+            "8",
+            "5",
+            "6",
+            "11",
+            "2"
+          ],
+          [
+            "Điểm cuối kỳ",
+            "70",
+            "93",
+            "69",
+            "74",
+            "88",
+            "69",
+            "79",
+            "80",
+            "78",
+            "97",
+            "70"
+          ]
+        ]
+      },
+      "keywords": [
+        "Hồi quy",
+        "MSE",
+        "MAE",
+        "RMSE"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Định nghĩa và công thức MSE, MAE (Giáo trình tr. 138)",
+          "lead": "Mean Absolute Error (MAE) và Mean Squared Error (MSE)",
+          "text": "• **MAE:** Trung bình cộng giá trị tuyệt đối sai số giữa giá trị thực $y_i$ và dự đoán $\\hat{y}_i$. Ưu điểm: cùng đơn vị gốc, ít nhạy cảm với ngoại lai.\n• **MSE:** Trung bình cộng bình phương sai số. Ưu điểm: phạt nặng các sai số lớn, khả vi thuận tiện tối ưu hóa; nhược điểm: đơn vị là bình phương đơn vị gốc.",
+          "formula": "\\mathrm{MAE} = \\frac{1}{n}\\sum_{i=1}^{n} |y_i - \\hat{y}_i|, \\qquad \\mathrm{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2"
+        },
+        {
+          "section": "Câu (b) — Bảng tính sai số từng sinh viên",
+          "lead": "Tính ŷᵢ = 42,5 + 7,942·(Giới tính) + 3,235·(Giờ ôn tập)",
+          "text": "Tổng $|y_i - \\hat{y}_i| = 62.976$, tổng $(y_i - \\hat{y}_i)^2 = 492.2410$ với $n = 11$.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Bảng chi tiết giá trị dự đoán và sai số",
+              "headers": [
+                "STT",
+                "Giới tính",
+                "Giờ ôn",
+                "Thực tế yᵢ",
+                "Dự đoán ŷᵢ",
+                "|yᵢ - ŷᵢ|",
+                "(yᵢ - ŷᵢ)²"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "5",
+                  "70",
+                  "66.617",
+                  "3.383",
+                  "11.4447"
+                ],
+                [
+                  "2",
+                  "2",
+                  "10",
+                  "93",
+                  "90.734",
+                  "2.266",
+                  "5.1348"
+                ],
+                [
+                  "3",
+                  "1",
+                  "5",
+                  "69",
+                  "66.617",
+                  "2.383",
+                  "5.6787"
+                ],
+                [
+                  "4",
+                  "2",
+                  "3",
+                  "74",
+                  "68.089",
+                  "5.911",
+                  "34.9399"
+                ],
+                [
+                  "5",
+                  "2",
+                  "8",
+                  "88",
+                  "84.264",
+                  "3.736",
+                  "13.9577"
+                ],
+                [
+                  "6",
+                  "1",
+                  "5",
+                  "69",
+                  "66.617",
+                  "2.383",
+                  "5.6787"
+                ],
+                [
+                  "7",
+                  "2",
+                  "8",
+                  "79",
+                  "84.264",
+                  "5.264",
+                  "27.7097"
+                ],
+                [
+                  "8",
+                  "2",
+                  "5",
+                  "80",
+                  "74.559",
+                  "5.441",
+                  "29.6045"
+                ],
+                [
+                  "9",
+                  "1",
+                  "6",
+                  "78",
+                  "69.852",
+                  "8.148",
+                  "66.3899"
+                ],
+                [
+                  "10",
+                  "1",
+                  "11",
+                  "97",
+                  "86.027",
+                  "10.973",
+                  "120.4067"
+                ],
+                [
+                  "11",
+                  "1",
+                  "2",
+                  "70",
+                  "56.912",
+                  "13.088",
+                  "171.2957"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Câu (b) — Kết quả MSE, MAE và nhận xét",
+          "lead": "Thay tổng vào công thức với n = 11",
+          "text": "• Sai số tuyệt đối trung bình $\\mathrm{MAE} \\approx 5.7251$ điểm (trên thang 100 điểm, tương đương sai lệch trung bình khoảng $4{,}4\\%$), $\\mathrm{RMSE} = \\sqrt{\\mathrm{MSE}} \\approx 6.6895$ điểm.\n• Nhận xét: Mô hình hồi quy dự đoán điểm thi khá sát thực tế ở đa số sinh viên, nhưng có một vài điểm lệch mạnh (STT 11 lệch $+13{,}088$ điểm, STT 7 lệch $-5{,}264$ điểm) làm cho $\\mathrm{MSE}$ lớn hơn đáng kể so với $\\mathrm{MAE}^2$.",
+          "formula": "\\mathrm{MAE} = \\frac{62.976}{11} \\approx 5.7251, \\qquad \\mathrm{MSE} = \\frac{492.2410}{11} \\approx 44.7492"
+        }
+      ]
+    },
+    {
+      "id": "tc-c4-03",
+      "revision": 1,
+      "code": "4.3",
+      "area": "theory-calc",
+      "chapter": 4,
+      "title": "Ma trận nhầm lẫn & các độ đo phân loại 3 lớp (200 ảnh phương tiện — Kỳ hè 2026)",
+      "prompt": "Hệ thống phân loại 200 ảnh thành 3 lớp: Xe máy (100), Xe đạp (60), Xe đạp điện (40):\n- 100 Xe máy: 85 đúng, 5 nhầm Xe đạp, 10 nhầm Xe đạp điện.\n- 60 Xe đạp: 45 đúng, 5 nhầm Xe máy, 10 nhầm Xe đạp điện.\n- 40 Xe đạp điện: 30 đúng, 7 nhầm Xe máy, 3 nhầm Xe đạp.\na) Lập Ma trận nhầm lẫn và xác định TP, TN, FP, FN cho từng lớp.\nb) Tính Accuracy, Precision, Recall và F1-score.",
+      "keywords": [
+        "Confusion Matrix",
+        "TP, TN, FP, FN",
+        "Accuracy",
+        "Macro-average"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Ma trận nhầm lẫn và TP, TN, FP, FN",
+          "lead": "Lập bảng 3×3 (Hàng = Thực tế, Cột = Dự đoán)",
+          "text": "Với bài toán đa lớp, TP/TN/FP/FN được xác định theo từng lớp theo chiến lược One-vs-Rest:",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Ma trận nhầm lẫn 3 lớp phương tiện",
+              "headers": [
+                "Thực tế \\ Dự đoán",
+                "Xe máy",
+                "Xe đạp",
+                "Xe đạp điện",
+                "Tổng thực tế"
+              ],
+              "rows": [
+                [
+                  "Xe máy",
+                  "85",
+                  "5",
+                  "10",
+                  "100"
+                ],
+                [
+                  "Xe đạp",
+                  "5",
+                  "45",
+                  "10",
+                  "60"
+                ],
+                [
+                  "Xe đạp điện",
+                  "7",
+                  "3",
+                  "30",
+                  "40"
+                ],
+                [
+                  "Tổng dự đoán",
+                  "97",
+                  "53",
+                  "50",
+                  "200"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Câu (b) — Tính Accuracy, Precision, Recall, F1-score",
+          "lead": "Accuracy toàn cục = (85 + 45 + 30) / 200 = 0,8000 (80%)",
+          "text": "Tính từng lớp và trung bình Macro (Precision=0.7751, Recall=0.7833, F1=0.7754):",
+          "formula": "\\mathrm{Accuracy} = \\frac{85 + 45 + 30}{200} = \\frac{160}{200} = 0.8000 \\; (80\\%)",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Bảng tổng hợp TP, TN, FP, FN và các độ đo",
+              "headers": [
+                "Lớp",
+                "TP",
+                "TN",
+                "FP",
+                "FN",
+                "Precision",
+                "Recall",
+                "F1-score"
+              ],
+              "rows": [
+                [
+                  "Xe máy",
+                  "85",
+                  "88",
+                  "12",
+                  "15",
+                  "0.8763",
+                  "0.8500",
+                  "0.8629"
+                ],
+                [
+                  "Xe đạp",
+                  "45",
+                  "132",
+                  "8",
+                  "15",
+                  "0.8491",
+                  "0.7500",
+                  "0.7965"
+                ],
+                [
+                  "Xe đạp điện",
+                  "30",
+                  "140",
+                  "20",
+                  "10",
+                  "0.6000",
+                  "0.7500",
+                  "0.6667"
+                ],
+                [
+                  "Macro-avg",
+                  "—",
+                  "—",
+                  "—",
+                  "—",
+                  "0.7751",
+                  "0.7833",
+                  "0.7754"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c4-04",
+      "revision": 1,
+      "code": "4.4",
+      "area": "theory-calc",
+      "chapter": 4,
+      "title": "Từ điển Bigrams và vector đặc trưng Bag-of-Bigrams (Kỳ hè 2026)",
+      "prompt": "Cho đoạn văn sau:\n\"We often play football on Sunday. They often play football on Monday. We often watch football on Sunday. They often watch tennis on Monday.\"\na) Hãy xác định từ điển gồm các bigrams cho đoạn văn trên và sắp xếp theo thứ tự bảng chữ cái.\nb) Xác định các vector đặc trưng cho mỗi câu trong đoạn trên bằng phương pháp \"bag-of-bigrams\", với từ điển ở câu a).",
+      "keywords": [
+        "N-gram",
+        "Bigram",
+        "Bag-of-bigrams",
+        "Trích chọn đặc trưng văn bản"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Từ điển các Bigrams sắp xếp theo thứ tự bảng chữ cái",
+          "lead": "Chuẩn hóa chữ thường, bỏ dấu câu → thu được 11 bigrams duy nhất",
+          "text": "Tách từng cặp 2 từ liên tiếp trong mỗi câu rồi loại trùng và sắp xếp A → Z:\n`1. football on`, `2. often play`, `3. often watch`, `4. on monday`, `5. on sunday`, `6. play football`, `7. tennis on`, `8. they often`, `9. watch football`, `10. watch tennis`, `11. we often`."
+        },
+        {
+          "section": "Câu (b) — Vector đặc trưng Bag-of-Bigrams cho 4 câu",
+          "lead": "Mỗi câu biểu diễn thành vector 11 chiều đếm tần suất xuất hiện của từng bigram",
+          "text": "Ký hiệu các cột từ `1` đến `11` tương ứng đúng thứ tự từ điển câu (a):",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Ma trận vector đặc trưng Bag-of-Bigrams (4 câu × 12 chiều)",
+              "headers": [
+                "Câu \\ Bigram",
+                "1. football on",
+                "2. often play",
+                "3. often watch",
+                "4. on monday",
+                "5. on sunday",
+                "6. play football",
+                "7. tennis on",
+                "8. they often",
+                "9. watch football",
+                "10. watch tennis",
+                "11. we often"
+              ],
+              "rows": [
+                [
+                  "Câu 1",
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "Câu 2",
+                  "1",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "Câu 3",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "Câu 4",
+                  "0",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "1",
+                  "0"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c4-05",
+      "revision": 1,
+      "code": "4.5",
+      "area": "theory-calc",
+      "chapter": 4,
+      "title": "Đánh giá mô hình phân loại nhị phân (2000 ảnh ung thư da)",
+      "prompt": "Giả sử có 2000 ảnh cần phân loại bệnh nhân có bị bệnh ung thư da hay không (1800 ảnh mắc bệnh, 200 ảnh không mắc bệnh). Mô hình X dự đoán:\n• Trong 1800 ảnh mắc bệnh: 1600 dự đoán đúng, 200 dự đoán sai.\n• Trong 200 ảnh không mắc bệnh: 170 dự đoán đúng, 30 dự đoán sai.\nTính các độ đo Accuracy, Precision, Recall, F1-score và nhận xét về độ chính xác của mô hình.",
+      "keywords": [
+        "Phân loại nhị phân",
+        "Dữ liệu mất cân bằng",
+        "Recall trong y tế"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Xác định TP, FN, TN, FP",
+          "lead": "Chọn lớp Dương (Positive) = \"Bị ung thư da\"",
+          "text": "Ta có $TP = 1600$, $FN = 200$, $TN = 170$, $FP = 30$ (tổng $N = 2000$).",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Thực tế \\ Dự đoán",
+                "Dự đoán Bệnh (+)",
+                "Dự đoán Không bệnh (−)"
+              ],
+              "rows": [
+                [
+                  "Thực tế Bệnh (+)",
+                  "TP = 1600",
+                  "FN = 200"
+                ],
+                [
+                  "Thực tế Không bệnh (−)",
+                  "FP = 30",
+                  "TN = 170"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Bước 2 — Tính Accuracy, Precision, Recall, F1-score và nhận xét",
+          "lead": "Thay số vào 4 công thức",
+          "text": "• **Nhận xét:** Tập dữ liệu bị **mất cân bằng mạnh** (90% bệnh vs 10% không bệnh). Mô hình có Precision rất cao ($98{,}16\\%$) và F1-score tốt ($93{,}29\\%$). Tuy nhiên trong bài toán y tế chẩn đoán ung thư, việc bỏ sót $FN = 200$ bệnh nhân (Recall $= 88{,}89\\%$, tức còn $11{,}11\\%$ ca bệnh bị đoán nhầm là bình thường) là rủi ro cao — cần ưu tiên tinh chỉnh ngưỡng để tăng **Recall**.",
+          "formula": "\\mathrm{Acc} = \\frac{1600+170}{2000} = 0.8850,\\quad P = \\frac{1600}{1630} \\approx 0.9816,\\quad R = \\frac{1600}{1800} \\approx 0.8889,\\quad F_1 \\approx 0.9329"
+        }
+      ]
+    },
+    {
+      "id": "tc-c4-06",
+      "revision": 1,
+      "code": "4.6",
+      "area": "theory-calc",
+      "chapter": 4,
+      "title": "Từ điển và vector đặc trưng Bag-of-Words (đoạn văn tiếng Việt)",
+      "prompt": "Xác định từ điển và các vector đặc trưng của các câu văn trong đoạn văn sau bằng phương pháp \"bag-of-words\":\n\"Trong một khu vườn rộng, có nhiều người thích những hoạt động khác nhau. Lan yêu thích việc vẽ tranh và đọc sách. An cũng thích vẽ tranh, nhưng bạn ấy không thích đọc sách. Hoa không thích vẽ tranh, nhưng bạn ấy rất thích đọc sách và chơi piano. Hoàng không hề thích cả hai hoạt động này, thay vào đó bạn ấy thích chơi thể thao và đi du lịch.\"",
+      "keywords": [
+        "Bag-of-Words (BoW)",
+        "Từ điển (Vocabulary)",
+        "Vector tần suất từ"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Bước 1 — Tiền xử lý và lập từ điển (tách theo đơn vị tiếng/từ đơn)",
+          "lead": "Chuyển chữ thường, loại dấu câu → từ điển gồm 45 từ sắp xếp A–Z",
+          "text": "Từ điển $V$ (đánh số $1 \\dots 45$): `1:an`, `2:bạn`, `3:chơi`, `4:có`, `5:cũng`, `6:cả`, `7:du`, `8:hai`, `9:hoa`, `10:hoàng`, `11:hoạt`, `12:hề`, `13:khu`, `14:khác`, `15:không`, `16:lan`, `17:lịch`, `18:một`, `19:người`, `20:nhau`, `21:nhiều`, `22:nhưng`, `23:những`, `24:này`, `25:piano`, `26:rất`, `27:rộng`, `28:sách`, `29:thao`, `30:thay`, `31:thích`, `32:thể`, `33:tranh`, `34:trong`, `35:việc`, `36:và`, `37:vào`, `38:vườn`, `39:vẽ`, `40:yêu`, `41:đi`, `42:đó`, `43:đọc`, `44:động`, `45:ấy`.\n*(Lưu ý: Nếu dùng bộ tách từ ghép tiếng Việt như `hoạt_động`, `vẽ_tranh`, `đọc_sách`, `bạn_ấy`, `thể_thao`, `du_lịch`... thì số chiều từ điển sẽ gọn hơn theo cùng nguyên tắc đếm tần suất.)*"
+        },
+        {
+          "section": "Bước 2 — Vector đặc trưng Bag-of-Words cho 5 câu",
+          "lead": "Mỗi câu là vector 45 chiều ghi số lần xuất hiện của từng từ trong V",
+          "text": "Bảng dưới liệt kê đầy đủ vector nhị phân/tần suất theo đúng thứ tự từ điển $V$ cùng các thành phần khác $0$ để dễ kiểm tra:",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Vector đặc trưng Bag-of-Words của 5 câu",
+              "headers": [
+                "Câu",
+                "Các từ xuất hiện (từ: tần suất)"
+              ],
+              "rows": [
+                [
+                  "Câu 1",
+                  "có:1, hoạt:1, khu:1, khác:1, một:1, người:1, nhau:1, nhiều:1, những:1, rộng:1, thích:1, trong:1, vườn:1, động:1"
+                ],
+                [
+                  "Câu 2",
+                  "lan:1, sách:1, thích:1, tranh:1, việc:1, và:1, vẽ:1, yêu:1, đọc:1"
+                ],
+                [
+                  "Câu 3",
+                  "an:1, bạn:1, cũng:1, không:1, nhưng:1, sách:1, thích:2, tranh:1, vẽ:1, đọc:1, ấy:1"
+                ],
+                [
+                  "Câu 4",
+                  "bạn:1, chơi:1, hoa:1, không:1, nhưng:1, piano:1, rất:1, sách:1, thích:2, tranh:1, và:1, vẽ:1, đọc:1, ấy:1"
+                ],
+                [
+                  "Câu 5",
+                  "bạn:1, chơi:1, cả:1, du:1, hai:1, hoàng:1, hoạt:1, hề:1, không:1, lịch:1, này:1, thao:1, thay:1, thích:2, thể:1, và:1, vào:1, đi:1, đó:1, động:1, ấy:1"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-c6-01",
+      "revision": 1,
+      "code": "6.1",
+      "area": "theory-calc",
+      "chapter": 6,
+      "title": "Lọc cộng tác User-User CF (4 người × 5 sản phẩm — HK1 2025–2026)",
+      "prompt": "a) Nêu ý tưởng của lọc cộng tác dựa trên người dùng (user-user collaborative filtering)?\nb) Cho Utility matrix đánh giá của 4 người dùng A, B, C, D với 5 sản phẩm. Tìm người dùng có độ tương đồng cao nhất với người dùng C và dự đoán đánh giá của người dùng C với sản phẩm 3.",
+      "promptTable": {
+        "headers": [
+          "Người dùng",
+          "SP 1",
+          "SP 2",
+          "SP 3",
+          "SP 4",
+          "SP 5"
+        ],
+        "rows": [
+          [
+            "A",
+            "2",
+            "3",
+            "4",
+            "-",
+            "5"
+          ],
+          [
+            "B",
+            "3",
+            "-",
+            "4",
+            "3",
+            "4"
+          ],
+          [
+            "C",
+            "5",
+            "4",
+            "-",
+            "3",
+            "-"
+          ],
+          [
+            "D",
+            "4",
+            "-",
+            "3",
+            "3",
+            "5"
+          ]
+        ]
+      },
+      "keywords": [
+        "User-User CF",
+        "Chuẩn hóa ma trận",
+        "Cosine similarity",
+        "Dự đoán rating"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)",
+          "lead": "Gợi ý dựa trên những người dùng có hành vi đánh giá tương tự (Giáo trình mục 6.3)",
+          "text": "• **Ý tưởng cốt lõi:** Hai người dùng có lịch sử đánh giá tương đồng nhau trên các sản phẩm đã cùng xem thì có xu hướng đánh giá giống nhau trên các sản phẩm mới.\n• **Quy trình theo giáo trình (tr. 186–188):**\n  1. Tính trung bình đánh giá $\\bar{r}_u$ của từng người dùng và chuẩn hóa ma trận bằng cách trừ $\\bar{r}_u$ (ô thiếu điền $0$).\n  2. Tính độ tương đồng giữa người dùng mục tiêu với các người dùng khác bằng hàm Cosine trên vector đã chuẩn hóa (tương đương Pearson).\n  3. Chọn $k$ người dùng lân cận tương đồng nhất đã đánh giá sản phẩm $i$ và dự đoán theo trung bình có trọng số (6.10): $\\hat{r}_{u,i} = \\bar{r}_u + \\frac{\\sum_{v \\in N(u,i)} \\operatorname{sim}(u,v)(r_{v,i} - \\bar{r}_v)}{\\sum_{v \\in N(u,i)} |\\operatorname{sim}(u,v)|}$."
+        },
+        {
+          "section": "Câu (b) — Bước 1: Tính trung bình và chuẩn hóa Utility Matrix",
+          "lead": "Trừ trung bình từng người dùng, điền 0 cho ô trống",
+          "text": "$\\bar{r}_A = 3.50$, $\\bar{r}_B = 3.50$, $\\bar{r}_C = 4.00$, $\\bar{r}_D = 3.75$.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Utility Matrix đã chuẩn hóa (r - r̄_u)",
+              "headers": [
+                "Người dùng",
+                "r̄_u",
+                "SP 1",
+                "SP 2",
+                "SP 3",
+                "SP 4",
+                "SP 5"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "3.50",
+                  "-1.50",
+                  "-0.50",
+                  "0.50",
+                  "0.00",
+                  "1.50"
+                ],
+                [
+                  "B",
+                  "3.50",
+                  "-0.50",
+                  "0.00",
+                  "0.50",
+                  "-0.50",
+                  "0.50"
+                ],
+                [
+                  "C",
+                  "4.00",
+                  "1.00",
+                  "0.00",
+                  "0.00",
+                  "-1.00",
+                  "0.00"
+                ],
+                [
+                  "D",
+                  "3.75",
+                  "0.25",
+                  "0.00",
+                  "-0.75",
+                  "-0.75",
+                  "1.25"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Câu (b) — Bước 2: Tính độ tương đồng Cosine với người dùng C & dự đoán SP 3",
+          "lead": "Người dùng tương đồng cao nhất với C là người dùng D",
+          "text": "• Độ tương đồng với C: $\\operatorname{sim}(C,A) = -0.4743$, $\\operatorname{sim}(C,B) = 0.0000$, $\\operatorname{sim}(C,D) = 0.4264$.\n• Người dùng có độ tương đồng cao nhất với C là **D** ($\\operatorname{sim}(C,D) = 0.4264$).\n• Dự đoán cho C với SP 3 dựa trên lân cận gần nhất (D): $\\hat{r}_{C,3} = 4.00 + (-0.75) = 3.2500$.\n• *(Ghi chú: nếu dùng trọng số cả 3 người A, B, D theo công thức (6.10) thì $\\hat{r}_{C,3} \\approx 3.3817$.)*",
+          "formula": "\\hat{r}_{C,\\text{SP3}} = \\bar{r}_C + \\frac{\\operatorname{sim}(C,D)\\cdot \\bar{y}_{D,3}}{|\\operatorname{sim}(C,D)|} = 4.00 + (-0.75) = 3.2500"
+        }
+      ]
+    },
+    {
+      "id": "tc-c6-02",
+      "revision": 1,
+      "code": "6.2",
+      "area": "theory-calc",
+      "chapter": 6,
+      "title": "Lọc cộng tác User-User CF (5 người × 5 sách — Đề thi mẫu)",
+      "prompt": "a) Nêu ý tưởng của lọc cộng tác dựa trên người dùng (user-user collaborative filtering)?\nb) Cho Utility matrix đánh giá của 5 người dùng A–E với 5 cuốn sách. Tìm 2 người dùng có sở thích tương tự nhất với người dùng A và dự đoán đánh giá của người dùng A với Sách 3.",
+      "promptTable": {
+        "headers": [
+          "Người dùng",
+          "Sách 1",
+          "Sách 2",
+          "Sách 3",
+          "Sách 4",
+          "Sách 5"
+        ],
+        "rows": [
+          [
+            "A",
+            "4",
+            "5",
+            "-",
+            "2",
+            "3"
+          ],
+          [
+            "B",
+            "-",
+            "5",
+            "4",
+            "3",
+            "-"
+          ],
+          [
+            "C",
+            "4",
+            "-",
+            "3",
+            "-",
+            "5"
+          ],
+          [
+            "D",
+            "3",
+            "2",
+            "5",
+            "4",
+            "-"
+          ],
+          [
+            "E",
+            "-",
+            "3",
+            "-",
+            "5",
+            "4"
+          ]
+        ]
+      },
+      "keywords": [
+        "User-User CF",
+        "Top-2 lân cận",
+        "Cosine trên ma trận chuẩn hóa"
+      ],
+      "note": "Trong file PDF Đề thi mẫu có lỗi đánh máy ghi \"sách 2\", nhưng theo bảng Người A đã đánh giá Sách 2 = 5 và chỉ khuyết Sách 3 (\"-\") — khớp với bản Ngân hàng hỏi dự đoán Sách 3.",
+      "steps": [
+        {
+          "section": "Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)",
+          "lead": "Gợi ý dựa trên những người dùng có hành vi đánh giá tương tự (Giáo trình mục 6.3)",
+          "text": "• **Ý tưởng cốt lõi:** Hai người dùng có lịch sử đánh giá tương đồng nhau trên các sản phẩm đã cùng xem thì có xu hướng đánh giá giống nhau trên các sản phẩm mới.\n• **Quy trình theo giáo trình (tr. 186–188):**\n  1. Tính trung bình đánh giá $\\bar{r}_u$ của từng người dùng và chuẩn hóa ma trận bằng cách trừ $\\bar{r}_u$ (ô thiếu điền $0$).\n  2. Tính độ tương đồng giữa người dùng mục tiêu với các người dùng khác bằng hàm Cosine trên vector đã chuẩn hóa (tương đương Pearson).\n  3. Chọn $k$ người dùng lân cận tương đồng nhất đã đánh giá sản phẩm $i$ và dự đoán theo trung bình có trọng số (6.10): $\\hat{r}_{u,i} = \\bar{r}_u + \\frac{\\sum_{v \\in N(u,i)} \\operatorname{sim}(u,v)(r_{v,i} - \\bar{r}_v)}{\\sum_{v \\in N(u,i)} |\\operatorname{sim}(u,v)|}$."
+        },
+        {
+          "section": "Câu (b) — Bước 1: Tính trung bình và chuẩn hóa Utility Matrix",
+          "lead": "Tính r̄_u cho 5 người dùng A, B, C, D, E",
+          "text": "$\\bar{r}_A = 3.50$, $\\bar{r}_B = 4.00$, $\\bar{r}_C = 4.00$, $\\bar{r}_D = 3.50$, $\\bar{r}_E = 4.00$.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Utility Matrix đã chuẩn hóa",
+              "headers": [
+                "Người dùng",
+                "r̄_u",
+                "Sách 1",
+                "Sách 2",
+                "Sách 3",
+                "Sách 4",
+                "Sách 5"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "3.50",
+                  "0.50",
+                  "1.50",
+                  "0.00",
+                  "-1.50",
+                  "-0.50"
+                ],
+                [
+                  "B",
+                  "4.00",
+                  "0.00",
+                  "1.00",
+                  "0.00",
+                  "-1.00",
+                  "0.00"
+                ],
+                [
+                  "C",
+                  "4.00",
+                  "0.00",
+                  "0.00",
+                  "-1.00",
+                  "0.00",
+                  "1.00"
+                ],
+                [
+                  "D",
+                  "3.50",
+                  "-0.50",
+                  "-1.50",
+                  "1.50",
+                  "0.50",
+                  "0.00"
+                ],
+                [
+                  "E",
+                  "4.00",
+                  "0.00",
+                  "-1.00",
+                  "0.00",
+                  "1.00",
+                  "0.00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Câu (b) — Bước 2: Độ tương đồng với A & dự đoán Sách 3 từ 2 người gần nhất",
+          "lead": "Hai người tương tự nhất với A đã đánh giá Sách 3: B và C",
+          "text": "• Độ tương đồng với A: $\\operatorname{sim}(A,B) = 0.9487$, $\\operatorname{sim}(A,C) = -0.1581$, $\\operatorname{sim}(A,D) = -0.6500$, $\\operatorname{sim}(A,E) = -0.9487$.\n• Xếp hạng giảm dần trong các người đã đánh giá Sách 3 (B, C, D): **B** ($0.9487$) và **C** ($-0.1581$).\n• Áp dụng công thức (6.10) với $k = 2$ lân cận $\\{B, C\\}$:",
+          "formula": "\\hat{r}_{A,\\text{Sách 3}} = 3.50 + \\frac{(0.9487)(0.00) + (-0.1581)(-1.00)}{|0.9487| + |-0.1581|} \\approx 3.6429"
+        }
+      ]
+    },
+    {
+      "id": "tc-c6-03",
+      "revision": 1,
+      "code": "6.3",
+      "area": "theory-calc",
+      "chapter": 6,
+      "title": "Lọc cộng tác User-User CF bằng tương đồng Pearson (Kỳ hè 2026)",
+      "prompt": "Cho Utility matrix lưu đánh giá của 3 người dùng (A, B, C) với 4 sản phẩm (X, Y, Z, W) trên thang 5:\na) Tính đánh giá trung bình (r̄_u) của từng người dùng A, B, C.\nb) Tính độ tương đồng Pearson sim(A, B) và sim(A, C).\nc) Dự đoán điểm đánh giá của người dùng A cho sản phẩm Z (p_AZ) theo công thức User-User CF.",
+      "promptTable": {
+        "headers": [
+          "Người dùng",
+          "Sản phẩm X",
+          "Sản phẩm Y",
+          "Sản phẩm Z",
+          "Sản phẩm W"
+        ],
+        "rows": [
+          [
+            "A",
+            "5",
+            "3",
+            "?",
+            "?"
+          ],
+          [
+            "B",
+            "4",
+            "2",
+            "4",
+            "2"
+          ],
+          [
+            "C",
+            "2",
+            "4",
+            "2",
+            "4"
+          ]
+        ]
+      },
+      "keywords": [
+        "Pearson correlation",
+        "Đánh giá trung bình r̄_u",
+        "Dự đoán p_AZ"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Câu (a) — Đánh giá trung bình r̄_u của từng người dùng",
+          "lead": "Tính trung bình trên các sản phẩm đã đánh giá",
+          "text": "Bỏ qua các ô `?` khi tính trung bình:",
+          "formula": "\\bar{r}_A = \\frac{5+3}{2} = 4, \\qquad \\bar{r}_B = \\frac{4+2+4+2}{4} = 3, \\qquad \\bar{r}_C = \\frac{2+4+2+4}{4} = 3"
+        },
+        {
+          "section": "Câu (b) — Độ tương đồng Pearson sim(A, B) và sim(A, C)",
+          "lead": "Tính trên tập sản phẩm chung I_AB = I_AC = {X, Y}",
+          "text": "• Vector lệch trung bình trên $\\{X, Y\\}$: $A: (5-4,\\; 3-4) = (1, -1)$; $B: (4-3,\\; 2-3) = (1, -1)$; $C: (2-3,\\; 4-3) = (-1, 1)$.",
+          "formula": "\\operatorname{sim}(A, B) = \\frac{1(1) + (-1)(-1)}{\\sqrt{1^2+(-1)^2}\\sqrt{1^2+(-1)^2}} = \\frac{2}{2} = +1, \\qquad \\operatorname{sim}(A, C) = \\frac{1(-1) + (-1)(1)}{\\sqrt{2}\\sqrt{2}} = \\frac{-2}{2} = -1"
+        },
+        {
+          "section": "Câu (c) — Dự đoán điểm đánh giá p_AZ",
+          "lead": "Thay vào công thức User-User CF có trị tuyệt đối ở mẫu",
+          "text": "Cả B (cùng sở thích, $\\operatorname{sim}=+1$, chấm Z cao hơn trung bình $+1$) và C (ngược sở thích, $\\operatorname{sim}=-1$, chấm Z thấp hơn trung bình $-1$) đều đồng thuận đẩy dự đoán của A cho Z lên mức tối đa **5,0**.",
+          "formula": "p_{AZ} = \\bar{r}_A + \\frac{\\operatorname{sim}(A,B)(r_{BZ}-\\bar{r}_B) + \\operatorname{sim}(A,C)(r_{CZ}-\\bar{r}_C)}{|\\operatorname{sim}(A,B)| + |\\operatorname{sim}(A,C)|} = 4 + \\frac{1(4-3) + (-1)(2-3)}{|1| + |-1|} = 4 + \\frac{2}{2} = 5{,}0"
+        }
+      ]
+    },
+    {
+      "id": "tc-c6-04",
+      "revision": 1,
+      "code": "6.4",
+      "area": "theory-calc",
+      "chapter": 6,
+      "title": "Hệ thống gợi ý phim Việt Nam dựa trên nội dung (Content-Based Filtering)",
+      "prompt": "Cho bảng thông tin 4 bộ phim Việt Nam (Em chưa 18, Cô gái đến từ hôm qua, Trạng Quỳnh, Lời nguyền huyết ngải) với các thuộc tính Thể loại, Đạo diễn, Diễn viên, Mô tả và Ma trận Rating của 6 người dùng A–F (F chưa đánh giá).\nTrình bày cách xây dựng hệ khuyến nghị dựa trên nội dung (Content-Based): biểu diễn hồ sơ phim, điền rating người dùng F, tính độ tương đồng Cosine giữa các phim và gợi ý top-K phim cho người dùng F.",
+      "promptTable": {
+        "headers": [
+          "Tên phim",
+          "Thể loại",
+          "Đạo diễn",
+          "Diễn viên"
+        ],
+        "rows": [
+          [
+            "Em chưa 18",
+            "Hài hước, Tình cảm",
+            "Lê Thanh Sơn",
+            "Kaity Nguyễn, Kiều Minh Tuấn"
+          ],
+          [
+            "Cô gái đến từ hôm qua",
+            "Tâm lý, Tình cảm",
+            "Phan Gia Nhật Linh",
+            "Hoàng Yến, Jun Phạm"
+          ],
+          [
+            "Trạng Quỳnh",
+            "Hài hước, Dân gian",
+            "Đức Thịnh",
+            "Trần Quốc Anh, Trấn Thành"
+          ],
+          [
+            "Lời nguyền huyết ngải",
+            "Kinh dị, Giật gân",
+            "Bùi Thạc Chuyên",
+            "Yu Dương, Thành Lộc"
+          ]
+        ]
+      },
+      "keywords": [
+        "Content-Based Filtering",
+        "TF-IDF / One-hot",
+        "Cosine Similarity",
+        "Cold-start user F"
+      ],
+      "note": "Mã nguồn Python chạy đầy đủ TF-IDF + Cosine + gợi ý Top-K phim nằm tại khu Bài code Python (Chương 6 — Bài 6.1).",
+      "steps": [
+        {
+          "section": "Bước 1 — Biểu diễn đặc trưng nội dung phim (Item Profile)",
+          "lead": "Mã hóa thể loại (One-hot) hoặc văn bản gộp (TF-IDF)",
+          "text": "Xét không gian 6 thể loại `[Hài hước, Tình cảm, Tâm lý, Dân gian, Kinh dị, Giật gân]`:\n• `Em chưa 18` ($M_1$): $(1, 1, 0, 0, 0, 0)$\n• `Cô gái đến từ hôm qua` ($M_2$): $(0, 1, 1, 0, 0, 0)$\n• `Trạng Quỳnh` ($M_3$): $(1, 0, 0, 1, 0, 0)$\n• `Lời nguyền huyết ngải` ($M_4$): $(0, 0, 0, 0, 1, 1)$"
+        },
+        {
+          "section": "Bước 2 — Tính ma trận tương đồng Cosine giữa các phim",
+          "lead": "sim(Mᵢ, Mⱼ) = (vᵢ · vⱼ) / (‖vᵢ‖ ‖vⱼ‖)",
+          "text": "Vì mỗi vector thể loại có chuẩn $\\sqrt{2}$ nên hai phim chung 1 thể loại có $\\cos = 1/2 = 0{,}5$, không chung thể loại có $\\cos = 0$:",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Ma trận tương đồng Cosine theo thể loại phim",
+              "headers": [
+                "Phim",
+                "M1 (Em chưa 18)",
+                "M2 (Cô gái...)",
+                "M3 (Trạng Quỳnh)",
+                "M4 (Lời nguyền...)"
+              ],
+              "rows": [
+                [
+                  "M1",
+                  "1.0",
+                  "0.5",
+                  "0.5",
+                  "0.0"
+                ],
+                [
+                  "M2",
+                  "0.5",
+                  "1.0",
+                  "0.0",
+                  "0.0"
+                ],
+                [
+                  "M3",
+                  "0.5",
+                  "0.0",
+                  "1.0",
+                  "0.0"
+                ],
+                [
+                  "M4",
+                  "0.0",
+                  "0.0",
+                  "0.0",
+                  "1.0"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Bước 3 — Xử lý người dùng mới F (Cold-start) và gợi ý Top-K",
+          "lead": "Điền rating ban đầu cho F và tính điểm gợi ý",
+          "text": "• **Trường hợp F chưa có đánh giá (cold-start):** Khởi tạo bằng điểm trung bình từng phim từ A–E: `Em chưa 18` $= 4{,}2$, `Cô gái đến từ hôm qua` $= 4{,}2$, `Lời nguyền huyết ngải` $= 3{,}8$, `Trạng Quỳnh` $= 3{,}0$ → Top-2 gợi ý ban đầu là **Em chưa 18** và **Cô gái đến từ hôm qua**.\n• **Khi F đã đánh giá (ví dụ F chấm Em chưa 18 = 5, còn lại chưa xem):** Tính hồ sơ người dùng $p_F$ từ phim F thích rồi tính $\\operatorname{sim}(p_F, M_j)$ → đề xuất tiếp **Cô gái đến từ hôm qua** ($0{,}5$) và **Trạng Quỳnh** ($0{,}5$) trước **Lời nguyền huyết ngải** ($0{,}0$)."
+        }
+      ]
+    },
+    {
+      "id": "tc-c6-05",
+      "revision": 1,
+      "code": "6.5",
+      "area": "theory-calc",
+      "chapter": 6,
+      "title": "User-User CF kết hợp thông tin cá nhân (đề xuất sách cho Người A)",
+      "prompt": "Cho Ma trận Rating 5 người (A–E) × 5 sách và bảng Thông tin cá nhân (Sở thích, Tuổi, Giới tính):\n1. Dự đoán xếp hạng Người A sẽ đánh giá cho Sách 3.\n2. Tính độ tương tự giữa Người A và các người dùng khác dựa trên thông tin cá nhân (Sở thích, Tuổi, Giới tính).",
+      "promptTable": {
+        "headers": [
+          "Người dùng",
+          "Sở thích",
+          "Tuổi",
+          "Giới tính",
+          "Rating (S1..S5)"
+        ],
+        "rows": [
+          [
+            "A",
+            "Khoa học",
+            "25",
+            "Nam",
+            "4, 5, -, 2, 3"
+          ],
+          [
+            "B",
+            "Trinh thám",
+            "30",
+            "Nữ",
+            "-, 5, 4, 3, -"
+          ],
+          [
+            "C",
+            "Kinh doanh",
+            "28",
+            "Nam",
+            "4, -, 3, -, 5"
+          ],
+          [
+            "D",
+            "Hài hước",
+            "22",
+            "Nữ",
+            "3, 2, 5, 4, -"
+          ],
+          [
+            "E",
+            "Khoa học",
+            "27",
+            "Nữ",
+            "-, 3, -, 5, 4"
+          ]
+        ]
+      },
+      "keywords": [
+        "User-User CF",
+        "Thông tin nhân khẩu học",
+        "Cosine kết hợp"
+      ],
+      "note": "Mã nguồn Python cài đặt đầy đủ nằm tại khu Bài code Python (Chương 6 — Bài 6.2).",
+      "steps": [
+        {
+          "section": "Ý 1 — Dự đoán xếp hạng của Người A cho Sách 3 từ Ma trận Rating",
+          "lead": "Chuẩn hóa theo trung bình người dùng & dùng Top-2 lân cận (B và C)",
+          "text": "• Từ ma trận rating đã chuẩn hóa: $\\bar{r}_A = 3{,}5$, $\\operatorname{sim}(A,B) = 0.9487$, $\\operatorname{sim}(A,C) = -0.1581$, $\\operatorname{sim}(A,D) = -0.6500$, $\\operatorname{sim}(A,E) = -0.9487$.\n• Dự đoán cho Người A với Sách 3 (dùng $k=2$ lân cận gần nhất B, C): $\\hat{r}_{A,\\text{Sách 3}} \\approx 3.6429$."
+        },
+        {
+          "section": "Ý 2 — Tính độ tương tự dựa trên thông tin cá nhân",
+          "lead": "Chuẩn hóa Min-Max cho Tuổi ∈ [22, 30] và One-hot cho Sở thích, Giới tính",
+          "text": "• Vector đặc trưng gồm: `Tuổi chuẩn hóa` $t = (\\text{Tuổi} - 22)/8$, `Giới tính Nam` ($1/0$), và khớp `Sở thích` ($1$ nếu trùng Khoa học).\n• So khớp với A (`Khoa học, 25 tuổi, Nam`):\n  - **Người E** (`Khoa học, 27, Nữ`): cùng sở thích Khoa học và gần tuổi nhất ($|\\Delta \\text{tuổi}| = 2$) → **tương tự nhất về nhân khẩu học**.\n  - **Người C** (`Kinh doanh, 28, Nam`): cùng giới tính Nam và chênh 3 tuổi → **tương tự thứ hai**.\n  - **Người D** và **Người B**: khác cả sở thích lẫn giới tính → độ tương tự thấp hơn."
+        }
+      ]
+    },
+    {
+      "id": "tc-c6-06",
+      "revision": 1,
+      "code": "6.6",
+      "area": "theory-calc",
+      "chapter": 6,
+      "title": "Lọc cộng tác dựa trên sản phẩm (Item-Item CF — 5 sản phẩm)",
+      "prompt": "Cho Ma trận Rating 5 người dùng (A–E) × 5 sản phẩm (SP1–SP5) cùng thông tin sản phẩm:\n1. Dự đoán xếp hạng mà Người D sẽ đánh giá cho Sản phẩm 2 bằng Item-Item CF.\n2. Tính toán độ tương tự giữa Sản phẩm 4 và các sản phẩm khác.",
+      "promptTable": {
+        "headers": [
+          "Người dùng",
+          "SP 1",
+          "SP 2",
+          "SP 3",
+          "SP 4",
+          "SP 5"
+        ],
+        "rows": [
+          [
+            "A",
+            "5",
+            "4",
+            "-",
+            "2",
+            "3"
+          ],
+          [
+            "B",
+            "-",
+            "3",
+            "5",
+            "4",
+            "-"
+          ],
+          [
+            "C",
+            "3",
+            "2",
+            "5",
+            "4",
+            "-"
+          ],
+          [
+            "D",
+            "4",
+            "-",
+            "3",
+            "-",
+            "5"
+          ],
+          [
+            "E",
+            "3",
+            "-",
+            "5",
+            "4",
+            "-"
+          ]
+        ]
+      },
+      "keywords": [
+        "Item-Item CF",
+        "Chuyển vị Utility Matrix",
+        "Cosine giữa sản phẩm"
+      ],
+      "note": "Mã nguồn Python cài đặt đầy đủ nằm tại khu Bài code Python (Chương 6 — Bài 6.3).",
+      "steps": [
+        {
+          "section": "Bước 1 — Chuẩn hóa theo trung bình từng sản phẩm (theo cột)",
+          "lead": "Tính r̄_i cho SP1..SP5 rồi trừ r̄_i (ô thiếu điền 0)",
+          "text": "$\\bar{r}_{SP1} = 3.75$, $\\bar{r}_{SP2} = 3.00$, $\\bar{r}_{SP3} = 4.50$, $\\bar{r}_{SP4} = 3.50$, $\\bar{r}_{SP5} = 4.00$.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Ma trận sản phẩm sau chuẩn hóa (hàng = Sản phẩm, cột = Người dùng)",
+              "headers": [
+                "Sản phẩm",
+                "r̄_i",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ],
+              "rows": [
+                [
+                  "SP1",
+                  "3.75",
+                  "1.25",
+                  "0.00",
+                  "-0.75",
+                  "0.25",
+                  "-0.75"
+                ],
+                [
+                  "SP2",
+                  "3.00",
+                  "1.00",
+                  "0.00",
+                  "-1.00",
+                  "0.00",
+                  "0.00"
+                ],
+                [
+                  "SP3",
+                  "4.50",
+                  "0.00",
+                  "0.50",
+                  "0.50",
+                  "-1.50",
+                  "0.50"
+                ],
+                [
+                  "SP4",
+                  "3.50",
+                  "-1.50",
+                  "0.50",
+                  "0.50",
+                  "0.00",
+                  "0.50"
+                ],
+                [
+                  "SP5",
+                  "4.00",
+                  "-1.00",
+                  "0.00",
+                  "0.00",
+                  "1.00",
+                  "0.00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Ý 1 — Dự đoán Người D đánh giá Sản phẩm 2",
+          "lead": "Hai sản phẩm tương đồng nhất với SP2 mà D đã đánh giá: SP1 và SP3",
+          "text": "• Độ tương đồng với SP2: $\\operatorname{sim}(\\text{SP2}, SP1) = 0.8528$, $\\operatorname{sim}(\\text{SP2}, SP3) = -0.2041$, $\\operatorname{sim}(\\text{SP2}, SP4) = -0.8165$, $\\operatorname{sim}(\\text{SP2}, SP5) = -0.5000$.\n• Người D đã đánh giá SP1 (4), SP3 (3), SP5 (5). Chọn Top-2 sản phẩm tương đồng nhất với SP2 là **SP1** và **SP3**:",
+          "formula": "\\hat{r}_{D,\\text{SP2}} = 3.00 + \\frac{(0.8528)(0.25) + (-0.2041)(-1.50)}{|0.8528| + |-0.2041|} \\approx 3.4914"
+        },
+        {
+          "section": "Ý 2 — Độ tương tự giữa Sản phẩm 4 và các sản phẩm khác",
+          "lead": "Cosine trên vector sản phẩm đã chuẩn hóa",
+          "text": "• Kết quả: $\\operatorname{sim}(\\text{SP4}, SP1) = -0.9139$, $\\operatorname{sim}(\\text{SP4}, SP2) = -0.8165$, $\\operatorname{sim}(\\text{SP4}, SP3) = 0.2500$, $\\operatorname{sim}(\\text{SP4}, SP5) = 0.6124$.\n• Nhận xét: Dựa trên hành vi đánh giá, SP4 có độ tương đồng dương cao nhất với **SP3** ($+0{,}7746$), ngược chiều rõ rệt với **SP1** và **SP2** (những người thích SP1/SP2 lại chấm SP4 thấp). Nếu xét thêm thuộc tính sản phẩm, SP4 cùng nhóm `Điện tử` với SP1."
+        }
+      ]
+    },
+    {
+      "id": "py-c1-01",
+      "revision": 1,
+      "code": "1.1",
+      "area": "python",
+      "chapter": 1,
+      "title": "Vẽ đồ thị phân phối chuẩn thời gian sử dụng pin laptop N(260; 50²)",
+      "prompt": "Thời gian sử dụng pin cho máy tính xách tay có phân phối chuẩn N(μ = 260, σ = 50) (phút). Viết chương trình Python tính P(X > 240), phân vị 5% (P ≥ 95%) và vẽ đồ thị mật độ của phân phối chuẩn trên.",
+      "keywords": [
+        "scipy.stats.norm",
+        "matplotlib",
+        "Phân phối chuẩn",
+        "pdf / sf / ppf"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Chương trình Python đầy đủ",
+          "lead": "Dùng numpy, scipy.stats.norm và matplotlib.pyplot",
+          "text": "Hàm `norm.pdf` tính mật độ xác suất, `norm.sf(240, mu, sigma)` tính $P(X > 240)$ và `norm.ppf(0.05, mu, sigma)` tìm ngưỡng tối thiểu ứng với xác suất đạt 95%.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (numpy + scipy + matplotlib)",
+              "content": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.stats import norm\n\nmu, sigma = 260, 50\np_gt_4h = norm.sf(240, loc=mu, scale=sigma)      # P(X > 240)\nt_min_95 = norm.ppf(0.05, loc=mu, scale=sigma)   # P(X >= t) = 0.95\nprint(f'P(X > 240) = {p_gt_4h:.4f}')\nprint(f'Thoi gian toi thieu (95%) = {t_min_95:.2f} phut')\n\nx = np.linspace(mu - 3.5*sigma, mu + 3.5*sigma, 400)\ny = norm.pdf(x, loc=mu, scale=sigma)\nplt.plot(x, y, label='N(260, 50^2)')\nplt.fill_between(x, y, where=(x >= 240), alpha=0.4, label='P(X > 240)')\nplt.axvline(mu, linestyle='--', color='black', label='mu = 260')\nplt.title('Phan phoi chuan thoi gian su dung pin N(260, 50^2)')\nplt.xlabel('Thoi gian (phut)')\nplt.ylabel('Mat do xac suat f(x)')\nplt.grid(True)\nplt.legend()\nplt.show()"
+            },
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch1_battery_normal.png",
+              "caption": "Hình kết quả chạy thực tế: Đường cong mật độ N(260, 50²) và miền P(X > 240) ≈ 0.6554."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c1-02",
+      "revision": 1,
+      "code": "1.2",
+      "area": "python",
+      "chapter": 1,
+      "title": "Kiểm nghiệm Python: Khoảng tin cậy 95% bóng đèn TV (đã biết σ, n = 15)",
+      "prompt": "Viết chương trình Python kiểm nghiệm khoảng tin cậy 95% cho tuổi thọ trung bình bóng đèn TV với σ = 500, n = 15, x̄ = 8900 giờ.",
+      "keywords": [
+        "scipy.stats.norm.interval",
+        "Khoảng tin cậy đã biết σ"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python và kết quả chạy kiểm nghiệm",
+          "lead": "Cài đặt bằng thư viện scipy.stats",
+          "text": "Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python",
+              "content": "import math\nfrom scipy.stats import norm\n\nx_bar, sigma, n = 8900, 500, 15\nse = sigma / math.sqrt(n)\nlow, high = norm.interval(0.95, loc=x_bar, scale=se)\nprint(f'KTC 95% (z): ({low:.2f}, {high:.2f}) gio')"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "KTC 95% (z): (8646.97, 9153.03) gio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c1-03",
+      "revision": 1,
+      "code": "1.3",
+      "area": "python",
+      "chapter": 1,
+      "title": "Kiểm nghiệm Python: Khoảng tin cậy 95% phân phối Student (n = 25)",
+      "prompt": "Viết chương trình Python kiểm nghiệm khoảng tin cậy 95% cho kỳ vọng tổng thể chuẩn với mẫu n = 25, x̄ = 15, s = 3.",
+      "keywords": [
+        "scipy.stats.t.interval",
+        "Phân phối Student"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python và kết quả chạy kiểm nghiệm",
+          "lead": "Cài đặt bằng thư viện scipy.stats",
+          "text": "Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python",
+              "content": "import math\nfrom scipy.stats import t\n\nx_bar, s, n = 15, 3, 25\nse = s / math.sqrt(n)\nlow, high = t.interval(0.95, df=n-1, loc=x_bar, scale=se)\nprint(f'KTC 95% (t, df={n-1}): ({low:.4f}, {high:.4f})')"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "KTC 95% (t, df=24): (13.7617, 16.2383)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c1-04",
+      "revision": 1,
+      "code": "1.4",
+      "area": "python",
+      "chapter": 1,
+      "title": "Kiểm nghiệm Python: Khoảng tin cậy 95% mẫu lớn bóng đèn TV (n = 100)",
+      "prompt": "Viết chương trình Python kiểm nghiệm khoảng tin cậy 95% cho tuổi thọ trung bình bóng đèn TV với n = 100, x̄ = 8900, s = 500.",
+      "keywords": [
+        "scipy.stats.norm.interval",
+        "scipy.stats.t.interval",
+        "Mẫu lớn"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python và kết quả chạy kiểm nghiệm",
+          "lead": "Cài đặt bằng thư viện scipy.stats",
+          "text": "Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python",
+              "content": "import math\nfrom scipy.stats import norm, t\n\nx_bar, s, n = 8900, 500, 100\nse = s / math.sqrt(n)\nprint('KTC 95% (z):', tuple(round(v, 2) for v in norm.interval(0.95, loc=x_bar, scale=se)))\nprint('KTC 95% (t):', tuple(round(v, 2) for v in t.interval(0.95, df=n-1, loc=x_bar, scale=se)))"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "KTC 95% (z): (8802.00, 8998.00)\nKTC 95% (t): (8800.79, 8999.21)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c1-05",
+      "revision": 1,
+      "code": "1.5",
+      "area": "python",
+      "chapter": 1,
+      "title": "Kiểm nghiệm Python: Kiểm định phía trái trọng lượng sản phẩm (n = 121)",
+      "prompt": "Viết chương trình Python kiểm định giả thuyết H₀: μ = 6, H₁: μ < 6 với n = 121, x̄ = 5,975, s² = 5,7596 ở mức ý nghĩa α = 5%.",
+      "keywords": [
+        "Kiểm định Z phía trái",
+        "p-value",
+        "scipy.stats.norm"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python và kết quả chạy kiểm nghiệm",
+          "lead": "Cài đặt bằng thư viện scipy.stats",
+          "text": "Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python",
+              "content": "import math\nfrom scipy.stats import norm\n\nmu0, x_bar, s2, n, alpha = 6.0, 5.975, 5.7596, 121, 0.05\ns = math.sqrt(s2)\nz_stat = (x_bar - mu0) / (s / math.sqrt(n))\np_val = norm.cdf(z_stat)  # kiểm định phía trái\nprint(f'z = {z_stat:.4f}, p-value = {p_val:.4f}')\nprint('Bac bo H0' if p_val < alpha else 'Chua du co so bac bo H0')"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "z = -0.1146, p-value = 0.4544\nChua du co so bac bo H0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c1-06",
+      "revision": 1,
+      "code": "1.6",
+      "area": "python",
+      "chapter": 1,
+      "title": "Kiểm nghiệm Python: Kiểm định t một mẫu cho 16 vườn hạt giống",
+      "prompt": "Viết chương trình Python dùng scipy.stats.ttest_1samp kiểm định năng suất trung bình 16 vườn thí nghiệm so với μ₀ = 21,5 tạ/ha (α = 5%).",
+      "keywords": [
+        "scipy.stats.ttest_1samp",
+        "Kiểm định hai phía"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python và kết quả chạy kiểm nghiệm",
+          "lead": "Cài đặt bằng thư viện scipy.stats",
+          "text": "Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python",
+              "content": "from scipy.stats import ttest_1samp\n\ndata = [19.2, 18.7, 22.4, 20.3, 16.8, 25.1, 17.0, 15.8,\n        21.0, 18.6, 23.7, 24.1, 23.4, 19.8, 21.7, 18.9]\nt_stat, p_val = ttest_1samp(data, popmean=21.5)\nprint(f't = {t_stat:.4f}, p-value = {p_val:.4f}')\nprint('Bac bo H0' if p_val < 0.05 else 'Chua du co so bac bo H0')"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "t = -1.5626, p-value = 0.1458\nChua du co so bac bo H0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c1-07",
+      "revision": 1,
+      "code": "1.7",
+      "area": "python",
+      "chapter": 1,
+      "title": "Kiểm nghiệm Python: Kiểm định t phía phải trọng lượng gà công nghiệp",
+      "prompt": "Viết chương trình Python kiểm định giả thuyết H₀: μ = 2,8; H₁: μ > 2,8 với n = 25, x̄ = 3,2, s² = 0,25 ở mức ý nghĩa 5%.",
+      "keywords": [
+        "scipy.stats.t",
+        "Kiểm định phía phải",
+        "p-value"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python và kết quả chạy kiểm nghiệm",
+          "lead": "Cài đặt bằng thư viện scipy.stats",
+          "text": "Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python",
+              "content": "import math\nfrom scipy.stats import t\n\nmu0, x_bar, s2, n, alpha = 2.8, 3.2, 0.25, 25, 0.05\nt_stat = (x_bar - mu0) / (math.sqrt(s2) / math.sqrt(n))\nt_crit = t.ppf(1 - alpha, df=n-1)\np_val = t.sf(t_stat, df=n-1)\nprint(f't = {t_stat:.4f}, t_crit = {t_crit:.4f}, p-value = {p_val:.6f}')\nprint('Bac bo H0 -> Thuc an moi lam tang trong luong' if p_val < alpha else 'Chua bac bo H0')"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "t = 4.0000, t_crit = 1.7109, p-value = 0.000263\nBac bo H0 -> Thuc an moi lam tang trong luong"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c2-01",
+      "revision": 1,
+      "code": "2.1",
+      "area": "python",
+      "chapter": 2,
+      "title": "Chuẩn hóa Z-score và rời rạc hóa dữ liệu Arrhythmia (UCI)",
+      "prompt": "Tải dữ liệu Arrhythmia từ UCI Machine Learning Repository. Chuẩn hóa các thuộc tính số để có trung bình bằng 0 và độ lệch chuẩn bằng 1. Rời rạc hóa mỗi thuộc tính số thành: (a) 10 đoạn độ rộng bằng nhau (equal-width) và (b) 10 đoạn độ sâu bằng nhau (equal-depth).",
+      "keywords": [
+        "StandardScaler",
+        "Equal-width (pd.cut)",
+        "Equal-depth (pd.qcut)",
+        "UCI Arrhythmia"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Chương trình Python đầy đủ",
+          "lead": "Xử lý giá trị thiếu \"?\", chuẩn hóa Z-score và rời rạc hóa 10 bin",
+          "text": "Dùng `pandas` tải dữ liệu từ UCI, thay `?` bằng `NaN` và điền trung bình cột, chuẩn hóa bằng `StandardScaler` (Z-score), sau đó dùng `pd.cut(..., bins=10)` cho equal-width và `pd.qcut(..., q=10, duplicates=\"drop\")` cho equal-depth.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (pandas + scikit-learn)",
+              "content": "import pandas as pd\nimport numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\n# 1. Tải dữ liệu Arrhythmia từ UCI (giá trị thiếu ký hiệu '?')\nurl = 'https://archive.ics.uci.edu/ml/machine-learning-databases/arrhythmia/arrhythmia.data'\ndf = pd.read_csv(url, header=None, na_values='?')\n\n# Tách các thuộc tính số (bỏ cột nhãn cuối cùng)\nX = df.iloc[:, :-1].apply(pd.to_numeric, errors='coerce')\nX = X.fillna(X.mean())\n\n# 2. Chuẩn hóa Z-score (trung bình = 0, độ lệch chuẩn = 1)\nscaler = StandardScaler()\nX_scaled = pd.DataFrame(scaler.fit_transform(X), columns=X.columns)\n\n# 3a. Rời rạc hóa 10 đoạn độ rộng bằng nhau (Equal-Width)\nX_eq_width = X_scaled.apply(lambda col: pd.cut(col, bins=10, labels=False) if col.nunique() > 1 else 0)\n\n# 3b. Rời rạc hóa 10 đoạn độ sâu/tần suất bằng nhau (Equal-Depth)\nX_eq_depth = X_scaled.apply(lambda col: pd.qcut(col, q=10, labels=False, duplicates='drop') if col.nunique() > 1 else 0)\n\nprint('Shape:', X_scaled.shape)\nprint('Mean (first 3 cols):', X_scaled.iloc[:, :3].mean().round(4).to_dict())\nprint('Std  (first 3 cols):', X_scaled.iloc[:, :3].std(ddof=0).round(4).to_dict())\nprint(X_eq_width.iloc[:5, :5])\nprint(X_eq_depth.iloc[:5, :5])"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c2-02",
+      "revision": 1,
+      "code": "2.2",
+      "area": "python",
+      "chapter": 2,
+      "title": "Tính Q1, Q2, Q3, IQR và vẽ biểu đồ hộp (Boxplot) bằng Python",
+      "prompt": "Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Viết chương trình Python tính Q1, Q2, Q3, IQR, xác định giá trị ngoại lai và vẽ minh họa bằng biểu đồ hộp.",
+      "keywords": [
+        "matplotlib.pyplot.boxplot",
+        "numpy.percentile",
+        "IQR",
+        "Outlier"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Chương trình Python và hình kết quả",
+          "lead": "Tính tứ phân vị và vẽ biểu đồ hộp ngang với matplotlib",
+          "text": "Chương trình tính $Q_1=236, Q_2=278, Q_3=301, \\mathrm{IQR}=65$, hai ngưỡng $[138{,}5;\\; 398{,}5]$ và vẽ biểu đồ hộp xác nhận không có điểm ngoại lai.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (numpy + matplotlib)",
+              "content": "import numpy as np\nimport matplotlib.pyplot as plt\n\ndata = [199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371]\nq1, q2, q3 = np.percentile(data, [25, 50, 75])\niqr = q3 - q1\nlower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr\noutliers = [x for x in data if x < lower or x > upper]\nprint(f'Q1={q1}, Q2={q2}, Q3={q3}, IQR={iqr}')\nprint(f'Khoang hop le: [{lower}, {upper}], Ngoai lai: {outliers}')\n\nplt.boxplot(data, vert=False)\nplt.title('Bieu do hop day 11 so lieu')\nplt.xlabel('Gia tri')\nplt.grid(True, axis='x')\nplt.show()"
+            },
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch2_bp11.png",
+              "caption": "Biểu đồ hộp sinh từ đoạn mã Python trên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c3-01",
+      "revision": 1,
+      "code": "3.1",
+      "area": "python",
+      "chapter": 3,
+      "title": "Vẽ đồ thị đường dân số thế giới 2016–2025 (HK1 2025–2026)",
+      "prompt": "Biết rằng dân số thế giới năm 2016 là 7,43 tỷ người; năm 2020 là 7,79 tỷ người; năm 2022 là 8,02 tỷ người; năm 2023 là 8,09 tỷ người; năm 2024 là 8,16 tỷ người và năm 2025 là 8,2 tỷ người.\nViết chương trình bằng Python thực hiện các yêu cầu sau:\n- Vẽ đồ thị đường biểu diễn dân số theo thời gian.\n- Gắn nhãn trục X là \"Năm\" và trục Y là \"Population (tỷ người)\".\n- Thêm tiêu đề \"Thay đổi dân số thế giới theo năm\".\n- Đánh dấu các điểm dữ liệu bằng chấm tròn và nối bằng đường đứt.\n- Hiển thị lưới (grid) của đồ thị.",
+      "keywords": [
+        "matplotlib",
+        "plt.plot",
+        "marker=\"o\"",
+        "linestyle=\"--\"",
+        "plt.grid(True)"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python (Matplotlib)",
+          "lead": "Dùng plt.plot(..., marker=\"o\", linestyle=\"--\") và plt.grid(True)",
+          "text": "Lưu ý: Trong bản đề thi HK1 2025–2026 có thể ghi nhãn tiếng Anh (`\"Years\"`, `\"Population (billion people)\"`, `\"Population Change by Year\"`), chỉ cần thay đúng chuỗi trong `xlabel`, `ylabel`, `title` theo đề.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (matplotlib)",
+              "content": "import matplotlib.pyplot as plt\n\nyears = [2016, 2020, 2022, 2023, 2024, 2025]\npopulation = [7.43, 7.79, 8.02, 8.09, 8.16, 8.2]\n\nplt.plot(years, population, marker='o', linestyle='--')\nplt.xlabel('Năm')\nplt.ylabel('Population (tỷ người)')\nplt.title('Thay đổi dân số thế giới theo năm')\nplt.grid(True)\nplt.show()"
+            },
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch3_pop_world.png",
+              "caption": "Đồ thị đường chấm tròn – nét đứt có lưới sinh từ đoạn mã trên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c3-02",
+      "revision": 1,
+      "code": "3.2",
+      "area": "python",
+      "chapter": 3,
+      "title": "Vẽ đồ thị đường tăng trưởng dân số 2010–2022 (Đề thi mẫu)",
+      "prompt": "Cho dữ liệu về dân số và thời gian như sau:\nyears = [2010, 2012, 2014, 2016, 2018, 2020, 2022]\npopulation = [1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1]\nViết chương trình trong Python thực hiện:\n- Vẽ đồ thị đường biểu diễn dân số theo thời gian.\n- Gắn nhãn trục X là \"Năm\" và trục Y là \"Dân số (triệu người)\".\n- Thêm tiêu đề \"Tăng trưởng dân số qua các năm\".\n- Đánh dấu các điểm dữ liệu bằng chấm tròn và nối bằng đường liền.",
+      "keywords": [
+        "matplotlib",
+        "plt.plot",
+        "marker=\"o\"",
+        "linestyle=\"-\""
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python (Matplotlib)",
+          "lead": "Dùng plt.plot(years, population, marker=\"o\", linestyle=\"-\")",
+          "text": "Đặt `marker=\"o\"` cho chấm tròn và `linestyle=\"-\"` (hoặc định dạng rút gọn `\"o-\"`) cho đường liền.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (matplotlib)",
+              "content": "import matplotlib.pyplot as plt\n\nyears = [2010, 2012, 2014, 2016, 2018, 2020, 2022]\npopulation = [1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1]\n\nplt.plot(years, population, marker='o', linestyle='-')\nplt.xlabel('Năm')\nplt.ylabel('Dân số (triệu người)')\nplt.title('Tăng trưởng dân số qua các năm')\nplt.show()"
+            },
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch3_pop_2010.png",
+              "caption": "Đồ thị đường chấm tròn – nét liền sinh từ đoạn mã trên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c3-03",
+      "revision": 1,
+      "code": "3.3",
+      "area": "python",
+      "chapter": 3,
+      "title": "Vẽ biểu đồ histogram mức tiêu thụ điện 20 hộ gia đình (Kỳ hè 2026)",
+      "prompt": "Mức tiêu thụ điện (kWh mỗi tháng) của 20 hộ gia đình được ghi nhận:\n120, 130, 140, 150, 160, 170, 180, 200, 210, 220, 230, 130, 140, 145, 155, 165, 175, 185, 195, 205.\nViết chương trình Python thực hiện:\n- Vẽ biểu đồ histogram thể hiện phân phối mức tiêu thụ điện của 20 hộ.\n- Gắn nhãn trục X là \"Monthly electricity consumption (kWh)\" và trục Y là \"Frequency\".\n- Thêm tiêu đề \"Distribution of Monthly Electricity Consumption\".\n- Chia histogram thành 5 bins.\n- Thêm đường viền cho mỗi cột và hiển thị lưới (grid).",
+      "keywords": [
+        "plt.hist",
+        "bins=5",
+        "edgecolor=\"black\"",
+        "plt.grid(True)"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Mã nguồn Python (Matplotlib)",
+          "lead": "Dùng plt.hist(consumption, bins=5, edgecolor=\"black\")",
+          "text": "Tham số `bins=5` chia thành 5 khoảng đều nhau, `edgecolor=\"black\"` thêm đường viền cột, và `plt.grid(True)` bật lưới.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (matplotlib)",
+              "content": "import matplotlib.pyplot as plt\n\nconsumption = [\n    120, 130, 140, 150, 160, 170, 180, 200, 210, 220,\n    230, 130, 140, 145, 155, 165, 175, 185, 195, 205\n]\n\nplt.hist(consumption, bins=5, edgecolor='black')\nplt.xlabel('Monthly electricity consumption (kWh)')\nplt.ylabel('Frequency')\nplt.title('Distribution of Monthly Electricity Consumption')\nplt.grid(True)\nplt.show()"
+            },
+            {
+              "type": "plot",
+              "path": "D:\\Study\\Thi_TTHCM\\.analysis\\khdl\\plots\\ch3_elec_hist.png",
+              "caption": "Biểu đồ histogram 5 bins có đường viền cột và lưới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c6-01",
+      "revision": 1,
+      "code": "6.1",
+      "area": "python",
+      "chapter": 6,
+      "title": "Code Python: Hệ khuyến nghị phim Việt Nam dựa trên nội dung (TF-IDF + Cosine)",
+      "prompt": "Viết chương trình Python xây dựng hệ thống khuyến nghị phim Việt Nam dựa trên nội dung (Content-Based Filtering) dùng TF-IDF và Cosine Similarity để tính độ tương đồng giữa 4 bộ phim và gợi ý Top-K phim cho người dùng F.",
+      "keywords": [
+        "TfidfVectorizer",
+        "cosine_similarity",
+        "Content-Based",
+        "Top-K"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Chương trình Python hoàn chỉnh",
+          "lead": "Dùng pandas và scikit-learn (TfidfVectorizer + cosine_similarity)",
+          "text": "Gộp các trường nội dung (thể loại, đạo diễn, diễn viên, mô tả), vector hóa bằng TF-IDF, tính ma trận tương đồng Cosine và gợi ý Top-K cho người dùng F (có xử lý cả trường hợp F mới chưa đánh giá).",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (pandas + scikit-learn)",
+              "content": "import pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\nmovies = pd.DataFrame([\n    {'ten': 'Em chưa 18', 'noi_dung': 'Hài hước Tình cảm Lê Thanh Sơn Kaity Nguyễn Kiều Minh Tuấn tuổi teen'},\n    {'ten': 'Cô gái đến từ hôm qua', 'noi_dung': 'Tâm lý Tình cảm Phan Gia Nhật Linh Hoàng Yến Jun Phạm quá khứ'},\n    {'ten': 'Trạng Quỳnh', 'noi_dung': 'Hài hước Dân gian Đức Thịnh Trần Quốc Anh Trấn Thành phiêu lưu'},\n    {'ten': 'Lời nguyền huyết ngải', 'noi_dung': 'Kinh dị Giật gân Bùi Thạc Chuyên Yu Dương Thành Lộc ám ảnh'},\n])\n\ntfidf = TfidfVectorizer()\nX = tfidf.fit_transform(movies['noi_dung'])\nsim_df = pd.DataFrame(cosine_similarity(X), index=movies['ten'], columns=movies['ten'])\nprint('Ma tran tuong dong Cosine:\\n', sim_df.round(3))\n\n# Giả sử người dùng F thích 'Em chưa 18' (5 điểm) -> gợi ý Top-K = 2 phim tương tự nhất\ndef recommend_for_F(liked_movie, k=2):\n    scores = sim_df[liked_movie].drop(liked_movie).sort_values(ascending=False)\n    return scores.head(k)\n\nprint('\\nTop-2 goi y cho nguoi dung F:\\n', recommend_for_F('Em chưa 18', k=2))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c6-02",
+      "revision": 1,
+      "code": "6.2",
+      "area": "python",
+      "chapter": 6,
+      "title": "Code Python: Lọc cộng tác User-User CF dự đoán xếp hạng Sách 3 cho Người A",
+      "prompt": "Viết chương trình Python cài đặt User-User Collaborative Filtering theo công thức giáo trình (chuẩn hóa ma trận rating theo trung bình người dùng, tính Cosine similarity, chọn Top-2 lân cận và dự đoán điểm Người A cho Sách 3).",
+      "keywords": [
+        "User-User CF",
+        "numpy",
+        "cosine_similarity",
+        "Top-k neighbors"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Chương trình Python và kết quả chạy",
+          "lead": "Cài đặt đúng quy trình chuẩn hóa + công thức (6.10)",
+          "text": "Chương trình cho kết quả dự đoán $\\hat{r}_{A,\\text{Sách 3}} \\approx 3.6429$, khớp hoàn toàn với kết quả tính tay.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (numpy + pandas)",
+              "content": "import numpy as np\nimport pandas as pd\n\nratings = pd.DataFrame({\n    'Sach1': [4, np.nan, 4, 3, np.nan],\n    'Sach2': [5, 5, np.nan, 2, 3],\n    'Sach3': [np.nan, 4, 3, 5, np.nan],\n    'Sach4': [2, 3, np.nan, 4, 5],\n    'Sach5': [3, np.nan, 5, np.nan, 4],\n}, index=['A', 'B', 'C', 'D', 'E'])\n\nmeans = ratings.mean(axis=1)\nnormed = ratings.sub(means, axis=0).fillna(0.0)\n\ndef cosine(u, v):\n    return float(np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v)))\n\nsims = {u: cosine(normed.loc['A'], normed.loc[u]) for u in ratings.index if u != 'A'}\n# Chọn k=2 lân cận gần nhất đã đánh giá Sach3\ncands = sorted([u for u in sims if not np.isnan(ratings.loc[u, 'Sach3'])], key=lambda u: sims[u], reverse=True)[:2]\npred = means['A'] + sum(sims[u] * normed.loc[u, 'Sach3'] for u in cands) / sum(abs(sims[u]) for u in cands)\nprint('Do tuong dong voi A:', {k: round(v, 4) for k, v in sims.items()})\nprint('Top-2 lan can:', cands, '-> Du doan r(A, Sach3) =', round(pred, 4))"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "Do tuong dong voi A: {'B': 0.9487, 'C': -0.1581, 'D': -0.6500, 'E': -0.9487}\nTop-2 lan can: ['B', 'C'] -> Du doan r(A, Sach3) = 3.6429"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-c6-03",
+      "revision": 1,
+      "code": "6.3",
+      "area": "python",
+      "chapter": 6,
+      "title": "Code Python: Lọc cộng tác Item-Item CF dự đoán Sản phẩm 2 cho Người D",
+      "prompt": "Viết chương trình Python cài đặt Item-Item Collaborative Filtering trên ma trận 5 người dùng × 5 sản phẩm để: (1) dự đoán xếp hạng Người D cho Sản phẩm 2 và (2) tính độ tương đồng giữa Sản phẩm 4 với các sản phẩm còn lại.",
+      "keywords": [
+        "Item-Item CF",
+        "Chuyển vị ma trận",
+        "Cosine similarity"
+      ],
+      "note": "",
+      "steps": [
+        {
+          "section": "Chương trình Python và kết quả chạy",
+          "lead": "Chuyển vị ma trận (hàng = sản phẩm) và áp dụng chuẩn hóa + Cosine",
+          "text": "Chương trình cho $\\hat{r}_{D,\\text{SP2}} \\approx 3.4914$ và in bảng độ tương đồng của Sản phẩm 4 với các sản phẩm khác.",
+          "blocks": [
+            {
+              "type": "code",
+              "label": "Python (numpy + pandas)",
+              "content": "import numpy as np\nimport pandas as pd\n\nR = pd.DataFrame({\n    'SP1': [5, np.nan, 3, 4, 3],\n    'SP2': [4, 3, 2, np.nan, np.nan],\n    'SP3': [np.nan, 5, 5, 3, 5],\n    'SP4': [2, 4, 4, np.nan, 4],\n    'SP5': [3, np.nan, np.nan, 5, np.nan],\n}, index=['A', 'B', 'C', 'D', 'E'])\n\nitems_df = R.T\nmeans = items_df.mean(axis=1)\nnormed = items_df.sub(means, axis=0).fillna(0.0)\ncos = lambda a, b: float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))\n\nsims_sp2 = {it: cos(normed.loc['SP2'], normed.loc[it]) for it in items_df.index if it != 'SP2'}\ncands = sorted([it for it in sims_sp2 if not np.isnan(R.loc['D', it])], key=lambda it: sims_sp2[it], reverse=True)[:2]\npred_d_sp2 = means['SP2'] + sum(sims_sp2[it] * normed.loc[it, 'D'] for it in cands) / sum(abs(sims_sp2[it]) for it in cands)\nsims_sp4 = {it: round(cos(normed.loc['SP4'], normed.loc[it]), 4) for it in items_df.index if it != 'SP4'}\nprint('Du doan r(D, SP2) =', round(pred_d_sp2, 4), 'tu', cands)\nprint('Do tuong dong cua SP4:', sims_sp4)"
+            },
+            {
+              "type": "code",
+              "label": "Kết quả chạy mẫu (Output)",
+              "content": "Du doan r(D, SP2) = 3.4914 tu ['SP1', 'SP3']\nDo tuong dong cua SP4: {'SP1': -0.9139, 'SP2': -0.8165, 'SP3': 0.2500, 'SP5': 0.6124}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "de-01",
+      "number": 1,
+      "title": "Đề 01 — Đề thi mẫu (INT14150)",
+      "subtitle": "Đề thi mẫu chính thức của bộ môn — làm chuẩn cấu trúc 5 câu × 2 điểm (90 phút)",
+      "isSample": true,
+      "durationMinutes": 90,
+      "source": "Đề thi mẫu - INT14150 - Nhập môn khoa học dữ liệu.pdf",
+      "questions": [
+        {
+          "order": 1,
+          "points": 2,
+          "chapter": 1,
+          "itemId": "tc-c1-02",
+          "label": "Câu 1 · Ước lượng khoảng tin cậy tỷ lệ & cỡ mẫu"
+        },
+        {
+          "order": 2,
+          "points": 2,
+          "chapter": 2,
+          "itemId": "tc-c2-02",
+          "label": "Câu 2 · Giá trị ngoại lai & biểu đồ hộp (12 số)"
+        },
+        {
+          "order": 3,
+          "points": 2,
+          "chapter": 3,
+          "itemId": "py-c3-02",
+          "label": "Câu 3 · Code Python vẽ đồ thị đường dân số 2010–2022"
+        },
+        {
+          "order": 4,
+          "points": 2,
+          "chapter": 4,
+          "itemId": "tc-c4-02",
+          "label": "Câu 4 · Đánh giá mô hình hồi quy MSE & MAE"
+        },
+        {
+          "order": 5,
+          "points": 2,
+          "chapter": 6,
+          "itemId": "tc-c6-02",
+          "label": "Câu 5 · Lọc cộng tác User-User CF (5 người × 5 sách)"
+        }
+      ]
+    },
+    {
+      "id": "de-02",
+      "number": 2,
+      "title": "Đề 02 — Đề thi HK1 năm học 2025–2026",
+      "subtitle": "Đề thi kết thúc học phần HK1 2025–2026 (5 câu × 2 điểm, 90 phút)",
+      "isSample": false,
+      "durationMinutes": 90,
+      "source": "2025-2026.pdf",
+      "questions": [
+        {
+          "order": 1,
+          "points": 2,
+          "chapter": 1,
+          "itemId": "tc-c1-01",
+          "label": "Câu 1 · Kiểm định trung bình chi tiêu công nhân KCN A–B"
+        },
+        {
+          "order": 2,
+          "points": 2,
+          "chapter": 2,
+          "itemId": "tc-c2-01",
+          "label": "Câu 2 · Giá trị ngoại lai & biểu đồ hộp (16 số)"
+        },
+        {
+          "order": 3,
+          "points": 2,
+          "chapter": 3,
+          "itemId": "py-c3-01",
+          "label": "Câu 3 · Code Python vẽ đồ thị đường dân số thế giới 2016–2025"
+        },
+        {
+          "order": 4,
+          "points": 2,
+          "chapter": 4,
+          "itemId": "tc-c4-01",
+          "label": "Câu 4 · Confusion Matrix & đánh giá 1000 ảnh gà/vịt/ngan"
+        },
+        {
+          "order": 5,
+          "points": 2,
+          "chapter": 6,
+          "itemId": "tc-c6-01",
+          "label": "Câu 5 · Lọc cộng tác User-User CF (4 người × 5 sản phẩm)"
+        }
+      ]
+    },
+    {
+      "id": "de-03",
+      "number": 3,
+      "title": "Đề 03 — Đề thi Kỳ hè năm học 2025–2026",
+      "subtitle": "Đề thi kết thúc học phần Kỳ hè 2025–2026 (5 câu × 2 điểm, 90 phút)",
+      "isSample": false,
+      "durationMinutes": 90,
+      "source": "De_KyHe2026.pdf",
+      "questions": [
+        {
+          "order": 1,
+          "points": 2,
+          "chapter": 2,
+          "itemId": "tc-c2-03",
+          "label": "Câu 1 · Lý thuyết PCA & ngoại lai bằng khoảng 3s (22 số)"
+        },
+        {
+          "order": 2,
+          "points": 2,
+          "chapter": 3,
+          "itemId": "py-c3-03",
+          "label": "Câu 2 · Code Python vẽ histogram tiêu thụ điện 20 hộ (5 bins)"
+        },
+        {
+          "order": 3,
+          "points": 2,
+          "chapter": 4,
+          "itemId": "tc-c4-03",
+          "label": "Câu 3 · Confusion Matrix & độ đo 200 ảnh phương tiện"
+        },
+        {
+          "order": 4,
+          "points": 2,
+          "chapter": 4,
+          "itemId": "tc-c4-04",
+          "label": "Câu 4 · Từ điển Bigrams & vector Bag-of-Bigrams"
+        },
+        {
+          "order": 5,
+          "points": 2,
+          "chapter": 6,
+          "itemId": "tc-c6-03",
+          "label": "Câu 5 · Lọc cộng tác User-User CF Pearson (3 người × 4 SP)"
+        }
+      ]
+    },
+    {
+      "id": "de-04",
+      "number": 4,
+      "title": "Đề 04 — Đề luyện tổng hợp chuẩn cấu trúc #1",
+      "subtitle": "Lắp ghép theo đúng khung Đề thi mẫu (Ch1 · Ch2 · Ch3 Python · Ch4 · Ch6)",
+      "isSample": false,
+      "durationMinutes": 90,
+      "source": "Tổng hợp từ Ngân hàng & Giáo trình",
+      "questions": [
+        {
+          "order": 1,
+          "points": 2,
+          "chapter": 1,
+          "itemId": "tc-c1-18",
+          "label": "Câu 1 · Kiểm định phía phải hệ thống xử lý hóa đơn"
+        },
+        {
+          "order": 2,
+          "points": 2,
+          "chapter": 2,
+          "itemId": "tc-c2-06",
+          "label": "Câu 2 · Phát hiện bất thường bằng khoảng 2s và 3s (11 số)"
+        },
+        {
+          "order": 3,
+          "points": 2,
+          "chapter": 3,
+          "itemId": "py-c3-01",
+          "label": "Câu 3 · Code Python vẽ đồ thị đường dân số thế giới"
+        },
+        {
+          "order": 4,
+          "points": 2,
+          "chapter": 4,
+          "itemId": "tc-c4-05",
+          "label": "Câu 4 · Đánh giá mô hình phân loại nhị phân (2000 ảnh ung thư da)"
+        },
+        {
+          "order": 5,
+          "points": 2,
+          "chapter": 6,
+          "itemId": "tc-c6-05",
+          "label": "Câu 5 · User-User CF kết hợp thông tin cá nhân"
+        }
+      ]
+    },
+    {
+      "id": "de-05",
+      "number": 5,
+      "title": "Đề 05 — Đề luyện tổng hợp chuẩn cấu trúc #2",
+      "subtitle": "Lắp ghép theo đúng khung Đề thi mẫu (Ch1 · Ch2 PCA · Ch3 Python · Ch4 BoW · Ch6 Item-CF)",
+      "isSample": false,
+      "durationMinutes": 90,
+      "source": "Tổng hợp từ Ngân hàng & Giáo trình",
+      "questions": [
+        {
+          "order": 1,
+          "points": 2,
+          "chapter": 1,
+          "itemId": "tc-c1-31",
+          "label": "Câu 1 · Ước lượng khoảng tin cậy 95% mẫu nhỏ (n = 25)"
+        },
+        {
+          "order": 2,
+          "points": 2,
+          "chapter": 2,
+          "itemId": "tc-c2-09",
+          "label": "Câu 2 · Giảm chiều dữ liệu PCA 2D → 1D"
+        },
+        {
+          "order": 3,
+          "points": 2,
+          "chapter": 3,
+          "itemId": "py-c3-03",
+          "label": "Câu 3 · Code Python vẽ biểu đồ histogram 5 bins"
+        },
+        {
+          "order": 4,
+          "points": 2,
+          "chapter": 4,
+          "itemId": "tc-c4-06",
+          "label": "Câu 4 · Từ điển & vector đặc trưng Bag-of-Words tiếng Việt"
+        },
+        {
+          "order": 5,
+          "points": 2,
+          "chapter": 6,
+          "itemId": "tc-c6-06",
+          "label": "Câu 5 · Lọc cộng tác Item-Item CF (5 sản phẩm)"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nganhang",
+      "title": "Ngân hàng bài tập Nhập môn Khoa học dữ liệu",
+      "path": "content/khoa-hoc-du-lieu/Nganhang.docx"
+    },
+    {
+      "id": "textbook",
+      "title": "Bài giảng Nhập môn Khoa học dữ liệu (PTIT)",
+      "path": "BaiGiang_NhapMonKHDL.pdf (197 trang)"
+    },
+    {
+      "id": "slides",
+      "title": "Bộ 6 slide bài giảng Chương 1–6 (EN)",
+      "path": "1_1_Introduction_EN.pdf .. 6_RecommendationSystems_EN.pdf"
+    },
+    {
+      "id": "sample-exam",
+      "title": "Đề thi mẫu INT14150 & Đề thi HK1 / Kỳ hè 2025–2026",
+      "path": "Đề thi mẫu, 2025-2026.pdf, De_KyHe2026.pdf"
+    }
+  ],
+  "coverage": {
+    "total": 72,
+    "theoryCalc": 57,
+    "python": 15,
+    "exams": 5
+  },
+  "examStructure": {
+    "durationMinutes": 90,
+    "totalQuestions": 5,
+    "pointsPerQuestion": 2,
+    "note": "Cấu trúc theo Đề thi mẫu INT14150 (90 phút, thi viết, 5 câu × 2 điểm = 10 điểm): Câu 1 Chương 1 (Xác suất/Thống kê), Câu 2 Chương 2 (Ngoại lai Boxplot/3s/PCA), Câu 3 Chương 3 (Code Python Matplotlib), Câu 4 Chương 4 (Đánh giá mô hình/Bag-of-words), Câu 5 Chương 6 (Hệ khuyến nghị User-User CF)."
+  }
+}

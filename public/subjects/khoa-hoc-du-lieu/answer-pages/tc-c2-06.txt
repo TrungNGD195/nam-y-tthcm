@@ -1,0 +1,20 @@
+Bài 2.6: Phát hiện bất thường bằng khoảng 2s và 3s (dãy 11 số)
+
+ĐỀ BÀI:
+Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Xác định bất thường của dãy số liệu trên sử dụng khoảng (x̄ - 2s, x̄ + 2s) và khoảng (x̄ - 3s, x̄ + 3s).
+
+LỜI GIẢI:
+## Bước 1 — Tính x̄ và s (n = 11)
+Tổng ∑xᵢ = 3003
+Ta có $\bar{x} = \frac{3003}{11} = 273.00$ và độ lệch chuẩn mẫu $s = \sqrt{\frac{1}{10}\sum (x_i - \bar{x})^2} \approx 48.7709$.
+Công thức: \bar{x} = 273, \qquad s \approx 48.7709
+
+## Bước 2 — Kiểm tra khoảng (x̄ - 2s, x̄ + 2s)
+Xác định giá trị nằm ngoài khoảng 4s
+Khoảng $(175.46;\; 370.54)$. Giá trị nằm ngoài khoảng này: **[371]** (vì $371 > 370.54$).
+Công thức: (\bar{x} - 2s;\; \bar{x} + 2s) = (175.4582;\; 370.5418)
+
+## Bước 3 — Kiểm tra khoảng (x̄ - 3s, x̄ + 3s)
+Xác định giá trị nằm ngoài khoảng 6s
+Khoảng $(126.69;\; 419.31)$. Mọi phần tử từ `199` đến `371` đều thuộc khoảng này $\Rightarrow$ **không có giá trị bất thường** theo quy tắc $3s$.
+Công thức: (\bar{x} - 3s;\; \bar{x} + 3s) = (126.6873;\; 419.3127)

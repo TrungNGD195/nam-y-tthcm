@@ -1,0 +1,15 @@
+Bài 4.6: Từ điển và vector đặc trưng Bag-of-Words (đoạn văn tiếng Việt)
+
+ĐỀ BÀI:
+Xác định từ điển và các vector đặc trưng của các câu văn trong đoạn văn sau bằng phương pháp "bag-of-words":
+"Trong một khu vườn rộng, có nhiều người thích những hoạt động khác nhau. Lan yêu thích việc vẽ tranh và đọc sách. An cũng thích vẽ tranh, nhưng bạn ấy không thích đọc sách. Hoa không thích vẽ tranh, nhưng bạn ấy rất thích đọc sách và chơi piano. Hoàng không hề thích cả hai hoạt động này, thay vào đó bạn ấy thích chơi thể thao và đi du lịch."
+
+LỜI GIẢI:
+## Bước 1 — Tiền xử lý và lập từ điển (tách theo đơn vị tiếng/từ đơn)
+Chuyển chữ thường, loại dấu câu → từ điển gồm 45 từ sắp xếp A–Z
+Từ điển $V$ (đánh số $1 \dots 45$): `1:an`, `2:bạn`, `3:chơi`, `4:có`, `5:cũng`, `6:cả`, `7:du`, `8:hai`, `9:hoa`, `10:hoàng`, `11:hoạt`, `12:hề`, `13:khu`, `14:khác`, `15:không`, `16:lan`, `17:lịch`, `18:một`, `19:người`, `20:nhau`, `21:nhiều`, `22:nhưng`, `23:những`, `24:này`, `25:piano`, `26:rất`, `27:rộng`, `28:sách`, `29:thao`, `30:thay`, `31:thích`, `32:thể`, `33:tranh`, `34:trong`, `35:việc`, `36:và`, `37:vào`, `38:vườn`, `39:vẽ`, `40:yêu`, `41:đi`, `42:đó`, `43:đọc`, `44:động`, `45:ấy`.
+*(Lưu ý: Nếu dùng bộ tách từ ghép tiếng Việt như `hoạt_động`, `vẽ_tranh`, `đọc_sách`, `bạn_ấy`, `thể_thao`, `du_lịch`... thì số chiều từ điển sẽ gọn hơn theo cùng nguyên tắc đếm tần suất.)*
+
+## Bước 2 — Vector đặc trưng Bag-of-Words cho 5 câu
+Mỗi câu là vector 45 chiều ghi số lần xuất hiện của từng từ trong V
+Bảng dưới liệt kê đầy đủ vector nhị phân/tần suất theo đúng thứ tự từ điển $V$ cùng các thành phần khác $0$ để dễ kiểm tra:

@@ -1,0 +1,23 @@
+Bài 6.4: Hệ thống gợi ý phim Việt Nam dựa trên nội dung (Content-Based Filtering)
+
+ĐỀ BÀI:
+Cho bảng thông tin 4 bộ phim Việt Nam (Em chưa 18, Cô gái đến từ hôm qua, Trạng Quỳnh, Lời nguyền huyết ngải) với các thuộc tính Thể loại, Đạo diễn, Diễn viên, Mô tả và Ma trận Rating của 6 người dùng A–F (F chưa đánh giá).
+Trình bày cách xây dựng hệ khuyến nghị dựa trên nội dung (Content-Based): biểu diễn hồ sơ phim, điền rating người dùng F, tính độ tương đồng Cosine giữa các phim và gợi ý top-K phim cho người dùng F.
+
+LỜI GIẢI:
+## Bước 1 — Biểu diễn đặc trưng nội dung phim (Item Profile)
+Mã hóa thể loại (One-hot) hoặc văn bản gộp (TF-IDF)
+Xét không gian 6 thể loại `[Hài hước, Tình cảm, Tâm lý, Dân gian, Kinh dị, Giật gân]`:
+• `Em chưa 18` ($M_1$): $(1, 1, 0, 0, 0, 0)$
+• `Cô gái đến từ hôm qua` ($M_2$): $(0, 1, 1, 0, 0, 0)$
+• `Trạng Quỳnh` ($M_3$): $(1, 0, 0, 1, 0, 0)$
+• `Lời nguyền huyết ngải` ($M_4$): $(0, 0, 0, 0, 1, 1)$
+
+## Bước 2 — Tính ma trận tương đồng Cosine giữa các phim
+sim(Mᵢ, Mⱼ) = (vᵢ · vⱼ) / (‖vᵢ‖ ‖vⱼ‖)
+Vì mỗi vector thể loại có chuẩn $\sqrt{2}$ nên hai phim chung 1 thể loại có $\cos = 1/2 = 0{,}5$, không chung thể loại có $\cos = 0$:
+
+## Bước 3 — Xử lý người dùng mới F (Cold-start) và gợi ý Top-K
+Điền rating ban đầu cho F và tính điểm gợi ý
+• **Trường hợp F chưa có đánh giá (cold-start):** Khởi tạo bằng điểm trung bình từng phim từ A–E: `Em chưa 18` $= 4{,}2$, `Cô gái đến từ hôm qua` $= 4{,}2$, `Lời nguyền huyết ngải` $= 3{,}8$, `Trạng Quỳnh` $= 3{,}0$ → Top-2 gợi ý ban đầu là **Em chưa 18** và **Cô gái đến từ hôm qua**.
+• **Khi F đã đánh giá (ví dụ F chấm Em chưa 18 = 5, còn lại chưa xem):** Tính hồ sơ người dùng $p_F$ từ phim F thích rồi tính $\operatorname{sim}(p_F, M_j)$ → đề xuất tiếp **Cô gái đến từ hôm qua** ($0{,}5$) và **Trạng Quỳnh** ($0{,}5$) trước **Lời nguyền huyết ngải** ($0{,}0$).

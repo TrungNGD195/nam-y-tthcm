@@ -1,0 +1,10 @@
+Bài 1.20: Xác suất hệ thống bơm ngừng hoạt động (công thức cộng)
+
+ĐỀ BÀI:
+Một hệ thống bơm trong sản xuất nông nghiệp sẽ ngừng hoạt động khi máy bơm bị hỏng hoặc các chỗ nối bị rò rỉ. Xác suất hỏng bơm là 0,07, xác suất rò rỉ là 0,1, xác suất hỏng bơm và rò rỉ là 0,03. Tính xác suất hệ thống bơm ngừng hoạt động.
+
+LỜI GIẢI:
+## Tính P(A ∪ B)
+Gọi A: hỏng bơm (0,07), B: rò rỉ (0,1), AB: cả hai (0,03)
+Hệ thống ngừng hoạt động khi xảy ra biến cố $A \cup B$.
+Công thức: P(A \cup B) = P(A) + P(B) - P(AB) = 0{,}07 + 0{,}1 - 0{,}03 = 0{,}14

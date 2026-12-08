@@ -1,0 +1,26 @@
+Bài 3.1: Vẽ đồ thị đường dân số thế giới 2016–2025 (HK1 2025–2026)
+
+ĐỀ BÀI:
+Biết rằng dân số thế giới năm 2016 là 7,43 tỷ người; năm 2020 là 7,79 tỷ người; năm 2022 là 8,02 tỷ người; năm 2023 là 8,09 tỷ người; năm 2024 là 8,16 tỷ người và năm 2025 là 8,2 tỷ người.
+Viết chương trình bằng Python thực hiện các yêu cầu sau:
+- Vẽ đồ thị đường biểu diễn dân số theo thời gian.
+- Gắn nhãn trục X là "Năm" và trục Y là "Population (tỷ người)".
+- Thêm tiêu đề "Thay đổi dân số thế giới theo năm".
+- Đánh dấu các điểm dữ liệu bằng chấm tròn và nối bằng đường đứt.
+- Hiển thị lưới (grid) của đồ thị.
+
+LỜI GIẢI:
+## Mã nguồn Python (Matplotlib)
+Dùng plt.plot(..., marker="o", linestyle="--") và plt.grid(True)
+Lưu ý: Trong bản đề thi HK1 2025–2026 có thể ghi nhãn tiếng Anh (`"Years"`, `"Population (billion people)"`, `"Population Change by Year"`), chỉ cần thay đúng chuỗi trong `xlabel`, `ylabel`, `title` theo đề.
+import matplotlib.pyplot as plt
+
+years = [2016, 2020, 2022, 2023, 2024, 2025]
+population = [7.43, 7.79, 8.02, 8.09, 8.16, 8.2]
+
+plt.plot(years, population, marker='o', linestyle='--')
+plt.xlabel('Năm')
+plt.ylabel('Population (tỷ người)')
+plt.title('Thay đổi dân số thế giới theo năm')
+plt.grid(True)
+plt.show()

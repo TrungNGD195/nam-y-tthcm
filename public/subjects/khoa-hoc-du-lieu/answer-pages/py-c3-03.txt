@@ -1,0 +1,29 @@
+Bài 3.3: Vẽ biểu đồ histogram mức tiêu thụ điện 20 hộ gia đình (Kỳ hè 2026)
+
+ĐỀ BÀI:
+Mức tiêu thụ điện (kWh mỗi tháng) của 20 hộ gia đình được ghi nhận:
+120, 130, 140, 150, 160, 170, 180, 200, 210, 220, 230, 130, 140, 145, 155, 165, 175, 185, 195, 205.
+Viết chương trình Python thực hiện:
+- Vẽ biểu đồ histogram thể hiện phân phối mức tiêu thụ điện của 20 hộ.
+- Gắn nhãn trục X là "Monthly electricity consumption (kWh)" và trục Y là "Frequency".
+- Thêm tiêu đề "Distribution of Monthly Electricity Consumption".
+- Chia histogram thành 5 bins.
+- Thêm đường viền cho mỗi cột và hiển thị lưới (grid).
+
+LỜI GIẢI:
+## Mã nguồn Python (Matplotlib)
+Dùng plt.hist(consumption, bins=5, edgecolor="black")
+Tham số `bins=5` chia thành 5 khoảng đều nhau, `edgecolor="black"` thêm đường viền cột, và `plt.grid(True)` bật lưới.
+import matplotlib.pyplot as plt
+
+consumption = [
+    120, 130, 140, 150, 160, 170, 180, 200, 210, 220,
+    230, 130, 140, 145, 155, 165, 175, 185, 195, 205
+]
+
+plt.hist(consumption, bins=5, edgecolor='black')
+plt.xlabel('Monthly electricity consumption (kWh)')
+plt.ylabel('Frequency')
+plt.title('Distribution of Monthly Electricity Consumption')
+plt.grid(True)
+plt.show()

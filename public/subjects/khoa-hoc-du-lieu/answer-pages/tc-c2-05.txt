@@ -1,0 +1,11 @@
+Bài 2.5: Công nghệ nhận diện tên cá nhân trong văn bản (NER)
+
+ĐỀ BÀI:
+Giả sử bạn có một loạt tài liệu văn bản và bạn muốn xác định tất cả các cá nhân được đề cập trong các tài liệu này. Bạn sẽ sử dụng loại công nghệ nào để đạt được mục tiêu này?
+
+LỜI GIẢI:
+## Công nghệ phù hợp
+Sử dụng Nhận diện thực thể có tên (NER — Named Entity Recognition) trong NLP
+• **Công nghệ cốt lõi:** **Named Entity Recognition (NER)** thuộc lĩnh vực Xử lý ngôn ngữ tự nhiên (NLP) / Trích xuất thông tin (Information Extraction).
+• **Cách hoạt động:** Phân tách từ (tokenization), gán nhãn từ loại (POS tagging) và phân loại các cụm từ thành các nhóm thực thể chuẩn như `PERSON` (tên cá nhân), `ORG` (tổ chức), `LOC` (địa điểm)... rồi lọc riêng nhãn `PERSON`.
+• **Công cụ/thư viện thực tế:** `spaCy`, `NLTK`, `Stanford CoreNLP`, `Underthesea` / `PhoBERT` (cho tiếng Việt), hoặc các mô hình Transformer fine-tuned cho NER.

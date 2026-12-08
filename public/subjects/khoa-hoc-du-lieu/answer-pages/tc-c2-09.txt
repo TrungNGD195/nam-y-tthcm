@@ -1,0 +1,22 @@
+Bài 2.9: Áp dụng thuật toán PCA giảm chiều 2D → 1D (6 điểm)
+
+ĐỀ BÀI:
+Áp dụng thuật toán PCA giảm chiều (2D → 1D) cho bộ dữ liệu: x₁=(1,1), x₂=(2,2), x₃=(2,4), x₄=(4,4), x₅=(4,2), x₆=(5,5).
+
+LỜI GIẢI:
+## Bước 1 — Tâm hóa dữ liệu (trừ vector trung bình)
+Vector trung bình x̄ = (3, 3)
+• $\bar{x} = (\frac{1+2+2+4+4+5}{6},\; \frac{1+2+4+4+2+5}{6}) = (3,\; 3)$.
+• Các điểm sau khi tâm hóa $\hat{x}_i = x_i - (3,3)$: $(-2,-2), (-1,-1), (-1,1), (1,1), (1,-1), (2,2)$.
+
+## Bước 2 — Tính ma trận hiệp phương sai S
+S = (1/(n-1)) X̂ᵀ X̂ với n - 1 = 5
+Ta có $\sum \hat{x}_{i1}^2 = 12$, $\sum \hat{x}_{i2}^2 = 12$, $\sum \hat{x}_{i1}\hat{x}_{i2} = 8$.
+Công thức: S = \frac{1}{5}\begin{bmatrix}12 & 8\\ 8 & 12\end{bmatrix} = \begin{bmatrix}2{,}4 & 1{,}6\\ 1{,}6 & 2{,}4\end{bmatrix}
+
+## Bước 3 — Tìm trị riêng, vector riêng và chiếu về 1D
+λ₁ = 4,0 (giữ 83,33% phương sai) và λ₂ = 0,8
+• Phương trình đặc trưng: $(2{,}4 - \lambda)^2 - 1{,}6^2 = 0 \Rightarrow \lambda_1 = 4{,}0,\; \lambda_2 = 0{,}8$.
+• Vector riêng đơn vị ứng với $\lambda_1 = 4{,}0$: $u_1 = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}) \approx (0.7071,\; 0.7071)$.
+• Tọa độ 1D mới $z_i = u_1^T \hat{x}_i$: $z_1=-2.828$, $z_2=-1.414$, $z_3=0.000$, $z_4=1.414$, $z_5=0.000$, $z_6=2.828$.
+Công thức: z_i = \frac{\hat{x}_{i1} + \hat{x}_{i2}}{\sqrt{2}} \;\Rightarrow\; Z = (-2\sqrt{2},\; -\sqrt{2},\; 0,\; \sqrt{2},\; 0,\; 2\sqrt{2})

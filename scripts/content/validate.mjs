@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import katex from 'katex';
 import { validateSolutions } from './xu-ly-anh/validate.mjs';
+import { validateKhdl } from './khoa-hoc-du-lieu/validate.mjs';
 
 export function validateBank(bank, subject, assetExists = () => true) {
   assert.equal(bank.subjectId,subject.id,'Bank belongs to another subject');
@@ -94,6 +95,12 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     if(subject.learningMode==='solutions'){
       assert.equal(subject.status,'ready');
       const data=JSON.parse(readFileSync(new URL(`src/subjects/${subject.id}/solutions.json`,root),'utf8'));
+      if(subject.solutionPresentation==='khdl-documents'){
+        data.documents=JSON.parse(readFileSync(new URL(`src/subjects/${subject.id}/documents.json`,root),'utf8'));
+        validateKhdl(data,subject,asset=>existsSync(new URL('public/'+asset,root)));
+        console.log(`${subject.name}: ${data.items.length} solved items (${data.coverage.theoryCalc} theory/calc, ${data.coverage.python} python), ${data.exams.length} exams.`);
+        continue;
+      }
       if(subject.solutionPresentation==='documents')data.documents=JSON.parse(readFileSync(new URL(`src/subjects/${subject.id}/documents.json`,root),'utf8'));
       validateSolutions(data,subject,asset=>existsSync(new URL('public/'+asset,root)));
       console.log(`${subject.name}: ${data.items.length} solved items, ${data.chapters.length} chapter groups.`);

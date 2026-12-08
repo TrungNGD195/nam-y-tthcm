@@ -1,0 +1,1681 @@
+{
+  "subjectId": "khoa-hoc-du-lieu",
+  "version": "2026.12.08-khdl-1",
+  "book": {
+    "src": "subjects/khoa-hoc-du-lieu/answer-pages/khoa-hoc-du-lieu-loi-giai.pdf",
+    "pages": 74,
+    "sha256": "16c386934975cbe54f342ac009391f0c4f6d776815a896b2c53617c41b4bcffa"
+  },
+  "items": {
+    "tc-c1-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-01-q1.png",
+          "width": 1240,
+          "height": 543,
+          "pdfPage": 1,
+          "sha256": "c1071619ec1ce50d503cf956a1523c3d44b946ca092c519f99f8e794de7f8d8b"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-01-p1.png",
+          "width": 1240,
+          "height": 1140,
+          "pdfPage": 1,
+          "sha256": "b907070f6fbdf93d5df615214afaabd777e734f9bf77b98dbe478afcb9c52232"
+        }
+      ],
+      "answerStartPage": 1,
+      "answerEndPage": 1,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-01.txt"
+    },
+    "tc-c1-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-02-q1.png",
+          "width": 1240,
+          "height": 432,
+          "pdfPage": 2,
+          "sha256": "cd176f4f75e4bb0d0f13d275712de0d2d91a9489e2602f3077a6794cc823692d"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-02-p1.png",
+          "width": 1240,
+          "height": 1170,
+          "pdfPage": 2,
+          "sha256": "4af6b5ce82f7f21df793b563110d623c52e40e91774095ff102caf771819bddd"
+        }
+      ],
+      "answerStartPage": 2,
+      "answerEndPage": 2,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-02.txt"
+    },
+    "tc-c1-03": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-03-q1.png",
+          "width": 1240,
+          "height": 506,
+          "pdfPage": 3,
+          "sha256": "067b11c2310f5a5a9c7eed038102a435a3f03b22853e482dc270223e7c88727c"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-03-p1.png",
+          "width": 1240,
+          "height": 932,
+          "pdfPage": 3,
+          "sha256": "5b9cedf17a131cf1f719501975abce6c61ba6ee6aa7627dd4e408609b494c378"
+        }
+      ],
+      "answerStartPage": 3,
+      "answerEndPage": 3,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-03.txt"
+    },
+    "tc-c1-04": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-04-q1.png",
+          "width": 1240,
+          "height": 424,
+          "pdfPage": 4,
+          "sha256": "7e8e06ff0d82a5e8e51d24583ef2faf5ce8c8b20c2d672582c6768c7ade8c14f"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-04-p1.png",
+          "width": 1240,
+          "height": 687,
+          "pdfPage": 4,
+          "sha256": "1c13fcbb72f2aca6df559990081b5d47033704bbb232f8e2197209b71100359c"
+        }
+      ],
+      "answerStartPage": 4,
+      "answerEndPage": 4,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-04.txt"
+    },
+    "tc-c1-05": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-05-q1.png",
+          "width": 1240,
+          "height": 424,
+          "pdfPage": 5,
+          "sha256": "5c394a20f19c7a37911a1dcb45c1131ed398bef403d6a46bdee203418e7ea290"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-05-p1.png",
+          "width": 1240,
+          "height": 929,
+          "pdfPage": 5,
+          "sha256": "719990a3e3de6f98486ecdefe907128ce03f92c56256eaeeb17371fcf7d28a16"
+        }
+      ],
+      "answerStartPage": 5,
+      "answerEndPage": 5,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-05.txt"
+    },
+    "tc-c1-06": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-06-q1.png",
+          "width": 1240,
+          "height": 520,
+          "pdfPage": 6,
+          "sha256": "6fce25d45180794cd265b262e118ce7c72591603e54057f4f97f77c8d5b88071"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-06-p1.png",
+          "width": 1240,
+          "height": 767,
+          "pdfPage": 6,
+          "sha256": "7afa1b0899c08048b4b83c5c580d5ef7768bc094b7d6fec99eb846f3fe96df18"
+        }
+      ],
+      "answerStartPage": 6,
+      "answerEndPage": 6,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-06.txt"
+    },
+    "tc-c1-07": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-07-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 7,
+          "sha256": "a50a2d9f5eab8242f81eb342fd3e85148bea57bbebfd100a46414d4858f40874"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-07-p1.png",
+          "width": 1240,
+          "height": 836,
+          "pdfPage": 7,
+          "sha256": "e8c61e35ad4af9b85b46c3cbf0cb015f73db73864edeb31ca147e5a6bc7ae74d"
+        }
+      ],
+      "answerStartPage": 7,
+      "answerEndPage": 7,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-07.txt"
+    },
+    "tc-c1-08": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-08-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 8,
+          "sha256": "a3856bf83ca175ba2d37a6e5d428c6271b6fccc624abcbf390ea8bc109cba4a5"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-08-p1.png",
+          "width": 1240,
+          "height": 526,
+          "pdfPage": 8,
+          "sha256": "c95e244217447f670cba94234eb13a1ef8350f9902ca2c9bd158919f03d5ce5f"
+        }
+      ],
+      "answerStartPage": 8,
+      "answerEndPage": 8,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-08.txt"
+    },
+    "tc-c1-09": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-09-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 9,
+          "sha256": "0f133ab08c876e2283ebc373293837adba1e2dbc87a5d0d12f3775bf5e1fcbf3"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-09-p1.png",
+          "width": 1240,
+          "height": 607,
+          "pdfPage": 9,
+          "sha256": "20f53637e8fe52818918f536e6b3534c8c2bae4df7e14efaeb23480df444f29b"
+        }
+      ],
+      "answerStartPage": 9,
+      "answerEndPage": 9,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-09.txt"
+    },
+    "tc-c1-10": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-10-q1.png",
+          "width": 1240,
+          "height": 432,
+          "pdfPage": 10,
+          "sha256": "4ee27704cc50c522c200ded225ccbe0d42ed817eaad3ca666f207622c65b295c"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-10-p1.png",
+          "width": 1240,
+          "height": 800,
+          "pdfPage": 10,
+          "sha256": "c742e9fc8391166972c8f73d44f086adb8c362d1d4ea3c9e593a720996dfec50"
+        }
+      ],
+      "answerStartPage": 10,
+      "answerEndPage": 10,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-10.txt"
+    },
+    "tc-c1-11": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-11-q1.png",
+          "width": 1240,
+          "height": 537,
+          "pdfPage": 11,
+          "sha256": "9b25f4ebbb4c31d4cc6e4e60a69d486199bd22a086e1c8b02f0544bdc05f6bdf"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-11-p1.png",
+          "width": 1240,
+          "height": 1167,
+          "pdfPage": 11,
+          "sha256": "4824b9030df71192bdaa733df6f3554d0a06ebf2c302d1778a6b0c70cf4dc6f7"
+        }
+      ],
+      "answerStartPage": 11,
+      "answerEndPage": 11,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-11.txt"
+    },
+    "tc-c1-12": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-12-q1.png",
+          "width": 1240,
+          "height": 473,
+          "pdfPage": 12,
+          "sha256": "ffe95f2b491ee2f35c4acc5eb0148ae13605856fd93f00d250a1d6dc019c98de"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-12-p1.png",
+          "width": 1240,
+          "height": 942,
+          "pdfPage": 12,
+          "sha256": "2040bde4296329afa7d6c723c744f5a1542f51d6ad1cfd3a0b086f76f6ba1c70"
+        }
+      ],
+      "answerStartPage": 12,
+      "answerEndPage": 12,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-12.txt"
+    },
+    "tc-c1-13": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-13-q1.png",
+          "width": 1240,
+          "height": 432,
+          "pdfPage": 13,
+          "sha256": "2f3d1eec0d86a8aca37c0428708c7a3528ae65c6dd880702384eb0a5418acd54"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-13-p1.png",
+          "width": 1240,
+          "height": 847,
+          "pdfPage": 13,
+          "sha256": "67964685c79af4636635d0583788530b970d3b3c880a755f5bcda9d28273d746"
+        }
+      ],
+      "answerStartPage": 13,
+      "answerEndPage": 13,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-13.txt"
+    },
+    "tc-c1-14": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-14-q1.png",
+          "width": 1240,
+          "height": 390,
+          "pdfPage": 14,
+          "sha256": "95267876dc39349c2227d2375e0568c508f394f8c5fb9500f2718b2c1261f091"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-14-p1.png",
+          "width": 1240,
+          "height": 765,
+          "pdfPage": 14,
+          "sha256": "06d7616bf6328d6d8c274c8bdb94d3d2dd80a6b7312602db7b564f1544942c25"
+        }
+      ],
+      "answerStartPage": 14,
+      "answerEndPage": 14,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-14.txt"
+    },
+    "tc-c1-15": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-15-q1.png",
+          "width": 1240,
+          "height": 426,
+          "pdfPage": 15,
+          "sha256": "a09ae073bc49732dd758debd4e96247f26e591cbdec2a893f1deb78f46af703d"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-15-p1.png",
+          "width": 1240,
+          "height": 795,
+          "pdfPage": 15,
+          "sha256": "17c7d7547e82edb2b4191bad7f9f7478d14fd76b231a0f8d9420483acff96cf8"
+        }
+      ],
+      "answerStartPage": 15,
+      "answerEndPage": 15,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-15.txt"
+    },
+    "tc-c1-16": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-16-q1.png",
+          "width": 1240,
+          "height": 420,
+          "pdfPage": 16,
+          "sha256": "9f3f9da15a52a958763738a9f9675f75c7c52bb9260dc3112a815773c6117e69"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-16-p1.png",
+          "width": 1240,
+          "height": 756,
+          "pdfPage": 16,
+          "sha256": "00aced2ea3f83403923c265ed6488d9012b362e51cdb7c0cf0789590ce7cdfa2"
+        }
+      ],
+      "answerStartPage": 16,
+      "answerEndPage": 16,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-16.txt"
+    },
+    "tc-c1-17": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-17-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 17,
+          "sha256": "fb68364379da761393f6a78c65ad4053fe354a7e5db400f5df1b24b680ebe661"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-17-p1.png",
+          "width": 1240,
+          "height": 722,
+          "pdfPage": 17,
+          "sha256": "d221eeeac2424678d6d10e910c7017315d5e10bcd9bb43f3a2f30c492f8237b8"
+        }
+      ],
+      "answerStartPage": 17,
+      "answerEndPage": 17,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-17.txt"
+    },
+    "tc-c1-18": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-18-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 18,
+          "sha256": "2daf7890aea4aa8bbcb7edb75cbef63570a4e7141b2b8aae77075fc28ad7f855"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-18-p1.png",
+          "width": 1240,
+          "height": 722,
+          "pdfPage": 18,
+          "sha256": "8253218e481823620ed6efad33a7cf4e6d89e13bb961078ea8a17918f303128e"
+        }
+      ],
+      "answerStartPage": 18,
+      "answerEndPage": 18,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-18.txt"
+    },
+    "tc-c1-19": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-19-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 19,
+          "sha256": "c811b24b135c3349824a16b97e83fad8afe2849af133d81f3aa31fbb4406fa8f"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-19-p1.png",
+          "width": 1240,
+          "height": 823,
+          "pdfPage": 19,
+          "sha256": "b0c898543b266f6a10794e95d5a0bdd4e87c7d9b7dff85e73bb4e6a5171facee"
+        }
+      ],
+      "answerStartPage": 19,
+      "answerEndPage": 19,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-19.txt"
+    },
+    "tc-c1-20": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-20-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 20,
+          "sha256": "9b0117e63ec0cf73a813ed3b8048c03642ae1fb4aca4b732a62e1fe88b473ae2"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-20-p1.png",
+          "width": 1240,
+          "height": 526,
+          "pdfPage": 20,
+          "sha256": "f796033f5ca743ad3094ab83cf2715780be5cb4258cadc013c4bdd2f68b8ef5a"
+        }
+      ],
+      "answerStartPage": 20,
+      "answerEndPage": 20,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-20.txt"
+    },
+    "tc-c1-21": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-21-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 21,
+          "sha256": "afe54f01a3a5bccd49a6be801f86114ae8b33b4c67fe41dc76a90a8917da3964"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-21-p1.png",
+          "width": 1240,
+          "height": 606,
+          "pdfPage": 21,
+          "sha256": "d8e4ee3f2e340c393838a8c59b3a40df6bcca112c46ea8f374b2acedae6de4b9"
+        }
+      ],
+      "answerStartPage": 21,
+      "answerEndPage": 21,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-21.txt"
+    },
+    "tc-c1-22": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-22-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 22,
+          "sha256": "852a5ba4f993e8088073d73ba0ac9d8f1f3a0394291ef0127166e5de07424a5e"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-22-p1.png",
+          "width": 1240,
+          "height": 526,
+          "pdfPage": 22,
+          "sha256": "8ecdb2ff0f4a42e3e4d1aa9a023fa73c52a7f2eeb69529526b909eec394f1d52"
+        }
+      ],
+      "answerStartPage": 22,
+      "answerEndPage": 22,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-22.txt"
+    },
+    "tc-c1-23": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-23-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 23,
+          "sha256": "596db65a6a742b84fa36a2941ab8ab4e48aa04bad22deb2ec749a0e9d6f74acf"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-23-p1.png",
+          "width": 1240,
+          "height": 526,
+          "pdfPage": 23,
+          "sha256": "aa6ecb8ed2aa2858db709f509f3ddb9c9bad88ec2c2a490445757de3050428d0"
+        }
+      ],
+      "answerStartPage": 23,
+      "answerEndPage": 23,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-23.txt"
+    },
+    "tc-c1-24": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-24-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 24,
+          "sha256": "233f78c9f099aeb9429607143a9d08d3ae7b032a654eb0d3365f8366631e037b"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-24-p1.png",
+          "width": 1240,
+          "height": 623,
+          "pdfPage": 24,
+          "sha256": "654a9e903b6a44b2e5cebd3a92581f5dfc784a9c13d192332aa09b499ff79ff1"
+        }
+      ],
+      "answerStartPage": 24,
+      "answerEndPage": 24,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-24.txt"
+    },
+    "tc-c1-25": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-25-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 25,
+          "sha256": "f3b503a790ac5578562fbc30a8e9107775e64bbef603209bb654f849903d8675"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-25-p1.png",
+          "width": 1240,
+          "height": 548,
+          "pdfPage": 25,
+          "sha256": "811eb284b62b655c54aa1d9825a05735a23289c490272c83d58f4a78819ae1ac"
+        }
+      ],
+      "answerStartPage": 25,
+      "answerEndPage": 25,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-25.txt"
+    },
+    "tc-c1-26": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-26-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 26,
+          "sha256": "a74c4b577ac6ee2f59ce2ccade80d0238458b4f9f86c68de4896119490781604"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-26-p1.png",
+          "width": 1240,
+          "height": 551,
+          "pdfPage": 26,
+          "sha256": "94a6208c63dc3c7205cd3e2cca8dc9f69ea151dc75f21dbfd10ac8775c848fdf"
+        }
+      ],
+      "answerStartPage": 26,
+      "answerEndPage": 26,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-26.txt"
+    },
+    "tc-c1-27": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-27-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 27,
+          "sha256": "2503976d81dd76dc4c5b8362afda16b690b145415597c012b794733897f94230"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-27-p1.png",
+          "width": 1240,
+          "height": 590,
+          "pdfPage": 27,
+          "sha256": "64d560b3ff3106c9459fe7fcd5b545f9894c25e2afffbf3ab88e77a5a545bfc7"
+        }
+      ],
+      "answerStartPage": 27,
+      "answerEndPage": 27,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-27.txt"
+    },
+    "tc-c1-28": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-28-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 28,
+          "sha256": "07419b15dbf4befa02b0872399f873c6bf2864940acffe5c708520378a947d6f"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-28-p1.png",
+          "width": 1240,
+          "height": 526,
+          "pdfPage": 28,
+          "sha256": "c850846afeb392ce9700735af9bdb38cc8ddbe679d5f6c2474c26d09b1ae00a3"
+        }
+      ],
+      "answerStartPage": 28,
+      "answerEndPage": 28,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-28.txt"
+    },
+    "tc-c1-29": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-29-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 29,
+          "sha256": "39be65aff94977cdc88c0c4d11979011eb1d6f2d1edcf264ebb3477e640abac7"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-29-p1.png",
+          "width": 1240,
+          "height": 525,
+          "pdfPage": 29,
+          "sha256": "e80a34baceaa9d87b452ff6c4dfd8bd44abba8cc7cbfb4710551b29aace99f0a"
+        }
+      ],
+      "answerStartPage": 29,
+      "answerEndPage": 29,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-29.txt"
+    },
+    "tc-c1-30": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-30-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 30,
+          "sha256": "c4a5ce772ad2fe3fc9527e8d325aef4a6644a8a0bc0919f39a4805216f725fb2"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-30-p1.png",
+          "width": 1240,
+          "height": 614,
+          "pdfPage": 30,
+          "sha256": "97050fadc6c18b2bc229a2813d7403109829807f72646d20962ef1dacf702871"
+        }
+      ],
+      "answerStartPage": 30,
+      "answerEndPage": 30,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-30.txt"
+    },
+    "tc-c1-31": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-31-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 31,
+          "sha256": "6c160d5f546f42538209c750e953dd71497cb1494b1d41949320a632cf911d9e"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-31-p1.png",
+          "width": 1240,
+          "height": 614,
+          "pdfPage": 31,
+          "sha256": "7b42280ccdd0a6bb26f24ac632b770997535debf2ce085062d5458226f931de7"
+        }
+      ],
+      "answerStartPage": 31,
+      "answerEndPage": 31,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-31.txt"
+    },
+    "tc-c1-32": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-32-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 32,
+          "sha256": "cd25e48bc951f350ddd4ebea7c7d5e02fe96d1b9b9e4ad45dad9c9be9a5b59b1"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-32-p1.png",
+          "width": 1240,
+          "height": 614,
+          "pdfPage": 32,
+          "sha256": "7279d173ae04d5f07a3299a455adec76df887451cf62ccc9ae11d2ecb63ab471"
+        }
+      ],
+      "answerStartPage": 32,
+      "answerEndPage": 32,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-32.txt"
+    },
+    "tc-c1-33": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-33-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 33,
+          "sha256": "62c29cfd3792a2b49ef1b3fdd67a7a98bbe3e8ec85b2c07336e1d8a915b48f24"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-33-p1.png",
+          "width": 1240,
+          "height": 786,
+          "pdfPage": 33,
+          "sha256": "3b20c158bcfed1ba3ab0c6e1a4f441564b3da89c90c7100696d71ca15576c689"
+        }
+      ],
+      "answerStartPage": 33,
+      "answerEndPage": 33,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-33.txt"
+    },
+    "tc-c1-34": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-34-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 34,
+          "sha256": "f4bdbd30a212f152b2f84700431daeadc1ba5faec2dbe0e927ae22e77b6d4b79"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-34-p1.png",
+          "width": 1240,
+          "height": 887,
+          "pdfPage": 34,
+          "sha256": "7dcd7c5e0df96a95a086874ebd973527f22f8a1cfd164e025453610a5711e000"
+        }
+      ],
+      "answerStartPage": 34,
+      "answerEndPage": 34,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-34.txt"
+    },
+    "tc-c1-35": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c1-35-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 35,
+          "sha256": "9897e7ddbda4b415c6fc6455735528339c6482e227aeab6e410879b93b293bc4"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-35-p1.png",
+          "width": 1240,
+          "height": 815,
+          "pdfPage": 35,
+          "sha256": "c4d387652642e7ed1ae31b963754cda28f93d293ac56fb00a6f37f84ce49aacb"
+        }
+      ],
+      "answerStartPage": 35,
+      "answerEndPage": 35,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c1-35.txt"
+    },
+    "tc-c2-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-01-q1.png",
+          "width": 1240,
+          "height": 432,
+          "pdfPage": 36,
+          "sha256": "cf0ccbdddefc350fb229cb500cee0b793dd5dcfa7b37ee5f25ae4310ddd29971"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-01-p1.png",
+          "width": 1240,
+          "height": 1648,
+          "pdfPage": 36,
+          "sha256": "ac76a735b5aa3ec45d6cd0d483adb49f40090f1d24ec2bc7a756eeb9db4d5f28"
+        }
+      ],
+      "answerStartPage": 36,
+      "answerEndPage": 36,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-01.txt"
+    },
+    "tc-c2-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-02-q1.png",
+          "width": 1240,
+          "height": 432,
+          "pdfPage": 37,
+          "sha256": "354884964a82001c350aa2d06bea14da262da0190958e1f71f76573514235607"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-02-p1.png",
+          "width": 1240,
+          "height": 1614,
+          "pdfPage": 37,
+          "sha256": "cea4b96f4d2df01ffe2b15e9a7c026afed15cabe55d2eba70a4c1e232d6566f1"
+        }
+      ],
+      "answerStartPage": 37,
+      "answerEndPage": 37,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-02.txt"
+    },
+    "tc-c2-03": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-03-q1.png",
+          "width": 1240,
+          "height": 426,
+          "pdfPage": 38,
+          "sha256": "2e9b080c55e93ae25bada687aa6e1591435901120cec647a2af705aba74d7f66"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-03-p1.png",
+          "width": 1240,
+          "height": 1140,
+          "pdfPage": 38,
+          "sha256": "5c9bcb337b1ea8430c2e7acf2f74da090f7d1abaf323ec5cdf6cf5c724dc4e63"
+        }
+      ],
+      "answerStartPage": 38,
+      "answerEndPage": 38,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-03.txt"
+    },
+    "tc-c2-04": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-04-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 39,
+          "sha256": "35f437232de752cc2c3a5bec3951b2262740d6fecf24ba28ab832b21d6d2c441"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-04-p1.png",
+          "width": 1240,
+          "height": 729,
+          "pdfPage": 39,
+          "sha256": "66353202b3e2018a594ec0ccf862eec1dec4cc222dc6829d51e89109be9165b0"
+        }
+      ],
+      "answerStartPage": 39,
+      "answerEndPage": 39,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-04.txt"
+    },
+    "tc-c2-05": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-05-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 40,
+          "sha256": "7beb9a41875084e2181630738ae99c29341146c1a0199572a9e7e4fbeaf64202"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-05-p1.png",
+          "width": 1240,
+          "height": 668,
+          "pdfPage": 40,
+          "sha256": "afa6502ac6acb00574ff8c3659dcaf3a1fd8cba1b4e4c4162dd33d3bd26b55b1"
+        }
+      ],
+      "answerStartPage": 40,
+      "answerEndPage": 40,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-05.txt"
+    },
+    "tc-c2-06": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-06-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 41,
+          "sha256": "01eebf3fe215072a80a18b0919cca1c562f871e1ce50afa0cc5f9a4fba2a9e36"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-06-p1.png",
+          "width": 1240,
+          "height": 984,
+          "pdfPage": 41,
+          "sha256": "10edf4d16443cdee30948b70bac05bd4849d6154a20289003effb4ca57ffece1"
+        }
+      ],
+      "answerStartPage": 41,
+      "answerEndPage": 41,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-06.txt"
+    },
+    "tc-c2-07": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-07-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 42,
+          "sha256": "f0a6047f7c70a12e8bbf4fe89525938a76dcbc2610b0c42399836dc9a7c40fc9"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-07-p1.png",
+          "width": 1240,
+          "height": 1307,
+          "pdfPage": 42,
+          "sha256": "1a58f60c36c02c3e8672ea37cdf9eea9280a87f4370327c504f038b94357cb35"
+        }
+      ],
+      "answerStartPage": 42,
+      "answerEndPage": 42,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-07.txt"
+    },
+    "tc-c2-08": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-08-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 43,
+          "sha256": "d68efcb2697bb27a2bec47998a006af668273a70bfefc670df363890220e94f6"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-08-p1.png",
+          "width": 1240,
+          "height": 770,
+          "pdfPage": 43,
+          "sha256": "e32b47d02f703c1b16757f9d2e4d29287b9b68268351ee582513209bda73674a"
+        }
+      ],
+      "answerStartPage": 43,
+      "answerEndPage": 43,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-08.txt"
+    },
+    "tc-c2-09": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-09-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 44,
+          "sha256": "311021daf0e64d463c7b528841d6c488f2802b3fbf39fed3131d88f82aeb0464"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-09-p1.png",
+          "width": 1240,
+          "height": 1043,
+          "pdfPage": 44,
+          "sha256": "cab06330ddec7229c42412cd454408c14cb432b7e19471e763c76845226f852e"
+        }
+      ],
+      "answerStartPage": 44,
+      "answerEndPage": 44,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-09.txt"
+    },
+    "tc-c2-10": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c2-10-q1.png",
+          "width": 1240,
+          "height": 603,
+          "pdfPage": 45,
+          "sha256": "cc794cc20fbb18dd7c8b49b3c1a68661823340038a5657963c2e2ef4b2767b0d"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-10-p1.png",
+          "width": 1240,
+          "height": 1054,
+          "pdfPage": 45,
+          "sha256": "e734f75a70fea2158fdbccab91e68b381c84de8e99528a7d0a5565f35415aa08"
+        }
+      ],
+      "answerStartPage": 45,
+      "answerEndPage": 45,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c2-10.txt"
+    },
+    "tc-c4-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c4-01-q1.png",
+          "width": 1240,
+          "height": 587,
+          "pdfPage": 46,
+          "sha256": "1cfaeffa86b3f5d6c9bc39a8c0c2790784e7b742bcf8c8ddf9195b1a3b13bdbb"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-01-p1.png",
+          "width": 1240,
+          "height": 1703,
+          "pdfPage": 46,
+          "sha256": "bbff7935409694052385d5f79af689ed46ee4bf8067c8f09d17296f0725f6ec8"
+        },
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-01-p2.png",
+          "width": 1240,
+          "height": 1754,
+          "pdfPage": 47,
+          "sha256": "0bc10aa26e7bc62e0b7f0c77218ec200b4b90d2aa93bd2e735f61a7e9e7394bc"
+        }
+      ],
+      "answerStartPage": 46,
+      "answerEndPage": 47,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-01.txt"
+    },
+    "tc-c4-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c4-02-q1.png",
+          "width": 1240,
+          "height": 633,
+          "pdfPage": 47,
+          "sha256": "508a6ba5e9b4af475a2437ab6563046bc3c4100b34779a198c1b1d2cd4ecccc2"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-02-p1.png",
+          "width": 1240,
+          "height": 1692,
+          "pdfPage": 48,
+          "sha256": "665ade7305f314562045f8fd3ebdcbc7e149c8aec53ea5a5e23e48707604e4b6"
+        },
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-02-p2.png",
+          "width": 1240,
+          "height": 1754,
+          "pdfPage": 49,
+          "sha256": "89af60afb2c498873b5f8e3cc5de48722638410e7ea36e4c0f511ee7abcdf17c"
+        }
+      ],
+      "answerStartPage": 48,
+      "answerEndPage": 49,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-02.txt"
+    },
+    "tc-c4-03": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c4-03-q1.png",
+          "width": 1240,
+          "height": 553,
+          "pdfPage": 48,
+          "sha256": "3b0fda36c433aa504b43853b3270807bc77d61fd79ead0343d26027c505dc459"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-03-p1.png",
+          "width": 1240,
+          "height": 1223,
+          "pdfPage": 50,
+          "sha256": "b4e3ece8b83292e266d67b042e3ab5166a7f8f75442266677943790e5d0a69c6"
+        }
+      ],
+      "answerStartPage": 50,
+      "answerEndPage": 50,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-03.txt"
+    },
+    "tc-c4-04": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c4-04-q1.png",
+          "width": 1240,
+          "height": 507,
+          "pdfPage": 49,
+          "sha256": "7c2d3ed603afef4e8b3bb5cd7b8e0866ee81d6bbc76cee80e7c94ed3c4527571"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-04-p1.png",
+          "width": 1240,
+          "height": 972,
+          "pdfPage": 51,
+          "sha256": "304624fa8a65f3828e530cc6daa09097c4d81b055c2345a773f84059e22c6be9"
+        }
+      ],
+      "answerStartPage": 51,
+      "answerEndPage": 51,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-04.txt"
+    },
+    "tc-c4-05": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c4-05-q1.png",
+          "width": 1240,
+          "height": 470,
+          "pdfPage": 50,
+          "sha256": "16debf78d4b0920a2ece6d631281f8705b24934dcd11699e34299e1d0edec663"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-05-p1.png",
+          "width": 1240,
+          "height": 923,
+          "pdfPage": 52,
+          "sha256": "c5199851bb485470503596f438b8aea0a0d0b213f874611f728a0352dcd8935c"
+        }
+      ],
+      "answerStartPage": 52,
+      "answerEndPage": 52,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-05.txt"
+    },
+    "tc-c4-06": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c4-06-q1.png",
+          "width": 1240,
+          "height": 495,
+          "pdfPage": 51,
+          "sha256": "fb45c97075b3509d6957315af18107206e7843b217b022237a980ae0bcff8673"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-06-p1.png",
+          "width": 1240,
+          "height": 1273,
+          "pdfPage": 53,
+          "sha256": "9c09a8f7ef348d2917d1eff85b91d328f434a3441ebddeb3fe21bf84cb68748e"
+        }
+      ],
+      "answerStartPage": 53,
+      "answerEndPage": 53,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c4-06.txt"
+    },
+    "tc-c6-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c6-01-q1.png",
+          "width": 1240,
+          "height": 603,
+          "pdfPage": 52,
+          "sha256": "793ad5f7248e4f00f59a62b4c0c252672ddb48a871855c124642635d39fefaa3"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-01-p1.png",
+          "width": 1240,
+          "height": 1501,
+          "pdfPage": 54,
+          "sha256": "58c20625747a0dffb7611953b4139c15ef00f6d8ab6ff21fbb854f167902077e"
+        }
+      ],
+      "answerStartPage": 54,
+      "answerEndPage": 54,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-01.txt"
+    },
+    "tc-c6-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c6-02-q1.png",
+          "width": 1240,
+          "height": 645,
+          "pdfPage": 53,
+          "sha256": "d4de30349791e07b1552ba5b48d2ae22f9db9ca91715ae0ac10c2fac2a6c52f4"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-02-p1.png",
+          "width": 1240,
+          "height": 1632,
+          "pdfPage": 55,
+          "sha256": "52f9628f68c075f8d7df485296b4b1a4446e1756e063b9b0ab7400c1e6d4b4cb"
+        }
+      ],
+      "answerStartPage": 55,
+      "answerEndPage": 55,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-02.txt"
+    },
+    "tc-c6-03": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c6-03-q1.png",
+          "width": 1240,
+          "height": 608,
+          "pdfPage": 54,
+          "sha256": "d7f02207ee3d8b931123a146dc45e02f8cf47f091856a2bca13be4db2840d4ed"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-03-p1.png",
+          "width": 1240,
+          "height": 1084,
+          "pdfPage": 56,
+          "sha256": "e8c410ccde8114c27aa8d07ce2978f5c87a37d4bba8e067372e94e520d3b6530"
+        }
+      ],
+      "answerStartPage": 56,
+      "answerEndPage": 56,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-03.txt"
+    },
+    "tc-c6-04": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c6-04-q1.png",
+          "width": 1240,
+          "height": 709,
+          "pdfPage": 55,
+          "sha256": "3f310b3f77cfdd067ed6c432422f2740552f8839680646bdca1b330a74c87f3c"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-04-p1.png",
+          "width": 1240,
+          "height": 1482,
+          "pdfPage": 57,
+          "sha256": "8b00d3462b676624726a38d2e0be393a4dd888d57a3c3fc2d7c40a6567f60061"
+        }
+      ],
+      "answerStartPage": 57,
+      "answerEndPage": 57,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-04.txt"
+    },
+    "tc-c6-05": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c6-05-q1.png",
+          "width": 1240,
+          "height": 686,
+          "pdfPage": 56,
+          "sha256": "fc181e63d00601c2ca78b41024373f472d226079c2d7ec5772cc0db3651873b6"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-05-p1.png",
+          "width": 1240,
+          "height": 953,
+          "pdfPage": 58,
+          "sha256": "cee9c5bf46d75e23e321e3088dbc898c070c6e98ef51729592460463a6f22101"
+        }
+      ],
+      "answerStartPage": 58,
+      "answerEndPage": 58,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-05.txt"
+    },
+    "tc-c6-06": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/tc-c6-06-q1.png",
+          "width": 1240,
+          "height": 651,
+          "pdfPage": 57,
+          "sha256": "fb22678e00d14972c50485e23cafcb9a7c1fbd83f19f7418dba16639fd68261e"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-06-p1.png",
+          "width": 1240,
+          "height": 1439,
+          "pdfPage": 59,
+          "sha256": "c0108ceaf0bc37997a81d6ff45c5b1beae7507986c94d78806c2e72b4aab2b9e"
+        }
+      ],
+      "answerStartPage": 59,
+      "answerEndPage": 59,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/tc-c6-06.txt"
+    },
+    "py-c1-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c1-01-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 58,
+          "sha256": "3c96e915d11aed363d73c105b2fe504adc739eefbac124ed64c2a7b54a30bbe0"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-01-p1.png",
+          "width": 1240,
+          "height": 1664,
+          "pdfPage": 60,
+          "sha256": "2b607db949b235509138ea270ce08f056f68f7b32b9ebf413f88a86ec5f4eb47"
+        }
+      ],
+      "answerStartPage": 60,
+      "answerEndPage": 60,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-01.txt"
+    },
+    "py-c1-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c1-02-q1.png",
+          "width": 1240,
+          "height": 387,
+          "pdfPage": 59,
+          "sha256": "637c4d566092d41573f05465f5832b5ba92eb942a188852510d09ae4cbb46bcd"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-02-p1.png",
+          "width": 1240,
+          "height": 834,
+          "pdfPage": 61,
+          "sha256": "d54202d502323780816eae54765e7d6acbbefeb53d0a2e2f3eafcec653bb6edc"
+        }
+      ],
+      "answerStartPage": 61,
+      "answerEndPage": 61,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-02.txt"
+    },
+    "py-c1-03": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c1-03-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 60,
+          "sha256": "c28af1869fd6a8fbf7f59c6e4d81706c8b2e716e73b5d8fb1d85ad6c48945c58"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-03-p1.png",
+          "width": 1240,
+          "height": 797,
+          "pdfPage": 62,
+          "sha256": "58da1c06f478f3939b0f7663c47d884fdce5c22f006b63d3a4f11a6e6d760099"
+        }
+      ],
+      "answerStartPage": 62,
+      "answerEndPage": 62,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-03.txt"
+    },
+    "py-c1-04": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c1-04-q1.png",
+          "width": 1240,
+          "height": 387,
+          "pdfPage": 61,
+          "sha256": "d7f9448488ca299ca15d8d43d1fe96be4134b330f4aa19eb0a846b07955e2945"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-04-p1.png",
+          "width": 1240,
+          "height": 861,
+          "pdfPage": 63,
+          "sha256": "d857b4689419f82bdcea7e9c98758ab36eb7f9e5a6f8f154a5ea037e8025db3c"
+        }
+      ],
+      "answerStartPage": 63,
+      "answerEndPage": 63,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-04.txt"
+    },
+    "py-c1-05": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c1-05-q1.png",
+          "width": 1240,
+          "height": 387,
+          "pdfPage": 62,
+          "sha256": "0e8d138b9c3d9e0b11d2c1e01f68b6d17805d24bc00b3195b7f78a5c290073c2"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-05-p1.png",
+          "width": 1240,
+          "height": 912,
+          "pdfPage": 64,
+          "sha256": "3d3bea88f3618508f268a0722a8783f9e806ce1457ac8a97019a97f7ba0457f6"
+        }
+      ],
+      "answerStartPage": 64,
+      "answerEndPage": 64,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-05.txt"
+    },
+    "py-c1-06": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c1-06-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 63,
+          "sha256": "5586bce0657c8464ef17e2c556595e3177da12a63fa85e1d8bb4aaf78a5dabcd"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-06-p1.png",
+          "width": 1240,
+          "height": 823,
+          "pdfPage": 65,
+          "sha256": "a55fddc4e0f183c59eb1162b86889be5d06f0be9dfc11fd1a58f05e2957e7ff0"
+        }
+      ],
+      "answerStartPage": 65,
+      "answerEndPage": 65,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-06.txt"
+    },
+    "py-c1-07": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c1-07-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 64,
+          "sha256": "aaf3551dc4467b38475e55090ad230c508ec0405d11b01563c6235a988804f76"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-07-p1.png",
+          "width": 1240,
+          "height": 875,
+          "pdfPage": 66,
+          "sha256": "7e27969dee95eccd4756642c76786a93dc648dd654ded7ffdca95a6ef2f9f33c"
+        }
+      ],
+      "answerStartPage": 66,
+      "answerEndPage": 66,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c1-07.txt"
+    },
+    "py-c2-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c2-01-q1.png",
+          "width": 1240,
+          "height": 384,
+          "pdfPage": 65,
+          "sha256": "0c0505454833294f1ecccd4c38f7890e68d19a37d45e4ce7cf5d22c4527660b1"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c2-01-p1.png",
+          "width": 1240,
+          "height": 1347,
+          "pdfPage": 67,
+          "sha256": "d562b917400f1c646937e87d9134b949dd10feb86b253252db2ef1b3096d48bd"
+        }
+      ],
+      "answerStartPage": 67,
+      "answerEndPage": 67,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c2-01.txt"
+    },
+    "py-c2-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c2-02-q1.png",
+          "width": 1240,
+          "height": 349,
+          "pdfPage": 66,
+          "sha256": "57e5036e2c197d655b1101843661e422892c034489d6fe649ccd787630c3a9a1"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c2-02-p1.png",
+          "width": 1240,
+          "height": 1404,
+          "pdfPage": 68,
+          "sha256": "de7db0a1bf17d277ec2c818498d48debfd2e9a6a58796e07a360308daeab695f"
+        }
+      ],
+      "answerStartPage": 68,
+      "answerEndPage": 68,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c2-02.txt"
+    },
+    "py-c3-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c3-01-q1.png",
+          "width": 1240,
+          "height": 587,
+          "pdfPage": 67,
+          "sha256": "b3b95ebfaa7e353711fb39098b27a920326537bf86e6e5a2cc6fa4a816422281"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c3-01-p1.png",
+          "width": 1240,
+          "height": 1439,
+          "pdfPage": 69,
+          "sha256": "2090660fd4ae2bb4a2e04228f19dc3bb72f9010c5826a15f2833064d60009f28"
+        }
+      ],
+      "answerStartPage": 69,
+      "answerEndPage": 69,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c3-01.txt"
+    },
+    "py-c3-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c3-02-q1.png",
+          "width": 1240,
+          "height": 595,
+          "pdfPage": 68,
+          "sha256": "2758ab7c282be7a14da8ed82ee865e294c6149b1e62d593be5168378c9ac30b9"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c3-02-p1.png",
+          "width": 1240,
+          "height": 1343,
+          "pdfPage": 70,
+          "sha256": "a4ad2a6438c2b4ec1fae4a494506054219f22ac49ae6fdf27750ec85c4051f78"
+        }
+      ],
+      "answerStartPage": 70,
+      "answerEndPage": 70,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c3-02.txt"
+    },
+    "py-c3-03": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c3-03-q1.png",
+          "width": 1240,
+          "height": 593,
+          "pdfPage": 69,
+          "sha256": "944b1399ff5fe84f0c3b2b014835411fd8130794013be1db1952c509454ffb17"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c3-03-p1.png",
+          "width": 1240,
+          "height": 1456,
+          "pdfPage": 71,
+          "sha256": "0016ffe5b2ae133d35ce89fee6dc62fc613b8f228bb9a63c0c2caba776a58860"
+        }
+      ],
+      "answerStartPage": 71,
+      "answerEndPage": 71,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c3-03.txt"
+    },
+    "py-c6-01": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c6-01-q1.png",
+          "width": 1240,
+          "height": 421,
+          "pdfPage": 70,
+          "sha256": "f2537d91d1fea795c2f455c6c44917a0829c09d555f8f399b3eae47f456e23cf"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c6-01-p1.png",
+          "width": 1240,
+          "height": 1270,
+          "pdfPage": 72,
+          "sha256": "11374cb5810bf78bc9ab0e2163b462fab6addb630e0aa7cb1c0e93fa7613848b"
+        }
+      ],
+      "answerStartPage": 72,
+      "answerEndPage": 72,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c6-01.txt"
+    },
+    "py-c6-02": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c6-02-q1.png",
+          "width": 1240,
+          "height": 421,
+          "pdfPage": 71,
+          "sha256": "ca1faf497fa0f835b5d11ef0c4761e2c97875e03b77da707f48827a681955078"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c6-02-p1.png",
+          "width": 1240,
+          "height": 1328,
+          "pdfPage": 73,
+          "sha256": "a66dc2d50516a3f49fc58d3b4365c172692702dc33b1281febf61ab0c6cc422c"
+        }
+      ],
+      "answerStartPage": 73,
+      "answerEndPage": 73,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c6-02.txt"
+    },
+    "py-c6-03": {
+      "questionPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/question-pages/py-c6-03-q1.png",
+          "width": 1240,
+          "height": 421,
+          "pdfPage": 72,
+          "sha256": "332d27e6f7863b6c514874d6920a2b453c6eac0c53e773a5d6f64645b8cf522b"
+        }
+      ],
+      "answerPages": [
+        {
+          "src": "subjects/khoa-hoc-du-lieu/answer-pages/py-c6-03-p1.png",
+          "width": 1240,
+          "height": 1328,
+          "pdfPage": 74,
+          "sha256": "2cdb0af4b1a261885179443028656bd96d23097ec1285f2315148d9d943e4277"
+        }
+      ],
+      "answerStartPage": 74,
+      "answerEndPage": 74,
+      "textSrc": "subjects/khoa-hoc-du-lieu/answer-pages/py-c6-03.txt"
+    }
+  }
+}

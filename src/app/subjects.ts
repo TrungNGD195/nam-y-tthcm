@@ -1,6 +1,7 @@
 import registry from '../subjects/catalog.json';
 import type { Bank, Subject } from '../core/types.ts';
 import type { Solutions, SolutionDocuments } from '../features/solutions/types.ts';
+import type { KhdlData, KhdlDocuments } from '../features/khdl/types.ts';
 export const subjects = registry as Subject[];
 export const getSubject = (id: string): Subject | undefined => subjects.find(s => s.id === id);
 const loaders = import.meta.glob<{ default: Bank }>('../subjects/*/bank.json');
@@ -34,4 +35,18 @@ export function loadSolutions(subject: Subject): Promise<Solutions> {
     }).catch(error=>{solutionCache.delete(subject.id);throw error;}));
   }
   return solutionCache.get(subject.id)!;
+}
+const khdlCache = new Map<string, Promise<KhdlData>>();
+export function loadKhdlData(subject: Subject): Promise<KhdlData> {
+  if (subject.status !== 'ready' || subject.solutionPresentation !== 'khdl-documents') return Promise.reject(new Error('Môn không dùng bộ KHDL.'));
+  if (!khdlCache.has(subject.id)) {
+    const loader = solutionLoaders[`../subjects/${subject.id}/solutions.json`] as unknown as (() => Promise<{ default: KhdlData }>) | undefined;
+    const documentLoader = documentLoaders[`../subjects/${subject.id}/documents.json`] as unknown as (() => Promise<{ default: KhdlDocuments }>) | undefined;
+    if (!loader || !documentLoader) return Promise.reject(new Error('Chưa có dữ liệu môn Khoa học dữ liệu.'));
+    khdlCache.set(subject.id, Promise.all([loader(), documentLoader()]).then(([mod, docs]) => {
+      if (mod.default.subjectId !== subject.id || docs.default.subjectId !== subject.id) throw new Error('Dữ liệu KHDL không khớp môn.');
+      return { ...mod.default, documents: docs.default };
+    }).catch(error => { khdlCache.delete(subject.id); throw error; }));
+  }
+  return khdlCache.get(subject.id)!;
 }

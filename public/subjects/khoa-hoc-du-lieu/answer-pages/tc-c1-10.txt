@@ -1,0 +1,18 @@
+Bài 1.10: Xác suất đầy đủ và công thức Bayes (hai xạ thủ)
+
+ĐỀ BÀI:
+Hai xạ thủ bắn mỗi người một phát đạn vào mục tiêu. Xác suất bắn trúng của từng người lần lượt là 0,6 và 0,7. Xác suất mục tiêu bị tiêu diệt khi trúng 1 phát đạn là 0,5 và khi trúng 2 phát là 0,8.
+a) Tính xác suất mục tiêu bị tiêu diệt.
+b) Giả sử mục tiêu bị diệt. Tính xác suất chỉ có một xạ thủ bắn trúng.
+
+LỜI GIẢI:
+## Câu (a) — Xác suất mục tiêu bị tiêu diệt
+Tính xác suất số phát trúng H₀, H₁, H₂ và áp dụng công thức xác suất đầy đủ
+• $P(H_0) = 0{,}4 \times 0{,}3 = 0.12$; $P(H_1) = 0{,}6 \times 0{,}3 + 0{,}4 \times 0{,}7 = 0.46$; $P(H_2) = 0{,}6 \times 0{,}7 = 0.42$.
+• Với $D$ là biến cố mục tiêu bị diệt: $P(D\mid H_0)=0,\; P(D\mid H_1)=0{,}5,\; P(D\mid H_2)=0{,}8$.
+Công thức: P(D) = 0{,}12(0) + 0{,}46(0{,}5) + 0{,}42(0{,}8) = 0{,}23 + 0{,}336 = 0.566
+
+## Câu (b) — Xác suất chỉ có 1 xạ thủ bắn trúng biết mục tiêu bị diệt
+Áp dụng công thức Bayes P(H₁ | D)
+Thay kết quả $P(D) = 0{,}566$ vào công thức Bayes:
+Công thức: P(H_1 \mid D) = \frac{P(H_1)P(D \mid H_1)}{P(D)} = \frac{0{,}46 \times 0{,}5}{0{,}566} = \frac{0{,}23}{0{,}566} \approx 0.4064

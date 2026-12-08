@@ -1,0 +1,27 @@
+Bài 2.1: Giá trị ngoại lai & biểu đồ hộp (dãy 16 số — HK1 2025–2026)
+
+ĐỀ BÀI:
+Trình bày và tính toán:
+a) Thế nào là giá trị ngoại lai? Nêu cách sử dụng biểu đồ hộp phát hiện giá trị ngoại lai?
+b) Cho dãy dữ liệu: 1, 7, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 70, 90, 110, 150. Tính Q1, Q2, Q3, IQR và cho biết dữ liệu trên có giá trị ngoại lai hay không? Vẽ minh họa bằng biểu đồ hộp.
+
+LỜI GIẢI:
+## Câu (a) — Khái niệm giá trị ngoại lai & cách dùng biểu đồ hộp
+Định nghĩa ngoại lai và quy tắc 1,5 × IQR của biểu đồ hộp (Giáo trình tr. 61)
+• **Giá trị ngoại lai (Outlier):** là các điểm dữ liệu (quan sát) có giá trị khác biệt rất lớn (bất thường) so với phần lớn các quan sát còn lại trong tập dữ liệu.
+• **Cách dùng biểu đồ hộp (Boxplot) phát hiện ngoại lai:**
+  1. Sắp xếp dãy dữ liệu tăng dần và tính ba điểm tứ phân vị $Q_1, Q_2, Q_3$ và khoảng tứ phân vị $\mathrm{IQR} = Q_3 - Q_1$.
+  2. Tính hai hàng rào (cận râu): cận dưới $L = Q_1 - 1{,}5\cdot\mathrm{IQR}$ và cận trên $U = Q_3 + 1{,}5\cdot\mathrm{IQR}$.
+  3. Mọi điểm dữ liệu nằm ngoài đoạn $[L,\; U]$ (tức $x < L$ hoặc $x > U$) đều được xác định là **giá trị ngoại lai** và vẽ bằng các chấm tròn rời ngoài hai đầu râu.
+
+## Câu (b) — Tính Q1, Q2, Q3, IQR và xác định ngoại lai
+Dãy đã sắp xếp gồm n = 16 phần tử (chia đều 2 nửa 8 phần tử)
+• Nửa dưới (8 số): `1, 7, 22, 25, 33, 35, 37, 40` $\Rightarrow Q_1 = (25 + 33)/2 = 29$.
+• Trung vị $Q_2 = (40 + 41)/2 = 40.5$.
+• Nửa trên (8 số): `41, 42, 45, 50, 70, 90, 110, 150` $\Rightarrow Q_3 = (50 + 70)/2 = 60$.
+• $\mathrm{IQR} = Q_3 - Q_1 = 60 - 29 = 31$.
+Công thức: L = Q_1 - 1{,}5\cdot\mathrm{IQR} = -17.5, \qquad U = Q_3 + 1{,}5\cdot\mathrm{IQR} = 106.5
+
+## Câu (b) — Kết luận ngoại lai & biểu đồ hộp
+Đối chiếu các phần tử với đoạn [-17,5; 106,5]
+Vì `110 > 106,5` và `150 > 106,5`, dãy dữ liệu **có 2 giá trị ngoại lai là [110, 150]**. Hai đầu râu không ngoại lai dừng tại `1` và `90`.

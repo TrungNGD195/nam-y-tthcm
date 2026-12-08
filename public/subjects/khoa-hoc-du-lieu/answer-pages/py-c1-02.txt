@@ -1,0 +1,17 @@
+Bài 1.2: Kiểm nghiệm Python: Khoảng tin cậy 95% bóng đèn TV (đã biết σ, n = 15)
+
+ĐỀ BÀI:
+Viết chương trình Python kiểm nghiệm khoảng tin cậy 95% cho tuổi thọ trung bình bóng đèn TV với σ = 500, n = 15, x̄ = 8900 giờ.
+
+LỜI GIẢI:
+## Mã nguồn Python và kết quả chạy kiểm nghiệm
+Cài đặt bằng thư viện scipy.stats
+Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.
+import math
+from scipy.stats import norm
+
+x_bar, sigma, n = 8900, 500, 15
+se = sigma / math.sqrt(n)
+low, high = norm.interval(0.95, loc=x_bar, scale=se)
+print(f'KTC 95% (z): ({low:.2f}, {high:.2f}) gio')
+KTC 95% (z): (8646.97, 9153.03) gio

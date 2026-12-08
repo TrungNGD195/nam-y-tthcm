@@ -1,0 +1,30 @@
+Bài 1.1: Vẽ đồ thị phân phối chuẩn thời gian sử dụng pin laptop N(260; 50²)
+
+ĐỀ BÀI:
+Thời gian sử dụng pin cho máy tính xách tay có phân phối chuẩn N(μ = 260, σ = 50) (phút). Viết chương trình Python tính P(X > 240), phân vị 5% (P ≥ 95%) và vẽ đồ thị mật độ của phân phối chuẩn trên.
+
+LỜI GIẢI:
+## Chương trình Python đầy đủ
+Dùng numpy, scipy.stats.norm và matplotlib.pyplot
+Hàm `norm.pdf` tính mật độ xác suất, `norm.sf(240, mu, sigma)` tính $P(X > 240)$ và `norm.ppf(0.05, mu, sigma)` tìm ngưỡng tối thiểu ứng với xác suất đạt 95%.
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+mu, sigma = 260, 50
+p_gt_4h = norm.sf(240, loc=mu, scale=sigma)      # P(X > 240)
+t_min_95 = norm.ppf(0.05, loc=mu, scale=sigma)   # P(X >= t) = 0.95
+print(f'P(X > 240) = {p_gt_4h:.4f}')
+print(f'Thoi gian toi thieu (95%) = {t_min_95:.2f} phut')
+
+x = np.linspace(mu - 3.5*sigma, mu + 3.5*sigma, 400)
+y = norm.pdf(x, loc=mu, scale=sigma)
+plt.plot(x, y, label='N(260, 50^2)')
+plt.fill_between(x, y, where=(x >= 240), alpha=0.4, label='P(X > 240)')
+plt.axvline(mu, linestyle='--', color='black', label='mu = 260')
+plt.title('Phan phoi chuan thoi gian su dung pin N(260, 50^2)')
+plt.xlabel('Thoi gian (phut)')
+plt.ylabel('Mat do xac suat f(x)')
+plt.grid(True)
+plt.legend()
+plt.show()

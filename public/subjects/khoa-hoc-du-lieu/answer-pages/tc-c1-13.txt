@@ -1,0 +1,17 @@
+Bài 1.13: Phân phối chuẩn thời gian sử dụng pin laptop N(260; 50²)
+
+ĐỀ BÀI:
+Thời gian sử dụng pin cho máy tính xách tay có phân phối chuẩn với giá trị trung bình là 260 phút và độ lệch chuẩn là 50 phút.
+a) Tính xác suất để thời gian sử dụng pin là hơn bốn giờ?
+b) Thời gian sử dụng pin tối thiểu bằng bao nhiêu để có xác suất là 95%?
+
+LỜI GIẢI:
+## Câu (a) — Xác suất pin dùng hơn 4 giờ (240 phút)
+Chuẩn hóa x = 240 phút
+Đổi $4\text{ giờ} = 240\text{ phút}$. Giá trị chuẩn hóa $z = (240 - 260)/50 = -0{,}4$.
+Công thức: P(X > 240) = P(Z > -0{,}4) = \Phi(0{,}4) \approx 0.6554 \;(\approx 65{,}54\%)
+
+## Câu (b) — Thời gian tối thiểu để xác suất đạt 95%
+Tìm t₀ sao cho P(X ≥ t₀) = 0,95
+Ta cần $P(X < t_0) = 0{,}05 \Rightarrow z_0 = -z_{0{,}95} \approx -1{,}645$.
+Công thức: \frac{t_0 - 260}{50} = -1{,}645 \;\Rightarrow\; t_0 = 260 - 1{,}645 \times 50 \approx 177.76\text{ phút}

@@ -1,0 +1,15 @@
+Bài 1.6: Xác suất có điều kiện với ngân hàng đề thi
+
+ĐỀ BÀI:
+Một ngân hàng đề thi có cấu trúc: Lý thuyết (20 Dễ, 10 Khó); Bài tập (30 Dễ, 40 Khó). Bốc ngẫu nhiên một câu hỏi. Tính xác suất bốc trúng câu dễ. Nếu biết bốc được câu bài tập, tính xác suất bốc được câu dễ.
+
+LỜI GIẢI:
+## Ý 1 — Xác suất bốc trúng câu dễ
+Tính P(D)
+Tổng số câu hỏi là $20 + 10 + 30 + 40 = 100$. Số câu dễ là $20 + 30 = 50$.
+Công thức: P(D) = \frac{50}{100} = 0{,}5
+
+## Ý 2 — Xác suất bốc được câu dễ khi biết là câu bài tập
+Áp dụng công thức P(D | B) = P(D ∩ B) / P(B)
+Số câu bài tập là $30 + 40 = 70$, trong đó có $30$ câu bài tập dễ.
+Công thức: P(D \mid B) = \frac{30}{70} = \frac{3}{7} \approx 0{,}4286

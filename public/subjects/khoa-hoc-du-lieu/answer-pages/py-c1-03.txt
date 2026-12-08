@@ -1,0 +1,17 @@
+Bài 1.3: Kiểm nghiệm Python: Khoảng tin cậy 95% phân phối Student (n = 25)
+
+ĐỀ BÀI:
+Viết chương trình Python kiểm nghiệm khoảng tin cậy 95% cho kỳ vọng tổng thể chuẩn với mẫu n = 25, x̄ = 15, s = 3.
+
+LỜI GIẢI:
+## Mã nguồn Python và kết quả chạy kiểm nghiệm
+Cài đặt bằng thư viện scipy.stats
+Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.
+import math
+from scipy.stats import t
+
+x_bar, s, n = 15, 3, 25
+se = s / math.sqrt(n)
+low, high = t.interval(0.95, df=n-1, loc=x_bar, scale=se)
+print(f'KTC 95% (t, df={n-1}): ({low:.4f}, {high:.4f})')
+KTC 95% (t, df=24): (13.7617, 16.2383)

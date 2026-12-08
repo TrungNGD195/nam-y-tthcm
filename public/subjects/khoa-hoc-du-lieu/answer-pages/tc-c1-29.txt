@@ -1,0 +1,10 @@
+Bài 1.29: Xác suất thời gian sản xuất nằm trong [9, 12] phút
+
+ĐỀ BÀI:
+Thời gian sản xuất một sản phẩm loại A tuân theo phân phối chuẩn với μ = 10 và σ = 1 (phút). Tính xác suất để một sản phẩm loại A được sản xuất trong khoảng từ 9 phút đến 12 phút.
+
+LỜI GIẢI:
+## Chuẩn hóa hai cận 9 và 12
+z₁ = -1 và z₂ = 2
+Ta có $\Phi(2) \approx 0{,}9772$ và $\Phi(-1) = 1 - \Phi(1) \approx 0{,}1587$.
+Công thức: P(9 \le X \le 12) = \Phi(2) - \Phi(-1) \approx 0.8186 \; (\approx 81{,}86\%)

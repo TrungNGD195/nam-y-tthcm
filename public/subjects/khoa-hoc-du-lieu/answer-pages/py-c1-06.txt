@@ -1,0 +1,18 @@
+Bài 1.6: Kiểm nghiệm Python: Kiểm định t một mẫu cho 16 vườn hạt giống
+
+ĐỀ BÀI:
+Viết chương trình Python dùng scipy.stats.ttest_1samp kiểm định năng suất trung bình 16 vườn thí nghiệm so với μ₀ = 21,5 tạ/ha (α = 5%).
+
+LỜI GIẢI:
+## Mã nguồn Python và kết quả chạy kiểm nghiệm
+Cài đặt bằng thư viện scipy.stats
+Chạy chương trình thu được kết quả khớp hoàn toàn với tính tay ở khu Lý thuyết & Bài tính.
+from scipy.stats import ttest_1samp
+
+data = [19.2, 18.7, 22.4, 20.3, 16.8, 25.1, 17.0, 15.8,
+        21.0, 18.6, 23.7, 24.1, 23.4, 19.8, 21.7, 18.9]
+t_stat, p_val = ttest_1samp(data, popmean=21.5)
+print(f't = {t_stat:.4f}, p-value = {p_val:.4f}')
+print('Bac bo H0' if p_val < 0.05 else 'Chua du co so bac bo H0')
+t = -1.5626, p-value = 0.1458
+Chua du co so bac bo H0

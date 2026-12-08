@@ -1,0 +1,24 @@
+Bài 1.1: Kiểm định giả thuyết trung bình chi tiêu công nhân KCN A và B
+
+ĐỀ BÀI:
+Điều tra chi tiêu hàng năm của 40 công nhân khu công nghiệp A thấy trung bình mẫu là 34 triệu đồng và độ lệch chuẩn mẫu là 5,8 triệu đồng.
+Điều tra công nhân tại khu công nghiệp B thì chi tiêu trung bình là 35 triệu đồng và độ lệch chuẩn là 5 triệu đồng.
+Với mức ý nghĩa 5%, có thể cho rằng chi tiêu trung bình của công nhân khu công nghiệp A và B là như nhau không?
+Cho biết: z(0.975) ≈ 1.96; z(0.95) ≈ 1.65; t(0.025; 39) ≈ 2.042; t(0.025; 40) ≈ 2.021.
+
+LỜI GIẢI:
+## Bước 1 — Đặt cặp giả thuyết
+Đặt giả thuyết H₀ và đối thuyết H₁ (kiểm định hai phía)
+Gọi $\mu_A$ là chi tiêu trung bình thực sự của công nhân KCN A, đối chiếu với mức trung bình $\mu_0 = 35$ (triệu đồng) của KCN B ở mức ý nghĩa $\alpha = 0{,}05$.
+Công thức: H_0: \mu_A = 35 \quad ; \quad H_1: \mu_A \ne 35
+
+## Bước 2 — Tính giá trị thống kê kiểm định
+Thay số vào công thức tiêu chuẩn kiểm định
+Ta có mẫu KCN A: $n = 40$, $\bar{x} = 34$, $s = 5.8$.
+Công thức: T = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} = \frac{34 - 35}{5{,}8 / \sqrt{40}} \approx -1.0904
+
+## Bước 3 — So sánh miền bác bỏ và kết luận
+So sánh |T| với giá trị tới hạn
+• Với kiểm định hai phía $\alpha = 0{,}05$: giá trị tới hạn $z_{0{,}975} \approx 1{,}96$ (hoặc $t_{0{,}025; 39} \approx 2{,}042$ theo đề cho).
+• Vì $|T| = 1.0904 < 1{,}96$ (và $< 2{,}042$) nên $T$ không rơi vào miền bác bỏ $H_0$.
+• Kết luận: Chưa đủ cơ sở bác bỏ $H_0$. Với mức ý nghĩa 5%, có thể cho rằng chi tiêu trung bình của công nhân KCN A và KCN B là như nhau.
