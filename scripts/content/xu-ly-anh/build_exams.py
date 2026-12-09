@@ -3,7 +3,12 @@ import json
 import math
 import os
 import shutil
+from decimal import Decimal, ROUND_HALF_UP
 import numpy as np
+
+
+def round_half_up(x):
+    return int(Decimal(str(round(float(x), 8))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 SRC_DIR = os.path.join(ROOT, 'materials', 'xu-ly-anh', 'Dethi')
@@ -34,8 +39,8 @@ def hist_eq_textbook(img, L):
     for c in h:
         acc += c
         t.append(acc)
-    f_gt = [max(0, int(round(ti / tb)) - 1) for ti in t]
-    f_sl = [int(round((L - 1) * ti / N)) for ti in t]
+    f_gt = [max(0, round_half_up(ti / tb) - 1) for ti in t]
+    f_sl = [round_half_up((L - 1) * ti / N) for ti in t]
     img_gt = np.vectorize(lambda g: f_gt[g])(img)
     h_gt = [int(np.sum(img_gt == g)) for g in range(L)]
     return h, t, tb, f_gt, f_sl, img_gt, h_gt
@@ -234,10 +239,10 @@ def main():
     sub_I1 = I1[:4, :4]
     def pw_trans(r):
         if r <= 3:
-            return int(round(0.3 * r))
+            return round_half_up(0.3 * r)
         if r <= 6:
-            return int(round(2.4 * r - 6.2))
-        return int(round(0.27 * r + 6.57))
+            return round_half_up(2.4 * r - 6.2)
+        return round_half_up(0.27 * r + 6.57)
     I1_trans = np.vectorize(pw_trans)(sub_I1)
     Hx1 = np.array([[-1, -2, -1], [0, 0, 0], [1, 2, 1]])
     Hy1 = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]])
@@ -401,8 +406,8 @@ def main():
                         'heading': 'b) Lược đồ tần suất sau biến đổi s = f(r) = |r - 3|',
                         'text': (
                             'Cộng dồn tần suất các mức $r$ có cùng ảnh $s = |r - 3|$:\n'
-                            '• $s=0 \\leftarrow r=3$ ($5$); $s=1 \\leftarrow r\\in\\{2,4\\}$ ($3+5=8$); $s=2 \\leftarrow r\\in\\{1,5\\}$ ($3+1=4$); '
-                            '$s=3 \\leftarrow r\\in\\{0,6\\}$ ($4+4=8$); $s=4 \\leftarrow r=7$ ($4$); $s=5 \\leftarrow r=8$ ($5$); $s=6 \\leftarrow r=9$ ($1$).'
+                            f'• $s=0 \\leftarrow r=3$ (${h2[3]}$); $s=1 \\leftarrow r\\in\\{{2,4\\}}$ (${h2[2]}+{h2[4]}={h2[2]+h2[4]}$); $s=2 \\leftarrow r\\in\\{{1,5\\}}$ (${h2[1]}+{h2[5]}={h2[1]+h2[5]}$); '
+                            f'$s=3 \\leftarrow r\\in\\{{0,6\\}}$ (${h2[0]}+{h2[6]}={h2[0]+h2[6]}$); $s=4 \\leftarrow r=7$ (${h2[7]}$); $s=5 \\leftarrow r=8$ (${h2[8]}$); $s=6 \\leftarrow r=9$ (${h2[9]}$).'
                         ),
                         'blocks': [{
                             'type': 'table',
@@ -421,8 +426,8 @@ def main():
                         'text': f'Lược đồ xám của $I_1$: $h(0..9) = {h_otsu2}$, tổng $N = {N_o2}$, trung bình toàn ảnh $\\mu_T = {mu_o2:.4f}$. Tính phương sai giữa hai lớp $\\sigma_B^2(t) = w_0(t)w_1(t)(\\mu_0(t)-\\mu_1(t))^2$ cho từng ngưỡng $t = 0..8$:',
                         'blocks': [{
                             'type': 'table',
-                            'caption': 'Bảng tính tiêu chuẩn Otsu σ²_B(t) với ảnh I₁ (N = 49)',
-                            'headers': ['t', 'w₀(t)', 'w₁(t)', 'μ₀(t)', 'μ₁(t)', 'σ²_B(t)'],
+                            'caption': 'Bảng tính phương sai giữa hai lớp theo Otsu với ảnh I₁ (N = 49)',
+                            'headers': ['$t$', '$w_0(t)$', '$w_1(t)$', '$\\mu_0(t)$', '$\\mu_1(t)$', '$\\sigma_B^2(t)$'],
                             'rows': [[str(t), f'{w0:.4f}', f'{w1:.4f}', f'{m0:.4f}', f'{m1:.4f}', f'{s2:.4f}'] for t, w0, w1, m0, m1, s2 in rows_o2],
                         }],
                         'formula': rf't^* = \arg\max_t \sigma_B^2(t) = {best_t_o2[0]} \quad (\sigma_{{B,\max}}^2 \approx {best_s2_o2:.4f})',
@@ -501,6 +506,7 @@ def main():
                     {
                         'heading': 'a) Tính từng dòng (đặt lại sai số e = 0 ở đầu mỗi dòng)',
                         'text': (
+                            'Lưu ý: trên đề in, giữa `139` và `137` in dấu phẩy `,` thay cho `;` (thiếu dấu ngắt hàng vì hàng cuối có 6 phần tử và tổng $N=18$ ứng với ma trận $3\\times 6$).\n'
                             'Quy tắc tại mỗi pixel: $v = I(r,c) + e$; nếu $v \\ge 121 \\Rightarrow q = 255$, ngược lại $q = 0$; cập nhật $e = v - q$.\n'
                             + '\n'.join(
                                 f'• **Hàng {r+1}:** ' + '; '.join(f'$v={int(v)}\\to q={q}\\;(e={int(er)})$' for _, v, q, er in trace_ed3[r])
