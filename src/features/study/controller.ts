@@ -20,6 +20,8 @@ const comprehensiveSize=subject.comprehensiveExamSize;
 const papers=comprehensiveSize?buildComprehensivePapers(bank.questions,comprehensiveSize,`${subject.id}:${bank.version}`):[];
 const specialTags=new Set(subject.collections.flatMap(c=>c.tags));
 const isSpecial=(q:Question)=>q.tags.some(tag=>specialTags.has(tag));
+const lmsSourceIds=new Set(['lms','azota-n6fnzo']);
+const lmsQuestions=bank.questions.filter(q=>q.sources.some(s=>lmsSourceIds.has(s.sourceId)));
 
 const qmap = new Map(bank.questions.map(q => [q.id, q]));
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -32,6 +34,7 @@ let count = 10;
 let order: 'unseen' | 'random' = 'unseen';
 let includeNumbers = false;
 let numberTag = 'all';
+let lmsChapter = 'all';
 let minutes = 0;
 let keywordQuery = '';
 let keywordFilter = 'all';
@@ -138,7 +141,7 @@ function breadcrumb(): string {
   const chapterMatch = hash.match(/^#\/chuong\/(\d+)$/);
   if (chapterMatch) return `Chương ${chapterMatch[1]}`;
   const currentCollection=subject.collections.find(c=>hash==='#/'+c.id);if(currentCollection)return currentCollection.title;
-  return ({ '#/': 'Tổng quan', '#/de-tong-hop': 'Luyện đề tổng hợp', '#/thi-thu': 'Thi thử', '#/can-on': 'Cần ôn', '#/keyword': 'Sổ keyword', '#/lam-bai': 'Đang làm bài', '#/ket-qua': 'Kết quả', '#/nguon': 'Nguồn & tiến độ' } as Record<string,string>)[hash] ?? 'Trang không tìm thấy';
+  return ({ '#/': 'Tổng quan', '#/de-tong-hop': 'Luyện đề tổng hợp', '#/lms': 'Ôn bộ câu LMS', '#/thi-thu': 'Thi thử', '#/can-on': 'Cần ôn', '#/keyword': 'Sổ keyword', '#/lam-bai': 'Đang làm bài', '#/ket-qua': 'Kết quả', '#/nguon': 'Nguồn & tiến độ' } as Record<string,string>)[hash] ?? 'Trang không tìm thấy';
 }
 function navItem(hash: string, name: string, symbol: string, badge = ''): string {
   const active = routeHash() === hash;
@@ -152,7 +155,7 @@ function shell(content: string): string {
       <p class="nav-label">Nội dung ôn tập</p>
       ${bank.chapters.map(c => `<a href="#/chuong/${c.number}" class="nav-link ${(routeHash() === `#/chuong/${c.number}`) ? 'active' : ''}" ${routeHash() === `#/chuong/${c.number}` ? 'aria-current="page"' : ''}><span class="chapter-index">${String(c.number).padStart(2,'0')}</span><span>${esc(c.shortTitle)}</span></a>`).join('')}
       <p class="nav-label">Luyện & ghi nhớ</p>
-      ${papers.length?navItem('#/de-tong-hop','Luyện đề tổng hợp','target',String(comprehensiveSize)):''}${subject.collections.map(c=>navItem('#/'+c.id,c.title,c.icon)).join('')}${navItem('#/thi-thu',`Thi thử ${examSize} câu`,'target')}${navItem('#/can-on','Câu cần ôn','flag',String(reviewQuestions().length))}${navItem('#/keyword','Sổ keyword','layers')}
+      ${papers.length?navItem('#/de-tong-hop','Luyện đề tổng hợp','target',String(comprehensiveSize)):''}${lmsQuestions.length?navItem('#/lms','Ôn bộ câu LMS','book',String(lmsQuestions.length)):''}${subject.collections.map(c=>navItem('#/'+c.id,c.title,c.icon)).join('')}${navItem('#/thi-thu',`Thi thử ${examSize} câu`,'target')}${navItem('#/can-on','Câu cần ôn','flag',String(reviewQuestions().length))}${navItem('#/keyword','Sổ keyword','layers')}
       </nav><div class="sidebar-footer">${navItem('#/nguon','Nguồn & tiến độ','info')}<div class="local-note"><span class="local-dot"></span>Miễn phí · Không cần đăng nhập</div></div>
     </aside>
     <div class="shell"><header class="topbar"><button class="icon-button menu-toggle" data-action="menu" aria-label="Mở menu" aria-expanded="${menuOpen}">${icon('menu')}</button><div class="breadcrumbs"><span class="bread-root">${esc(subject.name)}</span>${icon('chevron')}<strong>${esc(breadcrumb())}</strong></div><div class="topbar-right"><span class="status-label">${icon(storageWarning?'info':'check')}${storageWarning?'Kiểm tra trạng thái lưu':'Lưu trên trình duyệt'}</span><label class="subject-switch-label"><span class="sr-only">Đổi môn học</span><select id="subject-switch" aria-label="Đổi môn học">${subjects.map(s=>`<option value="${s.id}" ${s.id===subject.id?'selected':''}>${esc(s.shortName)}${s.status==='ready'?'':' (chờ tài liệu)'}</option>`).join('')}</select></label></div></header>
@@ -174,7 +177,7 @@ function home(): string {
       const cover = coverage(c.number), qs = chapterQuestions(c.number), normal = qs.filter(q => !isSpecial(q)).length;
       return `<a class="chapter-card" href="#/chuong/${c.number}"><div class="card-top"><span class="chapter-symbol">${icon(c.icon)}</span><span class="chapter-label">CHƯƠNG ${String(c.number).padStart(2,'0')}</span></div><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><div class="card-bottom"><div class="progress-caption"><span>${cover.done ? `${cover.done}/${cover.total} ý cốt lõi đã luyện đúng` : 'Bắt đầu từ kiến thức cốt lõi'}</span><span>${Math.round(cover.done / Math.max(1,cover.total)*100)}%</span></div>${progressBar(cover.done/Math.max(1,cover.total)*100,'Độ phủ ý cốt lõi chương '+c.number)}<div class="card-link"><span>${normal} câu kiến thức · ${qs.length-normal} câu chuyên đề</span></div><span class="chapter-cta">Học chương này ${icon('arrow')}</span></div></a>`;
     }).join('')}</div>
-    <div class="feature-grid">${subject.collections.map(c=>`<a class="feature-card" href="#/${c.id}">${icon(c.icon)}<div><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p></div>${icon('arrow','feature-arrow')}</a>`).join('')}<a class="feature-card exam" href="#/thi-thu">${icon('target')}<div><h3>Thử sức với đề ${examSize} câu</h3><p>Đề mẫu và đề trộn để tự kiểm tra</p></div>${icon('arrow','feature-arrow')}</a></div>
+    <div class="feature-grid">${lmsQuestions.length?`<a class="feature-card" href="#/lms">${icon('book')}<div><h3>Ôn riêng bộ câu LMS (${lmsQuestions.length} câu)</h3><p>Chỉ gồm các câu trong TTHCM LMS &amp; LMS PTIT tổng hợp, đã đối chiếu đáp án</p></div>${icon('arrow','feature-arrow')}</a>`:''}${subject.collections.map(c=>`<a class="feature-card" href="#/${c.id}">${icon(c.icon)}<div><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p></div>${icon('arrow','feature-arrow')}</a>`).join('')}<a class="feature-card exam" href="#/thi-thu">${icon('target')}<div><h3>Thử sức với đề ${examSize} câu</h3><p>Đề mẫu và đề trộn để tự kiểm tra</p></div>${icon('arrow','feature-arrow')}</a></div>
     <div class="page-foot"><span>Nắm ý · Học hiểu để tự tin làm bài</span><a href="#/nguon">${esc(subject.sourceDescription ?? 'Theo tài liệu và ngân hàng của môn')} ${icon('chevron')}</a></div>`;
 }
 
@@ -245,6 +248,32 @@ function numbersPage(): string {
   const ids = [...new Set(filtered.map(q=>q.conceptId))];
   const cs = ids.map(id=>bank.concepts.find(c=>c.id===id)!).filter(Boolean);
   return `${pageIntro('CHUYÊN ĐỀ RIÊNG',group?.title??'Chuyên đề',group?.description??'',pill(`${filtered.length} câu`,'orange'))}<div class="chapter-layout"><section><div class="lesson-note">${icon('calendar')} ${subject.id==='tthcm'?'Nhớ <strong>sự kiện ↔ mốc số</strong>. Với câu “có mấy ý”, nhớ cả tên các ý.':'Đối chiếu ý chính, cách áp dụng và điểm dễ nhầm trước khi luyện.'}</div>${cs.map(conceptCard).join('')}</section>${setupPanel('numbers')}</div>`;
+}
+function lmsPool(): Question[] {
+  return lmsChapter==='all'?lmsQuestions:lmsQuestions.filter(q=>String(q.chapter)===lmsChapter);
+}
+function lmsPage(): string {
+  if(!lmsQuestions.length)return `<div class="empty-state"><h1>Môn này chưa có bộ câu LMS riêng</h1>${link('#/','Về tổng quan')}</div>`;
+  const pool=lmsPool();
+  const actual=Math.min(count,pool.length);
+  const seenTotal=lmsQuestions.filter(q=>(progress.records[q.id]?.seen??0)>0).length;
+  const correctTotal=lmsQuestions.filter(q=>progress.records[q.id]?.lastOutcome==='correct').length;
+  const chapters=bank.chapters.map(c=>{
+    const qs=lmsQuestions.filter(q=>q.chapter===c.number);
+    const done=qs.filter(q=>progress.records[q.id]?.lastOutcome==='correct').length;
+    return {chapter:c,qs,done};
+  }).filter(x=>x.qs.length>0);
+  return `${pageIntro('BỘ CÂU HỎI LMS','Ôn riêng bộ câu LMS',`Chỉ gồm ${lmsQuestions.length} câu hỏi duy nhất từ TTHCM LMS và LMS PTIT tổng hợp (đã lọc trùng và đối chiếu đáp án theo Giáo trình 2019).`,pill(`${correctTotal}/${lmsQuestions.length} câu làm đúng`,'green'))}
+    <div class="chapter-layout">
+      <section>
+        <div class="lesson-note">${icon('check')} <strong>Đã đối chiếu toàn bộ ${lmsQuestions.length} câu LMS:</strong> đã gặp ${seenTotal}/${lmsQuestions.length} câu · làm đúng ${correctTotal}/${lmsQuestions.length} câu. Chọn từng chương bên dưới hoặc luyện trộn ở khung bên phải.</div>
+        <div class="chapter-grid">${chapters.map(({chapter:c,qs,done})=>`<article class="chapter-card" data-lms-chapter="${c.number}"><div class="card-top"><span class="chapter-symbol">${icon(c.icon)}</span><span class="chapter-label">CHƯƠNG ${String(c.number).padStart(2,'0')} · ${qs.length} CÂU LMS</span></div><h3>${esc(c.shortTitle)}</h3><p>${esc(c.description)}</p><div class="card-bottom"><div class="progress-caption"><span>${done}/${qs.length} câu đã làm đúng</span><span>${Math.round(done/qs.length*100)}%</span></div>${progressBar(done/qs.length*100,'Tiến độ LMS chương '+c.number)}${button('start-lms-chapter',`Luyện ${qs.length} câu chương ${c.number} ${icon('arrow')}`,'btn small primary full',`data-chapter="${c.number}" style="margin-top:12px"`)}</div></article>`).join('')}</div>
+      </section>
+      <aside class="panel setup-panel"><span class="eyebrow">LUYỆN BỘ LMS</span><h3>Chỉ ôn câu LMS</h3><p class="small muted">${pool.length} câu LMS phù hợp với bộ lọc.</p>${countPicker()}
+        <div class="field"><label for="lms-chapter">Lọc theo chương</label><select id="lms-chapter">${[['all',`Tất cả 6 chương (${lmsQuestions.length} câu)`],...chapters.map(x=>[String(x.chapter.number),`Chương ${x.chapter.number} (${x.qs.length} câu)`])].map(([v,t])=>`<option value="${v}" ${lmsChapter===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+        <div class="field"><label for="question-order">Cách chọn câu</label><select id="question-order"><option value="unseen" ${order==='unseen'?'selected':''}>Ưu tiên câu chưa gặp</option><option value="random" ${order==='random'?'selected':''}>Ngẫu nhiên toàn bộ</option></select></div>
+        ${button('start-lms',`${icon('arrow')} Luyện ${actual} câu LMS`,'btn primary full',actual?'':'disabled')}<p class="setup-note">Chọn đáp án rồi ấn Kiểm tra (hoặc Enter) · Đảo câu &amp; đáp án mỗi lượt</p></aside>
+    </div>`;
 }
 function examPage(): string {
   return `${pageIntro('TỰ KIỂM TRA',`Thử sức với ${examSize} câu`,'Tập đọc kỹ đề, chọn đáp án và xem lại những ý còn chưa chắc.')}
@@ -357,6 +386,7 @@ function render(): void {
   else if(subject.collections.some(c=>hash==='#/'+c.id)) content=numbersPage();
   else switch(hash){
     case '#/':content=home();break;
+    case '#/lms':content=lmsPage();break;
     case '#/thi-thu':content=examPage();break;
     case '#/de-tong-hop':content=comprehensivePage();break;
     case '#/can-on':content=reviewPage();break;
@@ -456,6 +486,19 @@ document.addEventListener('click',event=>{
     case 'skip-content':event.preventDefault();document.querySelector<HTMLElement>('#main')?.focus();break;
     case 'menu':menuOpen=!menuOpen;render();break;
     case 'count':count=Number(target.dataset.value);render();break;
+    case 'start-lms':{
+      const pool=lmsPool();if(!pool.length)break;
+      const ordered=shuffle(pool);
+      if(order==='unseen')ordered.sort((a,b)=>(progress.records[a.id]?.seen??0)-(progress.records[b.id]?.seen??0));
+      const picked=ordered.slice(0,Math.min(count,ordered.length));
+      const title=lmsChapter==='all'?`Bộ câu LMS (${picked.length} câu)`:`Bộ câu LMS · Chương ${lmsChapter}`;
+      begin({kind:'review',count:picked.length,title,questionIds:picked.map(q=>q.id)},'practice',0,picked);break;
+    }
+    case 'start-lms-chapter':{
+      const ch=Number(target.dataset.chapter);
+      const picked=lmsQuestions.filter(q=>q.chapter===ch);if(!picked.length)break;
+      begin({kind:'review',count:picked.length,title:`Bộ câu LMS · Chương ${ch}`,questionIds:picked.map(q=>q.id)},'practice',0,picked);break;
+    }
     case 'start-paper':{
       const paper=papers.find(p=>p.id===target.dataset.paper);if(!paper)break;
       begin({kind:'comprehensive',count:paper.questionIds.length,title:paper.title,questionIds:[...paper.questionIds],paperKey:paper.key},'exam');break;
@@ -538,6 +581,7 @@ document.addEventListener('change',async event=>{
     case 'subject-switch':location.hash=subjectHref(el.value);break;
     case 'include-numbers':includeNumbers=(el as HTMLInputElement).checked;render();break;
     case 'number-tag':numberTag=el.value;render();break;
+    case 'lms-chapter':lmsChapter=el.value;render();break;
     case 'question-order':order=el.value==='random'?'random':'unseen';break;
     case 'exam-minutes':minutes=Number(el.value);break;
     case 'keyword-filter':keywordFilter=el.value;render();break;

@@ -201,6 +201,26 @@ test('answer sound effects play for correct/incorrect answers and mute toggle pe
   expect(errors).toEqual([]);
 });
 
+test('dedicated LMS study mode lists 95 LMS-only questions and runs a practice session',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/#/mon/tthcm/');
+  await expect(page.locator('.sidebar a[href="#/mon/tthcm/lms"]')).toContainText('95');
+  await page.locator('.sidebar a[href="#/mon/tthcm/lms"]').click();
+  await expect(page).toHaveURL(/#\/mon\/tthcm\/lms$/);
+  await expect(page.locator('h1')).toHaveText('Ôn riêng bộ câu LMS');
+  await expect(page.locator('[data-lms-chapter]')).toHaveCount(6);
+  await page.locator('[data-action=count][data-value="9999"]').click();
+  await page.locator('[data-action=start-lms]').click();
+  await expect(page).toHaveURL(/#\/mon\/tthcm\/lam-bai$/);
+  const p=await readProgress(page);
+  expect(p.activeSession.items).toHaveLength(95);
+  for(const item of p.activeSession.items){
+    const q=qmap.get(item.questionId)!;
+    expect(q.sources.some((s:any)=>s.sourceId==='lms'||s.sourceId==='azota-n6fnzo')).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});
+
 for(const viewport of [{width:1366,height:768},{width:1920,height:1080},{width:390,height:844},{width:683,height:384}]){
   test(`layout and navigation at ${viewport.width}×${viewport.height}`,async({page})=>{
     await page.setViewportSize(viewport);await page.goto('/#/mon/tthcm/');
