@@ -1,0 +1,16 @@
+Bài 4.7: Từ điển và vector đặc trưng TF-IDF cho đoạn văn tiếng Việt (4 câu)
+
+ĐỀ BÀI:
+Xác định từ điển và các vector đặc trưng của các câu văn trong đoạn văn sau bằng phương pháp TF-IDF:
+"An và Hồng chơi thân với nhau. Nhưng họ có sở thích khác nhau. An thích đi du lịch nhưng ghét mua sắm. Hồng thích đi mua sắm nhưng ghét đi du lịch."
+
+LỜI GIẢI:
+## Bước 1 — Tiền xử lý, lập từ điển V và công thức TF-IDF
+Tách thành |D| = 4 câu (độ dài 7, 7, 9, 10 tiếng) → từ điển gồm 19 từ đơn
+Chuẩn hóa chữ thường, bỏ dấu câu và sắp xếp từ điển $V$ theo bảng chữ cái ($1 \dots 19$): `an`, `chơi`, `có`, `du`, `ghét`, `họ`, `hồng`, `khác`, `lịch`, `mua`, `nhau`, `nhưng`, `sắm`, `sở`, `thân`, `thích`, `và`, `với`, `đi`.
+Công thức áp dụng với $|D| = 4$ tài liệu (câu):
+Công thức: \mathrm{TF}(t, d) = \frac{f_{t,d}}{|d|}, \qquad \mathrm{IDF}(t) = \ln\!\left(\frac{|D|}{\mathrm{df}(t)}\right), \qquad \mathrm{TF\text{-}IDF}(t, d) = \mathrm{TF}(t, d)\cdot \mathrm{IDF}(t)
+
+## Bước 2 — Bảng giá trị IDF và vector đặc trưng TF-IDF của 4 câu
+Mỗi cột Câu 1..Câu 4 chính là vector TF-IDF 19 chiều tương ứng (từ xuất hiện ở 3/4 câu có IDF nhỏ hơn từ hiếm)
+Các giá trị $\mathrm{IDF}$ theo tần suất tài liệu $\mathrm{df}$: $\mathrm{df}=1 \Rightarrow \ln 4 \approx 1{,}3863$; $\mathrm{df}=2 \Rightarrow \ln 2 \approx 0{,}6931$; $\mathrm{df}=3 \Rightarrow \ln(4/3) \approx 0{,}2877$.

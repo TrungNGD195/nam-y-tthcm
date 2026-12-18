@@ -135,11 +135,27 @@ def main():
                 {'order': 5, 'points': 2, 'chapter': 6, 'itemId': id_map['ch6_item_cf_5x5'], 'label': 'Câu 5 · Lọc cộng tác Item-Item CF (5 sản phẩm)'},
             ],
         },
+        {
+            'id': 'de-06',
+            'number': 6,
+            'title': 'Đề 06 — Đề ôn tập bổ sung INT14150 (2025–2026)',
+            'subtitle': 'Tuyển chọn 5 dạng mới từ bộ Nội dung ôn tập KHDL PTIT (Bayes · Min–Max · Scatter · TF-IDF · Item-CF)',
+            'isSample': False,
+            'durationMinutes': 90,
+            'source': 'Nội dung ôn tập KHDL (INT14150 · 2025–2026)',
+            'questions': [
+                {'order': 1, 'points': 2, 'chapter': 1, 'itemId': id_map['ch1_bayes_phone_87'], 'label': 'Câu 1 · Xác suất đầy đủ & Bayes kiểm tra chi tiết điện thoại'},
+                {'order': 2, 'points': 2, 'chapter': 2, 'itemId': id_map['ch2_minmax_12'], 'label': 'Câu 2 · Co giãn Min–Max [0, 1] sau khi loại ngoại lai (12 số)'},
+                {'order': 3, 'points': 2, 'chapter': 3, 'itemId': id_map['py_ch3_scatter_hw'], 'label': 'Câu 3 · Code Python vẽ Scatter plot chiều cao – cân nặng'},
+                {'order': 4, 'points': 2, 'chapter': 4, 'itemId': id_map['ch4_tfidf_anhong'], 'label': 'Câu 4 · Từ điển & vector đặc trưng TF-IDF (4 câu tiếng Việt)'},
+                {'order': 5, 'points': 2, 'chapter': 6, 'itemId': id_map['ch6_item_cf_books_d5'], 'label': 'Câu 5 · Item-Item CF dự đoán Người D cho Sách 5'},
+            ],
+        },
     ]
 
     payload = {
         'subjectId': 'khoa-hoc-du-lieu',
-        'version': '2026.12.08-khdl-1',
+        'version': '2026.12.18-khdl-2',
         'updatedAt': str(date.today()),
         'chapters': CHAPTERS,
         'items': all_items,

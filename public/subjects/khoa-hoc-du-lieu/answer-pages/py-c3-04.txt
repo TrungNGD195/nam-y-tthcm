@@ -1,0 +1,27 @@
+Bài 3.4: Vẽ biểu đồ phân tán (Scatter plot) chiều cao và cân nặng 10 người
+
+ĐỀ BÀI:
+Cho dữ liệu về chiều cao và cân nặng của 10 người như sau:
+height = [150, 155, 160, 165, 170, 172, 175, 178, 180, 185]
+weight = [45, 48, 52, 56, 60, 63, 65, 70, 72, 78]
+Viết chương trình Python thực hiện các yêu cầu:
+- Vẽ scatter plot với chiều cao trên trục X và cân nặng trên trục Y.
+- Dùng màu sắc khác nhau (ví dụ: đỏ) và kích thước điểm là 60.
+- Thêm tiêu đề "Mối quan hệ giữa chiều cao và cân nặng".
+- Hiển thị lưới (grid) của đồ thị.
+
+LỜI GIẢI:
+## Mã nguồn Python (Matplotlib)
+Dùng plt.scatter(height, weight, color="red", s=60) và plt.grid(True)
+Tham số `color="red"` chọn màu đỏ cho các điểm phân tán, `s=60` quy định kích thước điểm bằng 60 và `plt.grid(True)` hiển thị lưới.
+import matplotlib.pyplot as plt
+
+height = [150, 155, 160, 165, 170, 172, 175, 178, 180, 185]
+weight = [45, 48, 52, 56, 60, 63, 65, 70, 72, 78]
+
+plt.scatter(height, weight, color='red', s=60)
+plt.xlabel('Chiều cao (cm)')
+plt.ylabel('Cân nặng (kg)')
+plt.title('Mối quan hệ giữa chiều cao và cân nặng')
+plt.grid(True)
+plt.show()

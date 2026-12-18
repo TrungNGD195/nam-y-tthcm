@@ -14,7 +14,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const jsonPath = resolve(root, 'src/subjects/xu-ly-anh/exams.json');
 const pubDir = resolve(root, 'public/subjects/xu-ly-anh/exams');
 const pagesDir = resolve(pubDir, 'pages');
-const pdfPath = resolve(pubDir, 'xu-ly-anh-9-de-thi-loi-giai.pdf');
+const pdfPath = resolve(pubDir, 'xu-ly-anh-de-thi-loi-giai.pdf');
 const tmpDir = resolve(root, '.analysis/xla-exams-render');
 
 await mkdir(pagesDir, { recursive: true });
@@ -44,8 +44,8 @@ function formatInline(raw) {
   if (!raw) return '';
   const text = String(raw);
   const tokens = [];
-  // Split out inline $...$, **...**, and `...`
-  const re = /\$([^$]+)\$|\*\*([^*]+)\*\*|`([^`]+)`/g;
+  // Split out inline $...$, **...**, *italic*, and `...` (avoid matching I*, T*, h* math stars)
+  const re = /\$([^$]+)\$|\*\*([^*]+)\*\*|(?<![A-Za-z0-9_])\*([A-Za-zÀ-ỹ][^*]*?[A-Za-zÀ-ỹ0-9)])\*(?![A-Za-z0-9_])|`([^`]+)`/g;
   let last = 0;
   let m;
   while ((m = re.exec(text)) !== null) {
@@ -53,9 +53,11 @@ function formatInline(raw) {
     if (m[1] !== undefined) {
       tokens.push(`<span class="imath">${renderTex(m[1], false)}</span>`);
     } else if (m[2] !== undefined) {
-      tokens.push(`<strong>${escapeHtml(m[2])}</strong>`);
+      tokens.push(`<strong>${formatInline(m[2])}</strong>`);
     } else if (m[3] !== undefined) {
-      tokens.push(`<code class="icode">${escapeHtml(m[3])}</code>`);
+      tokens.push(`<em>${formatInline(m[3])}</em>`);
+    } else if (m[4] !== undefined) {
+      tokens.push(`<code class="icode">${escapeHtml(m[4])}</code>`);
     }
     last = re.lastIndex;
   }
@@ -119,7 +121,7 @@ function renderBlocks(blocks) {
         i += 1;
       }
       const maxCols = Math.max(...group.map((g) => g.rows?.[0]?.length || 0));
-      const rowClass = group.length >= 2 && maxCols <= 8 ? 'matrix-row' : 'matrix-stack';
+      const rowClass = group.length >= 2 && maxCols <= 7 ? 'matrix-row' : 'matrix-stack';
       out.push(`<div class="${rowClass}">${group.map(renderMatrixBlock).join('')}</div>`);
     } else if (blocks[i].type === 'table') {
       out.push(renderTableBlock(blocks[i]));
@@ -368,7 +370,7 @@ const htmlDoc = `<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <title>Xử lý ảnh — Bài giải 9 đề thi</title>
+  <title>Xử lý ảnh — Bài giải ${data.exams.length} đề thi</title>
   <style>${katexCss}\n${css}</style>
 </head>
 <body>
@@ -427,7 +429,7 @@ try {
     displayHeaderFooter: true,
     headerTemplate: '<div></div>',
     footerTemplate:
-      '<div style="width:100%;text-align:center;font:8.5pt Times New Roman,serif;color:#555555">Xử lý ảnh · Bài giải 9 đề thi · Trang <span class="pageNumber"></span>/<span class="totalPages"></span></div>',
+      `<div style="width:100%;text-align:center;font:8.5pt Times New Roman,serif;color:#555555">Xử lý ảnh · Bài giải ${data.exams.length} đề thi · Trang <span class="pageNumber"></span>/<span class="totalPages"></span></div>`,
   });
 } finally {
   await browser.close();
@@ -491,9 +493,9 @@ for idx, (eid, start_pno) in enumerate(starts):
     ex["pages"] = page_files
 
 data["book"] = {
-    "pdf": "subjects/xu-ly-anh/exams/xu-ly-anh-9-de-thi-loi-giai.pdf",
+    "pdf": "subjects/xu-ly-anh/exams/xu-ly-anh-de-thi-loi-giai.pdf",
     "pages": total_pages,
-    "title": "Xử lý ảnh — Bài giải 9 đề thi"
+    "title": f"Xử lý ảnh — Bài giải {len(data['exams'])} đề thi"
 }
 
 with open(json_path, "w", encoding="utf-8") as f:

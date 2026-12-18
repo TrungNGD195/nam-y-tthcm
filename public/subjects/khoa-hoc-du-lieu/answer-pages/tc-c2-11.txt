@@ -1,0 +1,21 @@
+Bài 2.11: Co giãn cực đại – cực tiểu (Min–Max) sau khi kiểm tra ngoại lai (12 số)
+
+ĐỀ BÀI:
+Nêu công thức của phép co giãn cực đại–cực tiểu (Min–Max)? Áp dụng để ánh xạ dữ liệu sau vào đoạn [0, 1]. Loại bỏ giá trị ngoại lai (nếu có) trước khi thực hiện phép co giãn:
+10, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 60.
+
+LỜI GIẢI:
+## Công thức phép co giãn Min–Max (ánh xạ về [0, 1])
+Đưa mọi phần tử về đoạn [0, 1] theo giá trị nhỏ nhất và lớn nhất
+Với tập dữ liệu sau khi loại bỏ ngoại lai có $x_{\min}$ và $x_{\max}$ ($x_{\max} > x_{\min}$):
+Công thức: x_i' = \frac{x_i - x_{\min}}{x_{\max} - x_{\min}} \in [0,\; 1]
+
+## Bước 1 — Kiểm tra và loại bỏ giá trị ngoại lai (n = 12)
+Tính Q₁, Q₂, Q₃, IQR và hai ngưỡng rào
+Dãy 12 số đã sắp tăng dần: $Q_2 = (37+40)/2 = 38.5$; nửa dưới (`10, 22, 25, 33, 35, 37`) $\Rightarrow Q_1 = (25+33)/2 = 29$; nửa trên (`40, 41, 42, 45, 50, 60`) $\Rightarrow Q_3 = (42+45)/2 = 43.5$; $\mathrm{IQR} = 14.5$.
+• Ngưỡng dưới $L = 29 - 1{,}5(14.5) = 7.25$; ngưỡng trên $U = 43.5 + 1{,}5(14.5) = 65.25$.
+• Vì toàn bộ 12 giá trị (`10` đến `60`) đều nằm trong $[7.25;\; 65.25]$ nên **không có giá trị ngoại lai** (giữ nguyên cả 12 phần tử).
+
+## Bước 2 — Thực hiện co giãn Min–Max vào đoạn [0, 1]
+x_min = 10, x_max = 60 → x'ᵢ = (xᵢ − 10) / 50
+Thay lần lượt từng giá trị vào công thức $x'_i = (x_i - 10) / 50$:

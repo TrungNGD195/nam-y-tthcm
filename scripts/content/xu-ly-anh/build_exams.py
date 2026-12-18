@@ -214,6 +214,44 @@ def huffman_encode(symbols):
     return freq, codes, total_bits
 
 
+def filter_3x3_zero(img, mode):
+    H, W = img.shape
+    padded = np.pad(img, ((1, 1), (1, 1)), mode='constant', constant_values=0)
+    out = np.zeros((H, W), dtype=int)
+    for r in range(H):
+        for c in range(W):
+            win = padded[r:r+3, c:c+3].flatten()
+            if mode == 'min':
+                out[r, c] = int(np.min(win))
+            elif mode == 'max':
+                out[r, c] = int(np.max(win))
+            elif mode == 'median':
+                out[r, c] = int(np.median(win))
+            elif mode == 'mean':
+                out[r, c] = round_half_up(float(np.mean(win)))
+    return out
+
+
+def isodata_from_freq(freq_pairs, t0=None):
+    # freq_pairs: sorted list of (level, count)
+    if t0 is None:
+        t = (freq_pairs[0][0] + freq_pairs[-1][0]) / 2.0
+    else:
+        t = float(t0)
+    iters = []
+    for k in range(1, 25):
+        n1 = sum(c for g, c in freq_pairs if g <= t)
+        n2 = sum(c for g, c in freq_pairs if g > t)
+        m1 = sum(g * c for g, c in freq_pairs if g <= t) / n1 if n1 else 0.0
+        m2 = sum(g * c for g, c in freq_pairs if g > t) / n2 if n2 else 0.0
+        t_next = (m1 + m2) / 2.0
+        iters.append((k, t, m1, m2, t_next))
+        if abs(t_next - t) < 1e-6:
+            break
+        t = t_next
+    return iters
+
+
 def mat_block(M, caption=''):
     return {'type': 'matrix', 'caption': caption, 'rows': [[int(v) if isinstance(v, (int, np.integer)) else round(float(v), 2) for v in row] for row in M]}
 
@@ -1160,9 +1198,392 @@ def main():
         ],
     })
 
+    # ==================== ĐỀ 10: HK1 2025–2026 (Đề số 3, B22DCCN/B22DCDT) ====================
+    img_d10 = [
+        copy_orig(os.path.join('2025-2026', 'Đề 03.jpg'), 'de-10-p1.jpg'),
+        copy_orig(os.path.join('2025-2026', 'Đề 03.2.jpg'), 'de-10-p2.jpg'),
+    ]
+    I10_huff_mat = np.array([
+        [0,0, 0,1, 1,0, 0,0, 1,0, 1,0, 1,1, 0,0, 1,0, 1,0],
+        [1,1, 0,1, 1,0, 1,1, 1,0, 1,0, 1,1, 0,0, 1,0, 1,0],
+        [0,1, 1,1, 1,1, 0,0, 1,1, 0,0, 1,1, 1,1, 0,0, 1,1],
+        [0,1, 1,1, 0,0, 0,0, 1,1, 1,1, 1,1, 0,0, 1,1, 0,0],
+        [1,1, 1,1, 1,1, 0,0, 0,0, 1,1, 1,1, 1,1, 0,0, 0,0],
+        [0,0, 0,0, 0,0, 1,1, 1,1, 0,0, 1,1, 1,1, 1,1, 1,1],
+    ])
+    blocks_d10 = []
+    for br in range(0, 6, 2):
+        for bc in range(0, 20, 2):
+            blocks_d10.append(
+                f'{I10_huff_mat[br, bc]}{I10_huff_mat[br, bc+1]}{I10_huff_mat[br+1, bc]}{I10_huff_mat[br+1, bc+1]}'
+            )
+    freq_d10, huff_d10, bits_d10 = huffman_encode(blocks_d10)
+
+    I10_c4 = np.array([
+        [10,10,10,10,10,10,10,10],
+        [10,10,10,10,10,10,10,10],
+        [10,10,60,60,60,10,10,10],
+        [10,10,60,80,80,60,60,10],
+        [10,10,60,60,60,60,60,10],
+        [10,10,10,10,10,10,10,10],
+    ])
+    Gx10 = np.array([[-1,0,1],[-2,0,2],[-1,0,1]])
+    Gy10 = np.array([[-1,-2,-1],[0,0,0],[1,2,1]])
+    Ix10 = conv2d_zero(I10_c4, Gx10)
+    Iy10 = conv2d_zero(I10_c4, Gy10)
+    Ig10_l1 = np.abs(Ix10) + np.abs(Iy10)
+    Ig10_l2 = np.round(np.sqrt(Ix10.astype(float)**2 + Iy10.astype(float)**2), 1)
+
+    exams.append({
+        'id': 'de-10',
+        'number': 10,
+        'title': 'Đề 10 — HK1 2025–2026 (Đề số 3 · B22)',
+        'term': 'Học kỳ I, Năm học 2025 – 2026',
+        'duration': '90 phút',
+        'summary': 'Đạo đức AI nhận diện khuôn mặt (CLO2) · Đạo hàm & mặt nạ (-1 1) · Huffman khối 2×2 (30 khối) · Sobel Gₓ, Gᵧ & I_G (6×8)',
+        'origImages': img_d10,
+        'questions': [
+            {
+                'num': 1, 'points': 1, 'title': 'Đạo đức khi dùng AI suy đoán giới tính, cảm xúc, thu nhập từ khuôn mặt (CLO2)',
+                'parts': [{
+                    'heading': 'Đánh giá và phân tích theo các khía cạnh đạo đức AI',
+                    'text': (
+                        '• **Quan điểm chung:** Việc dùng mô hình AI suy đoán giới tính, cảm xúc hay đặc biệt là **thu nhập** từ khuôn mặt là **không phù hợp về mặt đạo đức** (tiềm ẩn rủi ro xã hội nghiêm trọng), không nên triển khai cho các quyết định ảnh hưởng quyền lợi con người.\n'
+                        '• **Thiếu cơ sở khoa học:** Thu nhập và trạng thái tâm lý bên trong không có mối liên hệ nhân quả trực tiếp, phổ quát với đặc điểm khuôn mặt; biểu cảm còn phụ thuộc mạnh vào văn hóa, ngữ cảnh và tình huống (dễ rơi vào ngụy khoa học).\n'
+                        '• **Thiên lệch và phân biệt đối xử (Bias):** Dữ liệu huấn luyện mất cân bằng theo giới tính, màu da, độ tuổi dễ tạo dự đoán sai lệch, củng cố định kiến xã hội và gây bất công trong tuyển dụng, tín dụng, bảo hiểm.\n'
+                        '• **Quyền riêng tư & sự đồng ý (Privacy & Consent):** Phân tích khuôn mặt là thu thập dữ liệu sinh trắc học nhạy cảm; nếu tự động gán nhãn mà không có sự đồng ý minh bạch của cá nhân là xâm phạm quyền riêng tư và quyền tự quyết.\n'
+                        '• **Minh bạch & trách nhiệm giải trình:** Mô hình "hộp đen" khó giải thích căn cứ dự đoán; khi xảy ra sai sót khó quy trách nhiệm. Chỉ nên hạn chế trong nghiên cứu khoa học có đồng ý rõ ràng và đánh giá tác động đạo đức.'
+                    ),
+                }],
+            },
+            {
+                'num': 2, 'points': 2, 'title': 'Nguyên lý phát hiện biên bằng đạo hàm & ý nghĩa ma trận (-1  1)',
+                'parts': [{
+                    'heading': 'Nguyên lý đạo hàm và ý nghĩa mặt nạ [-1  1]',
+                    'text': (
+                        '• **Nguyên lý phát hiện biên bằng đạo hàm:** Biên là ranh giới giữa hai vùng có mức xám thay đổi đột ngột. Khi lấy đạo hàm mức xám theo không gian, tại vùng đồng nhất đạo hàm xấp xỉ $0$, còn tại điểm biên **độ lớn đạo hàm bậc nhất (Gradient) đạt cực đại cục bộ** và **đạo hàm bậc hai (Laplacian) đổi dấu qua 0 (zero-crossing)**.\n'
+                        '• **Ý nghĩa của ma trận** $[-1 \\quad 1]$**:** Đây là mặt nạ sai phân bậc nhất theo phương ngang (trục $x$), tính hiệu mức xám giữa hai điểm ảnh kề nhau theo hàng: $I_x(r,c) = I(r, c+1) - I(r, c)$ (hoặc $I(r,c) - I(r,c-1)$ tùy gốc đặt tâm).\n'
+                        '• **Tác dụng:** Phát hiện các **biên dọc** (biến thiên cường độ sáng theo chiều ngang). Giá trị bằng $0$ tại vùng phẳng; độ lớn $|I_x|$ càng lớn biên càng sắc; dấu dương ($>0$) báo chuyển từ tối sang sáng và dấu âm ($<0$) báo chuyển từ sáng sang tối.'
+                    ),
+                }],
+            },
+            {
+                'num': 3, 'points': 3, 'title': 'Mã hóa Huffman ảnh nhị phân chia khối 2×2 (6×20 = 30 khối)',
+                'parts': [{
+                    'heading': 'Bảng tần suất và bộ từ mã Huffman (quy ước đọc từng khối 2×2 theo hàng: trái-trên, phải-trên, trái-dưới, phải-dưới)',
+                    'text': f'Tổng cộng có $3 \\times 10 = 30$ khối $2\\times 2$ thuộc {len(freq_d10)} ký hiệu phân biệt. Tổng số bit sau nén: $n_2 = {bits_d10}\\text{{ bit}}$ (so với ảnh gốc nhị phân $30 \\times 4 = 120\\text{{ bit}}$, độ dài trung bình $L = {bits_d10/30:.3f}\\text{{ bit/khối}}$, tỷ số nén $C_R = 120/{bits_d10} \\approx {120/bits_d10:.2f}$).',
+                    'blocks': [{
+                        'type': 'table',
+                        'caption': 'Bảng tần suất và từ mã Huffman cho 30 khối 2×2',
+                        'headers': ['Khối 2×2', 'Tần suất', 'Từ mã Huffman', 'Độ dài (bit)', 'Tổng bit'],
+                        'rows': [[s, str(freq_d10[s]), huff_d10[s], str(len(huff_d10[s])), str(freq_d10[s]*len(huff_d10[s]))] for s in sorted(freq_d10, key=lambda x: (-freq_d10[x], x))],
+                    }],
+                }],
+            },
+            {
+                'num': 4, 'points': 4, 'title': 'Nhân chập Sobel (Gₓ, Gᵧ) trên ảnh I (6×8, đệm biên 0) và tính I_G',
+                'parts': [
+                    {
+                        'heading': 'a) Tính Iₓ = I ⊗ Gₓ và Iᵧ = I ⊗ Gᵧ (đặt tâm, đệm biên 0)',
+                        'blocks': [mat_block(Ix10, 'Iₓ = I ⊗ Gₓ'), mat_block(Iy10, 'Iᵧ = I ⊗ Gᵧ')],
+                    },
+                    {
+                        'heading': 'b) Tính độ lớn gradient I_G và ứng dụng phát hiện biên trên ảnh I',
+                        'text': (
+                            'Kết hợp hai thành phần đạo hàm bằng xấp xỉ chuẩn $L_1$: $I_G = |I_x| + |I_y|$ (hoặc chuẩn Euclid $I_{G,2} = \\sqrt{I_x^2 + I_y^2}$).\n'
+                            '• **Sử dụng $I_G$ phát hiện biên:** Đặt một ngưỡng $T$ phù hợp (ví dụ $T = 100$ sau khi bỏ viền ngoài cùng do đệm `0` gây đáp ứng giả `30`–`40`). Các điểm có $I_G(r,c) \\ge T$ được gán là điểm biên (`1`), còn lại là nền (`0`), tách rõ đường viền bao quanh vật thể sáng mức `60`–`80` ở giữa ảnh (các ô nền `10` có $I_G = 0$). Để biên sắc mảnh 1 pixel cần thêm bước làm mảnh (NMS) và liên kết biên.'
+                        ),
+                        'blocks': [
+                            mat_block(Ig10_l1, 'I_G = |Iₓ| + |Iᵧ|'),
+                            mat_block(Ig10_l2, 'Tham chiếu I_G = √(Iₓ² + Iᵧ²)'),
+                        ],
+                    },
+                ],
+            },
+        ],
+    })
+
+    # ==================== ĐỀ 11: HK1 2025–2026 (Đề số 4, B22DCCN/B22DCDT) ====================
+    img_d11 = [
+        copy_orig(os.path.join('2025-2026', 'Đề 04.jpg'), 'de-11-p1.jpg'),
+        copy_orig(os.path.join('2025-2026', 'Đề 04.2.jpg'), 'de-11-p2.jpg'),
+    ]
+    I11_c3 = np.array([
+        [10,12,250,15,18,20,200,22,25,28],
+        [11,13,14,16,19,255,21,23,26,29],
+        [12,14,16,18,220,20,23,25,28,30],
+        [13,15,18,200,20,22,24,27,29,31],
+        [14,17,19,21,23,25,180,28,30,32],
+        [15,18,20,22,24,26,28,200,31,33],
+        [16,19,21,23,25,27,29,31,220,34],
+        [17,20,22,24,26,28,30,32,35,37],
+    ])
+    I11_min = filter_3x3_zero(I11_c3, 'min')
+    I11_max = filter_3x3_zero(I11_c3, 'max')
+
+    I11_c4 = np.array([
+        [0,0,0,1,1,0,1,1],
+        [1,1,0,0,1,1,0,0],
+        [0,1,1,1,0,0,0,1],
+        [1,0,0,1,1,1,0,0],
+    ])
+    syms_d11 = []
+    for r in range(4):
+        for bc in range(0, 8, 2):
+            syms_d11.append(f'{I11_c4[r, bc]}{I11_c4[r, bc+1]}')
+    codes_d11, enc_d11, dec_d11 = lzw_encode_decode(syms_d11, base9)
+
+    exams.append({
+        'id': 'de-11',
+        'number': 11,
+        'title': 'Đề 11 — HK1 2025–2026 (Đề số 4 · B22)',
+        'term': 'Học kỳ I, Năm học 2025 – 2026',
+        'duration': '90 phút',
+        'summary': 'Thiên lệch (Bias) nhận diện khuôn mặt (CLO2) · Kỹ thuật nửa cường độ (Halftone) · Lọc Min & Max 3×3 (8×10) · Mã hóa & giải mã LZW khối 1×2',
+        'origImages': img_d11,
+        'questions': [
+            {
+                'num': 1, 'points': 1, 'title': 'Vấn đề thiên lệch (bias) trong hệ thống nhận diện hình ảnh & khuôn mặt (CLO2)',
+                'parts': [{
+                    'heading': 'Nguồn gốc, tác hại và hướng giảm thiểu thiên lệch (bias)',
+                    'text': (
+                        '• **Nguồn gốc thiên lệch:** Tập dữ liệu huấn luyện mất cân bằng về nhân khẩu học (thiếu mẫu ở một số màu da, giới tính, nhóm tuổi hoặc người khuyết tật); điều kiện thu thập/chiếu sáng không đồng đều; định kiến chủ quan trong khâu gắn nhãn.\n'
+                        '• **Biểu hiện & tác hại:** Độ chính xác chênh lệch lớn giữa các nhóm người (tỷ lệ dương tính giả — nhận nhầm người — hoặc âm tính giả cao hơn hẳn ở nhóm thiểu số), dẫn tới hệ quả nghiêm trọng như bắt nhầm người trong giám sát an ninh, từ chối xác thực bất công trong dịch vụ ngân hàng/y tế và làm sâu sắc thêm phân biệt đối xử.\n'
+                        '• **Biện pháp khắc phục:** Thu thập dữ liệu đa dạng và cân bằng; đánh giá mô hình phân tầng theo từng nhóm nhân khẩu học (*fairness metrics*); kiểm định độc lập, minh bạch giới hạn hệ thống và duy trì con người kiểm soát quyết định cuối cùng.'
+                    ),
+                }],
+            },
+            {
+                'num': 2, 'points': 2, 'title': 'Kỹ thuật nửa cường độ (halftone) trong in ấn và ý tưởng cơ bản',
+                'parts': [{
+                    'heading': 'Lý do sử dụng và nguyên lý hoạt động của halftone',
+                    'text': (
+                        '• **Lý do dùng trong in ấn:** Máy in đen–trắng (hoặc từng kênh mực in CMYK) chỉ có thể tạo 2 trạng thái tại mỗi điểm in (có mực / không mực), không thể trực tiếp thay đổi 256 mức cường độ xám liên tục trên giấy.\n'
+                        '• **Ý tưởng cơ bản:** Khai thác đặc tính **tích phân không gian (làm mờ trung bình)** của hệ thị giác người khi nhìn ở khoảng cách thông thường: biểu diễn các sắc độ xám bằng cách thay đổi **kích thước chấm mực** hoặc **mật độ phân bố các chấm đen–trắng nhỏ** trong từng vùng lân cận (nhiều chấm đen tạo cảm giác vùng tối, ít chấm đen tạo cảm giác vùng sáng). Các cách thực hiện phổ biến gồm tạo mẫu chấm (*patterning / dithering*) và **khuếch tán lỗi** (*error diffusion*).'
+                    ),
+                }],
+            },
+            {
+                'num': 3, 'points': 3, 'title': 'Áp dụng bộ lọc Min và Max kích thước 3×3 cho ảnh I (8×10, đệm biên 0)',
+                'parts': [{
+                    'heading': 'Kết quả bộ lọc Min và bộ lọc Max (viền ngoài đệm pixel 0)',
+                    'text': 'Tại mỗi pixel $(r,c)$, xét cửa sổ $3\\times 3$ lân cận (các ô vượt khỏi biên ảnh lấy giá trị `0`). Do đệm biên `0`, toàn bộ viền ngoài cùng của ảnh sau lọc **Min** bằng `0`; lọc **Min** khử triệt để các điểm nhiễu muối sáng cực đại (`180`–`255`), trong khi lọc **Max** lại làm lan rộng mỗi điểm nhiễu sáng thành khối $3\\times 3$.',
+                    'blocks': [
+                        mat_block(I11_min, 'Kết quả bộ lọc Min 3×3 (đệm biên 0)'),
+                        mat_block(I11_max, 'Kết quả bộ lọc Max 3×3 (đệm biên 0)'),
+                    ],
+                }],
+            },
+            {
+                'num': 4, 'points': 4, 'title': 'Mã hóa – giải mã LZW ảnh I (4×8) theo khối 1×2 & tính chất từ điển',
+                'parts': [
+                    {
+                        'heading': 'a) Mã hóa và giải mã LZW (16 khối 1×2, từ điển gốc 00→0 .. 11→3, thêm từ 4)',
+                        'text': f'Chuỗi 16 khối $1\\times 2$: `{", ".join(syms_d11)}`.\n**Dãy mã LZW đầu ra:** `{", ".join(str(c) for c in codes_d11)}` (gồm {len(codes_d11)} mã).',
+                        'blocks': [
+                            {
+                                'type': 'table',
+                                'caption': 'Bảng mã hóa LZW (từ điển gốc 0..3, thêm mới từ 4)',
+                                'headers': ['Bước', 'w', 'k', 'Mã xuất', 'Thêm từ điển'],
+                                'rows': [[str(i+1), w.replace('|',' '), k, oc, ad.replace('|',' ')] for i,(w,k,oc,ad) in enumerate(enc_d11)],
+                            },
+                            {
+                                'type': 'table',
+                                'caption': 'Bảng giải mã LZW khôi phục nguyên vẹn 16 khối của ảnh I',
+                                'headers': ['Bước', 'Mã đọc', 'Chuỗi giải mã', 'Thêm từ điển'],
+                                'rows': [[str(i+1), c, ent.replace('|',' '), ad.replace('|',' ')] for i,(c,ent,ad) in enumerate(dec_d11)],
+                            },
+                        ],
+                    },
+                    {
+                        'heading': 'b) LZW là nén không tổn thất hay có tổn thất? Vì sao cần giới hạn từ điển?',
+                        'text': (
+                            '• **Tính chất:** LZW là phương pháp **nén không tổn thất (lossless)** vì quá trình giải mã tái tạo lại chính xác 100% chuỗi dữ liệu gốc mà không mất thông tin.\n'
+                            '• **Lý do cần giới hạn kích thước từ điển:** (1) Tránh tiêu tốn quá nhiều bộ nhớ RAM khi nén tệp/ảnh lớn; (2) Mỗi chỉ số từ điển có độ dài bit cố định (ví dụ 12 bit cho tối đa 4096 mục) — nếu từ điển tăng vô hạn, số bit biểu diễn mỗi mã tăng lên làm giảm hiệu quả nén và tăng thời gian tra cứu; (3) Khi đầy, hệ thống có thể đóng băng, xóa/reset từ điển hoặc thay thế mục ít dùng nhất (LRU) để thích nghi với dữ liệu mới.'
+                        ),
+                    },
+                ],
+            },
+        ],
+    })
+
+    # ==================== ĐỀ 12: HK1 2025–2026 (Đề số 5, B22DCCN/B22DCDT — Trang 1) ====================
+    img_d12 = [copy_orig(os.path.join('2025-2026', 'Đề 05.jpg'), 'de-12-p1.jpg')]
+    I12_c3 = np.array([
+        [10,10,30,30,50,50,70,70],
+        [10,30,50,70,90,90,110,110],
+        [30,50,70,90,110,130,150,150],
+        [50,70,90,110,130,150,170,170],
+        [70,90,110,130,150,170,190,190],
+        [10,30,50,70,90,110,130,150],
+    ])
+    levels_d12 = sorted(set(int(v) for v in I12_c3.flatten()))
+    freq_d12 = [(g, int(np.sum(I12_c3 == g))) for g in levels_d12]
+    N_d12 = int(I12_c3.size)
+    mu_d12 = float(np.mean(I12_c3))
+    iso_d12_mid = isodata_from_freq(freq_d12, t0=(levels_d12[0] + levels_d12[-1]) / 2.0)
+    iso_d12_mean = isodata_from_freq(freq_d12, t0=mu_d12)
+    T_d12 = iso_d12_mid[-1][4]
+    I12_bin = (I12_c3 > T_d12).astype(int)
+
+    exams.append({
+        'id': 'de-12',
+        'number': 12,
+        'title': 'Đề 12 — HK1 2025–2026 (Đề số 5 · B22 · Trang 1)',
+        'term': 'Học kỳ I, Năm học 2025 – 2026',
+        'duration': '90 phút',
+        'summary': 'Image consent vs Legal use (CLO2) · Mã hóa loạt dài RLC · Phân ngưỡng đẳng liệu ISODATA (6×8) · (Nguồn chụp trang 1: Câu 1–3)',
+        'origImages': img_d12,
+        'questions': [
+            {
+                'num': 1, 'points': 1, 'title': 'Phân biệt "đồng ý sử dụng hình ảnh" và "sử dụng hình ảnh hợp pháp" (CLO2)',
+                'parts': [{
+                    'heading': 'Khác biệt giữa Image Consent và Legal Use & lý do cả hai đều quan trọng',
+                    'text': (
+                        '• **Đồng ý sử dụng hình ảnh (Image Consent — khía cạnh đạo đức & quyền cá nhân):** Là sự chấp thuận rõ ràng, tự nguyện và có hiểu biết (*informed consent*) của người xuất hiện trong ảnh (hoặc chủ thể sở hữu) về mục đích, phạm vi và thời hạn sử dụng ảnh.\n'
+                        '• **Sử dụng hình ảnh hợp pháp (Legal Use — khía cạnh pháp lý):** Là việc thu thập, lưu trữ, công bố hoặc huấn luyện mô hình từ ảnh tuân thủ đúng luật định (bản quyền tác giả, điều khoản giấy phép, luật bảo vệ dữ liệu cá nhân, ngoại lệ hợp pháp).\n'
+                        '• **Điểm khác biệt cốt lõi:** Hợp pháp không tự động đồng nghĩa với có sự đồng ý (vd ảnh đăng công khai có thể hợp pháp để xem nhưng chưa có *consent* của người trong ảnh để đưa vào tập huấn luyện AI/quảng cáo); ngược lại, có sự đồng ý của người mẫu nhưng dùng ảnh do nhiếp ảnh gia giữ bản quyền mà chưa mua phép vẫn vi phạm pháp luật.\n'
+                        '• **Tại sao cả hai đều quan trọng:** Bảo đảm đồng thời cả hai vừa giúp tổ chức tránh rủi ro pháp lý/kiện tụng, vừa tôn trọng quyền riêng tư, nhân phẩm cá nhân và xây dựng niềm tin bền vững của xã hội với hệ thống AI/xử lý ảnh.'
+                    ),
+                }],
+            },
+            {
+                'num': 2, 'points': 2, 'title': 'Mã hóa loạt dài RLC và trường hợp làm tăng kích thước dữ liệu',
+                'parts': [{
+                    'heading': 'Khái niệm RLC và tình huống gây phình dữ liệu (CR < 1)',
+                    'text': (
+                        '• **Khái niệm:** Mã hóa loạt dài (RLC — *Run-Length Coding*) là kỹ thuật nén **không tổn thất** thay mỗi dãy liên tiếp gồm $k$ phần tử giống nhau có giá trị $v$ bằng một cặp `(v, k)` (hoặc `(k, v)`), rất hiệu quả với ảnh có nhiều mảng phẳng đồng màu/nhị phân.\n'
+                        '• **Trường hợp làm tăng kích thước dữ liệu:** Khi ảnh có nhiều chi tiết mịn, nhiễu hạt hoặc mức xám thay đổi liên tục giữa các pixel kề nhau khiến độ dài mỗi loạt lặp rất ngắn (chủ yếu $k = 1$). Khi đó mỗi pixel đơn lẻ lại phải tốn thêm bộ đếm độ dài $k$, làm dung lượng mã hóa lớn hơn cả ảnh gốc (có thể gần gấp đôi nếu mọi pixel kề nhau đều khác giá trị).'
+                    ),
+                }],
+            },
+            {
+                'num': 3, 'points': 3, 'title': 'Tìm ngưỡng toàn cục ảnh I (6×8) bằng thuật toán đẳng liệu (ISODATA)',
+                'parts': [{
+                    'heading': 'Lược đồ tần suất h(g), lặp ISODATA và ảnh phân ngưỡng (Lưu ý: ảnh nguồn chỉ chụp trang 1 gồm Câu 1–3, thiếu mặt sau Câu 4)',
+                    'text': (
+                        f'Tổng số pixel $N = 6 \\times 8 = {N_d12}$, trung bình toàn ảnh $\\mu = {mu_d12:.4f}$. '
+                        f'Khởi tạo $T_0 = (g_{{\\min}} + g_{{\\max}})/2 = (10 + 190)/2 = 100$ (nếu khởi tạo bằng $T_0 = \\mu \\approx {mu_d12:.2f}$ cũng hội tụ về cùng ngưỡng $T^* \\approx {iso_d12_mean[-1][4]:.4f}$). '
+                        f'Ngưỡng tối ưu tìm được: $T^* \\approx {T_d12:.4f}$ (chọn ngưỡng nguyên $T = {int(T_d12)}$, tách nhóm tối $g \\le {int(T_d12)}$ gồm $\\{{10,30,50,70,90\\}}$ và nhóm sáng $g > {int(T_d12)}$ gồm $\\{{110,130,150,170,190\\}}$).'
+                    ),
+                    'blocks': [
+                        {
+                            'type': 'table',
+                            'caption': 'Biểu đồ tần suất h(g) của ảnh I (N = 48)',
+                            'headers': ['$g$'] + [str(g) for g, _ in freq_d12],
+                            'rows': [['$h(g)$'] + [str(c) for _, c in freq_d12]],
+                        },
+                        {
+                            'type': 'table',
+                            'caption': 'Quá trình lặp ISODATA (khởi tạo T₀ = 100)',
+                            'headers': ['Vòng $k$', '$T_k$', '$\\mu_1\\;(g \\le T_k)$', '$\\mu_2\\;(g > T_k)$', '$T_{k+1} = (\\mu_1+\\mu_2)/2$'],
+                            'rows': [[str(k), f'{tk:.4f}', f'{m1:.4f}', f'{m2:.4f}', f'{tn:.4f}'] for k, tk, m1, m2, tn in iso_d12_mid],
+                        },
+                        mat_block(I12_bin, f'Ảnh nhị phân sau tách ngưỡng T = {int(T_d12)} (1 nếu g > {int(T_d12)}, 0 nếu g ≤ {int(T_d12)})'),
+                    ],
+                }],
+            },
+        ],
+    })
+
+    # ==================== ĐỀ 13: HK1 2025–2026 (Đề số 6, B22DCCN/B22DCDT) ====================
+    img_d13 = [
+        copy_orig(os.path.join('2025-2026', 'Đề 06.jpg'), 'de-13-p1.jpg'),
+        copy_orig(os.path.join('2025-2026', 'Đề 06.2.jpg'), 'de-13-p2.jpg'),
+    ]
+    I13_c3 = np.array([
+        [12,15,18,20,22,25,28,30,32,35],
+        [14,16,19,21,23,26,29,31,34,36],
+        [15,18,20,22,25,28,30,33,35,38],
+        [17,19,22,24,27,30,32,35,38,40],
+        [18,21,24,26,29,32,35,38,40,42],
+        [20,23,26,29,32,35,38,40,43,45],
+        [22,25,28,31,34,37,40,43,45,47],
+        [24,27,30,33,36,39,42,44,47,49],
+    ])
+    I13_mean = filter_3x3_zero(I13_c3, 'mean')
+    I13_med = filter_3x3_zero(I13_c3, 'median')
+
+    X13 = np.array([
+        [0,0,1,0,0,0,0,0],
+        [0,1,1,1,0,0,0,0],
+        [0,0,1,0,0,0,0,0],
+        [0,0,0,0,1,1,1,0],
+        [0,0,0,0,0,1,0,0],
+        [0,0,0,0,0,0,0,0],
+    ])
+    B13 = np.array([[0,1,0],[1,1,1],[0,1,0]])
+    X13_erode = morph_erode(X13, B13)
+    X13_open = morph_dilate(X13_erode, B13, reflect=True)
+    X13_dilate = morph_dilate(X13, B13, reflect=True)
+    X13_close = morph_erode(X13_dilate, B13)
+
+    exams.append({
+        'id': 'de-13',
+        'number': 13,
+        'title': 'Đề 13 — HK1 2025–2026 (Đề số 6 · B22)',
+        'term': 'Học kỳ I, Năm học 2025 – 2026',
+        'duration': '90 phút',
+        'summary': 'Camera thông minh: an toàn & quyền riêng tư (CLO2) · Đạo hàm dò biên · Lọc trung bình & trung vị 3×3 (8×10) · Phép mở & đóng (6×8)',
+        'origImages': img_d13,
+        'questions': [
+            {
+                'num': 1, 'points': 1, 'title': 'Cân bằng an toàn công cộng và quyền riêng tư trên camera thông minh (CLO2)',
+                'parts': [{
+                    'heading': 'Các giải pháp kỹ thuật và quản trị để cân bằng an toàn – riêng tư',
+                    'text': (
+                        '• **Ẩn danh hóa mặc định (Privacy by Design):** Làm mờ tự động khuôn mặt, biển số xe trong luồng giám sát thông thường; xử lý tại biên (*edge AI*) chỉ trích xuất cảnh báo sự kiện bất thường (té ngã, cháy nổ, xâm nhập) thay vì lưu/truyền video thô định danh.\n'
+                        '• **Giới hạn mục đích & vòng đời dữ liệu:** Chỉ lắp đặt ở khu vực công cộng hợp pháp (không xâm phạm không gian riêng tư), mã hóa dữ liệu truyền/lưu và thiết lập cơ chế tự động xóa sau thời hạn ngắn nếu không phát sinh sự cố.\n'
+                        '• **Minh bạch & thông báo:** Gắn biển thông báo rõ ràng khu vực có camera thông minh, công bố chính sách thu thập, sử dụng và quyền khiếu nại của công dân.\n'
+                        '• **Kiểm soát truy cập & giám sát độc lập:** Phân quyền nghiêm ngặt, lưu nhật ký truy cập (*audit log*), chỉ cho phép giải ẩn danh/truy xuất danh tính khi có sự cố an ninh thực tế và căn cứ pháp lý hợp lệ.'
+                    ),
+                }],
+            },
+            {
+                'num': 2, 'points': 2, 'title': 'Nguyên lý phát hiện biên bằng đạo hàm, 3 mặt nạ nhân chập & bước tiếp theo',
+                'parts': [{
+                    'heading': 'Nguyên lý, ba mặt nạ nhân chập tiêu biểu và quy trình hoàn thiện biên',
+                    'text': (
+                        '• **Nguyên lý:** Tại biên, cường độ sáng thay đổi đột ngột nên **độ lớn đạo hàm bậc 1 (Gradient) đạt cực đại cục bộ** và **đạo hàm bậc 2 (Laplacian) đổi dấu qua 0 (zero-crossing)**.\n'
+                        '• **Ba loại mặt nạ nhân chập & các bước tiếp theo để có biên rõ ràng:**\n'
+                        '  1. **Prewitt** ($H_x, H_y$ trọng số `1–1–1`, đạo hàm bậc 1): Tính độ lớn gradient $G = \\sqrt{I_x^2 + I_y^2}$ (hoặc $|I_x|+|I_y|$) $\\to$ đặt ngưỡng loại nhiễu $\\to$ làm mảnh biên (NMS) và liên kết biên.\n'
+                        '  2. **Sobel** ($H_x, H_y$ trọng số `1–2–1`, bậc 1 kết hợp làm trơn tốt hơn Prewitt): Tính $G$ và hướng $\\alpha = \\arctan(I_y/I_x)$ $\\to$ triệt tiêu cực đại không cục bộ (NMS) $\\to$ ngưỡng kép và liên kết theo trễ (Hysteresis như trong Canny).\n'
+                        '  3. **Laplacian** ($H_4$ hoặc $H_8$, đạo hàm bậc 2 đẳng hướng): Do nhạy nhiễu mạnh nên cần lọc làm trơn Gaussian trước (tạo LoG) $\\to$ nhân chập $\\to$ dò điểm đổi dấu qua 0 (*zero-crossing*) kết hợp ngưỡng độ dốc để loại biên giả.'
+                    ),
+                }],
+            },
+            {
+                'num': 3, 'points': 3, 'title': 'Áp dụng bộ lọc trung bình và trung vị 3×3 cho ảnh I (8×10, đệm biên 0)',
+                'parts': [{
+                    'heading': 'Kết quả lọc trung bình (làm tròn nguyên) và lọc trung vị (viền ngoài đệm 0)',
+                    'text': 'Tại mỗi pixel $(r,c)$, lấy 9 giá trị trong cửa sổ $3\\times 3$ (ngoài biên lấy `0`): lọc trung bình lấy $\\operatorname{round}(\\frac{1}{9}\\sum)$, lọc trung vị sắp xếp 9 giá trị tăng dần và lấy phần tử thứ 5 ($x_{(5)}$). Ở phần bên trong ảnh (hàng 2–7, cột 2–9), ảnh tăng tuyến tính đều nên hai bộ lọc cho kết quả rất gần ảnh gốc; riêng viền ngoài bị kéo tối do đệm `0` (góc có 5 số `0` nên trung vị bằng `0`).',
+                    'blocks': [
+                        mat_block(I13_mean, 'Kết quả lọc trung bình 3×3 (làm tròn nguyên, đệm 0)'),
+                        mat_block(I13_med, 'Kết quả lọc trung vị 3×3 (đệm 0)'),
+                    ],
+                }],
+            },
+            {
+                'num': 4, 'points': 4, 'title': 'Phép mở X₁ = X ∘ B và phép đóng X₂ = X • B với ảnh X (6×8) và SE chữ thập B',
+                'parts': [
+                    {
+                        'heading': 'a) Phép mở X₁ = (X ⊖ B) ⊕ B (co trước, giãn sau)',
+                        'text': 'Với SE chữ thập $B$ đối xứng ($\\hat{B}=B$): chỉ điểm `(2,3)` (chỉ số 1-based) có đủ 4 lân cận bằng `1` nên $X \\ominus B$ chỉ còn duy nhất 1 điểm `1` tại tâm chữ thập trên-trái; giãn lại bởi $B$ khôi phục nguyên khối chữ thập và **xóa hoàn toàn cụm chữ T nhỏ ở góc dưới-phải**.',
+                        'blocks': [mat_block(X13_erode, 'Bước trung gian: X ⊖ B'), mat_block(X13_open, 'Ảnh mở X₁ = X ∘ B = (X ⊖ B) ⊕ B')],
+                    },
+                    {
+                        'heading': 'b) Phép đóng X₂ = (X ⊕ B) ⊖ B (giãn trước, co sau)',
+                        'text': 'Giãn $X$ trước bởi $B$ làm phình cả hai vật thể (chạm nối ở góc chéo), sau đó co lại bởi $B$ giữ nguyên hai vật thể gốc và lấp nhẹ điểm lõm tại giao điểm nếu có.',
+                        'blocks': [mat_block(X13_dilate, 'Bước trung gian: X ⊕ B'), mat_block(X13_close, 'Ảnh đóng X₂ = X • B = (X ⊕ B) ⊖ B')],
+                    },
+                ],
+            },
+        ],
+    })
+
     payload = {
         'subjectId': 'xu-ly-anh',
-        'version': '2026.12.08-xla-exams-1',
+        'version': '2026.12.18-xla-exams-2',
         'exams': exams,
     }
     with open(OUT_JSON, 'w', encoding='utf-8') as f:

@@ -1,0 +1,28 @@
+Bài 1.36: Xác suất đầy đủ & Bayes cho thiết bị kiểm tra chi tiết điện thoại
+
+ĐỀ BÀI:
+Một nhà máy sản xuất một chi tiết của điện thoại di động có tỷ lệ sản phẩm đạt tiêu chuẩn chất lượng là 87%. Trước khi xuất xưởng người ta dùng một thiết bị kiểm tra để kết luận sản phẩm có đạt yêu cầu chất lượng hay không. Thiết bị có khả năng phát hiện đúng sản phẩm đạt tiêu chuẩn với xác suất là 0,92 và phát hiện đúng sản phẩm không đạt tiêu chuẩn với xác suất là 0,96. Tìm xác suất để 1 sản phẩm được chọn ngẫu nhiên sau khi kiểm tra:
+a) Được kết luận là đạt tiêu chuẩn.
+b) Được kết luận là đạt tiêu chuẩn thì lại không đạt tiêu chuẩn.
+c) Được kết luận đúng với thực chất của nó.
+
+LỜI GIẢI:
+## Đặt biến cố và xác định các xác suất thành phần
+Gọi A: sản phẩm đạt tiêu chuẩn; K: thiết bị kết luận đạt tiêu chuẩn
+• Hệ đầy đủ: $P(A) = 0{,}87$, $P(\bar{A}) = 1 - 0{,}87 = 0{,}13$.
+• Xác suất có điều kiện: $P(K\mid A) = 0{,}92$; $P(\bar{K}\mid \bar{A}) = 0{,}96 \Rightarrow P(K\mid \bar{A}) = 1 - 0{,}96 = 0{,}04$.
+
+## Câu (a) — Xác suất được kết luận đạt tiêu chuẩn P(K)
+Áp dụng công thức xác suất đầy đủ
+Xác suất để sản phẩm được kết luận đạt tiêu chuẩn là **0.8056** ($80{,}56\%$).
+Công thức: P(K) = P(A)P(K\mid A) + P(\bar{A})P(K\mid \bar{A}) = 0{,}87 \cdot 0{,}92 + 0{,}13 \cdot 0{,}04 = 0{,}8004 + 0{,}0052 = 0.8056
+
+## Câu (b) — Xác suất không đạt chuẩn khi đã bị kết luận đạt chuẩn P(Ā|K)
+Áp dụng công thức Bayes
+Xác suất sản phẩm thực tế không đạt chuẩn dù bị kết luận đạt chuẩn là **0.0065** ($\approx 0{,}65\%$).
+Công thức: P(\bar{A}\mid K) = \frac{P(\bar{A})P(K\mid \bar{A})}{P(K)} = \frac{0{,}13 \cdot 0{,}04}{0.8056} = \frac{0{,}0052}{0.8056} \approx 0.0065
+
+## Câu (c) — Xác suất được kết luận đúng với thực chất
+Tổng xác suất hai biến cố xung khắc (A∩K) và (Ā∩K̄)
+Xác suất sản phẩm được kết luận đúng với thực chất là **0.9252** ($92{,}52\%$).
+Công thức: P(\text{đúng}) = P(A)P(K\mid A) + P(\bar{A})P(\bar{K}\mid \bar{A}) = 0{,}87 \cdot 0{,}92 + 0{,}13 \cdot 0{,}96 = 0{,}8004 + 0{,}1248 = 0.9252

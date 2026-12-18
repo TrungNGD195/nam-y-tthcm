@@ -936,6 +936,59 @@ def build_ch1_items():
         ],
     })
 
+    # 1.36 (Đề cương ôn tập INT14150 2025-2026): Bayes kiểm tra chi tiết điện thoại
+    p_a_ph = 0.87
+    p_na_ph = 1.0 - p_a_ph
+    p_k_a = 0.92
+    p_nk_na = 0.96
+    p_k_na = 1.0 - p_nk_na
+    p_k_ph = p_a_ph * p_k_a + p_na_ph * p_k_na
+    p_na_given_k = (p_na_ph * p_k_na) / p_k_ph
+    p_exact_ph = p_a_ph * p_k_a + p_na_ph * p_nk_na
+    theory_calc.append({
+        'key': 'ch1_bayes_phone_87',
+        'chapter': 1,
+        'title': 'Xác suất đầy đủ & Bayes cho thiết bị kiểm tra chi tiết điện thoại',
+        'prompt': (
+            'Một nhà máy sản xuất một chi tiết của điện thoại di động có tỷ lệ sản phẩm đạt tiêu chuẩn chất lượng là 87%. '
+            'Trước khi xuất xưởng người ta dùng một thiết bị kiểm tra để kết luận sản phẩm có đạt yêu cầu chất lượng hay không. '
+            'Thiết bị có khả năng phát hiện đúng sản phẩm đạt tiêu chuẩn với xác suất là 0,92 và phát hiện đúng sản phẩm không đạt tiêu chuẩn với xác suất là 0,96. '
+            'Tìm xác suất để 1 sản phẩm được chọn ngẫu nhiên sau khi kiểm tra:\n'
+            'a) Được kết luận là đạt tiêu chuẩn.\n'
+            'b) Được kết luận là đạt tiêu chuẩn thì lại không đạt tiêu chuẩn.\n'
+            'c) Được kết luận đúng với thực chất của nó.'
+        ),
+        'keywords': ['Xác suất đầy đủ', 'Công thức Bayes', 'Kiểm định chất lượng'],
+        'steps': [
+            {
+                'section': 'Đặt biến cố và xác định các xác suất thành phần',
+                'lead': 'Gọi A: sản phẩm đạt tiêu chuẩn; K: thiết bị kết luận đạt tiêu chuẩn',
+                'text': (
+                    '• Hệ đầy đủ: $P(A) = 0{,}87$, $P(\\bar{A}) = 1 - 0{,}87 = 0{,}13$.\n'
+                    '• Xác suất có điều kiện: $P(K\\mid A) = 0{,}92$; $P(\\bar{K}\\mid \\bar{A}) = 0{,}96 \\Rightarrow P(K\\mid \\bar{A}) = 1 - 0{,}96 = 0{,}04$.'
+                ),
+            },
+            {
+                'section': 'Câu (a) — Xác suất được kết luận đạt tiêu chuẩn P(K)',
+                'lead': 'Áp dụng công thức xác suất đầy đủ',
+                'text': f'Xác suất để sản phẩm được kết luận đạt tiêu chuẩn là **{p_k_ph:.4f}** ($80{{,}}56\\%$).',
+                'formula': rf'P(K) = P(A)P(K\mid A) + P(\bar{{A}})P(K\mid \bar{{A}}) = 0{{,}}87 \cdot 0{{,}}92 + 0{{,}}13 \cdot 0{{,}}04 = 0{{,}}8004 + 0{{,}}0052 = {p_k_ph:.4f}',
+            },
+            {
+                'section': 'Câu (b) — Xác suất không đạt chuẩn khi đã bị kết luận đạt chuẩn P(Ā|K)',
+                'lead': 'Áp dụng công thức Bayes',
+                'text': f'Xác suất sản phẩm thực tế không đạt chuẩn dù bị kết luận đạt chuẩn là **{p_na_given_k:.4f}** ($\\approx 0{{,}}65\\%$).',
+                'formula': rf'P(\bar{{A}}\mid K) = \frac{{P(\bar{{A}})P(K\mid \bar{{A}})}}{{P(K)}} = \frac{{0{{,}}13 \cdot 0{{,}}04}}{{{p_k_ph:.4f}}} = \frac{{0{{,}}0052}}{{{p_k_ph:.4f}}} \approx {p_na_given_k:.4f}',
+            },
+            {
+                'section': 'Câu (c) — Xác suất được kết luận đúng với thực chất',
+                'lead': 'Tổng xác suất hai biến cố xung khắc (A∩K) và (Ā∩K̄)',
+                'text': f'Xác suất sản phẩm được kết luận đúng với thực chất là **{p_exact_ph:.4f}** ($92{{,}}52\\%$).',
+                'formula': rf'P(\text{{đúng}}) = P(A)P(K\mid A) + P(\bar{{A}})P(\bar{{K}}\mid \bar{{A}}) = 0{{,}}87 \cdot 0{{,}}92 + 0{{,}}13 \cdot 0{{,}}96 = 0{{,}}8004 + 0{{,}}1248 = {p_exact_ph:.4f}',
+            },
+        ],
+    })
+
     # ================= KHU 2: PYTHON CHƯƠNG 1 (7 bài) =================
     plot_norm = save_normal_plot()
     python_items.append({

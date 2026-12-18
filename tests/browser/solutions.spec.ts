@@ -51,10 +51,10 @@ test('desktop gives two obvious study entrances and all four point groups',async
   await expect(page.locator('.solution-row')).toHaveCount(1);
 });
 
-test('real exams section lists all 9 exams with original scans and rendered exam-paper solutions',async({page})=>{
+test('real exams section lists all 13 exams with original scans and rendered exam-paper solutions',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/#/mon/xu-ly-anh/giai-de');
-  await expect(page.locator('.solution-group')).toHaveCount(9);
+  await expect(page.locator('.solution-group')).toHaveCount(13);
   await page.locator('.solution-group').first().click();
   await expect(page).toHaveURL(/#\/mon\/xu-ly-anh\/giai-de\/de-01$/);
   const origImg=page.locator('.original-problem img').first();
@@ -65,6 +65,10 @@ test('real exams section lists all 9 exams with original scans and rendered exam
   const solPages=page.locator('.answer-document-page img');
   await expect(solPages).toHaveCount(3);
   await expect.poll(()=>solPages.first().evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>=1000)).toBe(true);
+  await page.goto('/#/mon/xu-ly-anh/giai-de/de-10');
+  await expect(page.locator('.solved-heading h1')).toContainText('2025–2026');
+  await page.getByRole('button',{name:'Mở lời giải',exact:false}).click();
+  await expect(page.locator('.answer-document-page img')).toHaveCount(3);
   expect(errors).toEqual([]);
 });
 

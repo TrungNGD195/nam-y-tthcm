@@ -1,0 +1,21 @@
+Bài 6.7: Lọc cộng tác Item-Item CF dự đoán xếp hạng Người D cho Sách 5 (5 người × 5 sách)
+
+ĐỀ BÀI:
+a) Nêu ý tưởng của lọc cộng tác dựa trên sản phẩm (item-item collaborative filtering)?
+b) Cho dữ liệu Utility matrix đánh giá của 5 người dùng A–E với 5 cuốn sách. Hãy dự đoán xếp hạng của Người D cho Sách 5 bằng phương pháp lọc cộng tác dựa trên sản phẩm.
+
+LỜI GIẢI:
+## Câu (a) — Ý tưởng lọc cộng tác dựa trên sản phẩm (Item-Item CF)
+Đo độ tương đồng giữa các sản phẩm thay vì giữa người dùng (Giáo trình mục 6.3.2)
+• **Ý tưởng cốt lõi:** Hai sản phẩm được cùng những người dùng đánh giá theo xu hướng giống nhau thì có độ tương đồng cao. Để dự đoán điểm của người dùng $u$ cho sản phẩm $i$, ta tìm các sản phẩm tương đồng nhất với $i$ mà $u$ đã đánh giá rồi tính trung bình có trọng số.
+• **Ưu điểm thực tế:** Khi số lượng người dùng lớn hơn nhiều so với số sản phẩm và sở thích từng sản phẩm ổn định hơn, ma trận tương đồng sản phẩm ít biến động và tính toán nhanh hơn User-User CF.
+
+## Câu (b) — Bước 1: Chuyển vị và chuẩn hóa theo trung bình từng sách
+Trừ trung bình r̄ᵢ của từng cuốn sách, điền 0 cho ô khuyết
+$\bar{r}_{\text{Sách 1}} = 3.67$, $\bar{r}_{\text{Sách 2}} = 3.75$, $\bar{r}_{\text{Sách 3}} = 4.00$, $\bar{r}_{\text{Sách 4}} = 3.50$, $\bar{r}_{\text{Sách 5}} = 4.00$.
+
+## Câu (b) — Bước 2: Độ tương đồng với Sách 5 & dự đoán cho Người D
+Top-2 sách tương đồng nhất với Sách 5 là Sách 4 và Sách 1
+• Độ tương đồng Cosine với **Sách 5**: $\operatorname{sim}(\text{Sách 5}, \text{Sách 1}) = 0.0000$, $\operatorname{sim}(\text{Sách 5}, \text{Sách 2}) = -0.3402$, $\operatorname{sim}(\text{Sách 5}, \text{Sách 3}) = -0.5000$, $\operatorname{sim}(\text{Sách 5}, \text{Sách 4}) = 0.4743$.
+• Người D đã đánh giá đủ 4 cuốn Sách 1–4. Dùng Top-2 sách tương đồng nhất (**Sách 4**, **Sách 1**) thu được $\hat{r}_{D,\text{Sách 5}} \approx 4.5000$ *(nếu dùng trọng số cả 4 sách đã chấm thì $\hat{r}_{D,\text{Sách 5}} \approx 4.2530$)*.
+Công thức: \hat{r}_{D,\text{Sách 5}} = 4.00 + \frac{(0.4743)(0.50) + (0.0000)(-0.67)}{|0.4743| + |0.0000|} \approx 4.5000

@@ -94,7 +94,21 @@ def save_ch3_plots():
     fig.tight_layout()
     fig.savefig(p3, dpi=160)
     plt.close(fig)
-    return p1, p2, p3
+
+    # Plot 4: Height vs Weight scatter plot (red, s=60, grid)
+    p4 = os.path.join(PLOT_DIR, 'ch3_scatter_hw.png')
+    height = [150, 155, 160, 165, 170, 172, 175, 178, 180, 185]
+    weight = [45, 48, 52, 56, 60, 63, 65, 70, 72, 78]
+    fig, ax = plt.subplots(figsize=(5.8, 3.0), dpi=160)
+    ax.scatter(height, weight, color='red', s=60)
+    ax.set_xlabel('Chiều cao (cm)')
+    ax.set_ylabel('Cân nặng (kg)')
+    ax.set_title('Mối quan hệ giữa chiều cao và cân nặng')
+    ax.grid(True, alpha=0.4)
+    fig.tight_layout()
+    fig.savefig(p4, dpi=160)
+    plt.close(fig)
+    return p1, p2, p3, p4
 
 
 def centered_cosine_cf(matrix, users, items, target_user, target_item, k=None):
@@ -506,6 +520,62 @@ def build_ch2346_items():
         ],
     })
 
+    # 2.11 (Đề cương ôn tập INT14150 2025-2026): Co giãn Min-Max sau khi loại ngoại lai (12 số)
+    d12_mm = [10, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 60]
+    q1_mm, q2_mm, q3_mm, iqr_mm, lf_mm, uf_mm, out_mm = quartiles_tukey(d12_mm)
+    clean_mm = [x for x in d12_mm if lf_mm <= x <= uf_mm]
+    xmin_mm, xmax_mm = min(clean_mm), max(clean_mm)
+    scaled_mm = [(x - xmin_mm) / (xmax_mm - xmin_mm) for x in clean_mm]
+    theory_calc.append({
+        'key': 'ch2_minmax_12',
+        'chapter': 2,
+        'title': 'Co giãn cực đại – cực tiểu (Min–Max) sau khi kiểm tra ngoại lai (12 số)',
+        'prompt': (
+            'Nêu công thức của phép co giãn cực đại–cực tiểu (Min–Max)? '
+            'Áp dụng để ánh xạ dữ liệu sau vào đoạn [0, 1]. Loại bỏ giá trị ngoại lai (nếu có) trước khi thực hiện phép co giãn:\n'
+            '10, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 60.'
+        ),
+        'keywords': ['Co giãn Min–Max', 'Tứ phân vị & IQR', 'Loại bỏ ngoại lai'],
+        'steps': [
+            {
+                'section': 'Công thức phép co giãn Min–Max (ánh xạ về [0, 1])',
+                'lead': 'Đưa mọi phần tử về đoạn [0, 1] theo giá trị nhỏ nhất và lớn nhất',
+                'text': 'Với tập dữ liệu sau khi loại bỏ ngoại lai có $x_{\\min}$ và $x_{\\max}$ ($x_{\\max} > x_{\\min}$):',
+                'formula': r"x_i' = \frac{x_i - x_{\min}}{x_{\max} - x_{\min}} \in [0,\; 1]",
+            },
+            {
+                'section': 'Bước 1 — Kiểm tra và loại bỏ giá trị ngoại lai (n = 12)',
+                'lead': 'Tính Q₁, Q₂, Q₃, IQR và hai ngưỡng rào',
+                'text': (
+                    f'Dãy 12 số đã sắp tăng dần: $Q_2 = (37+40)/2 = {fmt(q2_mm)}$; '
+                    f'nửa dưới (`10, 22, 25, 33, 35, 37`) $\\Rightarrow Q_1 = (25+33)/2 = {fmt(q1_mm)}$; '
+                    f'nửa trên (`40, 41, 42, 45, 50, 60`) $\\Rightarrow Q_3 = (42+45)/2 = {fmt(q3_mm)}$; '
+                    f'$\\mathrm{{IQR}} = {fmt(iqr_mm)}$.\n'
+                    f'• Ngưỡng dưới $L = {fmt(q1_mm)} - 1{{,}}5({fmt(iqr_mm)}) = {fmt(lf_mm)}$; ngưỡng trên $U = {fmt(q3_mm)} + 1{{,}}5({fmt(iqr_mm)}) = {fmt(uf_mm)}$.\n'
+                    f'• Vì toàn bộ 12 giá trị (`10` đến `60`) đều nằm trong $[{fmt(lf_mm)};\; {fmt(uf_mm)}]$ nên **không có giá trị ngoại lai** (giữ nguyên cả 12 phần tử).'
+                ),
+            },
+            {
+                'section': 'Bước 2 — Thực hiện co giãn Min–Max vào đoạn [0, 1]',
+                'lead': f'x_min = {xmin_mm}, x_max = {xmax_mm} → x\'ᵢ = (xᵢ − 10) / 50',
+                'text': 'Thay lần lượt từng giá trị vào công thức $x\'_i = (x_i - 10) / 50$:',
+                'blocks': [
+                    {
+                        'type': 'table',
+                        'label': 'Bảng kết quả co giãn Min–Max vào [0, 1]',
+                        'headers': ['xᵢ'] + [str(x) for x in clean_mm[:6]],
+                        'rows': [['x\'ᵢ'] + [f'{v:.2f}' for v in scaled_mm[:6]]],
+                    },
+                    {
+                        'type': 'table',
+                        'headers': ['xᵢ'] + [str(x) for x in clean_mm[6:]],
+                        'rows': [['x\'ᵢ'] + [f'{v:.2f}' for v in scaled_mm[6:]]],
+                    },
+                ],
+            },
+        ],
+    })
+
     # ==================== CHƯƠNG 2 PYTHON (2 bài) ====================
     python_items.append({
         'key': 'py_ch2_arrhythmia',
@@ -587,8 +657,8 @@ def build_ch2346_items():
         ],
     })
 
-    # ==================== CHƯƠNG 3: TRỰC QUAN HÓA DỮ LIỆU (3 bài Python) ====================
-    p_world, p_2010, p_hist = save_ch3_plots()
+    # ==================== CHƯƠNG 3: TRỰC QUAN HÓA DỮ LIỆU (4 bài Python) ====================
+    p_world, p_2010, p_hist, p_scatter = save_ch3_plots()
 
     python_items.append({
         'key': 'py_ch3_pop_world',
@@ -717,7 +787,49 @@ def build_ch2346_items():
         ],
     })
 
-    # ==================== CHƯƠNG 4: HỌC MÁY (6 bài Lý thuyết & Bài tính) ====================
+    python_items.append({
+        'key': 'py_ch3_scatter_hw',
+        'chapter': 3,
+        'title': 'Vẽ biểu đồ phân tán (Scatter plot) chiều cao và cân nặng 10 người',
+        'prompt': (
+            'Cho dữ liệu về chiều cao và cân nặng của 10 người như sau:\n'
+            'height = [150, 155, 160, 165, 170, 172, 175, 178, 180, 185]\n'
+            'weight = [45, 48, 52, 56, 60, 63, 65, 70, 72, 78]\n'
+            'Viết chương trình Python thực hiện các yêu cầu:\n'
+            '- Vẽ scatter plot với chiều cao trên trục X và cân nặng trên trục Y.\n'
+            '- Dùng màu sắc khác nhau (ví dụ: đỏ) và kích thước điểm là 60.\n'
+            '- Thêm tiêu đề "Mối quan hệ giữa chiều cao và cân nặng".\n'
+            '- Hiển thị lưới (grid) của đồ thị.'
+        ),
+        'keywords': ['plt.scatter', 'color="red"', 's=60', 'plt.grid(True)'],
+        'steps': [
+            {
+                'section': 'Mã nguồn Python (Matplotlib)',
+                'lead': 'Dùng plt.scatter(height, weight, color="red", s=60) và plt.grid(True)',
+                'text': 'Tham số `color="red"` chọn màu đỏ cho các điểm phân tán, `s=60` quy định kích thước điểm bằng 60 và `plt.grid(True)` hiển thị lưới.',
+                'blocks': [
+                    {
+                        'type': 'code',
+                        'label': 'Python (matplotlib)',
+                        'content': (
+                            "import matplotlib.pyplot as plt\n\n"
+                            "height = [150, 155, 160, 165, 170, 172, 175, 178, 180, 185]\n"
+                            "weight = [45, 48, 52, 56, 60, 63, 65, 70, 72, 78]\n\n"
+                            "plt.scatter(height, weight, color='red', s=60)\n"
+                            "plt.xlabel('Chiều cao (cm)')\n"
+                            "plt.ylabel('Cân nặng (kg)')\n"
+                            "plt.title('Mối quan hệ giữa chiều cao và cân nặng')\n"
+                            "plt.grid(True)\n"
+                            "plt.show()"
+                        ),
+                    },
+                    {'type': 'plot', 'path': p_scatter, 'caption': 'Biểu đồ scatter plot chiều cao – cân nặng (màu đỏ, s = 60, có lưới).'},
+                ],
+            },
+        ],
+    })
+
+    # ==================== CHƯƠNG 4: HỌC MÁY (7 bài Lý thuyết & Bài tính) ====================
     # 4.1 (HK1 2025-2026 Câu 4 + Bài 4.1): Mục tiêu đánh giá + 1000 ảnh gà/vịt/ngan
     cm_an = np.array([[250, 20, 30], [10, 300, 40], [15, 30, 305]], dtype=float)
     labels_an = ['Gà', 'Vịt', 'Ngan']
@@ -1068,7 +1180,61 @@ def build_ch2346_items():
         ],
     })
 
-    # ==================== CHƯƠNG 6: HỆ KHUYẾN NGHỊ (6 bài Lý thuyết & Tính + 3 bài Python) ====================
+    # 4.7 (Đề cương ôn tập INT14150 2025-2026): TF-IDF đoạn văn 4 câu An & Hồng
+    ah_sents = [
+        'An và Hồng chơi thân với nhau.',
+        'Nhưng họ có sở thích khác nhau.',
+        'An thích đi du lịch nhưng ghét mua sắm.',
+        'Hồng thích đi mua sắm nhưng ghét đi du lịch.',
+    ]
+    ah_toks = [tok_vi(s) for s in ah_sents]
+    ah_vocab = sorted(set(w for ts in ah_toks for w in ts))
+    N_ah = len(ah_toks)
+    ah_df = {w: sum(1 for ts in ah_toks if w in ts) for w in ah_vocab}
+    ah_idf_std = {w: math.log(N_ah / ah_df[w]) for w in ah_vocab}
+    ah_rows = []
+    for idx_w, w in enumerate(ah_vocab, 1):
+        vals = []
+        for ts in ah_toks:
+            tf = ts.count(w) / len(ts)
+            vals.append(f'{tf * ah_idf_std[w]:.4f}' if tf > 0 else '0')
+        ah_rows.append([str(idx_w), w, str(ah_df[w]), f'{ah_idf_std[w]:.4f}'] + vals)
+    theory_calc.append({
+        'key': 'ch4_tfidf_anhong',
+        'chapter': 4,
+        'title': 'Từ điển và vector đặc trưng TF-IDF cho đoạn văn tiếng Việt (4 câu)',
+        'prompt': (
+            'Xác định từ điển và các vector đặc trưng của các câu văn trong đoạn văn sau bằng phương pháp TF-IDF:\n'
+            '"An và Hồng chơi thân với nhau. Nhưng họ có sở thích khác nhau. An thích đi du lịch nhưng ghét mua sắm. Hồng thích đi mua sắm nhưng ghét đi du lịch."'
+        ),
+        'keywords': ['TF-IDF', 'Term Frequency (TF)', 'Inverse Document Frequency (IDF)', 'Từ điển'],
+        'note': 'Dùng chuẩn TF = count(t,d)/|d| và IDF = ln(|D|/df(t)) (|D| = 4 câu). Nếu áp dụng bản làm mượt của slide IDF_smooth = ln(|D|/(df(t)+1)) hoặc sklearn (ln((|D|+1)/(df+1))+1) thì tính tương tự bằng cách thay giá trị cột IDF.',
+        'steps': [
+            {
+                'section': 'Bước 1 — Tiền xử lý, lập từ điển V và công thức TF-IDF',
+                'lead': f'Tách thành |D| = 4 câu (độ dài 7, 7, 9, 10 tiếng) → từ điển gồm {len(ah_vocab)} từ đơn',
+                'text': (
+                    'Chuẩn hóa chữ thường, bỏ dấu câu và sắp xếp từ điển $V$ theo bảng chữ cái ($1 \\dots ' + str(len(ah_vocab)) + '$): '
+                    + ', '.join(f'`{w}`' for w in ah_vocab) + '.\n'
+                    'Công thức áp dụng với $|D| = 4$ tài liệu (câu):'
+                ),
+                'formula': r'\mathrm{TF}(t, d) = \frac{f_{t,d}}{|d|}, \qquad \mathrm{IDF}(t) = \ln\!\left(\frac{|D|}{\mathrm{df}(t)}\right), \qquad \mathrm{TF\text{-}IDF}(t, d) = \mathrm{TF}(t, d)\cdot \mathrm{IDF}(t)',
+            },
+            {
+                'section': 'Bước 2 — Bảng giá trị IDF và vector đặc trưng TF-IDF của 4 câu',
+                'lead': f'Mỗi cột Câu 1..Câu 4 chính là vector TF-IDF {len(ah_vocab)} chiều tương ứng (từ xuất hiện ở 3/4 câu có IDF nhỏ hơn từ hiếm)',
+                'text': 'Các giá trị $\\mathrm{IDF}$ theo tần suất tài liệu $\\mathrm{df}$: $\\mathrm{df}=1 \\Rightarrow \\ln 4 \\approx 1{,}3863$; $\\mathrm{df}=2 \\Rightarrow \\ln 2 \\approx 0{,}6931$; $\\mathrm{df}=3 \\Rightarrow \\ln(4/3) \\approx 0{,}2877$.',
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Bảng IDF và tọa độ vector TF-IDF của 4 câu văn',
+                    'headers': ['#', 'Từ t', 'df(t)', 'IDF(t)', 'Câu 1 (7 từ)', 'Câu 2 (7 từ)', 'Câu 3 (9 từ)', 'Câu 4 (10 từ)'],
+                    'rows': ah_rows,
+                }],
+            },
+        ],
+    })
+
+    # ==================== CHƯƠNG 6: HỆ KHUYẾN NGHỊ (7 bài Lý thuyết & Tính + 3 bài Python) ====================
     cf_theory_step = {
         'section': 'Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)',
         'lead': 'Gợi ý dựa trên những người dùng có hành vi đánh giá tương tự (Giáo trình mục 6.3)',
@@ -1391,6 +1557,59 @@ def build_ch2346_items():
                     '• Kết quả: ' + ', '.join(f'$\\operatorname{{sim}}(\\text{{SP4}}, {sp}) = {isims_sp4[sp]:.4f}$' for sp in ['SP1','SP2','SP3','SP5']) + '.\n'
                     '• Nhận xét: Dựa trên hành vi đánh giá, SP4 có độ tương đồng dương cao nhất với **SP3** ($+0{,}7746$), ngược chiều rõ rệt với **SP1** và **SP2** (những người thích SP1/SP2 lại chấm SP4 thấp). Nếu xét thêm thuộc tính sản phẩm, SP4 cùng nhóm `Điện tử` với SP1.'
                 ),
+            },
+        ],
+    })
+
+    # 6.7 (Đề cương ôn tập INT14150 2025-2026): Item-Item CF 5 người × 5 sách — dự đoán Người D cho Sách 5
+    books_T = np.array([[np.nan if v is None else float(v) for v in row] for row in m62]).T.tolist()
+    books_T_clean = [[None if math.isnan(x) else x for x in row] for row in books_T]
+    b_imeans, b_inorm, b_isims, b_ichosen, b_ipred_k2 = centered_cosine_cf(books_T_clean, it62, u62, 'Sách 5', 'D', k=2)
+    _, _, _, _, b_ipred_all = centered_cosine_cf(books_T_clean, it62, u62, 'Sách 5', 'D', k=None)
+    theory_calc.append({
+        'key': 'ch6_item_cf_books_d5',
+        'chapter': 6,
+        'title': 'Lọc cộng tác Item-Item CF dự đoán xếp hạng Người D cho Sách 5 (5 người × 5 sách)',
+        'prompt': (
+            'a) Nêu ý tưởng của lọc cộng tác dựa trên sản phẩm (item-item collaborative filtering)?\n'
+            'b) Cho dữ liệu Utility matrix đánh giá của 5 người dùng A–E với 5 cuốn sách. '
+            'Hãy dự đoán xếp hạng của Người D cho Sách 5 bằng phương pháp lọc cộng tác dựa trên sản phẩm.'
+        ),
+        'promptTable': {
+            'headers': ['Người dùng', 'Sách 1', 'Sách 2', 'Sách 3', 'Sách 4', 'Sách 5'],
+            'rows': [['A','4','5','-','2','3'], ['B','-','5','4','3','-'], ['C','4','-','3','-','5'], ['D','3','2','5','4','-'], ['E','-','3','-','5','4']],
+        },
+        'keywords': ['Item-Item CF', 'Chuyển vị ma trận', 'Cosine trên vector sản phẩm', 'Dự đoán Người D – Sách 5'],
+        'steps': [
+            {
+                'section': 'Câu (a) — Ý tưởng lọc cộng tác dựa trên sản phẩm (Item-Item CF)',
+                'lead': 'Đo độ tương đồng giữa các sản phẩm thay vì giữa người dùng (Giáo trình mục 6.3.2)',
+                'text': (
+                    '• **Ý tưởng cốt lõi:** Hai sản phẩm được cùng những người dùng đánh giá theo xu hướng giống nhau thì có độ tương đồng cao. Để dự đoán điểm của người dùng $u$ cho sản phẩm $i$, ta tìm các sản phẩm tương đồng nhất với $i$ mà $u$ đã đánh giá rồi tính trung bình có trọng số.\n'
+                    '• **Ưu điểm thực tế:** Khi số lượng người dùng lớn hơn nhiều so với số sản phẩm và sở thích từng sản phẩm ổn định hơn, ma trận tương đồng sản phẩm ít biến động và tính toán nhanh hơn User-User CF.'
+                ),
+            },
+            {
+                'section': 'Câu (b) — Bước 1: Chuyển vị và chuẩn hóa theo trung bình từng sách',
+                'lead': 'Trừ trung bình r̄ᵢ của từng cuốn sách, điền 0 cho ô khuyết',
+                'text': ', '.join(f'$\\bar{{r}}_{{\\text{{{it}}}}} = {b_imeans[it]:.2f}$' for it in it62) + '.',
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Ma trận sản phẩm (Sách 1..5 × Người A..E) đã chuẩn hóa theo trung bình từng sách',
+                    'headers': ['Sản phẩm', 'r̄ᵢ', 'A', 'B', 'C', 'D', 'E'],
+                    'rows': [[it, f'{b_imeans[it]:.2f}'] + [f'{v:.2f}' for v in b_inorm[it]] for it in it62],
+                }],
+            },
+            {
+                'section': 'Câu (b) — Bước 2: Độ tương đồng với Sách 5 & dự đoán cho Người D',
+                'lead': f'Top-2 sách tương đồng nhất với Sách 5 là {b_ichosen[0]} và {b_ichosen[1]}',
+                'text': (
+                    '• Độ tương đồng Cosine với **Sách 5**: '
+                    + ', '.join(f'$\\operatorname{{sim}}(\\text{{Sách 5}}, \\text{{{it}}}) = {b_isims[it]:.4f}$' for it in it62[:4]) + '.\n'
+                    f'• Người D đã đánh giá đủ 4 cuốn Sách 1–4. Dùng Top-2 sách tương đồng nhất (**{b_ichosen[0]}**, **{b_ichosen[1]}**) thu được $\\hat{{r}}_{{D,\\text{{Sách 5}}}} \\approx {b_ipred_k2:.4f}$ '
+                    f'*(nếu dùng trọng số cả 4 sách đã chấm thì $\\hat{{r}}_{{D,\\text{{Sách 5}}}} \\approx {b_ipred_all:.4f}$)*.'
+                ),
+                'formula': rf'\hat{{r}}_{{D,\text{{Sách 5}}}} = {b_imeans["Sách 5"]:.2f} + \frac{{({b_isims[b_ichosen[0]]:.4f})({b_inorm[b_ichosen[0]][3]:.2f}) + ({b_isims[b_ichosen[1]]:.4f})({b_inorm[b_ichosen[1]][3]:.2f})}}{{|{b_isims[b_ichosen[0]]:.4f}| + |{b_isims[b_ichosen[1]]:.4f}|}} \approx {b_ipred_k2:.4f}',
             },
         ],
     })

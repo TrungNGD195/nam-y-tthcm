@@ -27,7 +27,7 @@ test('KHDL hub has 2 chapter-based areas (theory/calc & Python) + exam practice 
   await page.goto('/#/mon/khoa-hoc-du-lieu/code-python');
   await expect(page.locator('.solution-group')).toHaveCount(4);
   await page.locator('.solution-group', { hasText: 'Chương 3' }).click();
-  await expect(page.locator('.solution-row')).toHaveCount(3);
+  await expect(page.locator('.solution-row')).toHaveCount(4);
   await page.locator('.solution-row').first().click();
   await expect(page.locator('.khdl-question-pages img').first()).toBeVisible();
   await page.locator('[data-khdl-action=reveal]').click();
@@ -35,7 +35,7 @@ test('KHDL hub has 2 chapter-based areas (theory/calc & Python) + exam practice 
 
   // 3. Exam practice area -> Sample exam (Đề 01) has 5 questions with image Q&A & timer
   await page.goto('/#/mon/khoa-hoc-du-lieu/luyen-de');
-  await expect(page.locator('.khdl-exam-card')).toHaveCount(5);
+  await expect(page.locator('.khdl-exam-card')).toHaveCount(6);
   await expect(page.locator('.khdl-exam-card.sample')).toContainText('ĐỀ THI MẪU');
   await page.locator('.khdl-exam-card[data-exam-id=de-01]').getByRole('link', { name: 'Vào làm đề này', exact: false }).click();
   await expect(page.locator('.khdl-exam-q')).toHaveCount(5);
