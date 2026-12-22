@@ -1,0 +1,15 @@
+Bài 1.39: Kiểm định phía phải hệ thống xử lý 1600 hóa đơn/giờ (α = 2,5%)
+
+ĐỀ BÀI:
+Một công ty có một hệ thống máy tính có thể xử lý 1600 hóa đơn trong 1 giờ. Công ty mới nhập một hệ thống máy tính mới, hệ thống này chạy kiểm tra trong 40 giờ cho thấy số hóa đơn xử lý trung bình trong 1 giờ là 1708 với độ lệch tiêu chuẩn 215. Với mức ý nghĩa 2,5%, hãy nhận định xem hệ thống mới có tốt hơn hệ thống cũ hay không?
+
+LỜI GIẢI:
+## Bước 1 — Đặt giả thuyết và xác định miền bác bỏ
+H₀: μ = 1600; H₁: μ > 1600 (kiểm định phía phải)
+Gọi $X$ là số hóa đơn hệ thống mới xử lý trong 1 giờ ($\mu = E(X)$). Do chưa biết phương sai tổng thể nhưng cỡ mẫu lớn $n = 40 > 30$, dùng tiêu chuẩn $Z$.
+• Với mức ý nghĩa $\alpha = 0{,}025$ (một phía phải): $z_\alpha = z_{0{,}025} = 1{,}96 \Rightarrow W_\alpha = (1{,}96;\; +\infty)$.
+
+## Bước 2 — Tính giá trị quan sát và kết luận
+Thay n = 40, x̄ = 1708, s = 215, μ₀ = 1600
+Vì $z_{\text{qs}} \approx 3.177 > 1{,}96$ (thuộc miền bác bỏ $W_\alpha$) nên **bác bỏ $H_0$, chấp nhận $H_1$**. Với mức ý nghĩa $2{,}5\%$, có thể kết luận **hệ thống mới tốt hơn hệ thống cũ**.
+Công thức: z_{\text{qs}} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} = \frac{1708 - 1600}{215 / \sqrt{40}} = \frac{108}{33{,}9945} \approx 3.1770

@@ -32,29 +32,22 @@ function escapeHtml(str) {
 }
 
 function renderInlineRich(text) {
-  const parts = [];
-  const regex = /\$([^$\n]+)\$/g;
-  let last = 0;
-  let m;
-  const formatProse = (seg) => {
-    let s = escapeHtml(seg);
-    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    s = s.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
-    return s;
-  };
-  while ((m = regex.exec(text)) !== null) {
-    if (m.index > last) parts.push(formatProse(text.slice(last, m.index)));
-    parts.push(
-      katex.renderToString(m[1], {
+  const mathTokens = [];
+  const withPlaceholders = String(text).replace(/\$([^$\n]+)\$/g, (_, tex) => {
+    const idx = mathTokens.length;
+    mathTokens.push(
+      katex.renderToString(tex, {
         displayMode: false,
         throwOnError: false,
         strict: 'ignore',
       })
     );
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) parts.push(formatProse(text.slice(last)));
-  return parts.join('');
+    return `\uE000MATH${idx}\uE001`;
+  });
+  let s = escapeHtml(withPlaceholders);
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  return s.replace(/\uE000MATH(\d+)\uE001/g, (_, idx) => mathTokens[Number(idx)]);
 }
 
 function renderEquation(tex) {

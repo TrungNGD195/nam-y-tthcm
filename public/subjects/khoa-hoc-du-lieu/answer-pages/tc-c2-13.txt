@@ -1,0 +1,25 @@
+Bài 2.13: Ngoại lai 1,5×IQR, mục đích PCA & biểu đồ hộp 12 số (Đề 2 năm 2026–2027)
+
+ĐỀ BÀI:
+a) Nêu định nghĩa ngoại lai, quy tắc 1,5×IQR và mục đích của PCA.
+b) Cho dữ liệu: 40, 7, 35, 24, 38, 17, 45, 12, 28, 55, 31, 20. Sắp xếp nếu cần. Tính Q1, Q2, Q3, IQR, hai ngưỡng, xác định ngoại lai và phác họa biểu đồ hộp có nhãn. Dùng trung vị của hai nửa dãy số để tính Q1 và Q3; râu hộp dừng tại các cực trị không phải ngoại lai.
+
+LỜI GIẢI:
+## Câu (a) — Định nghĩa ngoại lai, quy tắc 1,5×IQR và mục đích của PCA
+Ngoại lai, quy tắc biểu đồ hộp và giảm chiều PCA (Giáo trình Chương 2)
+• **Giá trị ngoại lai (Outlier):** là quan sát có giá trị khác biệt quá lớn (bất thường) so với phần lớn các điểm còn lại trong tập dữ liệu.
+• **Quy tắc $1{,}5\times\mathrm{IQR}$:** tính $Q_1, Q_2, Q_3$ và $\mathrm{IQR} = Q_3 - Q_1$; hai ngưỡng là cận dưới $L = Q_1 - 1{,}5\,\mathrm{IQR}$ và cận trên $U = Q_3 + 1{,}5\,\mathrm{IQR}$. Mọi điểm thỏa $x < L$ hoặc $x > U$ là ngoại lai; hai đầu râu hộp dừng tại giá trị cực tiểu và cực đại không phải ngoại lai.
+• **Mục đích của PCA (Principal Component Analysis):** giảm số chiều dữ liệu từ $D$ xuống $K < D$ thông qua phép chiếu trực giao lên các thành phần chính không tương quan, nhằm giữ lại tối đa phương sai (thông tin quan trọng), loại bỏ nhiễu/dư thừa, tăng tốc tính toán và hỗ trợ trực quan hóa dữ liệu.
+
+## Câu (b) — Sắp xếp, tính Q1, Q2, Q3, IQR và hai ngưỡng
+Dãy tăng dần (n = 12): 7, 12, 17, 20, 24, 28, 31, 35, 38, 40, 45, 55
+• Nửa dưới (6 số): `7, 12, 17, 20, 24, 28` $\Rightarrow Q_1 = \frac{17 + 20}{2} = 18.5$.
+• Trung vị toàn dãy: $Q_2 = \frac{28 + 31}{2} = 29.5$.
+• Nửa trên (6 số): `31, 35, 38, 40, 45, 55` $\Rightarrow Q_3 = \frac{38 + 40}{2} = 39$.
+• Khoảng tứ phân vị: $\mathrm{IQR} = Q_3 - Q_1 = 39 - 18.5 = 20.5$.
+Công thức: L = Q_1 - 1{,}5\cdot\mathrm{IQR} = 18.5 - 30{,}75 = -12.25, \qquad U = Q_3 + 1{,}5\cdot\mathrm{IQR} = 39 + 30{,}75 = 69.75
+
+## Câu (b) — Xác định ngoại lai và biểu đồ hộp có nhãn
+So sánh min = 7 và max = 55 với đoạn [-12.25; 69.75]
+• Toàn bộ 12 giá trị từ `7` đến `55` đều nằm gọn trong $[-12.25;\; 69.75]$ nên **dãy dữ liệu không có giá trị ngoại lai**.
+• Hai đầu râu hộp dừng tại cực trị không ngoại lai: **7** và **55**; hộp trải từ $Q_1 = 18.5$ đến $Q_3 = 39$ với vạch trung vị $Q_2 = 29.5$.

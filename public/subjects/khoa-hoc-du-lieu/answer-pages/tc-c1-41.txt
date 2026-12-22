@@ -1,0 +1,19 @@
+Bài 1.41: Kiểm định Z phía trái từ bảng phân khoảng lớp (62 công nhân, định mức 34 phút)
+
+ĐỀ BÀI:
+Định mức thời gian hoàn thành sản phẩm là 34 phút. Có ý kiến cho rằng cần giảm định mức. Theo dõi thời gian hoàn thành sản phẩm ở 62 công nhân thu được bảng phân lớp sau.
+Với mức ý nghĩa 2,5%, hãy kết luận về ý kiến trên.
+
+LỜI GIẢI:
+## Bước 1 — Lấy giá trị đại diện từng khoảng lớp và tính x̄, s
+Cỡ mẫu n = 2 + 7 + 15 + 25 + 9 + 4 = 62
+Chọn trung điểm mỗi khoảng làm giá trị đại diện $x_i$: `32,25; 32,75; 33,25; 33,75; 34,25; 34,75`.
+• Tổng $\sum n_i x_i = 2(32{,}25) + 7(32{,}75) + 15(33{,}25) + 25(33{,}75) + 9(34{,}25) + 4(34{,}75) = 2083{,}5$.
+• Trung bình mẫu: $\bar{x} = \frac{2083{,}5}{62} \approx 33.6048$ (phút).
+• Độ lệch chuẩn mẫu hiệu chỉnh: $s = \sqrt{\frac{1}{61}\sum n_i(x_i - \bar{x})^2} \approx 0.5754$ (phút).
+
+## Bước 2 — Kiểm định Z phía trái ở mức ý nghĩa α = 2,5%
+H₀: μ = 34; H₁: μ < 34 (cần giảm định mức)
+Cỡ mẫu lớn $n = 62 > 30$ nên dùng chuẩn $Z$. Với $\alpha = 0{,}025$ (phía trái): $z_{0{,}025} = 1{,}96 \Rightarrow W_\alpha = (-\infty;\; -1{,}96)$.
+• Vì $z_{\text{qs}} \approx -5.408 < -1{,}96$ (thuộc $W_\alpha$), ta **bác bỏ $H_0$, chấp nhận $H_1$**. Ở mức ý nghĩa $2{,}5\%$, **ý kiến cho rằng cần giảm định mức thời gian là ĐÚNG**.
+Công thức: z_{\text{qs}} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} = \frac{33.6048 - 34}{0.5754 / \sqrt{62}} \approx -5.4079

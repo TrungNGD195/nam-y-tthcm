@@ -1,0 +1,19 @@
+Bài 1.40: Kiểm định t phía trái từ bảng tần số (28 gói mỳ chính quy định 450g)
+
+ĐỀ BÀI:
+Trọng lượng X (gram) của mỳ chính được đóng trên máy tự động là biến ngẫu nhiên phân phối chuẩn với trọng lượng quy định 450 gram/gói. Có dư luận cho rằng các gói mỳ chính của hãng không đủ trọng lượng quy định. Lấy ngẫu nhiên 28 gói thu được bảng số liệu sau.
+Với mức ý nghĩa 5%, hãy cho biết ý kiến của người tiêu dùng là đúng hay sai?
+
+LỜI GIẢI:
+## Bước 1 — Tính các tham số mẫu từ bảng tần số (n = 28)
+Tổng cỡ mẫu n = 3 + 8 + 10 + 4 + 2 + 1 = 28
+• Tổng trọng lượng: $\sum n_i x_i = 3(430) + 8(436) + 10(448) + 4(452) + 2(454) + 1(460) = 12434$.
+• Trung bình mẫu: $\bar{x} = \frac{12434}{28} \approx 444.0714$ (gram).
+• Độ lệch chuẩn mẫu hiệu chỉnh: $s = \sqrt{\frac{1}{27}\sum n_i (x_i - \bar{x})^2} \approx 8.5459$ (gram).
+
+## Bước 2 — Kiểm định t phía trái với α = 5%, df = 27
+H₀: μ = 450; H₁: μ < 450 (không đủ trọng lượng quy định)
+Do chưa biết $\sigma$ và cỡ mẫu nhỏ $n = 28 < 30$, dùng tiêu chuẩn Student $t$ với bậc tự do $df = n - 1 = 27$.
+• Tra bảng Student một phía ở $\alpha = 0{,}05$: $t_{0{,}05}(27) \approx 1{,}703 \Rightarrow$ miền bác bỏ $W_\alpha = (-\infty;\; -1{,}703)$.
+• Vì $t_{\text{qs}} \approx -3.671 < -1{,}703$ (thuộc $W_\alpha$), ta **bác bỏ $H_0$, chấp nhận $H_1$**. Với mức ý nghĩa $5\%$, **ý kiến của người tiêu dùng là ĐÚNG** (trọng lượng trung bình nhỏ hơn 450g).
+Công thức: t_{\text{qs}} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} = \frac{444.0714 - 450}{8.5459 / \sqrt{28}} \approx -3.6709

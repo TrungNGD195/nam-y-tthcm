@@ -1,0 +1,24 @@
+Bài 3.7: Sinh ngẫu nhiên điểm thi 50 sinh viên [40, 100] & vẽ histogram 6 bins
+
+ĐỀ BÀI:
+Tạo dữ liệu điểm thi ngẫu nhiên của 50 sinh viên với giá trị điểm thi từ 40 đến 100 (sử dụng thư viện random).
+Yêu cầu:
+- Vẽ biểu đồ histogram của điểm thi với số bin = 6.
+- Gắn nhãn trục X là "Điểm số" và trục Y là "Số lượng sinh viên".
+- Thêm tiêu đề "Phân bố điểm thi cuối kỳ".
+- Tô màu cột histogram và thêm đường viền đen cho cột.
+
+LỜI GIẢI:
+## Mã nguồn Python (random + Matplotlib)
+Dùng random.randint(40, 100) sinh 50 điểm và plt.hist(..., bins=6, color="skyblue", edgecolor="black")
+Có thể viết vòng lặp `for` hoặc list comprehension `[random.randint(40, 100) for _ in range(50)]` để tạo danh sách điểm.
+import random
+import matplotlib.pyplot as plt
+
+scores = [random.randint(40, 100) for _ in range(50)]
+
+plt.hist(scores, bins=6, color='skyblue', edgecolor='black')
+plt.xlabel('Điểm số')
+plt.ylabel('Số lượng sinh viên')
+plt.title('Phân bố điểm thi cuối kỳ')
+plt.show()

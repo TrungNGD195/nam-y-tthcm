@@ -13,9 +13,9 @@ test('KHDL dataset passes full schema, sequential numbering, image asset, and ex
   assert.equal(subject.status, 'ready');
   assert.equal(subject.solutionPresentation, 'khdl-documents');
   validateKhdl(data, subject, (src: string) => existsSync(new URL('public/' + src, root)));
-  assert.equal(data.coverage.theoryCalc, 61);
-  assert.equal(data.coverage.python, 16);
-  assert.equal(data.exams.length, 6);
+  assert.equal(data.coverage.theoryCalc, 75);
+  assert.equal(data.coverage.python, 19);
+  assert.equal(data.exams.length, 8);
   assert.equal(data.exams[0].isSample, true);
   assert.equal(data.exams[0].id, 'de-01');
 });

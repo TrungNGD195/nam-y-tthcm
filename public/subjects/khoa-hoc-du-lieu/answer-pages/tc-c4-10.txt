@@ -1,0 +1,18 @@
+Bài 4.10: Từ điển và vector đặc trưng Bag-of-Words cho đoạn văn 4 câu (An & Hồng)
+
+ĐỀ BÀI:
+Xác định từ điển và các vector đặc trưng của các câu văn trong đoạn văn sau bằng phương pháp "bag-of-words":
+"An và Hồng chơi thân với nhau. Nhưng họ có sở thích khác nhau. An thích đi du lịch nhưng ghét mua sắm. Hồng thích đi mua sắm nhưng ghét đi du lịch."
+
+LỜI GIẢI:
+## Bước 1 — Tiền xử lý và lập từ điển V
+Chuyển chữ thường, loại dấu câu, tách tiếng → từ điển gồm 19 từ sắp xếp A–Z
+• **4 câu sau tiền xử lý:**
+  - Câu 1: `an và hồng chơi thân với nhau`
+  - Câu 2: `nhưng họ có sở thích khác nhau`
+  - Câu 3: `an thích đi du lịch nhưng ghét mua sắm`
+  - Câu 4: `hồng thích đi mua sắm nhưng ghét đi du lịch`
+• **Từ điển $V$ (19 từ):** `an`, `chơi`, `có`, `du`, `ghét`, `họ`, `hồng`, `khác`, `lịch`, `mua`, `nhau`, `nhưng`, `sắm`, `sở`, `thân`, `thích`, `và`, `với`, `đi`.
+
+## Bước 2 — Vector đặc trưng Bag-of-Words cho 4 câu
+Mỗi cột Câu 1..Câu 4 là vector 19 chiều ghi số lần xuất hiện của từng từ (lưu ý từ "đi" xuất hiện 2 lần ở Câu 4)

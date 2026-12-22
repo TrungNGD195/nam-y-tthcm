@@ -989,6 +989,218 @@ def build_ch1_items():
         ],
     })
 
+    # 1.37 (Đề số 1 năm học 2026–2027 · Câu 1): Khoảng tin cậy 95% tỷ lệ (n = 360, k = 128) & cỡ mẫu sai số <= 0.035
+    n360, k128 = 360, 128
+    p360 = k128 / n360
+    se360 = math.sqrt(p360 * (1.0 - p360) / n360)
+    eps360 = 1.96 * se360
+    ci360_lo, ci360_hi = p360 - eps360, p360 + eps360
+    nmin_360_raw = (1.96 / 0.035) ** 2 * p360 * (1.0 - p360)
+    nmin_360 = math.ceil(nmin_360_raw)
+    theory_calc.append({
+        'key': 'ch1_prop_360_2627',
+        'chapter': 1,
+        'title': 'Ước lượng khoảng tin cậy 95% tỷ lệ & cỡ mẫu tối thiểu (Đề 1 năm 2026–2027)',
+        'prompt': (
+            'Khảo sát ngẫu nhiên 360 khách hàng cho thấy có 128 người ưa chuộng một sản phẩm mới. Với mức tin cậy 95%, hãy:\n'
+            'a) Xây dựng khoảng tin cậy cho tỷ lệ khách hàng ưa chuộng sản phẩm.\n'
+            'b) Xác định cỡ mẫu tối thiểu (tổng số khách cần khảo sát) để sai số không vượt quá 0,035, sử dụng tỷ lệ mẫu đã có làm ước lượng ban đầu.\n'
+            'Cho biết: z_{0,025} = 1,96. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)'
+        ),
+        'keywords': ['Khoảng tin cậy tỷ lệ', 'z₀.₀₂₅ = 1,96', 'Cỡ mẫu tối thiểu'],
+        'steps': [
+            {
+                'section': 'Câu (a) — Xây dựng khoảng tin cậy 95% cho tỷ lệ p',
+                'lead': 'Tỷ lệ mẫu f = 128/360 ≈ 0,3556; mẫu lớn (nf = 128 ≥ 10, n(1−f) = 232 ≥ 10)',
+                'text': (
+                    f'• Tỷ lệ mẫu: $f = \\hat{{p}} = \\frac{{128}}{{360}} = \\frac{{16}}{{45}} \\approx {p360:.4f}$.\n'
+                    f'• Độ tin cậy $1 - \\alpha = 0{{,}}95 \\Rightarrow \\alpha = 0{{,}}05 \\Rightarrow z_{{0{{,}}025}} = 1{{,}}96$.\n'
+                    f'• Sai số chuẩn: $\\mathrm{{SE}} = \\sqrt{{\\frac{{f(1-f)}}{{n}}}} = \\sqrt{{\\frac{{{p360:.4f}\\cdot {1-p360:.4f}}}{{360}}}} \\approx {se360:.6f}$.\n'
+                    f'• Độ chính xác (biên sai số): $\\varepsilon = z_{{0{{,}}025}}\\cdot\\mathrm{{SE}} = 1{{,}}96 \\cdot {se360:.6f} \\approx {eps360:.4f}$.\n'
+                    f'• Khoảng tin cậy 95%: $({ci360_lo:.4f};\\; {ci360_hi:.4f}) \\approx$ **({ci360_lo:.3f}; {ci360_hi:.3f})** (từ $30{{,}}6\\%$ đến $40{{,}}5\\%$).'
+                ),
+                'formula': rf'\left(f - \varepsilon;\; f + \varepsilon\right) = \left({p360:.4f} - {eps360:.4f};\; {p360:.4f} + {eps360:.4f}\right) \approx ({ci360_lo:.3f};\; {ci360_hi:.3f})',
+            },
+            {
+                'section': 'Câu (b) — Cỡ mẫu tối thiểu để sai số không vượt quá 0,035',
+                'lead': 'Giải bất phương trình z₀.₀₂₅ · √(f(1−f)/n) ≤ 0,035',
+                'text': f'Vì cỡ mẫu là số nguyên nên làm tròn lên: cần khảo sát tối thiểu **{nmin_360} khách hàng**.',
+                'formula': rf'n \ge \left(\frac{{z_{{0{{,}}025}}}}{{\varepsilon_0}}\right)^2 f(1-f) = \left(\frac{{1{{,}}96}}{{0{{,}}035}}\right)^2 \cdot \frac{{16}}{{45}} \cdot \frac{{29}}{{45}} = 3136 \cdot 0{{,}}229136 \approx {nmin_360_raw:.4f} \;\Rightarrow\; n_{{\min}} = {nmin_360}',
+            },
+        ],
+    })
+
+    # 1.38 (Đề số 2 năm học 2026–2027 · Câu 1): Kiểm định 2 mẫu độc lập cơ sở A và B (biết σA=5, σB=6)
+    se_ab2 = math.sqrt(5.0 ** 2 / 50.0 + 6.0 ** 2 / 50.0)
+    z_ab2 = (34.2 - 36.8) / se_ab2
+    theory_calc.append({
+        'key': 'ch1_two_sample_ab_2627',
+        'chapter': 1,
+        'title': 'Kiểm định hai mẫu độc lập so sánh trung bình cơ sở A và B (Đề 2 năm 2026–2027)',
+        'prompt': (
+            'Hai mẫu ngẫu nhiên độc lập của hai cơ sở A và B cho kết quả: A có n = 50, trung bình mẫu = 34,2; B có n = 50, trung bình mẫu = 36,8. '
+            'Biết độ lệch chuẩn tổng thể tương ứng σ_A = 5 và σ_B = 6.\n'
+            'Ở mức ý nghĩa α = 0,05, hãy kiểm định xem trung bình tổng thể của hai cơ sở có khác nhau hay không. '
+            'Nêu giả thuyết, tính thống kê kiểm định, miền bác bỏ và kết luận. Giả sử hai mẫu độc lập và phép xấp xỉ chuẩn là phù hợp.\n'
+            'Cho biết: z_{0,025} = 1,96. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)'
+        ),
+        'keywords': ['Kiểm định 2 mẫu độc lập', 'Biết σ₁, σ₂', 'Kiểm định Z hai phía', 'Miền bác bỏ'],
+        'steps': [
+            {
+                'section': 'Bước 1 — Thiết lập cặp giả thuyết thống kê',
+                'lead': 'Kiểm định hai phía so sánh hai kỳ vọng μ_A và μ_B',
+                'text': (
+                    'Gọi $\\mu_A, \\mu_B$ lần lượt là giá trị trung bình tổng thể của hai cơ sở A và B.\n'
+                    '• Giả thuyết không: $H_0: \\mu_A = \\mu_B$ (hay $\\mu_A - \\mu_B = 0$).\n'
+                    '• Đối thuyết: $H_1: \\mu_A \\ne \\mu_B$ (kiểm định hai phía).'
+                ),
+            },
+            {
+                'section': 'Bước 2 — Tính thống kê kiểm định Z và miền bác bỏ',
+                'lead': 'Hai mẫu độc lập đã biết σ_A = 5, σ_B = 6 (n_A = n_B = 50) → dùng tiêu chuẩn Z',
+                'text': (
+                    f'• Sai số chuẩn hiệu hai trung bình: $\\mathrm{{SE}} = \\sqrt{{\\frac{{5^2}}{{50}} + \\frac{{6^2}}{{50}}}} = \\sqrt{{0{{,}}5 + 0{{,}}72}} = \\sqrt{{1{{,}}22}} \\approx {se_ab2:.4f}$.\n'
+                    f'• Với $\\alpha = 0{{,}}05$, kiểm định hai phía có giá trị tới hạn $z_{{\\alpha/2}} = z_{{0{{,}}025}} = 1{{,}}96$, miền bác bỏ:\n'
+                    '  $W_\\alpha = (-\\infty;\\; -1{,}96) \\cup (1{,}96;\\; +\\infty)$ (bác bỏ $H_0$ nếu $|z_{\\text{qs}}| > 1{,}96$).'
+                ),
+                'formula': rf'z_{{\text{{qs}}}} = \frac{{\bar{{x}}_A - \bar{{x}}_B}}{{\sqrt{{\dfrac{{\sigma_A^2}}{{n_A}} + \dfrac{{\sigma_B^2}}{{n_B}}}}}} = \frac{{34{{,}}2 - 36{{,}}8}}{{\sqrt{{1{{,}}22}}}} = \frac{{-2{{,}}6}}{{{se_ab2:.4f}}} \approx {z_ab2:.4f} \approx {z_ab2:.3f}',
+            },
+            {
+                'section': 'Bước 3 — Kết luận',
+                'lead': f'So sánh |z_qs| = {abs(z_ab2):.3f} với 1,96',
+                'text': f'Vì $z_{{\\text{{qs}}}} \\approx {z_ab2:.3f} \\in W_\\alpha$ ($|{z_ab2:.3f}| > 1{{,}}96$), ta **bác bỏ $H_0$ và chấp nhận $H_1$**. Ở mức ý nghĩa $\\alpha = 0{{,}}05$, có đủ cơ sở thống kê để kết luận trung bình tổng thể của hai cơ sở A và B là **khác nhau**.',
+            },
+        ],
+    })
+
+    # 1.39 (Bài tập theo chương Ch1 BT1): Kiểm định phía phải 1600 hóa đơn/giờ (40h, 1708, s=215, α=2,5%)
+    z_hd1600 = (1708.0 - 1600.0) / (215.0 / math.sqrt(40.0))
+    theory_calc.append({
+        'key': 'ch1_bt_hoadon_1600',
+        'chapter': 1,
+        'title': 'Kiểm định phía phải hệ thống xử lý 1600 hóa đơn/giờ (α = 2,5%)',
+        'prompt': (
+            'Một công ty có một hệ thống máy tính có thể xử lý 1600 hóa đơn trong 1 giờ. '
+            'Công ty mới nhập một hệ thống máy tính mới, hệ thống này chạy kiểm tra trong 40 giờ cho thấy số hóa đơn xử lý trung bình trong 1 giờ là 1708 với độ lệch tiêu chuẩn 215. '
+            'Với mức ý nghĩa 2,5%, hãy nhận định xem hệ thống mới có tốt hơn hệ thống cũ hay không?'
+        ),
+        'keywords': ['Kiểm định phía phải', 'Mẫu lớn n = 40', 'α = 2,5%', 'z₀.₀₂₅ = 1,96'],
+        'steps': [
+            {
+                'section': 'Bước 1 — Đặt giả thuyết và xác định miền bác bỏ',
+                'lead': 'H₀: μ = 1600; H₁: μ > 1600 (kiểm định phía phải)',
+                'text': (
+                    'Gọi $X$ là số hóa đơn hệ thống mới xử lý trong 1 giờ ($\\mu = E(X)$). Do chưa biết phương sai tổng thể nhưng cỡ mẫu lớn $n = 40 > 30$, dùng tiêu chuẩn $Z$.\n'
+                    '• Với mức ý nghĩa $\\alpha = 0{,}025$ (một phía phải): $z_\\alpha = z_{0{,}025} = 1{,}96 \\Rightarrow W_\\alpha = (1{,}96;\\; +\\infty)$.'
+                ),
+            },
+            {
+                'section': 'Bước 2 — Tính giá trị quan sát và kết luận',
+                'lead': 'Thay n = 40, x̄ = 1708, s = 215, μ₀ = 1600',
+                'text': f'Vì $z_{{\\text{{qs}}}} \\approx {z_hd1600:.3f} > 1{{,}}96$ (thuộc miền bác bỏ $W_\\alpha$) nên **bác bỏ $H_0$, chấp nhận $H_1$**. Với mức ý nghĩa $2{{,}}5\\%$, có thể kết luận **hệ thống mới tốt hơn hệ thống cũ**.',
+                'formula': rf'z_{{\text{{qs}}}} = \frac{{\bar{{x}} - \mu_0}}{{s / \sqrt{{n}}}} = \frac{{1708 - 1600}}{{215 / \sqrt{{40}}}} = \frac{{108}}{{33{{,}}9945}} \approx {z_hd1600:.4f}',
+            },
+        ],
+    })
+
+    # 1.40 (Bài tập theo chương Ch1 BT3): 28 gói mỳ chính quy định 450g (bảng tần số, kiểm định t phía trái α = 5%)
+    mc_x = np.array([430, 436, 448, 452, 454, 460], dtype=float)
+    mc_n = np.array([3, 8, 10, 4, 2, 1], dtype=int)
+    mc_all = np.repeat(mc_x, mc_n)
+    mc_mean = float(mc_all.mean())
+    mc_s = float(mc_all.std(ddof=1))
+    mc_t = (mc_mean - 450.0) / (mc_s / math.sqrt(len(mc_all)))
+    theory_calc.append({
+        'key': 'ch1_bt_mychinh_28',
+        'chapter': 1,
+        'title': 'Kiểm định t phía trái từ bảng tần số (28 gói mỳ chính quy định 450g)',
+        'prompt': (
+            'Trọng lượng X (gram) của mỳ chính được đóng trên máy tự động là biến ngẫu nhiên phân phối chuẩn với trọng lượng quy định 450 gram/gói. '
+            'Có dư luận cho rằng các gói mỳ chính của hãng không đủ trọng lượng quy định. Lấy ngẫu nhiên 28 gói thu được bảng số liệu sau.\n'
+            'Với mức ý nghĩa 5%, hãy cho biết ý kiến của người tiêu dùng là đúng hay sai?'
+        ),
+        'promptTable': {
+            'headers': ['Trọng lượng (gram)', '430', '436', '448', '452', '454', '460'],
+            'rows': [['Số gói tương ứng', '3', '8', '10', '4', '2', '1']],
+        },
+        'keywords': ['Bảng tần số', 'Kiểm định t phía trái', 'df = 27', 't(0,05; 27) = 1,703'],
+        'steps': [
+            {
+                'section': 'Bước 1 — Tính các tham số mẫu từ bảng tần số (n = 28)',
+                'lead': 'Tổng cỡ mẫu n = 3 + 8 + 10 + 4 + 2 + 1 = 28',
+                'text': (
+                    f'• Tổng trọng lượng: $\\sum n_i x_i = 3(430) + 8(436) + 10(448) + 4(452) + 2(454) + 1(460) = 12434$.\n'
+                    f'• Trung bình mẫu: $\\bar{{x}} = \\frac{{12434}}{{28}} \\approx {mc_mean:.4f}$ (gram).\n'
+                    f'• Độ lệch chuẩn mẫu hiệu chỉnh: $s = \\sqrt{{\\frac{{1}}{{27}}\\sum n_i (x_i - \\bar{{x}})^2}} \\approx {mc_s:.4f}$ (gram).'
+                ),
+            },
+            {
+                'section': 'Bước 2 — Kiểm định t phía trái với α = 5%, df = 27',
+                'lead': 'H₀: μ = 450; H₁: μ < 450 (không đủ trọng lượng quy định)',
+                'text': (
+                    'Do chưa biết $\\sigma$ và cỡ mẫu nhỏ $n = 28 < 30$, dùng tiêu chuẩn Student $t$ với bậc tự do $df = n - 1 = 27$.\n'
+                    '• Tra bảng Student một phía ở $\\alpha = 0{,}05$: $t_{0{,}05}(27) \\approx 1{,}703 \\Rightarrow$ miền bác bỏ $W_\\alpha = (-\\infty;\\; -1{,}703)$.\n'
+                    f'• Vì $t_{{\\text{{qs}}}} \\approx {mc_t:.3f} < -1{{,}}703$ (thuộc $W_\\alpha$), ta **bác bỏ $H_0$, chấp nhận $H_1$**. Với mức ý nghĩa $5\\%$, **ý kiến của người tiêu dùng là ĐÚNG** (trọng lượng trung bình nhỏ hơn 450g).'
+                ),
+                'formula': rf't_{{\text{{qs}}}} = \frac{{\bar{{x}} - \mu_0}}{{s / \sqrt{{n}}}} = \frac{{{mc_mean:.4f} - 450}}{{{mc_s:.4f} / \sqrt{{28}}}} \approx {mc_t:.4f}',
+            },
+        ],
+    })
+
+    # 1.41 (Bài tập theo chương Ch1 BT4): 62 công nhân định mức 34 phút (bảng phân lớp, kiểm định Z phía trái α = 2,5%)
+    cn_mids = np.array([32.25, 32.75, 33.25, 33.75, 34.25, 34.75], dtype=float)
+    cn_n = np.array([2, 7, 15, 25, 9, 4], dtype=int)
+    cn_all = np.repeat(cn_mids, cn_n)
+    cn_mean = float(cn_all.mean())
+    cn_s = float(cn_all.std(ddof=1))
+    cn_z = (cn_mean - 34.0) / (cn_s / math.sqrt(len(cn_all)))
+    theory_calc.append({
+        'key': 'ch1_bt_dinhmuc_62',
+        'chapter': 1,
+        'title': 'Kiểm định Z phía trái từ bảng phân khoảng lớp (62 công nhân, định mức 34 phút)',
+        'prompt': (
+            'Định mức thời gian hoàn thành sản phẩm là 34 phút. Có ý kiến cho rằng cần giảm định mức. '
+            'Theo dõi thời gian hoàn thành sản phẩm ở 62 công nhân thu được bảng phân lớp sau.\n'
+            'Với mức ý nghĩa 2,5%, hãy kết luận về ý kiến trên.'
+        ),
+        'promptTable': {
+            'headers': ['Thời gian (phút)', '32–32,5', '32,5–33', '33–33,5', '33,5–34', '34–34,5', '34,5–35'],
+            'rows': [['Số công nhân', '2', '7', '15', '25', '9', '4']],
+        },
+        'keywords': ['Bảng phân khoảng lớp', 'Giá trị đại diện xᵢ', 'Kiểm định Z phía trái', 'α = 2,5%'],
+        'steps': [
+            {
+                'section': 'Bước 1 — Lấy giá trị đại diện từng khoảng lớp và tính x̄, s',
+                'lead': 'Cỡ mẫu n = 2 + 7 + 15 + 25 + 9 + 4 = 62',
+                'text': (
+                    'Chọn trung điểm mỗi khoảng làm giá trị đại diện $x_i$: `32,25; 32,75; 33,25; 33,75; 34,25; 34,75`.\n'
+                    f'• Tổng $\\sum n_i x_i = 2(32{{,}}25) + 7(32{{,}}75) + 15(33{{,}}25) + 25(33{{,}}75) + 9(34{{,}}25) + 4(34{{,}}75) = 2083{{,}}5$.\n'
+                    f'• Trung bình mẫu: $\\bar{{x}} = \\frac{{2083{{,}}5}}{{62}} \\approx {cn_mean:.4f}$ (phút).\n'
+                    f'• Độ lệch chuẩn mẫu hiệu chỉnh: $s = \\sqrt{{\\frac{{1}}{{61}}\\sum n_i(x_i - \\bar{{x}})^2}} \\approx {cn_s:.4f}$ (phút).'
+                ),
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Bảng chuyển đổi khoảng lớp sang giá trị đại diện',
+                    'headers': ['Khoảng thời gian', '32–32,5', '32,5–33', '33–33,5', '33,5–34', '34–34,5', '34,5–35'],
+                    'rows': [
+                        ['Đại diện xᵢ', '32,25', '32,75', '33,25', '33,75', '34,25', '34,75'],
+                        ['Tần số nᵢ', '2', '7', '15', '25', '9', '4'],
+                        ['Tích nᵢ·xᵢ', '64,50', '229,25', '498,75', '843,75', '308,25', '139,00'],
+                    ],
+                }],
+            },
+            {
+                'section': 'Bước 2 — Kiểm định Z phía trái ở mức ý nghĩa α = 2,5%',
+                'lead': 'H₀: μ = 34; H₁: μ < 34 (cần giảm định mức)',
+                'text': (
+                    'Cỡ mẫu lớn $n = 62 > 30$ nên dùng chuẩn $Z$. Với $\\alpha = 0{,}025$ (phía trái): $z_{0{,}025} = 1{,}96 \\Rightarrow W_\\alpha = (-\\infty;\\; -1{,}96)$.\n'
+                    f'• Vì $z_{{\\text{{qs}}}} \\approx {cn_z:.3f} < -1{{,}}96$ (thuộc $W_\\alpha$), ta **bác bỏ $H_0$, chấp nhận $H_1$**. Ở mức ý nghĩa $2{{,}}5\\%$, **ý kiến cho rằng cần giảm định mức thời gian là ĐÚNG**.'
+                ),
+                'formula': rf'z_{{\text{{qs}}}} = \frac{{\bar{{x}} - \mu_0}}{{s / \sqrt{{n}}}} = \frac{{{cn_mean:.4f} - 34}}{{{cn_s:.4f} / \sqrt{{62}}}} \approx {cn_z:.4f}',
+            },
+        ],
+    })
+
     # ================= KHU 2: PYTHON CHƯƠNG 1 (7 bài) =================
     plot_norm = save_normal_plot()
     python_items.append({

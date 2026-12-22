@@ -1,0 +1,22 @@
+Bài 2.14: Phát hiện giá trị ngoại lai bằng khoảng 4s = (x̄ − 2s, x̄ + 2s) (dãy 12 số)
+
+ĐỀ BÀI:
+a) Thế nào là giá trị ngoại lai? Nêu cách sử dụng giá trị trung bình và phương sai để phát hiện giá trị ngoại lai?
+b) Cho dãy dữ liệu: 10, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 60. Tính giá trị trung bình và phương sai của mẫu dữ liệu, sử dụng khoảng 4s xác định xem dữ liệu trên có giá trị ngoại lai hay không?
+
+LỜI GIẢI:
+## Câu (a) — Giá trị ngoại lai & phương pháp trung bình – phương sai
+Dựa trên quy tắc thực nghiệm của phân phối chuẩn (Giáo trình tr. 60)
+• **Giá trị ngoại lai:** điểm quan sát lệch quá xa khỏi phân bố chung của đa số dữ liệu.
+• **Cách phát hiện bằng trung bình và phương sai:**
+  1. Tính trung bình mẫu $\bar{x}$ và phương sai mẫu hiệu chỉnh $s^2 = \frac{1}{n-1}\sum (x_i - \bar{x})^2 \Rightarrow s = \sqrt{s^2}$.
+  2. Dựng khoảng tin cậy thực nghiệm có độ rộng $4s$: $(\bar{x} - 2s;\; \bar{x} + 2s)$ (chứa khoảng $95\%$ quan sát chuẩn) hoặc độ rộng $6s$: $(\bar{x} - 3s;\; \bar{x} + 3s)$ (chứa $99{,}74\%$ quan sát).
+  3. Mọi quan sát nằm ngoài khoảng vừa dựng được xác định là giá trị ngoại lai.
+
+## Câu (b) — Tính trung bình, phương sai mẫu và khoảng 4s
+Với n = 12, ∑xᵢ = 440, ∑xᵢ² = 18062
+• Trung bình mẫu: $\bar{x} = \frac{440}{12} \approx 36.6667$.
+• Phương sai mẫu hiệu chỉnh: $s^2 = \frac{18062 - 440^2/12}{11} = \frac{1928{,}6667}{11} \approx 175.3333 \Rightarrow s \approx 13.2413$.
+• Khoảng có độ rộng $4s$ là $(\bar{x} - 2s;\; \bar{x} + 2s) = (10.1840;\; 63.1494)$.
+• Đối chiếu dãy số: `10 < 10.18` (còn `60 < 63.15`) $\Rightarrow$ dãy dữ liệu **có 1 giá trị ngoại lai là 10** theo khoảng $4s$.
+Công thức: (\bar{x} - 2s;\; \bar{x} + 2s) = (36.67 - 2\cdot 13.24;\; 36.67 + 2\cdot 13.24) \approx (10.18;\; 63.15)

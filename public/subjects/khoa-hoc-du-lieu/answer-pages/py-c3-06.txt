@@ -1,0 +1,24 @@
+Bài 3.6: Vẽ histogram điện năng tiêu thụ 20 hộ gia đình — 5 bins (Đề 2 năm 2026–2027)
+
+ĐỀ BÀI:
+Cho mức điện năng tiêu thụ hằng tháng (kWh) của 20 hộ gia đình:
+consumption = [140, 145, 149, 153, 157, 159, 162, 165, 169, 173, 177, 179, 182, 189, 193, 207, 215, 223, 232, 240]
+Viết chương trình Python sử dụng matplotlib vẽ histogram có đúng 5 khoảng (bins) có độ rộng bằng nhau. Đặt nhãn X "Điện năng (kWh)", nhãn Y "Tần suất", tiêu đề "Phân bố điện năng tiêu thụ"; thể hiện viền các cột và hiển thị lưới.
+
+LỜI GIẢI:
+## Mã nguồn Python (Matplotlib)
+Dùng plt.hist(consumption, bins=5, edgecolor="black") và plt.grid(True)
+Khi truyền số nguyên `bins=5`, matplotlib tự động chia đoạn `[140, 240]` thành đúng 5 khoảng có độ rộng bằng nhau (mỗi khoảng rộng 20 kWh).
+import matplotlib.pyplot as plt
+
+consumption = [
+    140, 145, 149, 153, 157, 159, 162, 165, 169, 173,
+    177, 179, 182, 189, 193, 207, 215, 223, 232, 240
+]
+
+plt.hist(consumption, bins=5, edgecolor='black')
+plt.xlabel('Điện năng (kWh)')
+plt.ylabel('Tần suất')
+plt.title('Phân bố điện năng tiêu thụ')
+plt.grid(True)
+plt.show()

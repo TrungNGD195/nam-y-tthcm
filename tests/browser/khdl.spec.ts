@@ -27,15 +27,15 @@ test('KHDL hub has 2 chapter-based areas (theory/calc & Python) + exam practice 
   await page.goto('/#/mon/khoa-hoc-du-lieu/code-python');
   await expect(page.locator('.solution-group')).toHaveCount(4);
   await page.locator('.solution-group', { hasText: 'Chương 3' }).click();
-  await expect(page.locator('.solution-row')).toHaveCount(4);
+  await expect(page.locator('.solution-row')).toHaveCount(7);
   await page.locator('.solution-row').first().click();
   await expect(page.locator('.khdl-question-pages img').first()).toBeVisible();
   await page.locator('[data-khdl-action=reveal]').click();
   await expect(page.locator('.answer-document-page img').first()).toBeVisible();
 
-  // 3. Exam practice area -> Sample exam (Đề 01) has 5 questions with image Q&A & timer
+  // 3. Exam practice area -> Sample exam (Đề 01) + new 2026-2027 exams (Đề 07 & 08)
   await page.goto('/#/mon/khoa-hoc-du-lieu/luyen-de');
-  await expect(page.locator('.khdl-exam-card')).toHaveCount(6);
+  await expect(page.locator('.khdl-exam-card')).toHaveCount(8);
   await expect(page.locator('.khdl-exam-card.sample')).toContainText('ĐỀ THI MẪU');
   await page.locator('.khdl-exam-card[data-exam-id=de-01]').getByRole('link', { name: 'Vào làm đề này', exact: false }).click();
   await expect(page.locator('.khdl-exam-q')).toHaveCount(5);
@@ -43,6 +43,12 @@ test('KHDL hub has 2 chapter-based areas (theory/calc & Python) + exam practice 
   await expect(page.locator('.khdl-exam-q').first().locator('.khdl-question-pages img').first()).toBeVisible();
   await page.locator('[data-khdl-action=exam-reveal]').first().click();
   await expect(page.locator('.khdl-exam-q').first().locator('.answer-document-page img').first()).toBeVisible();
+
+  // Verify newly added 2026-2027 Đề 07 opens cleanly with all 5 questions
+  await page.goto('/#/mon/khoa-hoc-du-lieu/luyen-de/de-07');
+  await expect(page.locator('.khdl-exam-q')).toHaveCount(5);
+  await page.locator('[data-khdl-action=exam-reveal]').last().click();
+  await expect(page.locator('.khdl-exam-q').last().locator('.answer-document-page img').first()).toBeVisible();
 
   expect(errors).toEqual([]);
 });

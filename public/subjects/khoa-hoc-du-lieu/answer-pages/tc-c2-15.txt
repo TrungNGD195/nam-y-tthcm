@@ -1,0 +1,18 @@
+Bài 2.15: Phân phối chuẩn, chuẩn tắc & tính x̄, s chuẩn hóa Z-score (13 số)
+
+ĐỀ BÀI:
+a) Nêu phân phối chuẩn và phân phối chuẩn tắc? Công thức chuẩn hóa dữ liệu?
+b) Giả sử dữ liệu sau được trích ra từ một biến ngẫu nhiên có phân phối chuẩn: 11, 12, 13, 15, 20, 21, 22, 24, 25, 35, 32, 37, 39. Hãy xác định giá trị trung bình, độ lệch tiêu chuẩn của dãy dữ liệu và chuẩn hóa dữ liệu đó.
+
+LỜI GIẢI:
+## Câu (a) — Phân phối chuẩn, phân phối chuẩn tắc & công thức chuẩn hóa
+Định nghĩa và biến đổi Z-score (Giáo trình tr. 63)
+• **Phân phối chuẩn $N(\mu, \sigma^2)$:** biến ngẫu nhiên liên tục $X$ có hàm mật độ hình chuông đối xứng quanh kỳ vọng $\mu$ với phương sai $\sigma^2$: $f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$.
+• **Phân phối chuẩn tắc $N(0, 1)$:** trường hợp đặc biệt của phân phối chuẩn khi $\mu = 0$ và $\sigma = 1$.
+• **Công thức chuẩn hóa dữ liệu (Z-score):** đưa dữ liệu về kỳ vọng $0$, độ lệch chuẩn $1$:
+Công thức: z_i = \frac{x_i - \mu}{\sigma} \quad \text{(trên mẫu: } z_i = \frac{x_i - \bar{x}}{s}\text{)}
+
+## Câu (b) — Tính trung bình mẫu, độ lệch chuẩn mẫu và bảng chuẩn hóa
+Với n = 13, ∑xᵢ = 306, ∑xᵢ² = 8324
+• Trung bình mẫu: $\bar{x} = \frac{306}{13} \approx 23.5385$.
+• Phương sai mẫu hiệu chỉnh: $s^2 = \frac{8324 - 306^2/13}{12} \approx 93.4359 \Rightarrow s \approx 9.6662$.

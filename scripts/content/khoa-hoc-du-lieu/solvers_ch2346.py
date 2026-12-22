@@ -108,7 +108,82 @@ def save_ch3_plots():
     fig.tight_layout()
     fig.savefig(p4, dpi=160)
     plt.close(fig)
-    return p1, p2, p3, p4
+
+    # Plot 5: Users 2016-2026 (solid + circle + grid, Đề 1 2026-2027)
+    p5 = os.path.join(PLOT_DIR, 'ch3_users_2627.png')
+    years5 = [2016, 2018, 2020, 2022, 2024, 2026]
+    users5 = [2.4, 2.65, 2.92, 3.1, 3.45, 3.7]
+    fig, ax = plt.subplots(figsize=(5.8, 3.0), dpi=160)
+    ax.plot(years5, users5, marker='o', linestyle='-', color='#1d4ed8', lw=1.8)
+    ax.set_xlabel('Năm')
+    ax.set_ylabel('Số người dùng (triệu)')
+    ax.set_title('Tăng trưởng người dùng qua các năm')
+    ax.grid(True, alpha=0.4)
+    fig.tight_layout()
+    fig.savefig(p5, dpi=160)
+    plt.close(fig)
+
+    # Plot 6: Electricity consumption histogram 2026-2027 (5 bins, edgecolor, grid, Đề 2 2026-2027)
+    p6 = os.path.join(PLOT_DIR, 'ch3_elec_hist_2627.png')
+    elec6 = [140, 145, 149, 153, 157, 159, 162, 165, 169, 173, 177, 179, 182, 189, 193, 207, 215, 223, 232, 240]
+    fig, ax = plt.subplots(figsize=(5.8, 3.0), dpi=160)
+    ax.hist(elec6, bins=5, edgecolor='black', color='#60a5fa', alpha=0.85)
+    ax.set_xlabel('Điện năng (kWh)')
+    ax.set_ylabel('Tần suất')
+    ax.set_title('Phân bố điện năng tiêu thụ')
+    ax.grid(True, alpha=0.35)
+    fig.tight_layout()
+    fig.savefig(p6, dpi=160)
+    plt.close(fig)
+
+    # Plot 7: Random 50 exam scores histogram (6 bins, colored + black edge, Bài tập ôn tập Ch3 BT3)
+    import random as _rnd
+    _rng = _rnd.Random(42)
+    scores7 = [_rng.randint(40, 100) for _ in range(50)]
+    p7 = os.path.join(PLOT_DIR, 'ch3_random_hist_50.png')
+    fig, ax = plt.subplots(figsize=(5.8, 3.0), dpi=160)
+    ax.hist(scores7, bins=6, color='skyblue', edgecolor='black', alpha=0.9)
+    ax.set_xlabel('Điểm số')
+    ax.set_ylabel('Số lượng sinh viên')
+    ax.set_title('Phân bố điểm thi cuối kỳ')
+    ax.grid(True, axis='y', alpha=0.35)
+    fig.tight_layout()
+    fig.savefig(p7, dpi=160)
+    plt.close(fig)
+
+    return p1, p2, p3, p4, p5, p6, p7
+
+
+def common_items_cf(matrix, users, items, target_user, target_item, max_pos_k=2):
+    """Exam 2026-2027 convention: centered cosine over co-rated items I_uv ONLY (no zero-fill),
+    using each user's mean over all existing ratings; N = top up to max_pos_k positive-similarity neighbors who rated target_item."""
+    means = {}
+    for u, row in zip(users, matrix):
+        rated = [v for v in row if v is not None]
+        means[u] = sum(rated) / len(rated)
+
+    u_idx = users.index(target_user)
+    t_idx = items.index(target_item)
+    sims = {}
+    common_map = {}
+    for v_idx, v in enumerate(users):
+        if v == target_user:
+            continue
+        common = [j for j in range(len(items)) if matrix[u_idx][j] is not None and matrix[v_idx][j] is not None]
+        common_map[v] = [items[j] for j in common]
+        du = [matrix[u_idx][j] - means[target_user] for j in common]
+        dv = [matrix[v_idx][j] - means[v] for j in common]
+        num = sum(a * b for a, b in zip(du, dv))
+        den = math.sqrt(sum(a * a for a in du)) * math.sqrt(sum(b * b for b in dv))
+        sims[v] = num / den if den > 0 else 0.0
+
+    pos_cands = [v for v in users if v != target_user and sims[v] > 0 and matrix[users.index(v)][t_idx] is not None]
+    pos_cands.sort(key=lambda v: sims[v], reverse=True)
+    chosen = pos_cands[:max_pos_k]
+    num_p = sum(sims[v] * (matrix[users.index(v)][t_idx] - means[v]) for v in chosen)
+    den_p = sum(sims[v] for v in chosen)
+    pred = means[target_user] + (num_p / den_p if den_p > 0 else 0.0)
+    return means, sims, common_map, chosen, pred
 
 
 def centered_cosine_cf(matrix, users, items, target_user, target_item, k=None):
@@ -576,6 +651,197 @@ def build_ch2346_items():
         ],
     })
 
+    outlier_pca_theory_step = {
+        'section': 'Câu (a) — Định nghĩa ngoại lai, quy tắc 1,5×IQR và mục đích của PCA',
+        'lead': 'Ngoại lai, quy tắc biểu đồ hộp và giảm chiều PCA (Giáo trình Chương 2)',
+        'text': (
+            '• **Giá trị ngoại lai (Outlier):** là quan sát có giá trị khác biệt quá lớn (bất thường) so với phần lớn các điểm còn lại trong tập dữ liệu.\n'
+            '• **Quy tắc $1{,}5\\times\\mathrm{IQR}$:** tính $Q_1, Q_2, Q_3$ và $\\mathrm{IQR} = Q_3 - Q_1$; hai ngưỡng là cận dưới $L = Q_1 - 1{,}5\\,\\mathrm{IQR}$ và cận trên $U = Q_3 + 1{,}5\\,\\mathrm{IQR}$. Mọi điểm thỏa $x < L$ hoặc $x > U$ là ngoại lai; hai đầu râu hộp dừng tại giá trị cực tiểu và cực đại không phải ngoại lai.\n'
+            '• **Mục đích của PCA (Principal Component Analysis):** giảm số chiều dữ liệu từ $D$ xuống $K < D$ thông qua phép chiếu trực giao lên các thành phần chính không tương quan, nhằm giữ lại tối đa phương sai (thông tin quan trọng), loại bỏ nhiễu/dư thừa, tăng tốc tính toán và hỗ trợ trực quan hóa dữ liệu.'
+        ),
+    }
+
+    # 2.12 (Đề số 1 năm học 2026–2027 · Câu 2): Dãy 12 số 25, 75, 15, ...
+    d12_26a = [25, 75, 15, 29, 21, 33, 36, 18, 39, 5, 44, 11]
+    s12_26a = sorted(d12_26a)
+    q1, q2, q3, iqr, lf, uf, out_26a = quartiles_tukey(d12_26a)
+    non_out_26a = [v for v in s12_26a if lf <= v <= uf]
+    bp_26a = save_boxplot(d12_26a, 'Biểu đồ hộp (Đề 1 năm 2026–2027)', 'ch2_bp_2627_d1.png')
+    theory_calc.append({
+        'key': 'ch2_box12_2627_d1',
+        'chapter': 2,
+        'title': 'Ngoại lai 1,5×IQR, mục đích PCA & biểu đồ hộp 12 số (Đề 1 năm 2026–2027)',
+        'prompt': (
+            'a) Nêu định nghĩa ngoại lai, quy tắc 1,5×IQR và mục đích của PCA.\n'
+            'b) Cho dữ liệu: 25, 75, 15, 29, 21, 33, 36, 18, 39, 5, 44, 11. Sắp xếp nếu cần. '
+            'Tính Q1, Q2, Q3, IQR, hai ngưỡng, xác định ngoại lai và phác họa biểu đồ hộp có nhãn. '
+            'Dùng trung vị của hai nửa dãy số để tính Q1 và Q3; râu hộp dừng tại các cực trị không phải ngoại lai.'
+        ),
+        'keywords': ['Ngoại lai', 'Quy tắc 1,5×IQR', 'Mục đích PCA', 'Biểu đồ hộp'],
+        'steps': [
+            outlier_pca_theory_step,
+            {
+                'section': 'Câu (b) — Sắp xếp, tính Q1, Q2, Q3, IQR và hai ngưỡng',
+                'lead': 'Dãy tăng dần (n = 12): ' + ', '.join(str(v) for v in s12_26a),
+                'text': (
+                    f'• Nửa dưới (6 số): `5, 11, 15, 18, 21, 25` $\\Rightarrow Q_1 = \\frac{{15 + 18}}{{2}} = {fmt(q1)}$.\n'
+                    f'• Trung vị toàn dãy: $Q_2 = \\frac{{25 + 29}}{{2}} = {fmt(q2)}$.\n'
+                    f'• Nửa trên (6 số): `29, 33, 36, 39, 44, 75` $\\Rightarrow Q_3 = \\frac{{36 + 39}}{{2}} = {fmt(q3)}$.\n'
+                    f'• Khoảng tứ phân vị: $\\mathrm{{IQR}} = Q_3 - Q_1 = {fmt(q3)} - {fmt(q1)} = {fmt(iqr)}$.'
+                ),
+                'formula': rf'L = Q_1 - 1{{,}}5\cdot\mathrm{{IQR}} = {fmt(q1)} - 31{{,}}5 = {fmt(lf)}, \qquad U = Q_3 + 1{{,}}5\cdot\mathrm{{IQR}} = {fmt(q3)} + 31{{,}}5 = {fmt(uf)}',
+            },
+            {
+                'section': 'Câu (b) — Xác định ngoại lai và biểu đồ hộp có nhãn',
+                'lead': f'So sánh với đoạn [{fmt(lf)}; {fmt(uf)}]',
+                'text': (
+                    f'• Vì `75 > 69` nên dãy dữ liệu **có 1 giá trị ngoại lai là {out_26a[0]}**.\n'
+                    f'• Hai đầu râu hộp (cực trị không phải ngoại lai): râu dưới dừng tại **{non_out_26a[0]}**, râu trên dừng tại **{non_out_26a[-1]}**; hộp trải từ $Q_1 = {fmt(q1)}$ đến $Q_3 = {fmt(q3)}$ với vạch trung vị $Q_2 = {fmt(q2)}$.'
+                ),
+                'blocks': [{'type': 'plot', 'path': bp_26a, 'caption': 'Biểu đồ hộp dãy 12 số (râu 5–44, hộp 16,5–27–37,5, ngoại lai đỏ 75).'}],
+            },
+        ],
+    })
+
+    # 2.13 (Đề số 2 năm học 2026–2027 · Câu 2): Dãy 12 số 40, 7, 35, ...
+    d12_26b = [40, 7, 35, 24, 38, 17, 45, 12, 28, 55, 31, 20]
+    s12_26b = sorted(d12_26b)
+    q1, q2, q3, iqr, lf, uf, out_26b = quartiles_tukey(d12_26b)
+    non_out_26b = [v for v in s12_26b if lf <= v <= uf]
+    bp_26b = save_boxplot(d12_26b, 'Biểu đồ hộp (Đề 2 năm 2026–2027)', 'ch2_bp_2627_d2.png')
+    theory_calc.append({
+        'key': 'ch2_box12_2627_d2',
+        'chapter': 2,
+        'title': 'Ngoại lai 1,5×IQR, mục đích PCA & biểu đồ hộp 12 số (Đề 2 năm 2026–2027)',
+        'prompt': (
+            'a) Nêu định nghĩa ngoại lai, quy tắc 1,5×IQR và mục đích của PCA.\n'
+            'b) Cho dữ liệu: 40, 7, 35, 24, 38, 17, 45, 12, 28, 55, 31, 20. Sắp xếp nếu cần. '
+            'Tính Q1, Q2, Q3, IQR, hai ngưỡng, xác định ngoại lai và phác họa biểu đồ hộp có nhãn. '
+            'Dùng trung vị của hai nửa dãy số để tính Q1 và Q3; râu hộp dừng tại các cực trị không phải ngoại lai.'
+        ),
+        'keywords': ['Ngoại lai', 'Quy tắc 1,5×IQR', 'Mục đích PCA', 'Biểu đồ hộp'],
+        'steps': [
+            outlier_pca_theory_step,
+            {
+                'section': 'Câu (b) — Sắp xếp, tính Q1, Q2, Q3, IQR và hai ngưỡng',
+                'lead': 'Dãy tăng dần (n = 12): ' + ', '.join(str(v) for v in s12_26b),
+                'text': (
+                    f'• Nửa dưới (6 số): `7, 12, 17, 20, 24, 28` $\\Rightarrow Q_1 = \\frac{{17 + 20}}{{2}} = {fmt(q1)}$.\n'
+                    f'• Trung vị toàn dãy: $Q_2 = \\frac{{28 + 31}}{{2}} = {fmt(q2)}$.\n'
+                    f'• Nửa trên (6 số): `31, 35, 38, 40, 45, 55` $\\Rightarrow Q_3 = \\frac{{38 + 40}}{{2}} = {fmt(q3)}$.\n'
+                    f'• Khoảng tứ phân vị: $\\mathrm{{IQR}} = Q_3 - Q_1 = {fmt(q3)} - {fmt(q1)} = {fmt(iqr)}$.'
+                ),
+                'formula': rf'L = Q_1 - 1{{,}}5\cdot\mathrm{{IQR}} = {fmt(q1)} - 30{{,}}75 = {fmt(lf)}, \qquad U = Q_3 + 1{{,}}5\cdot\mathrm{{IQR}} = {fmt(q3)} + 30{{,}}75 = {fmt(uf)}',
+            },
+            {
+                'section': 'Câu (b) — Xác định ngoại lai và biểu đồ hộp có nhãn',
+                'lead': f'So sánh min = 7 và max = 55 với đoạn [{fmt(lf)}; {fmt(uf)}]',
+                'text': (
+                    f'• Toàn bộ 12 giá trị từ `7` đến `55` đều nằm gọn trong $[{fmt(lf)};\\; {fmt(uf)}]$ nên **dãy dữ liệu không có giá trị ngoại lai**.\n'
+                    f'• Hai đầu râu hộp dừng tại cực trị không ngoại lai: **{non_out_26b[0]}** và **{non_out_26b[-1]}**; hộp trải từ $Q_1 = {fmt(q1)}$ đến $Q_3 = {fmt(q3)}$ với vạch trung vị $Q_2 = {fmt(q2)}$.'
+                ),
+                'blocks': [{'type': 'plot', 'path': bp_26b, 'caption': 'Biểu đồ hộp dãy 12 số (râu 7–55, hộp 18,5–29,5–39, không có ngoại lai).'}],
+            },
+        ],
+    })
+
+    # 2.14 (Bài tập theo chương Ch2 BT2): Phát hiện ngoại lai bằng khoảng 4s (tức x̄ ± 2s) cho dãy 12 số 10..60
+    d12_4s = np.array([10, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 60], dtype=float)
+    m_4s = float(d12_4s.mean())
+    var_4s = float(d12_4s.var(ddof=1))
+    s_4s = math.sqrt(var_4s)
+    lo_4s, hi_4s = m_4s - 2.0 * s_4s, m_4s + 2.0 * s_4s
+    out_4s = [int(v) for v in d12_4s if v < lo_4s or v > hi_4s]
+    theory_calc.append({
+        'key': 'ch2_bt_4s_12',
+        'chapter': 2,
+        'title': 'Phát hiện giá trị ngoại lai bằng khoảng 4s = (x̄ − 2s, x̄ + 2s) (dãy 12 số)',
+        'prompt': (
+            'a) Thế nào là giá trị ngoại lai? Nêu cách sử dụng giá trị trung bình và phương sai để phát hiện giá trị ngoại lai?\n'
+            'b) Cho dãy dữ liệu: 10, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 60. '
+            'Tính giá trị trung bình và phương sai của mẫu dữ liệu, sử dụng khoảng 4s xác định xem dữ liệu trên có giá trị ngoại lai hay không?'
+        ),
+        'keywords': ['Khoảng 4s = (x̄ − 2s, x̄ + 2s)', 'Phương sai mẫu', 'Giá trị ngoại lai'],
+        'note': 'Theo Giáo trình PTIT (tr. 60), "khoảng 4s" là khoảng có ĐỘ RỘNG bằng 4s, tức (x̄ − 2s, x̄ + 2s) (tương tự "khoảng 6s" là (x̄ − 3s, x̄ + 3s)).',
+        'steps': [
+            {
+                'section': 'Câu (a) — Giá trị ngoại lai & phương pháp trung bình – phương sai',
+                'lead': 'Dựa trên quy tắc thực nghiệm của phân phối chuẩn (Giáo trình tr. 60)',
+                'text': (
+                    '• **Giá trị ngoại lai:** điểm quan sát lệch quá xa khỏi phân bố chung của đa số dữ liệu.\n'
+                    '• **Cách phát hiện bằng trung bình và phương sai:**\n'
+                    '  1. Tính trung bình mẫu $\\bar{x}$ và phương sai mẫu hiệu chỉnh $s^2 = \\frac{1}{n-1}\\sum (x_i - \\bar{x})^2 \\Rightarrow s = \\sqrt{s^2}$.\n'
+                    '  2. Dựng khoảng tin cậy thực nghiệm có độ rộng $4s$: $(\\bar{x} - 2s;\\; \\bar{x} + 2s)$ (chứa khoảng $95\\%$ quan sát chuẩn) hoặc độ rộng $6s$: $(\\bar{x} - 3s;\\; \\bar{x} + 3s)$ (chứa $99{,}74\\%$ quan sát).\n'
+                    '  3. Mọi quan sát nằm ngoài khoảng vừa dựng được xác định là giá trị ngoại lai.'
+                ),
+            },
+            {
+                'section': 'Câu (b) — Tính trung bình, phương sai mẫu và khoảng 4s',
+                'lead': 'Với n = 12, ∑xᵢ = 440, ∑xᵢ² = 18062',
+                'text': (
+                    f'• Trung bình mẫu: $\\bar{{x}} = \\frac{{440}}{{12}} \\approx {m_4s:.4f}$.\n'
+                    f'• Phương sai mẫu hiệu chỉnh: $s^2 = \\frac{{18062 - 440^2/12}}{{11}} = \\frac{{1928{{,}}6667}}{{11}} \\approx {var_4s:.4f} \\Rightarrow s \\approx {s_4s:.4f}$.\n'
+                    f'• Khoảng có độ rộng $4s$ là $(\\bar{{x}} - 2s;\\; \\bar{{x}} + 2s) = ({lo_4s:.4f};\\; {hi_4s:.4f})$.\n'
+                    f'• Đối chiếu dãy số: `10 < {lo_4s:.2f}` (còn `60 < {hi_4s:.2f}`) $\\Rightarrow$ dãy dữ liệu **có 1 giá trị ngoại lai là {out_4s[0]}** theo khoảng $4s$.'
+                ),
+                'formula': rf'(\bar{{x}} - 2s;\; \bar{{x}} + 2s) = ({m_4s:.2f} - 2\cdot {s_4s:.2f};\; {m_4s:.2f} + 2\cdot {s_4s:.2f}) \approx ({lo_4s:.2f};\; {hi_4s:.2f})',
+            },
+        ],
+    })
+
+    # 2.15 (Bài tập theo chương Ch2 BT3): Phân phối chuẩn, chuẩn tắc & chuẩn hóa Z-score dãy 13 số
+    d13_z = np.array([11, 12, 13, 15, 20, 21, 22, 24, 25, 35, 32, 37, 39], dtype=float)
+    m13_z = float(d13_z.mean())
+    var13_z = float(d13_z.var(ddof=1))
+    s13_z = math.sqrt(var13_z)
+    z13_vals = [(x - m13_z) / s13_z for x in d13_z]
+    theory_calc.append({
+        'key': 'ch2_bt_zscore_13',
+        'chapter': 2,
+        'title': 'Phân phối chuẩn, chuẩn tắc & tính x̄, s chuẩn hóa Z-score (13 số)',
+        'prompt': (
+            'a) Nêu phân phối chuẩn và phân phối chuẩn tắc? Công thức chuẩn hóa dữ liệu?\n'
+            'b) Giả sử dữ liệu sau được trích ra từ một biến ngẫu nhiên có phân phối chuẩn: '
+            '11, 12, 13, 15, 20, 21, 22, 24, 25, 35, 32, 37, 39. '
+            'Hãy xác định giá trị trung bình, độ lệch tiêu chuẩn của dãy dữ liệu và chuẩn hóa dữ liệu đó.'
+        ),
+        'keywords': ['Phân phối chuẩn N(μ, σ²)', 'Phân phối chuẩn tắc N(0, 1)', 'Chuẩn hóa Z-score'],
+        'steps': [
+            {
+                'section': 'Câu (a) — Phân phối chuẩn, phân phối chuẩn tắc & công thức chuẩn hóa',
+                'lead': 'Định nghĩa và biến đổi Z-score (Giáo trình tr. 63)',
+                'text': (
+                    '• **Phân phối chuẩn $N(\\mu, \\sigma^2)$:** biến ngẫu nhiên liên tục $X$ có hàm mật độ hình chuông đối xứng quanh kỳ vọng $\\mu$ với phương sai $\\sigma^2$: $f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$.\n'
+                    '• **Phân phối chuẩn tắc $N(0, 1)$:** trường hợp đặc biệt của phân phối chuẩn khi $\\mu = 0$ và $\\sigma = 1$.\n'
+                    '• **Công thức chuẩn hóa dữ liệu (Z-score):** đưa dữ liệu về kỳ vọng $0$, độ lệch chuẩn $1$:'
+                ),
+                'formula': r'z_i = \frac{x_i - \mu}{\sigma} \quad \text{(trên mẫu: } z_i = \frac{x_i - \bar{x}}{s}\text{)}',
+            },
+            {
+                'section': 'Câu (b) — Tính trung bình mẫu, độ lệch chuẩn mẫu và bảng chuẩn hóa',
+                'lead': 'Với n = 13, ∑xᵢ = 306, ∑xᵢ² = 8324',
+                'text': (
+                    f'• Trung bình mẫu: $\\bar{{x}} = \\frac{{306}}{{13}} \\approx {m13_z:.4f}$.\n'
+                    f'• Phương sai mẫu hiệu chỉnh: $s^2 = \\frac{{8324 - 306^2/13}}{{12}} \\approx {var13_z:.4f} \\Rightarrow s \\approx {s13_z:.4f}$.'
+                ),
+                'blocks': [
+                    {
+                        'type': 'table',
+                        'label': 'Bảng dữ liệu sau chuẩn hóa Z-score (7 giá trị đầu)',
+                        'headers': ['xᵢ'] + [str(int(x)) for x in d13_z[:7]],
+                        'rows': [['zᵢ'] + [f'{v:.2f}' for v in z13_vals[:7]]],
+                    },
+                    {
+                        'type': 'table',
+                        'label': 'Bảng dữ liệu sau chuẩn hóa Z-score (6 giá trị cuối)',
+                        'headers': ['xᵢ'] + [str(int(x)) for x in d13_z[7:]],
+                        'rows': [['zᵢ'] + [f'{v:.2f}' for v in z13_vals[7:]]],
+                    },
+                ],
+            },
+        ],
+    })
+
     # ==================== CHƯƠNG 2 PYTHON (2 bài) ====================
     python_items.append({
         'key': 'py_ch2_arrhythmia',
@@ -657,8 +923,8 @@ def build_ch2346_items():
         ],
     })
 
-    # ==================== CHƯƠNG 3: TRỰC QUAN HÓA DỮ LIỆU (4 bài Python) ====================
-    p_world, p_2010, p_hist, p_scatter = save_ch3_plots()
+    # ==================== CHƯƠNG 3: TRỰC QUAN HÓA DỮ LIỆU (7 bài Python) ====================
+    p_world, p_2010, p_hist, p_scatter, p_users26, p_hist26, p_rand50 = save_ch3_plots()
 
     python_items.append({
         'key': 'py_ch3_pop_world',
@@ -824,6 +1090,124 @@ def build_ch2346_items():
                         ),
                     },
                     {'type': 'plot', 'path': p_scatter, 'caption': 'Biểu đồ scatter plot chiều cao – cân nặng (màu đỏ, s = 60, có lưới).'},
+                ],
+            },
+        ],
+    })
+
+    python_items.append({
+        'key': 'py_ch3_users_2627',
+        'chapter': 3,
+        'title': 'Vẽ biểu đồ đường tăng trưởng người dùng 2016–2026 (Đề 1 năm 2026–2027)',
+        'prompt': (
+            'Dữ liệu số người sử dụng một dịch vụ (đơn vị: triệu người):\n'
+            'years = [2016, 2018, 2020, 2022, 2024, 2026]\n'
+            'users = [2.4, 2.65, 2.92, 3.1, 3.45, 3.7]\n'
+            'Viết chương trình Python sử dụng matplotlib vẽ biểu đồ đường theo thời gian. '
+            'Dùng dấu tròn tại mỗi điểm, đường liền; đặt nhãn trục X "Năm", nhãn trục Y "Số người dùng (triệu)", tiêu đề "Tăng trưởng người dùng qua các năm" và hiển thị lưới.'
+        ),
+        'keywords': ['matplotlib', 'plt.plot', 'marker="o"', 'linestyle="-"', 'plt.grid(True)'],
+        'steps': [
+            {
+                'section': 'Mã nguồn Python (Matplotlib)',
+                'lead': 'Dùng plt.plot(years, users, marker="o", linestyle="-") và plt.grid(True)',
+                'text': 'Kiểm tra đủ 5 yêu cầu chấm điểm: dấu tròn (`marker="o"`), đường liền (`linestyle="-"`), đúng nguyên văn nhãn trục X/Y, tiêu đề và bật lưới (`plt.grid(True)`).',
+                'blocks': [
+                    {
+                        'type': 'code',
+                        'label': 'Python (matplotlib)',
+                        'content': (
+                            "import matplotlib.pyplot as plt\n\n"
+                            "years = [2016, 2018, 2020, 2022, 2024, 2026]\n"
+                            "users = [2.4, 2.65, 2.92, 3.1, 3.45, 3.7]\n\n"
+                            "plt.plot(years, users, marker='o', linestyle='-')\n"
+                            "plt.xlabel('Năm')\n"
+                            "plt.ylabel('Số người dùng (triệu)')\n"
+                            "plt.title('Tăng trưởng người dùng qua các năm')\n"
+                            "plt.grid(True)\n"
+                            "plt.show()"
+                        ),
+                    },
+                    {'type': 'plot', 'path': p_users26, 'caption': 'Biểu đồ đường chấm tròn – nét liền có lưới (Đề 1 năm 2026–2027).'},
+                ],
+            },
+        ],
+    })
+
+    python_items.append({
+        'key': 'py_ch3_elec_hist_2627',
+        'chapter': 3,
+        'title': 'Vẽ histogram điện năng tiêu thụ 20 hộ gia đình — 5 bins (Đề 2 năm 2026–2027)',
+        'prompt': (
+            'Cho mức điện năng tiêu thụ hằng tháng (kWh) của 20 hộ gia đình:\n'
+            'consumption = [140, 145, 149, 153, 157, 159, 162, 165, 169, 173, 177, 179, 182, 189, 193, 207, 215, 223, 232, 240]\n'
+            'Viết chương trình Python sử dụng matplotlib vẽ histogram có đúng 5 khoảng (bins) có độ rộng bằng nhau. '
+            'Đặt nhãn X "Điện năng (kWh)", nhãn Y "Tần suất", tiêu đề "Phân bố điện năng tiêu thụ"; thể hiện viền các cột và hiển thị lưới.'
+        ),
+        'keywords': ['plt.hist', 'bins=5', 'edgecolor="black"', 'plt.grid(True)'],
+        'steps': [
+            {
+                'section': 'Mã nguồn Python (Matplotlib)',
+                'lead': 'Dùng plt.hist(consumption, bins=5, edgecolor="black") và plt.grid(True)',
+                'text': 'Khi truyền số nguyên `bins=5`, matplotlib tự động chia đoạn `[140, 240]` thành đúng 5 khoảng có độ rộng bằng nhau (mỗi khoảng rộng 20 kWh).',
+                'blocks': [
+                    {
+                        'type': 'code',
+                        'label': 'Python (matplotlib)',
+                        'content': (
+                            "import matplotlib.pyplot as plt\n\n"
+                            "consumption = [\n"
+                            "    140, 145, 149, 153, 157, 159, 162, 165, 169, 173,\n"
+                            "    177, 179, 182, 189, 193, 207, 215, 223, 232, 240\n"
+                            "]\n\n"
+                            "plt.hist(consumption, bins=5, edgecolor='black')\n"
+                            "plt.xlabel('Điện năng (kWh)')\n"
+                            "plt.ylabel('Tần suất')\n"
+                            "plt.title('Phân bố điện năng tiêu thụ')\n"
+                            "plt.grid(True)\n"
+                            "plt.show()"
+                        ),
+                    },
+                    {'type': 'plot', 'path': p_hist26, 'caption': 'Biểu đồ histogram 5 bins đều nhau có viền cột và lưới (Đề 2 năm 2026–2027).'},
+                ],
+            },
+        ],
+    })
+
+    python_items.append({
+        'key': 'py_ch3_random_hist_50',
+        'chapter': 3,
+        'title': 'Sinh ngẫu nhiên điểm thi 50 sinh viên [40, 100] & vẽ histogram 6 bins',
+        'prompt': (
+            'Tạo dữ liệu điểm thi ngẫu nhiên của 50 sinh viên với giá trị điểm thi từ 40 đến 100 (sử dụng thư viện random).\n'
+            'Yêu cầu:\n'
+            '- Vẽ biểu đồ histogram của điểm thi với số bin = 6.\n'
+            '- Gắn nhãn trục X là "Điểm số" và trục Y là "Số lượng sinh viên".\n'
+            '- Thêm tiêu đề "Phân bố điểm thi cuối kỳ".\n'
+            '- Tô màu cột histogram và thêm đường viền đen cho cột.'
+        ),
+        'keywords': ['random.randint', 'plt.hist', 'bins=6', 'color', 'edgecolor="black"'],
+        'steps': [
+            {
+                'section': 'Mã nguồn Python (random + Matplotlib)',
+                'lead': 'Dùng random.randint(40, 100) sinh 50 điểm và plt.hist(..., bins=6, color="skyblue", edgecolor="black")',
+                'text': 'Có thể viết vòng lặp `for` hoặc list comprehension `[random.randint(40, 100) for _ in range(50)]` để tạo danh sách điểm.',
+                'blocks': [
+                    {
+                        'type': 'code',
+                        'label': 'Python (random + matplotlib)',
+                        'content': (
+                            "import random\n"
+                            "import matplotlib.pyplot as plt\n\n"
+                            "scores = [random.randint(40, 100) for _ in range(50)]\n\n"
+                            "plt.hist(scores, bins=6, color='skyblue', edgecolor='black')\n"
+                            "plt.xlabel('Điểm số')\n"
+                            "plt.ylabel('Số lượng sinh viên')\n"
+                            "plt.title('Phân bố điểm thi cuối kỳ')\n"
+                            "plt.show()"
+                        ),
+                    },
+                    {'type': 'plot', 'path': p_rand50, 'caption': 'Biểu đồ histogram minh họa cho một lượt sinh ngẫu nhiên 50 điểm thi (6 bins).'},
                 ],
             },
         ],
@@ -1208,7 +1592,7 @@ def build_ch2346_items():
             '"An và Hồng chơi thân với nhau. Nhưng họ có sở thích khác nhau. An thích đi du lịch nhưng ghét mua sắm. Hồng thích đi mua sắm nhưng ghét đi du lịch."'
         ),
         'keywords': ['TF-IDF', 'Term Frequency (TF)', 'Inverse Document Frequency (IDF)', 'Từ điển'],
-        'note': 'Dùng chuẩn TF = count(t,d)/|d| và IDF = ln(|D|/df(t)) (|D| = 4 câu). Nếu áp dụng bản làm mượt của slide IDF_smooth = ln(|D|/(df(t)+1)) hoặc sklearn (ln((|D|+1)/(df+1))+1) thì tính tương tự bằng cách thay giá trị cột IDF.',
+        'note': 'Dùng chuẩn TF = count(t,d)/|d| và IDF = ln(|D|/df(t)) (|D| = 4 câu). Nếu dùng bản log cơ số 10 kèm TF đếm nguyên (TF = count(t,d), IDF = log₁₀(4/df) → 0,602; 0,301; 0,125 như trong bản tóm tắt ôn tập) thì giá trị từng ô chỉ tỉ lệ theo hằng số tương ứng.',
         'steps': [
             {
                 'section': 'Bước 1 — Tiền xử lý, lập từ điển V và công thức TF-IDF',
@@ -1229,6 +1613,155 @@ def build_ch2346_items():
                     'label': 'Bảng IDF và tọa độ vector TF-IDF của 4 câu văn',
                     'headers': ['#', 'Từ t', 'df(t)', 'IDF(t)', 'Câu 1 (7 từ)', 'Câu 2 (7 từ)', 'Câu 3 (9 từ)', 'Câu 4 (10 từ)'],
                     'rows': ah_rows,
+                }],
+            },
+        ],
+    })
+
+    multiclass_prf_theory = {
+        'section': 'Câu (a) — Định nghĩa Precision, Recall và F1-score cho một lớp trong phân loại đa lớp',
+        'lead': 'Xét bài toán One-vs-Rest với lớp mục tiêu c (Positive = lớp c, Negative = các lớp còn lại)',
+        'text': (
+            'Với một lớp cụ thể $c$, ký hiệu $TP_c$ là số mẫu thực tế thuộc lớp $c$ được dự đoán đúng là $c$; '
+            '$FP_c$ là số mẫu thuộc các lớp khác nhưng bị dự đoán nhầm thành $c$ (tổng cột $c$ trừ $TP_c$); '
+            '$FN_c$ là số mẫu thực tế thuộc lớp $c$ nhưng bị dự đoán nhầm sang lớp khác (tổng hàng $c$ trừ $TP_c$):\n'
+            '• **Precision (Độ chuẩn xác của lớp $c$):** tỷ lệ mẫu thực sự thuộc lớp $c$ trong tất cả các mẫu được mô hình dự đoán là lớp $c$.\n'
+            '• **Recall (Độ bao phủ / độ nhạy của lớp $c$):** tỷ lệ mẫu thuộc lớp $c$ được mô hình nhận diện đúng trên tổng số mẫu thực tế thuộc lớp $c$.\n'
+            '• **F1-score của lớp $c$:** trung bình điều hòa giữa $\\mathrm{Precision}_c$ và $\\mathrm{Recall}_c$, đánh giá cân bằng cả hai tiêu chí.'
+        ),
+        'formula': r'\mathrm{Precision}_c = \frac{TP_c}{TP_c + FP_c}, \qquad \mathrm{Recall}_c = \frac{TP_c}{TP_c + FN_c}, \qquad F_{1,c} = \frac{2\cdot \mathrm{Precision}_c \cdot \mathrm{Recall}_c}{\mathrm{Precision}_c + \mathrm{Recall}_c}',
+    }
+
+    # 4.8 (Đề số 1 năm học 2026–2027 · Câu 4): 230 ảnh Mèo/Chó/Thỏ — Accuracy toàn mô hình & P/R/F1 riêng lớp Mèo
+    acc_cdr = (66 + 56 + 62) / 230.0
+    p_cat = 66 / (66 + 7 + 9)
+    r_cat = 66 / 80.0
+    f1_cat = 2 * p_cat * r_cat / (p_cat + r_cat)
+    theory_calc.append({
+        'key': 'ch4_cats_dogs_rabbits_2627',
+        'chapter': 4,
+        'title': 'Ma trận nhầm lẫn 3×3 & độ đo lớp Mèo (230 ảnh Mèo/Chó/Thỏ — Đề 1 năm 2026–2027)',
+        'prompt': (
+            'a) Nêu định nghĩa Precision, Recall và F1-score đối với một lớp trong bài toán phân loại đa lớp.\n'
+            'b) Một hệ thống phân loại ảnh có các kết quả phân loại theo từng lớp thực tế như sau:\n'
+            '- Ảnh thực tế là Mèo (80 ảnh): 66 ảnh dự đoán Mèo, 8 ảnh dự đoán Chó, 6 ảnh dự đoán Thỏ.\n'
+            '- Ảnh thực tế là Chó (70 ảnh): 7 ảnh dự đoán Mèo, 56 ảnh dự đoán Chó, 7 ảnh dự đoán Thỏ.\n'
+            '- Ảnh thực tế là Thỏ (80 ảnh): 9 ảnh dự đoán Mèo, 9 ảnh dự đoán Chó, 62 ảnh dự đoán Thỏ.\n'
+            'Hãy biểu diễn ma trận nhầm lẫn 3×3 (hàng là thực tế, cột là dự đoán), tính Accuracy toàn mô hình và Precision, Recall, F1-score cho riêng lớp "Mèo".'
+        ),
+        'keywords': ['Confusion Matrix 3×3', 'Phân loại đa lớp', 'Accuracy', 'Precision / Recall / F1 lớp Mèo'],
+        'steps': [
+            multiclass_prf_theory,
+            {
+                'section': 'Câu (b) — Ma trận nhầm lẫn 3×3 và Accuracy toàn mô hình',
+                'lead': 'Tổng số ảnh N = 80 + 70 + 80 = 230; số dự đoán đúng trên đường chéo chính = 66 + 56 + 62 = 184',
+                'text': f'Độ chính xác toàn mô hình: $\\mathrm{{Accuracy}} = \\frac{{184}}{{230}} = {acc_cdr:.4f}$ (**{acc_cdr:.3f}**, tức $80\\%$).',
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Ma trận nhầm lẫn 3×3 (hàng = Thực tế, cột = Dự đoán)',
+                    'headers': ['Thực tế \\ Dự đoán', 'Mèo', 'Chó', 'Thỏ', 'Tổng hàng'],
+                    'rows': [
+                        ['Mèo', '66', '8', '6', '80'],
+                        ['Chó', '7', '56', '7', '70'],
+                        ['Thỏ', '9', '9', '62', '80'],
+                        ['Tổng cột', '82', '73', '75', '230'],
+                    ],
+                }],
+            },
+            {
+                'section': 'Câu (b) — Precision, Recall và F1-score cho riêng lớp "Mèo"',
+                'lead': 'Từ hàng và cột "Mèo": TP = 66, FP = 7 + 9 = 16, FN = 8 + 6 = 14',
+                'text': (
+                    f'• $\\mathrm{{Precision}}_{{\\text{{Mèo}}}} = \\frac{{66}}{{66 + 16}} = \\frac{{66}}{{82}} \\approx {p_cat:.4f} \\approx$ **{p_cat:.3f}**.\n'
+                    f'• $\\mathrm{{Recall}}_{{\\text{{Mèo}}}} = \\frac{{66}}{{66 + 14}} = \\frac{{66}}{{80}} = {r_cat:.4f} =$ **{r_cat:.3f}**.\n'
+                    f'• $F_{{1,\\text{{Mèo}}}} = \\frac{{2 \\cdot {p_cat:.4f} \\cdot {r_cat:.4f}}}{{{p_cat:.4f} + {r_cat:.4f}}} = \\frac{{132}}{{162}} \\approx {f1_cat:.4f} \\approx$ **{f1_cat:.3f}**.'
+                ),
+                'formula': rf'\mathrm{{Acc}} = 0{{,}}800, \quad P_{{\text{{Mèo}}}} \approx {p_cat:.3f}, \quad R_{{\text{{Mèo}}}} = {r_cat:.3f}, \quad F_{{1,\text{{Mèo}}}} \approx {f1_cat:.3f}',
+            },
+        ],
+    })
+
+    # 4.9 (Đề số 2 năm học 2026–2027 · Câu 4): 225 ảnh Ô tô/Xe máy/Xe đạp — Accuracy & P/R/F1 riêng lớp Xe máy
+    acc_v225 = (68 + 61 + 46) / 225.0
+    p_xm = 61 / (12 + 61 + 9)
+    r_xm = 61 / 75.0
+    f1_xm = 2 * p_xm * r_xm / (p_xm + r_xm)
+    theory_calc.append({
+        'key': 'ch4_vehicles_225_2627',
+        'chapter': 4,
+        'title': 'Ma trận nhầm lẫn 3×3 & độ đo lớp Xe máy (225 ảnh — Đề 2 năm 2026–2027)',
+        'prompt': (
+            'a) Nêu định nghĩa Precision, Recall và F1-score đối với một lớp trong bài toán phân loại đa lớp.\n'
+            'b) Một hệ thống phân loại ảnh có các kết quả phân loại theo từng lớp thực tế như sau:\n'
+            '- Ảnh thực tế là Ô tô (90 ảnh): 68 ảnh dự đoán Ô tô, 12 ảnh dự đoán Xe máy, 10 ảnh dự đoán Xe đạp.\n'
+            '- Ảnh thực tế là Xe máy (75 ảnh): 7 ảnh dự đoán Ô tô, 61 ảnh dự đoán Xe máy, 7 ảnh dự đoán Xe đạp.\n'
+            '- Ảnh thực tế là Xe đạp (60 ảnh): 5 ảnh dự đoán Ô tô, 9 ảnh dự đoán Xe máy, 46 ảnh dự đoán Xe đạp.\n'
+            'Hãy biểu diễn ma trận nhầm lẫn 3×3 (hàng là thực tế, cột là dự đoán), tính Accuracy toàn mô hình và Precision, Recall, F1-score cho riêng lớp "Xe máy".'
+        ),
+        'keywords': ['Confusion Matrix 3×3', 'Phân loại đa lớp', 'Accuracy', 'Precision / Recall / F1 lớp Xe máy'],
+        'steps': [
+            multiclass_prf_theory,
+            {
+                'section': 'Câu (b) — Ma trận nhầm lẫn 3×3 và Accuracy toàn mô hình',
+                'lead': 'Tổng số ảnh N = 90 + 75 + 60 = 225; số dự đoán đúng = 68 + 61 + 46 = 175',
+                'text': f'Độ chính xác toàn mô hình: $\\mathrm{{Accuracy}} = \\frac{{175}}{{225}} = \\frac{{7}}{{9}} \\approx {acc_v225:.4f} \\approx$ **{acc_v225:.3f}** ($77{{,}}8\\%$).',
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Ma trận nhầm lẫn 3×3 (hàng = Thực tế, cột = Dự đoán)',
+                    'headers': ['Thực tế \\ Dự đoán', 'Ô tô', 'Xe máy', 'Xe đạp', 'Tổng hàng'],
+                    'rows': [
+                        ['Ô tô', '68', '12', '10', '90'],
+                        ['Xe máy', '7', '61', '7', '75'],
+                        ['Xe đạp', '5', '9', '46', '60'],
+                        ['Tổng cột', '80', '82', '63', '225'],
+                    ],
+                }],
+            },
+            {
+                'section': 'Câu (b) — Precision, Recall và F1-score cho riêng lớp "Xe máy"',
+                'lead': 'Từ hàng và cột "Xe máy": TP = 61, FP = 12 + 9 = 21, FN = 7 + 7 = 14',
+                'text': (
+                    f'• $\\mathrm{{Precision}}_{{\\text{{Xe máy}}}} = \\frac{{61}}{{61 + 21}} = \\frac{{61}}{{82}} \\approx {p_xm:.4f} \\approx$ **{p_xm:.3f}**.\n'
+                    f'• $\\mathrm{{Recall}}_{{\\text{{Xe máy}}}} = \\frac{{61}}{{61 + 14}} = \\frac{{61}}{{75}} \\approx {r_xm:.4f} \\approx$ **{r_xm:.3f}**.\n'
+                    f'• $F_{{1,\\text{{Xe máy}}}} = \\frac{{2 \\cdot {p_xm:.4f} \\cdot {r_xm:.4f}}}{{{p_xm:.4f} + {r_xm:.4f}}} = \\frac{{122}}{{157}} \\approx {f1_xm:.4f} \\approx$ **{f1_xm:.3f}**.'
+                ),
+                'formula': rf'\mathrm{{Acc}} \approx {acc_v225:.3f}, \quad P_{{\text{{Xe máy}}}} \approx {p_xm:.3f}, \quad R_{{\text{{Xe máy}}}} \approx {r_xm:.3f}, \quad F_{{1,\text{{Xe máy}}}} \approx {f1_xm:.3f}',
+            },
+        ],
+    })
+
+    # 4.10 (Bài tập theo chương Ch4 BT3): Bag-of-Words đoạn văn 4 câu An & Hồng
+    ah_bow_rows = [[str(i + 1), w] + [str(ts.count(w)) for ts in ah_toks] for i, w in enumerate(ah_vocab)]
+    theory_calc.append({
+        'key': 'ch4_bow_anhong',
+        'chapter': 4,
+        'title': 'Từ điển và vector đặc trưng Bag-of-Words cho đoạn văn 4 câu (An & Hồng)',
+        'prompt': (
+            'Xác định từ điển và các vector đặc trưng của các câu văn trong đoạn văn sau bằng phương pháp "bag-of-words":\n'
+            '"An và Hồng chơi thân với nhau. Nhưng họ có sở thích khác nhau. An thích đi du lịch nhưng ghét mua sắm. Hồng thích đi mua sắm nhưng ghét đi du lịch."'
+        ),
+        'keywords': ['Bag-of-Words (BoW)', 'Từ điển 19 từ', 'Vector tần suất từ'],
+        'steps': [
+            {
+                'section': 'Bước 1 — Tiền xử lý và lập từ điển V',
+                'lead': f'Chuyển chữ thường, loại dấu câu, tách tiếng → từ điển gồm {len(ah_vocab)} từ sắp xếp A–Z',
+                'text': (
+                    '• **4 câu sau tiền xử lý:**\n'
+                    '  - Câu 1: `an và hồng chơi thân với nhau`\n'
+                    '  - Câu 2: `nhưng họ có sở thích khác nhau`\n'
+                    '  - Câu 3: `an thích đi du lịch nhưng ghét mua sắm`\n'
+                    '  - Câu 4: `hồng thích đi mua sắm nhưng ghét đi du lịch`\n'
+                    '• **Từ điển $V$ (' + str(len(ah_vocab)) + ' từ):** ' + ', '.join(f'`{w}`' for w in ah_vocab) + '.'
+                ),
+            },
+            {
+                'section': 'Bước 2 — Vector đặc trưng Bag-of-Words cho 4 câu',
+                'lead': f'Mỗi cột Câu 1..Câu 4 là vector {len(ah_vocab)} chiều ghi số lần xuất hiện của từng từ (lưu ý từ "đi" xuất hiện 2 lần ở Câu 4)',
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Bảng từ điển và 4 vector đặc trưng Bag-of-Words',
+                    'headers': ['#', 'Từ trong từ điển', 'Câu 1', 'Câu 2', 'Câu 3', 'Câu 4'],
+                    'rows': ah_bow_rows,
                 }],
             },
         ],
@@ -1610,6 +2143,136 @@ def build_ch2346_items():
                     f'*(nếu dùng trọng số cả 4 sách đã chấm thì $\\hat{{r}}_{{D,\\text{{Sách 5}}}} \\approx {b_ipred_all:.4f}$)*.'
                 ),
                 'formula': rf'\hat{{r}}_{{D,\text{{Sách 5}}}} = {b_imeans["Sách 5"]:.2f} + \frac{{({b_isims[b_ichosen[0]]:.4f})({b_inorm[b_ichosen[0]][3]:.2f}) + ({b_isims[b_ichosen[1]]:.4f})({b_inorm[b_ichosen[1]][3]:.2f})}}{{|{b_isims[b_ichosen[0]]:.4f}| + |{b_isims[b_ichosen[1]]:.4f}|}} \approx {b_ipred_k2:.4f}',
+            },
+        ],
+    })
+
+    cf_exam_theory_step = {
+        'section': 'Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)',
+        'lead': 'Gợi ý dựa trên những người dùng có hành vi đánh giá tương tự (Giáo trình mục 6.3)',
+        'text': (
+            '• **Ý tưởng cốt lõi:** Hai người dùng có lịch sử đánh giá tương đồng nhau trên các sản phẩm đã cùng xem/mua thì có xu hướng đánh giá tương tự nhau trên các sản phẩm mới.\n'
+            '• **Quy trình thực hiện:**\n'
+            '  1. Tính mức đánh giá trung bình $\\bar{r}_u$ trên các mục đã chấm của mỗi người dùng để loại bỏ thiên lệch thang chấm (người dễ tính / khó tính).\n'
+            '  2. Đo độ tương đồng $s(u, v)$ giữa người dùng mục tiêu $u$ và từng người dùng khác $v$ bằng cosine trên tập mục cùng đánh giá $I_{uv}$ sau khi trừ trung bình $\\bar{r}_u, \\bar{r}_v$.\n'
+            '  3. Chọn tập láng giềng $N$ gồm các người dùng tương đồng dương cao nhất đã đánh giá sản phẩm đích $t$, rồi dự đoán bằng trung bình có trọng số độ lệch cộng lại $\\bar{r}_u$.'
+        ),
+    }
+
+    # 6.8 (Đề số 1 năm học 2026–2027 · Câu 5): User-User CF dự đoán B cho W (công thức I_uv không gán 0)
+    m_26a = [[1, 3, 2, 4], [4, 3, 4, None], [4, 4, 5, 4], [1, 2, 4, 5]]
+    u_26 = ['A', 'B', 'C', 'D']
+    it_26 = ['X', 'Y', 'Z', 'W']
+    m26a_means, m26a_sims, m26a_common, m26a_pos, m26a_pred = common_items_cf(m_26a, u_26, it_26, 'B', 'W', max_pos_k=2)
+    theory_calc.append({
+        'key': 'ch6_cf_b_w_2627',
+        'chapter': 6,
+        'title': 'Lọc cộng tác User-User CF dự đoán B cho sản phẩm W (Đề 1 năm 2026–2027)',
+        'prompt': (
+            'a) Nêu ý tưởng lọc cộng tác dựa trên người dùng.\n'
+            'b) Cho ma trận Utility Matrix (rating từ 1 đến 5; "–" là chưa đánh giá). Tính trung bình của tất cả người dùng và độ tương đồng của B với ba người còn lại. Dự đoán rating của B cho sản phẩm W.\n'
+            'Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá I_uv sau khi trừ trung bình người dùng r̄_u (trung bình mọi rating hiện có của u; không gán rating thiếu bằng 0). '
+            'Với sản phẩm đích t, tập láng giềng N gồm tối đa 2 người đã đánh giá t có độ tương đồng dương lớn nhất.'
+        ),
+        'promptLatex': r's(u,v) = \frac{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)(r_{vi}-\bar{r}_v)}{\sqrt{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)^2}\sqrt{\sum_{i \in I_{uv}}(r_{vi}-\bar{r}_v)^2}}, \qquad \hat{r}_{ut} = \bar{r}_u + \frac{\sum_{v \in N} s(u,v)(r_{vt}-\bar{r}_v)}{\sum_{v \in N} s(u,v)}',
+        'promptTable': {
+            'headers': ['Người dùng', 'X', 'Y', 'Z', 'W'],
+            'rows': [['A', '1', '3', '2', '4'], ['B', '4', '3', '4', '–'], ['C', '4', '4', '5', '4'], ['D', '1', '2', '4', '5']],
+        },
+        'keywords': ['User-User CF', 'Tập mục chung I_uv', 'Không gán 0', 'Láng giềng dương'],
+        'steps': [
+            cf_exam_theory_step,
+            {
+                'section': 'Câu (b) — Bước 1: Tính trung bình r̄_u và độ lệch trên các mục đã đánh giá',
+                'lead': 'r̄_A = 2,5; r̄_B = 11/3 ≈ 3,6667; r̄_C = 4,25; r̄_D = 3,0',
+                'text': (
+                    '• $\\bar{r}_A = \\frac{1+3+2+4}{4} = 2{,}5$; $\\bar{r}_B = \\frac{4+3+4}{3} = \\frac{11}{3} \\approx 3{,}6667$; '
+                    '$\\bar{r}_C = \\frac{4+4+5+4}{4} = 4{,}25$; $\\bar{r}_D = \\frac{1+2+4+5}{4} = 3{,}0$.\n'
+                    '• Tập mục cùng đánh giá giữa B với A, C, D đều là $I_{BA} = I_{BC} = I_{BD} = \\{X, Y, Z\\}$ (giữ nguyên ô khuyết, không điền 0).'
+                ),
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Bảng độ lệch (r_ui − r̄_u) trên từng mục hiện có',
+                    'headers': ['Người dùng', 'r̄_u', 'X', 'Y', 'Z', 'W'],
+                    'rows': [
+                        ['A', '2,5000', '-1,5000', '+0,5000', '-0,5000', '+1,5000'],
+                        ['B', '3,6667', '+0,3333', '-0,6667', '+0,3333', '—'],
+                        ['C', '4,2500', '-0,2500', '-0,2500', '+0,7500', '-0,2500'],
+                        ['D', '3,0000', '-2,0000', '-1,0000', '+1,0000', '+2,0000'],
+                    ],
+                }],
+            },
+            {
+                'section': 'Câu (b) — Bước 2: Độ tương đồng của B với A, C, D & dự đoán rating B cho W',
+                'lead': 'Chuẩn vector độ lệch của B trên {X, Y, Z}: √((1/3)² + (−2/3)² + (1/3)²) = √(6)/3 ≈ 0,8165',
+                'text': (
+                    f'• Với **A** trên $\\{{X,Y,Z\\}}$: $s(B, A) = \\frac{{(1/3)(-1{{,}}5) + (-2/3)(0{{,}}5) + (1/3)(-0{{,}}5)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{2{{,}}75}}}} = \\frac{{-1}}{{1{{,}}3540}} \\approx$ **{m26a_sims["A"]:.4f}**.\n'
+                    f'• Với **C** trên $\\{{X,Y,Z\\}}$: $s(B, C) = \\frac{{(1/3)(-0{{,}}25) + (-2/3)(-0{{,}}25) + (1/3)(0{{,}}75)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{0{{,}}6875}}}} = \\frac{{1/3}}{{0{{,}}6770}} \\approx$ **{m26a_sims["C"]:.4f}**.\n'
+                    f'• Với **D** trên $\\{{X,Y,Z\\}}$: $s(B, D) = \\frac{{(1/3)(-2) + (-2/3)(-1) + (1/3)(1)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{6}}}} = \\frac{{1/3}}{{2}} \\approx$ **{m26a_sims["D"]:.4f}**.\n'
+                    f'• Chọn tối đa 2 láng giềng có độ tương đồng dương lớn nhất đã đánh giá W: $N = \\{{{m26a_pos[0]},\\; {m26a_pos[1]}\\}}$ (loại A vì $s(B,A) < 0$).'
+                ),
+                'formula': (
+                    rf'\hat{{r}}_{{B,W}} = \frac{{11}}{{3}} + \frac{{{m26a_sims["C"]:.4f}\cdot(-0{{,}}25) + {m26a_sims["D"]:.4f}\cdot(2{{,}}0)}}{{{m26a_sims["C"]:.4f} + {m26a_sims["D"]:.4f}}} '
+                    rf'= 3{{,}}6667 + \frac{{0{{,}}2102}}{{0{{,}}6590}} \approx {m26a_pred:.4f} \approx {m26a_pred:.3f}'
+                ),
+            },
+        ],
+    })
+
+    # 6.9 (Đề số 2 năm học 2026–2027 · Câu 5): User-User CF dự đoán C cho X (công thức I_uv không gán 0)
+    m_26b = [[2, 2, 5, 4], [2, 1, 3, 5], [None, 1, 5, 4], [2, None, 3, 4]]
+    m26b_means, m26b_sims, m26b_common, m26b_pos, m26b_pred = common_items_cf(m_26b, u_26, it_26, 'C', 'X', max_pos_k=2)
+    theory_calc.append({
+        'key': 'ch6_cf_c_x_2627',
+        'chapter': 6,
+        'title': 'Lọc cộng tác User-User CF dự đoán C cho sản phẩm X (Đề 2 năm 2026–2027)',
+        'prompt': (
+            'a) Nêu ý tưởng lọc cộng tác dựa trên người dùng.\n'
+            'b) Cho ma trận Utility Matrix (rating từ 1 đến 5; "–" là chưa đánh giá). Tính trung bình của tất cả người dùng và độ tương đồng của C với ba người còn lại. Dự đoán rating của C cho sản phẩm X.\n'
+            'Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá I_uv sau khi trừ trung bình người dùng r̄_u (trung bình mọi rating hiện có của u; không gán rating thiếu bằng 0). '
+            'Với sản phẩm đích t, tập láng giềng N gồm tối đa 2 người đã đánh giá t có độ tương đồng dương lớn nhất.'
+        ),
+        'promptLatex': r's(u,v) = \frac{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)(r_{vi}-\bar{r}_v)}{\sqrt{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)^2}\sqrt{\sum_{i \in I_{uv}}(r_{vi}-\bar{r}_v)^2}}, \qquad \hat{r}_{ut} = \bar{r}_u + \frac{\sum_{v \in N} s(u,v)(r_{vt}-\bar{r}_v)}{\sum_{v \in N} s(u,v)}',
+        'promptTable': {
+            'headers': ['Người dùng', 'X', 'Y', 'Z', 'W'],
+            'rows': [['A', '2', '2', '5', '4'], ['B', '2', '1', '3', '5'], ['C', '–', '1', '5', '4'], ['D', '2', '–', '3', '4']],
+        },
+        'keywords': ['User-User CF', 'Tập mục chung I_uv', 'Không gán 0', 'Láng giềng dương'],
+        'steps': [
+            cf_exam_theory_step,
+            {
+                'section': 'Câu (b) — Bước 1: Tính trung bình r̄_u và độ lệch trên các mục hiện có',
+                'lead': 'r̄_A = 3,25; r̄_B = 2,75; r̄_C = 10/3 ≈ 3,3333; r̄_D = 3,0',
+                'text': (
+                    '• $\\bar{r}_A = \\frac{2+2+5+4}{4} = 3{,}25$; $\\bar{r}_B = \\frac{2+1+3+5}{4} = 2{,}75$; '
+                    '$\\bar{r}_C = \\frac{1+5+4}{3} = \\frac{10}{3} \\approx 3{,}3333$; $\\bar{r}_D = \\frac{2+3+4}{3} = 3{,}0$.\n'
+                    '• Chú ý tập mục chung khác nhau giữa các cặp: $I_{CA} = I_{CB} = \\{Y, Z, W\\}$, riêng với D chỉ có $I_{CD} = \\{Z, W\\}$ (không điền 0 cho ô khuyết Y của D).'
+                ),
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Bảng độ lệch (r_ui − r̄_u) trên từng mục hiện có',
+                    'headers': ['Người dùng', 'r̄_u', 'X', 'Y', 'Z', 'W'],
+                    'rows': [
+                        ['A', '3,2500', '-1,2500', '-1,2500', '+1,7500', '+0,7500'],
+                        ['B', '2,7500', '-0,7500', '-1,7500', '+0,2500', '+2,2500'],
+                        ['C', '3,3333', '—', '-2,3333', '+1,6667', '+0,6667'],
+                        ['D', '3,0000', '-1,0000', '—', '0,0000', '+1,0000'],
+                    ],
+                }],
+            },
+            {
+                'section': 'Câu (b) — Bước 2: Độ tương đồng của C với A, B, D & dự đoán rating C cho X',
+                'lead': 'Cả 3 người A, B, D đều có độ tương đồng dương; chọn 2 người lớn nhất là A và B',
+                'text': (
+                    f'• Với **A** trên $I_{{CA}} = \\{{Y,Z,W\\}}$: $s(C, A) = \\frac{{(-7/3)(-1{{,}}25) + (5/3)(1{{,}}75) + (2/3)(0{{,}}75)}}{{\\sqrt{{78/9}}\\cdot\\sqrt{{5{{,}}1875}}}} = \\frac{{6{{,}}3333}}{{6{{,}}7051}} \\approx$ **{m26b_sims["A"]:.4f}**.\n'
+                    f'• Với **B** trên $I_{{CB}} = \\{{Y,Z,W\\}}$: $s(C, B) = \\frac{{(-7/3)(-1{{,}}75) + (5/3)(0{{,}}25) + (2/3)(2{{,}}25)}}{{\\sqrt{{78/9}}\\cdot\\sqrt{{8{{,}}1875}}}} = \\frac{{6}}{{8{{,}}4237}} \\approx$ **{m26b_sims["B"]:.4f}**.\n'
+                    f'• Với **D** trên $I_{{CD}} = \\{{Z,W\\}}$: $s(C, D) = \\frac{{(5/3)(0) + (2/3)(1)}}{{\\sqrt{{29/9}}\\cdot\\sqrt{{1}}}} = \\frac{{2}}{{\\sqrt{{29}}}} \\approx$ **{m26b_sims["D"]:.4f}**.\n'
+                    f'• Tập láng giềng $N$ gồm 2 người tương đồng dương lớn nhất đã đánh giá X là $N = \\{{{m26b_pos[0]},\\; {m26b_pos[1]}\\}}$:'
+                ),
+                'formula': (
+                    rf'\hat{{r}}_{{C,X}} = \frac{{10}}{{3}} + \frac{{{m26b_sims["A"]:.4f}\cdot(-1{{,}}25) + {m26b_sims["B"]:.4f}\cdot(-0{{,}}75)}}{{{m26b_sims["A"]:.4f} + {m26b_sims["B"]:.4f}}} '
+                    rf'= 3{{,}}3333 + \frac{{-1{{,}}7149}}{{1{{,}}6568}} \approx {m26b_pred:.4f} \approx {m26b_pred:.3f}'
+                ),
             },
         ],
     })

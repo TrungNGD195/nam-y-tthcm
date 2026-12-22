@@ -1,0 +1,25 @@
+Bài 2.12: Ngoại lai 1,5×IQR, mục đích PCA & biểu đồ hộp 12 số (Đề 1 năm 2026–2027)
+
+ĐỀ BÀI:
+a) Nêu định nghĩa ngoại lai, quy tắc 1,5×IQR và mục đích của PCA.
+b) Cho dữ liệu: 25, 75, 15, 29, 21, 33, 36, 18, 39, 5, 44, 11. Sắp xếp nếu cần. Tính Q1, Q2, Q3, IQR, hai ngưỡng, xác định ngoại lai và phác họa biểu đồ hộp có nhãn. Dùng trung vị của hai nửa dãy số để tính Q1 và Q3; râu hộp dừng tại các cực trị không phải ngoại lai.
+
+LỜI GIẢI:
+## Câu (a) — Định nghĩa ngoại lai, quy tắc 1,5×IQR và mục đích của PCA
+Ngoại lai, quy tắc biểu đồ hộp và giảm chiều PCA (Giáo trình Chương 2)
+• **Giá trị ngoại lai (Outlier):** là quan sát có giá trị khác biệt quá lớn (bất thường) so với phần lớn các điểm còn lại trong tập dữ liệu.
+• **Quy tắc $1{,}5\times\mathrm{IQR}$:** tính $Q_1, Q_2, Q_3$ và $\mathrm{IQR} = Q_3 - Q_1$; hai ngưỡng là cận dưới $L = Q_1 - 1{,}5\,\mathrm{IQR}$ và cận trên $U = Q_3 + 1{,}5\,\mathrm{IQR}$. Mọi điểm thỏa $x < L$ hoặc $x > U$ là ngoại lai; hai đầu râu hộp dừng tại giá trị cực tiểu và cực đại không phải ngoại lai.
+• **Mục đích của PCA (Principal Component Analysis):** giảm số chiều dữ liệu từ $D$ xuống $K < D$ thông qua phép chiếu trực giao lên các thành phần chính không tương quan, nhằm giữ lại tối đa phương sai (thông tin quan trọng), loại bỏ nhiễu/dư thừa, tăng tốc tính toán và hỗ trợ trực quan hóa dữ liệu.
+
+## Câu (b) — Sắp xếp, tính Q1, Q2, Q3, IQR và hai ngưỡng
+Dãy tăng dần (n = 12): 5, 11, 15, 18, 21, 25, 29, 33, 36, 39, 44, 75
+• Nửa dưới (6 số): `5, 11, 15, 18, 21, 25` $\Rightarrow Q_1 = \frac{15 + 18}{2} = 16.5$.
+• Trung vị toàn dãy: $Q_2 = \frac{25 + 29}{2} = 27$.
+• Nửa trên (6 số): `29, 33, 36, 39, 44, 75` $\Rightarrow Q_3 = \frac{36 + 39}{2} = 37.5$.
+• Khoảng tứ phân vị: $\mathrm{IQR} = Q_3 - Q_1 = 37.5 - 16.5 = 21$.
+Công thức: L = Q_1 - 1{,}5\cdot\mathrm{IQR} = 16.5 - 31{,}5 = -15, \qquad U = Q_3 + 1{,}5\cdot\mathrm{IQR} = 37.5 + 31{,}5 = 69
+
+## Câu (b) — Xác định ngoại lai và biểu đồ hộp có nhãn
+So sánh với đoạn [-15; 69]
+• Vì `75 > 69` nên dãy dữ liệu **có 1 giá trị ngoại lai là 75**.
+• Hai đầu râu hộp (cực trị không phải ngoại lai): râu dưới dừng tại **5**, râu trên dừng tại **44**; hộp trải từ $Q_1 = 16.5$ đến $Q_3 = 37.5$ với vạch trung vị $Q_2 = 27$.

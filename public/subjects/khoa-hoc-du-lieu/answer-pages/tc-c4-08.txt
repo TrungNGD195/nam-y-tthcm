@@ -1,0 +1,29 @@
+Bài 4.8: Ma trận nhầm lẫn 3×3 & độ đo lớp Mèo (230 ảnh Mèo/Chó/Thỏ — Đề 1 năm 2026–2027)
+
+ĐỀ BÀI:
+a) Nêu định nghĩa Precision, Recall và F1-score đối với một lớp trong bài toán phân loại đa lớp.
+b) Một hệ thống phân loại ảnh có các kết quả phân loại theo từng lớp thực tế như sau:
+- Ảnh thực tế là Mèo (80 ảnh): 66 ảnh dự đoán Mèo, 8 ảnh dự đoán Chó, 6 ảnh dự đoán Thỏ.
+- Ảnh thực tế là Chó (70 ảnh): 7 ảnh dự đoán Mèo, 56 ảnh dự đoán Chó, 7 ảnh dự đoán Thỏ.
+- Ảnh thực tế là Thỏ (80 ảnh): 9 ảnh dự đoán Mèo, 9 ảnh dự đoán Chó, 62 ảnh dự đoán Thỏ.
+Hãy biểu diễn ma trận nhầm lẫn 3×3 (hàng là thực tế, cột là dự đoán), tính Accuracy toàn mô hình và Precision, Recall, F1-score cho riêng lớp "Mèo".
+
+LỜI GIẢI:
+## Câu (a) — Định nghĩa Precision, Recall và F1-score cho một lớp trong phân loại đa lớp
+Xét bài toán One-vs-Rest với lớp mục tiêu c (Positive = lớp c, Negative = các lớp còn lại)
+Với một lớp cụ thể $c$, ký hiệu $TP_c$ là số mẫu thực tế thuộc lớp $c$ được dự đoán đúng là $c$; $FP_c$ là số mẫu thuộc các lớp khác nhưng bị dự đoán nhầm thành $c$ (tổng cột $c$ trừ $TP_c$); $FN_c$ là số mẫu thực tế thuộc lớp $c$ nhưng bị dự đoán nhầm sang lớp khác (tổng hàng $c$ trừ $TP_c$):
+• **Precision (Độ chuẩn xác của lớp $c$):** tỷ lệ mẫu thực sự thuộc lớp $c$ trong tất cả các mẫu được mô hình dự đoán là lớp $c$.
+• **Recall (Độ bao phủ / độ nhạy của lớp $c$):** tỷ lệ mẫu thuộc lớp $c$ được mô hình nhận diện đúng trên tổng số mẫu thực tế thuộc lớp $c$.
+• **F1-score của lớp $c$:** trung bình điều hòa giữa $\mathrm{Precision}_c$ và $\mathrm{Recall}_c$, đánh giá cân bằng cả hai tiêu chí.
+Công thức: \mathrm{Precision}_c = \frac{TP_c}{TP_c + FP_c}, \qquad \mathrm{Recall}_c = \frac{TP_c}{TP_c + FN_c}, \qquad F_{1,c} = \frac{2\cdot \mathrm{Precision}_c \cdot \mathrm{Recall}_c}{\mathrm{Precision}_c + \mathrm{Recall}_c}
+
+## Câu (b) — Ma trận nhầm lẫn 3×3 và Accuracy toàn mô hình
+Tổng số ảnh N = 80 + 70 + 80 = 230; số dự đoán đúng trên đường chéo chính = 66 + 56 + 62 = 184
+Độ chính xác toàn mô hình: $\mathrm{Accuracy} = \frac{184}{230} = 0.8000$ (**0.800**, tức $80\%$).
+
+## Câu (b) — Precision, Recall và F1-score cho riêng lớp "Mèo"
+Từ hàng và cột "Mèo": TP = 66, FP = 7 + 9 = 16, FN = 8 + 6 = 14
+• $\mathrm{Precision}_{\text{Mèo}} = \frac{66}{66 + 16} = \frac{66}{82} \approx 0.8049 \approx$ **0.805**.
+• $\mathrm{Recall}_{\text{Mèo}} = \frac{66}{66 + 14} = \frac{66}{80} = 0.8250 =$ **0.825**.
+• $F_{1,\text{Mèo}} = \frac{2 \cdot 0.8049 \cdot 0.8250}{0.8049 + 0.8250} = \frac{132}{162} \approx 0.8148 \approx$ **0.815**.
+Công thức: \mathrm{Acc} = 0{,}800, \quad P_{\text{Mèo}} \approx 0.805, \quad R_{\text{Mèo}} = 0.825, \quad F_{1,\text{Mèo}} \approx 0.815

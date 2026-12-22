@@ -1,0 +1,29 @@
+Bài 4.9: Ma trận nhầm lẫn 3×3 & độ đo lớp Xe máy (225 ảnh — Đề 2 năm 2026–2027)
+
+ĐỀ BÀI:
+a) Nêu định nghĩa Precision, Recall và F1-score đối với một lớp trong bài toán phân loại đa lớp.
+b) Một hệ thống phân loại ảnh có các kết quả phân loại theo từng lớp thực tế như sau:
+- Ảnh thực tế là Ô tô (90 ảnh): 68 ảnh dự đoán Ô tô, 12 ảnh dự đoán Xe máy, 10 ảnh dự đoán Xe đạp.
+- Ảnh thực tế là Xe máy (75 ảnh): 7 ảnh dự đoán Ô tô, 61 ảnh dự đoán Xe máy, 7 ảnh dự đoán Xe đạp.
+- Ảnh thực tế là Xe đạp (60 ảnh): 5 ảnh dự đoán Ô tô, 9 ảnh dự đoán Xe máy, 46 ảnh dự đoán Xe đạp.
+Hãy biểu diễn ma trận nhầm lẫn 3×3 (hàng là thực tế, cột là dự đoán), tính Accuracy toàn mô hình và Precision, Recall, F1-score cho riêng lớp "Xe máy".
+
+LỜI GIẢI:
+## Câu (a) — Định nghĩa Precision, Recall và F1-score cho một lớp trong phân loại đa lớp
+Xét bài toán One-vs-Rest với lớp mục tiêu c (Positive = lớp c, Negative = các lớp còn lại)
+Với một lớp cụ thể $c$, ký hiệu $TP_c$ là số mẫu thực tế thuộc lớp $c$ được dự đoán đúng là $c$; $FP_c$ là số mẫu thuộc các lớp khác nhưng bị dự đoán nhầm thành $c$ (tổng cột $c$ trừ $TP_c$); $FN_c$ là số mẫu thực tế thuộc lớp $c$ nhưng bị dự đoán nhầm sang lớp khác (tổng hàng $c$ trừ $TP_c$):
+• **Precision (Độ chuẩn xác của lớp $c$):** tỷ lệ mẫu thực sự thuộc lớp $c$ trong tất cả các mẫu được mô hình dự đoán là lớp $c$.
+• **Recall (Độ bao phủ / độ nhạy của lớp $c$):** tỷ lệ mẫu thuộc lớp $c$ được mô hình nhận diện đúng trên tổng số mẫu thực tế thuộc lớp $c$.
+• **F1-score của lớp $c$:** trung bình điều hòa giữa $\mathrm{Precision}_c$ và $\mathrm{Recall}_c$, đánh giá cân bằng cả hai tiêu chí.
+Công thức: \mathrm{Precision}_c = \frac{TP_c}{TP_c + FP_c}, \qquad \mathrm{Recall}_c = \frac{TP_c}{TP_c + FN_c}, \qquad F_{1,c} = \frac{2\cdot \mathrm{Precision}_c \cdot \mathrm{Recall}_c}{\mathrm{Precision}_c + \mathrm{Recall}_c}
+
+## Câu (b) — Ma trận nhầm lẫn 3×3 và Accuracy toàn mô hình
+Tổng số ảnh N = 90 + 75 + 60 = 225; số dự đoán đúng = 68 + 61 + 46 = 175
+Độ chính xác toàn mô hình: $\mathrm{Accuracy} = \frac{175}{225} = \frac{7}{9} \approx 0.7778 \approx$ **0.778** ($77{,}8\%$).
+
+## Câu (b) — Precision, Recall và F1-score cho riêng lớp "Xe máy"
+Từ hàng và cột "Xe máy": TP = 61, FP = 12 + 9 = 21, FN = 7 + 7 = 14
+• $\mathrm{Precision}_{\text{Xe máy}} = \frac{61}{61 + 21} = \frac{61}{82} \approx 0.7439 \approx$ **0.744**.
+• $\mathrm{Recall}_{\text{Xe máy}} = \frac{61}{61 + 14} = \frac{61}{75} \approx 0.8133 \approx$ **0.813**.
+• $F_{1,\text{Xe máy}} = \frac{2 \cdot 0.7439 \cdot 0.8133}{0.7439 + 0.8133} = \frac{122}{157} \approx 0.7771 \approx$ **0.777**.
+Công thức: \mathrm{Acc} \approx 0.778, \quad P_{\text{Xe máy}} \approx 0.744, \quad R_{\text{Xe máy}} \approx 0.813, \quad F_{1,\text{Xe máy}} \approx 0.777

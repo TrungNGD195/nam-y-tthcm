@@ -1,0 +1,28 @@
+Bài 6.8: Lọc cộng tác User-User CF dự đoán B cho sản phẩm W (Đề 1 năm 2026–2027)
+
+ĐỀ BÀI:
+a) Nêu ý tưởng lọc cộng tác dựa trên người dùng.
+b) Cho ma trận Utility Matrix (rating từ 1 đến 5; "–" là chưa đánh giá). Tính trung bình của tất cả người dùng và độ tương đồng của B với ba người còn lại. Dự đoán rating của B cho sản phẩm W.
+Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá I_uv sau khi trừ trung bình người dùng r̄_u (trung bình mọi rating hiện có của u; không gán rating thiếu bằng 0). Với sản phẩm đích t, tập láng giềng N gồm tối đa 2 người đã đánh giá t có độ tương đồng dương lớn nhất.
+
+LỜI GIẢI:
+## Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)
+Gợi ý dựa trên những người dùng có hành vi đánh giá tương tự (Giáo trình mục 6.3)
+• **Ý tưởng cốt lõi:** Hai người dùng có lịch sử đánh giá tương đồng nhau trên các sản phẩm đã cùng xem/mua thì có xu hướng đánh giá tương tự nhau trên các sản phẩm mới.
+• **Quy trình thực hiện:**
+  1. Tính mức đánh giá trung bình $\bar{r}_u$ trên các mục đã chấm của mỗi người dùng để loại bỏ thiên lệch thang chấm (người dễ tính / khó tính).
+  2. Đo độ tương đồng $s(u, v)$ giữa người dùng mục tiêu $u$ và từng người dùng khác $v$ bằng cosine trên tập mục cùng đánh giá $I_{uv}$ sau khi trừ trung bình $\bar{r}_u, \bar{r}_v$.
+  3. Chọn tập láng giềng $N$ gồm các người dùng tương đồng dương cao nhất đã đánh giá sản phẩm đích $t$, rồi dự đoán bằng trung bình có trọng số độ lệch cộng lại $\bar{r}_u$.
+
+## Câu (b) — Bước 1: Tính trung bình r̄_u và độ lệch trên các mục đã đánh giá
+r̄_A = 2,5; r̄_B = 11/3 ≈ 3,6667; r̄_C = 4,25; r̄_D = 3,0
+• $\bar{r}_A = \frac{1+3+2+4}{4} = 2{,}5$; $\bar{r}_B = \frac{4+3+4}{3} = \frac{11}{3} \approx 3{,}6667$; $\bar{r}_C = \frac{4+4+5+4}{4} = 4{,}25$; $\bar{r}_D = \frac{1+2+4+5}{4} = 3{,}0$.
+• Tập mục cùng đánh giá giữa B với A, C, D đều là $I_{BA} = I_{BC} = I_{BD} = \{X, Y, Z\}$ (giữ nguyên ô khuyết, không điền 0).
+
+## Câu (b) — Bước 2: Độ tương đồng của B với A, C, D & dự đoán rating B cho W
+Chuẩn vector độ lệch của B trên {X, Y, Z}: √((1/3)² + (−2/3)² + (1/3)²) = √(6)/3 ≈ 0,8165
+• Với **A** trên $\{X,Y,Z\}$: $s(B, A) = \frac{(1/3)(-1{,}5) + (-2/3)(0{,}5) + (1/3)(-0{,}5)}{\sqrt{6/9}\cdot\sqrt{2{,}75}} = \frac{-1}{1{,}3540} \approx$ **-0.7385**.
+• Với **C** trên $\{X,Y,Z\}$: $s(B, C) = \frac{(1/3)(-0{,}25) + (-2/3)(-0{,}25) + (1/3)(0{,}75)}{\sqrt{6/9}\cdot\sqrt{0{,}6875}} = \frac{1/3}{0{,}6770} \approx$ **0.4924**.
+• Với **D** trên $\{X,Y,Z\}$: $s(B, D) = \frac{(1/3)(-2) + (-2/3)(-1) + (1/3)(1)}{\sqrt{6/9}\cdot\sqrt{6}} = \frac{1/3}{2} \approx$ **0.1667**.
+• Chọn tối đa 2 láng giềng có độ tương đồng dương lớn nhất đã đánh giá W: $N = \{C,\; D\}$ (loại A vì $s(B,A) < 0$).
+Công thức: \hat{r}_{B,W} = \frac{11}{3} + \frac{0.4924\cdot(-0{,}25) + 0.1667\cdot(2{,}0)}{0.4924 + 0.1667} = 3{,}6667 + \frac{0{,}2102}{0{,}6590} \approx 3.9857 \approx 3.986
