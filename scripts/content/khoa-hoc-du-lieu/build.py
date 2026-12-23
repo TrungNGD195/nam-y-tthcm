@@ -15,12 +15,227 @@ CHAPTERS = [
     {'number': 6, 'title': 'Hệ khuyến nghị (Content-Based & Collaborative Filtering)'},
 ]
 
+# Phân chia dạng bài cho toàn bộ 94 bài theo từng khu & chương (bám sát đề cương + cấu trúc đề thi PTIT)
+TOPICS = [
+    # Khu Lý thuyết & Bài tính — Chương 1
+    {
+        'id': 'c1-matrix', 'area': 'theory-calc', 'chapter': 1, 'order': 1,
+        'title': 'Ma trận, định thức & ma trận nghịch đảo',
+        'priority': 'low',
+        'summary': 'Nhân ma trận AB/BA, tính định thức cấp 3 và tìm ma trận nghịch đảo.',
+    },
+    {
+        'id': 'c1-prob-bayes', 'area': 'theory-calc', 'chapter': 1, 'order': 2,
+        'title': 'Xác suất cổ điển, xác suất đầy đủ & công thức Bayes',
+        'priority': 'medium',
+        'summary': 'Công thức cộng/nhân, xác suất có điều kiện, xác suất đầy đủ và hậu nghiệm Bayes.',
+    },
+    {
+        'id': 'c1-normal', 'area': 'theory-calc', 'chapter': 1, 'order': 3,
+        'title': 'Phân phối chuẩn N(μ, σ²) & tra bảng Z',
+        'priority': 'medium',
+        'summary': 'Chuẩn hóa biến ngẫu nhiên về N(0, 1), tính xác suất và phân vị chuẩn.',
+    },
+    {
+        'id': 'c1-ci', 'area': 'theory-calc', 'chapter': 1, 'order': 4,
+        'title': 'Ước lượng khoảng tin cậy (trung bình μ, tỷ lệ p) & cỡ mẫu',
+        'priority': 'high',
+        'summary': 'Khoảng tin cậy 95% cho kỳ vọng (Z/t) hoặc tỷ lệ p và tìm cỡ mẫu tối thiểu theo sai số.',
+    },
+    {
+        'id': 'c1-test', 'area': 'theory-calc', 'chapter': 1, 'order': 5,
+        'title': 'Kiểm định giả thuyết thống kê (1 mẫu Z/t, bảng tần số & 2 mẫu)',
+        'priority': 'high',
+        'summary': 'Đặt giả thuyết H₀/H₁, tính thống kê Z/t, miền bác bỏ (1 phía/2 phía, mẫu bảng tần số & so sánh 2 mẫu).',
+    },
+    # Khu Lý thuyết & Bài tính — Chương 2
+    {
+        'id': 'c2-boxplot', 'area': 'theory-calc', 'chapter': 2, 'order': 1,
+        'title': 'Phát hiện ngoại lai bằng tứ phân vị (1,5×IQR) & biểu đồ hộp',
+        'priority': 'high',
+        'summary': 'Sắp xếp dãy, tính Q1, Q2, Q3, IQR, hai ngưỡng 1,5×IQR, chỉ ra ngoại lai và phác họa Boxplot.',
+    },
+    {
+        'id': 'c2-sigma', 'area': 'theory-calc', 'chapter': 2, 'order': 2,
+        'title': 'Phát hiện ngoại lai bằng trung bình & độ lệch chuẩn (2s / 3s / 4s)',
+        'priority': 'high',
+        'summary': 'Tính x̄, phương sai mẫu s², dựng khoảng (x̄ ± 2s) hoặc (x̄ ± 3s) để xác định giá trị bất thường.',
+    },
+    {
+        'id': 'c2-scaling', 'area': 'theory-calc', 'chapter': 2, 'order': 3,
+        'title': 'Chuẩn hóa Z-score & co giãn cực đại – cực tiểu (Min–Max)',
+        'priority': 'medium',
+        'summary': 'Chuẩn hóa phân phối chuẩn tắc (x − x̄)/s và ánh xạ Min–Max vào [0, 1] sau khi kiểm tra ngoại lai.',
+    },
+    {
+        'id': 'c2-pca', 'area': 'theory-calc', 'chapter': 2, 'order': 4,
+        'title': 'Giảm chiều dữ liệu bằng PCA (tính toán ma trận hiệp phương sai)',
+        'priority': 'medium',
+        'summary': 'Tâm hóa dữ liệu, lập ma trận hiệp phương sai, tìm trị riêng/vector riêng và chiếu sang không gian mới.',
+    },
+    {
+        'id': 'c2-clean-ner', 'area': 'theory-calc', 'chapter': 2, 'order': 5,
+        'title': 'Xử lý dữ liệu thiếu (nội suy tuyến tính) & trích xuất văn bản (NER)',
+        'priority': 'low',
+        'summary': 'Ước lượng phần tử khuyết trong chuỗi thời gian và nhận diện thực thể tên riêng trong văn bản.',
+    },
+    # Khu Lý thuyết & Bài tính — Chương 4
+    {
+        'id': 'c4-cls-metrics', 'area': 'theory-calc', 'chapter': 4, 'order': 1,
+        'title': 'Ma trận nhầm lẫn (Confusion Matrix) & độ đo phân loại',
+        'priority': 'high',
+        'summary': 'Lập Confusion Matrix 2×2 / 3×3 và tính Accuracy, Precision, Recall, F1-score theo từng lớp.',
+    },
+    {
+        'id': 'c4-reg-metrics', 'area': 'theory-calc', 'chapter': 4, 'order': 2,
+        'title': 'Đánh giá mô hình hồi quy bằng MSE và MAE',
+        'priority': 'medium',
+        'summary': 'Tính giá trị dự đoán từ phương trình hồi quy, sai số tuyệt đối/bình phương và rút ra MSE, MAE.',
+    },
+    {
+        'id': 'c4-text-vec', 'area': 'theory-calc', 'chapter': 4, 'order': 3,
+        'title': 'Vector hóa văn bản (Bag-of-Words, Bag-of-Bigrams & TF-IDF)',
+        'priority': 'high',
+        'summary': 'Tiền xử lý câu, lập từ điển từ đơn/bigrams và xây dựng vector tần suất BoW hoặc trọng số TF-IDF.',
+    },
+    # Khu Lý thuyết & Bài tính — Chương 6
+    {
+        'id': 'c6-user-cf', 'area': 'theory-calc', 'chapter': 6, 'order': 1,
+        'title': 'Lọc cộng tác dựa trên người dùng (User-User CF)',
+        'priority': 'high',
+        'summary': 'Tính r̄_u, độ tương đồng Cosine/Pearson (cả chuẩn điền 0 giáo trình & chuẩn I_uv đề 2026–2027) và dự đoán rating.',
+    },
+    {
+        'id': 'c6-item-cf', 'area': 'theory-calc', 'chapter': 6, 'order': 2,
+        'title': 'Lọc cộng tác dựa trên sản phẩm (Item-Item CF)',
+        'priority': 'medium',
+        'summary': 'Chuyển vị Utility Matrix, chuẩn hóa theo trung bình sản phẩm, tính Cosine giữa sản phẩm và dự đoán.',
+    },
+    {
+        'id': 'c6-content', 'area': 'theory-calc', 'chapter': 6, 'order': 3,
+        'title': 'Hệ khuyến nghị dựa trên nội dung (Content-Based Filtering)',
+        'priority': 'low',
+        'summary': 'Biểu diễn hồ sơ sản phẩm (One-hot/TF-IDF), đo tương đồng Cosine và xử lý người dùng mới (cold-start).',
+    },
+    # Khu Bài code Python — Chương 1
+    {
+        'id': 'py-c1-dist', 'area': 'python', 'chapter': 1, 'order': 1,
+        'title': 'Vẽ đồ thị & tính xác suất phân phối chuẩn (scipy.stats.norm)',
+        'priority': 'low',
+        'summary': 'Dùng norm.pdf, norm.sf, norm.ppf và plt.fill_between vẽ đường cong mật độ chuẩn.',
+    },
+    {
+        'id': 'py-c1-ci', 'area': 'python', 'chapter': 1, 'order': 2,
+        'title': 'Code kiểm nghiệm khoảng tin cậy (norm.interval & t.interval)',
+        'priority': 'medium',
+        'summary': 'Tính khoảng tin cậy 95% cho kỳ vọng bằng scipy.stats với mẫu nhỏ/mẫu lớn.',
+    },
+    {
+        'id': 'py-c1-ht', 'area': 'python', 'chapter': 1, 'order': 3,
+        'title': 'Code kiểm định giả thuyết thống kê (ttest_1samp & Z/t)',
+        'priority': 'medium',
+        'summary': 'Tính thống kê kiểm định, p-value và kết luận bác bỏ H₀ bằng scipy.stats.',
+    },
+    # Khu Bài code Python — Chương 2
+    {
+        'id': 'py-c2-prep', 'area': 'python', 'chapter': 2, 'order': 1,
+        'title': 'Chuẩn hóa Z-score & rời rạc hóa dữ liệu UCI (pandas + sklearn)',
+        'priority': 'low',
+        'summary': 'Xử lý giá trị thiếu, StandardScaler và rời rạc hóa equal-width (pd.cut) / equal-depth (pd.qcut).',
+    },
+    {
+        'id': 'py-c2-box', 'area': 'python', 'chapter': 2, 'order': 2,
+        'title': 'Tính tứ phân vị Q1–Q3, IQR & vẽ Boxplot (numpy + matplotlib)',
+        'priority': 'medium',
+        'summary': 'Dùng np.percentile, lọc ngoại lai 1,5×IQR và vẽ biểu đồ hộp plt.boxplot.',
+    },
+    # Khu Bài code Python — Chương 3
+    {
+        'id': 'py-c3-line', 'area': 'python', 'chapter': 3, 'order': 1,
+        'title': 'Vẽ biểu đồ đường (plt.plot — marker, đường liền/đứt, lưới)',
+        'priority': 'high',
+        'summary': 'Dạng hay ra Câu 3: plt.plot với marker="o", linestyle="-"/"--", xlabel, ylabel, title, grid.',
+    },
+    {
+        'id': 'py-c3-hist', 'area': 'python', 'chapter': 3, 'order': 2,
+        'title': 'Vẽ biểu đồ tần suất Histogram (plt.hist — bins, viền cột, random)',
+        'priority': 'high',
+        'summary': 'Dạng hay ra Câu 3: plt.hist chia đúng số bins, edgecolor="black", color, grid và sinh dữ liệu random.',
+    },
+    {
+        'id': 'py-c3-scatter', 'area': 'python', 'chapter': 3, 'order': 3,
+        'title': 'Vẽ biểu đồ phân tán Scatter plot (plt.scatter — màu & kích thước)',
+        'priority': 'medium',
+        'summary': 'Dùng plt.scatter với color, kích thước điểm s, nhãn trục, tiêu đề và lưới.',
+    },
+    # Khu Bài code Python — Chương 6
+    {
+        'id': 'py-c6-cb', 'area': 'python', 'chapter': 6, 'order': 1,
+        'title': 'Cài đặt Content-Based Filtering (TfidfVectorizer + cosine_similarity)',
+        'priority': 'low',
+        'summary': 'Vector hóa nội dung phim bằng TF-IDF, tính ma trận Cosine và gợi ý Top-K.',
+    },
+    {
+        'id': 'py-c6-cf', 'area': 'python', 'chapter': 6, 'order': 2,
+        'title': 'Cài đặt Collaborative Filtering (User-User CF & Item-Item CF)',
+        'priority': 'medium',
+        'summary': 'Chuẩn hóa Utility Matrix bằng pandas/numpy, tính Cosine và dự đoán điểm thiếu.',
+    },
+]
+
+KEY_TO_TOPIC = {
+    # Ch1 theory-calc (41 bài)
+    'ch1_matmul': 'c1-matrix', 'ch1_det': 'c1-matrix', 'ch1_inv': 'c1-matrix',
+    'ch1_cond1': 'c1-prob-bayes', 'ch1_cond2': 'c1-prob-bayes', 'ch1_add_sv': 'c1-prob-bayes',
+    'ch1_total_bi': 'c1-prob-bayes', 'ch1_bayes_xathu': 'c1-prob-bayes', 'ch1_slide_3parts': 'c1-prob-bayes',
+    'ch1_gt_1_5': 'c1-prob-bayes', 'ch1_gt_1_6': 'c1-prob-bayes', 'ch1_gt_1_7': 'c1-prob-bayes',
+    'ch1_gt_1_8': 'c1-prob-bayes', 'ch1_gt_1_9': 'c1-prob-bayes', 'ch1_gt_1_10': 'c1-prob-bayes',
+    'ch1_gt_1_11': 'c1-prob-bayes', 'ch1_bayes_phone_87': 'c1-prob-bayes',
+    'ch1_norm_2508': 'c1-normal', 'ch1_battery_pin': 'c1-normal',
+    'ch1_gt_1_12': 'c1-normal', 'ch1_gt_1_13': 'c1-normal', 'ch1_gt_1_15': 'c1-normal',
+    'ch1_proportion_310': 'c1-ci', 'ch1_ci_22trees': 'c1-ci', 'ch1_ci_33trees': 'c1-ci',
+    'ch1_gt_1_16': 'c1-ci', 'ch1_gt_1_17': 'c1-ci', 'ch1_gt_1_18': 'c1-ci', 'ch1_prop_360_2627': 'c1-ci',
+    'ch1_kcn_ab': 'c1-test', 'ch1_ht_baohiem': 'c1-test', 'ch1_ht_100g': 'c1-test',
+    'ch1_ht_hoadon': 'c1-test', 'ch1_ht_apples': 'c1-test', 'ch1_gt_1_19': 'c1-test',
+    'ch1_gt_1_20': 'c1-test', 'ch1_gt_1_21': 'c1-test', 'ch1_two_sample_ab_2627': 'c1-test',
+    'ch1_bt_hoadon_1600': 'c1-test', 'ch1_bt_mychinh_28': 'c1-test', 'ch1_bt_dinhmuc_62': 'c1-test',
+    # Ch2 theory-calc (15 bài)
+    'ch2_box16': 'c2-boxplot', 'ch2_box12': 'c2-boxplot', 'ch2_box11': 'c2-boxplot',
+    'ch2_box12_2627_d1': 'c2-boxplot', 'ch2_box12_2627_d2': 'c2-boxplot',
+    'ch2_pca_3s_kyhe': 'c2-sigma', 'ch2_2s3s_11': 'c2-sigma', 'ch2_bt_4s_12': 'c2-sigma',
+    'ch2_zscore13': 'c2-scaling', 'ch2_minmax_12': 'c2-scaling', 'ch2_bt_zscore_13': 'c2-scaling',
+    'ch2_pca_2d1d': 'c2-pca', 'ch2_pca_bmi': 'c2-pca',
+    'ch2_interp': 'c2-clean-ner', 'ch2_ner': 'c2-clean-ner',
+    # Ch4 theory-calc (10 bài)
+    'ch4_animals_1000': 'c4-cls-metrics', 'ch4_vehicles_200': 'c4-cls-metrics', 'ch4_skin_2000': 'c4-cls-metrics',
+    'ch4_cats_dogs_rabbits_2627': 'c4-cls-metrics', 'ch4_vehicles_225_2627': 'c4-cls-metrics',
+    'ch4_mse_mae_11': 'c4-reg-metrics',
+    'ch4_bigrams': 'c4-text-vec', 'ch4_bow_vi': 'c4-text-vec', 'ch4_tfidf_anhong': 'c4-text-vec', 'ch4_bow_anhong': 'c4-text-vec',
+    # Ch6 theory-calc (9 bài)
+    'ch6_cf_4x5': 'c6-user-cf', 'ch6_cf_books_5x5': 'c6-user-cf', 'ch6_cf_pearson_kyhe': 'c6-user-cf',
+    'ch6_cf_books_profile': 'c6-user-cf', 'ch6_cf_b_w_2627': 'c6-user-cf', 'ch6_cf_c_x_2627': 'c6-user-cf',
+    'ch6_item_cf_5x5': 'c6-item-cf', 'ch6_item_cf_books_d5': 'c6-item-cf',
+    'ch6_cb_movies': 'c6-content',
+    # Python items (19 bài)
+    'py_ch1_normal_plot': 'py-c1-dist',
+    'py_ch1_ci_116': 'py-c1-ci', 'py_ch1_ci_117': 'py-c1-ci', 'py_ch1_ci_118': 'py-c1-ci',
+    'py_ch1_ht_119': 'py-c1-ht', 'py_ch1_ht_120': 'py-c1-ht', 'py_ch1_ht_121': 'py-c1-ht',
+    'py_ch2_arrhythmia': 'py-c2-prep',
+    'py_ch2_boxplot11': 'py-c2-box',
+    'py_ch3_pop_world': 'py-c3-line', 'py_ch3_pop_2010': 'py-c3-line', 'py_ch3_users_2627': 'py-c3-line',
+    'py_ch3_elec_hist': 'py-c3-hist', 'py_ch3_elec_hist_2627': 'py-c3-hist', 'py_ch3_random_hist_50': 'py-c3-hist',
+    'py_ch3_scatter_hw': 'py-c3-scatter',
+    'py_ch6_cb_movies': 'py-c6-cb',
+    'py_ch6_user_cf_books': 'py-c6-cf', 'py_ch6_item_cf_prod': 'py-c6-cf',
+}
+
 
 def assign_sequential(raw_items, area: str):
     prefix = 'tc' if area == 'theory-calc' else 'py'
     counters = {}
     out = []
     key_to_id = {}
+    valid_topics = {t['id']: t for t in TOPICS}
     for raw in raw_items:
         ch = raw['chapter']
         counters[ch] = counters.get(ch, 0) + 1
@@ -28,12 +243,16 @@ def assign_sequential(raw_items, area: str):
         item_id = f'{prefix}-c{ch}-{seq:02d}'
         code = f'{ch}.{seq}'
         key_to_id[raw['key']] = item_id
+        topic_id = KEY_TO_TOPIC[raw['key']]
+        tinfo = valid_topics[topic_id]
+        assert tinfo['area'] == area and tinfo['chapter'] == ch, f"Topic mismatch for {raw['key']}: {topic_id}"
         out.append({
             'id': item_id,
             'revision': 1,
             'code': code,
             'area': area,
             'chapter': ch,
+            'topicId': topic_id,
             'title': raw['title'],
             'prompt': raw['prompt'],
             **({'promptLatex': raw['promptLatex']} if 'promptLatex' in raw else {}),
@@ -187,9 +406,10 @@ def main():
 
     payload = {
         'subjectId': 'khoa-hoc-du-lieu',
-        'version': '2026.12.22-khdl-3',
+        'version': '2026.12.23-khdl-topics',
         'updatedAt': str(date.today()),
         'chapters': CHAPTERS,
+        'topics': TOPICS,
         'items': all_items,
         'exams': exams,
         'sources': [

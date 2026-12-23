@@ -1,7 +1,7 @@
 import '../../shared/styles/solutions.css';
 import '../../shared/styles/khdl.css';
 import type { Subject } from '../../core/types.ts';
-import type { KhdlData, KhdlExam, KhdlItem, KhdlMark } from './types.ts';
+import type { KhdlData, KhdlExam, KhdlItem, KhdlMark, KhdlTopic } from './types.ts';
 import { subjects } from '../../app/subjects.ts';
 import { resolveRoute, subjectHref } from '../../app/router.ts';
 import { catalogShell } from '../subjects/catalog.ts';
@@ -59,6 +59,14 @@ export function mountKhdl(subject: Subject, data: KhdlData): { render: () => voi
   const url = (src: string) => import.meta.env.BASE_URL + src;
   const itemMap = new Map(data.items.map((i) => [i.id, i]));
   const examMap = new Map(data.exams.map((e) => [e.id, e]));
+  const topics = data.topics ?? [];
+  const topicMap = new Map(topics.map((t) => [t.id, t]));
+  const chapterTopics = (area: KhdlItem['area'], ch: number): KhdlTopic[] =>
+    topics.filter((t) => t.area === area && t.chapter === ch).sort((a, b) => a.order - b.order);
+  const topicCode = (t: KhdlTopic) => `${t.area === 'python' ? 'P' : ''}${t.chapter}.${t.order}`;
+  const topicHref = (t: KhdlTopic) => href(`${areaSlug(t.area)}/chuong/${t.chapter}/dang/${t.id}`);
+  const priorityMeta = (p: KhdlTopic['priority']): { label: string; color: string } =>
+    p === 'high' ? { label: 'Trọng tâm thi', color: 'red' } : p === 'medium' ? { label: 'Nên ôn kỹ', color: 'orange' } : { label: 'Ít gặp', color: '' };
   const chapterTitle = (n: number) => data.chapters.find((c) => c.number === n)?.title ?? `Chương ${n}`;
   const areaSlug = (area: KhdlItem['area']) => (area === 'theory-calc' ? 'ly-thuyet-tinh' : 'code-python');
   const areaLabel = (area: KhdlItem['area']) => (area === 'theory-calc' ? 'Lý thuyết & Bài tính' : 'Bài code Python');
@@ -130,12 +138,13 @@ export function mountKhdl(subject: Subject, data: KhdlData): { render: () => voi
 
   function groupsPage(area: KhdlItem['area']): string {
     const chaptersInArea = [...new Set(data.items.filter((i) => i.area === area).map((i) => i.chapter))].sort((a, b) => a - b);
-    return `<div class="solution-intro">${link(href(), icon('back') + ' Trang Khoa học dữ liệu', 'text-link')}<h1>${areaLabel(area)}</h1><p>${area === 'theory-calc' ? 'Các bài lý thuyết và tính toán chia theo từng chương, đánh số tuần tự 1.1, 1.2…' : 'Các bài lập trình Python chia theo từng chương, kèm mã nguồn chuẩn và hình biểu đồ kết quả.'}</p></div>
+    return `<div class="solution-intro">${link(href(), icon('back') + ' Trang Khoa học dữ liệu', 'text-link')}<h1>${areaLabel(area)}</h1><p>${area === 'theory-calc' ? 'Các bài lý thuyết và tính toán chia theo chương và tách rõ từng dạng bài để luyện có trọng tâm.' : 'Các bài lập trình Python chia theo chương và từng dạng biểu đồ / kiểm nghiệm, kèm mã nguồn chuẩn và hình kết quả.'}</p></div>
       <section class="solution-groups" aria-label="Chọn chương">${chaptersInArea
         .map((ch) => {
           const items = data.items.filter((i) => i.area === area && i.chapter === ch);
           const known = items.filter((i) => marks[i.id]?.state === 'known').length;
-          return `<a class="solution-group" href="${href(`${areaSlug(area)}/chuong/${ch}`)}"><span class="group-number">Chương ${ch}</span><h2>${esc(chapterTitle(ch))}</h2><p>${items.length} bài${known ? ` · ${known} đã nắm` : ''}</p><span class="group-start">Học chương này ${icon('arrow')}</span></a>`;
+          const chTopics = chapterTopics(area, ch);
+          return `<a class="solution-group" href="${href(`${areaSlug(area)}/chuong/${ch}`)}"><span class="group-number">Chương ${ch}${chTopics.length ? ` · ${chTopics.length} dạng bài` : ''}</span><h2>${esc(chapterTitle(ch))}</h2><p>${items.length} bài${known ? ` · ${known} đã nắm` : ''}</p>${chTopics.length ? `<div class="khdl-topic-preview">${chTopics.map((t) => `<span class="khdl-topic-tag ${t.priority === 'high' ? 'high' : ''}">Dạng ${esc(topicCode(t))}: ${esc(t.title)}</span>`).join('')}</div>` : ''}<span class="group-start">Xem các dạng bài ${icon('arrow')}</span></a>`;
         })
         .join('')}</section>`;
   }
@@ -147,52 +156,160 @@ export function mountKhdl(subject: Subject, data: KhdlData): { render: () => voi
       if (stateFilter === 'review' && marks[i.id]?.state !== 'review') return false;
       if (stateFilter === 'known' && marks[i.id]?.state !== 'known') return false;
       if (!q) return true;
-      return normalize([i.code, i.title, i.prompt, ...i.keywords].join(' ')).includes(q);
+      const tTitle = topicMap.get(i.topicId)?.title ?? '';
+      return normalize([i.code, i.title, i.prompt, tTitle, ...i.keywords].join(' ')).includes(q);
     });
   }
 
-  function rowsHtml(items: KhdlItem[]): string {
-    const visible = filterVisible(items);
-    return `<p class="solution-count" role="status">${visible.length}/${items.length} bài · Chọn một bài để xem ảnh đề và tự làm.</p><div class="solution-rows">${
-      visible
-        .map(
-          (item) =>
-            `<a class="solution-row" href="${href('bai/' + item.id)}"><span class="item-code">Bài ${esc(item.code)}</span><div><h2>${esc(item.title)}</h2><p>${esc(item.keywords.join(' · '))}</p></div><span class="row-status">${pill(item.area === 'python' ? 'Python' : 'Lý thuyết & Tính')}${marks[item.id] ? pill(markLabel(item), marks[item.id].state === 'known' ? 'green' : '') : ''}</span><span class="read-item">Xem bài ${icon('chevron')}</span></a>`
-        )
-        .join('') || '<div class="empty-state"><h2>Không có bài phù hợp</h2><p>Thử đổi từ khóa hoặc bộ lọc trạng thái.</p></div>'
-    }</div>`;
+  function rowHtml(item: KhdlItem, activeTopicId?: string): string {
+    const t = topicMap.get(item.topicId);
+    const itemUrl = activeTopicId ? href(`dang/${activeTopicId}/bai/${item.id}`) : href('bai/' + item.id);
+    return `<a class="solution-row" href="${itemUrl}"><span class="item-code">Bài ${esc(item.code)}</span><div><h2>${esc(item.title)}</h2><p>${esc(item.keywords.join(' · '))}</p></div><span class="row-status">${t && !activeTopicId ? pill(`Dạng ${topicCode(t)}`) : pill(item.area === 'python' ? 'Python' : 'Lý thuyết & Tính')}${marks[item.id] ? pill(markLabel(item), marks[item.id].state === 'known' ? 'green' : '') : ''}</span><span class="read-item">Xem bài ${icon('chevron')}</span></a>`;
   }
 
-  function listPage(title: string, items: KhdlItem[], context: string, backHref: string, backLabel: string): string {
+  function rowsHtml(items: KhdlItem[], groupByTopic = false, activeTopicId?: string): string {
+    const visible = filterVisible(items);
+    if (!visible.length) {
+      return `<p class="solution-count" role="status">0/${items.length} bài phù hợp.</p><div class="empty-state"><h2>Không có bài phù hợp</h2><p>Thử đổi từ khóa hoặc bộ lọc trạng thái.</p></div>`;
+    }
+    if (groupByTopic && !activeTopicId) {
+      const grouped = new Map<string, KhdlItem[]>();
+      for (const item of visible) {
+        const list = grouped.get(item.topicId) ?? [];
+        list.push(item);
+        grouped.set(item.topicId, list);
+      }
+      const orderedTopics = [...grouped.keys()]
+        .map((tid) => topicMap.get(tid))
+        .filter((t): t is KhdlTopic => !!t)
+        .sort((a, b) => a.chapter - b.chapter || a.order - b.order);
+      return `<p class="solution-count" role="status">${visible.length}/${items.length} bài · Đang chia theo ${orderedTopics.length} dạng bài. Chọn một dạng ở trên để luyện tập trung hoặc bấm thẳng vào bài.</p>
+        <div class="khdl-topic-sections">${orderedTopics
+          .map((t) => {
+            const tItems = grouped.get(t.id) ?? [];
+            const tAll = items.filter((i) => i.topicId === t.id);
+            const tKnown = tAll.filter((i) => marks[i.id]?.state === 'known').length;
+            const pm = priorityMeta(t.priority);
+            return `<section class="khdl-topic-section" data-topic-section="${esc(t.id)}">
+              <header class="khdl-topic-section-head">
+                <div>
+                  <div class="row wrap" style="margin-bottom:4px">${pill(`DẠNG ${topicCode(t)}`)}${pill(pm.label, pm.color)}${pill(`${tKnown}/${tAll.length} đã nắm`, tKnown === tAll.length && tAll.length > 0 ? 'green' : '')}</div>
+                  <h2>${esc(t.title)}</h2>
+                  <p>${esc(t.summary)}</p>
+                </div>
+                <div class="khdl-topic-section-actions">
+                  ${link(topicHref(t), `Luyện riêng dạng này (${tAll.length} bài) ${icon('arrow')}`, 'btn small primary')}
+                </div>
+              </header>
+              <div class="solution-rows">${tItems.map((it) => rowHtml(it, t.id)).join('')}</div>
+            </section>`;
+          })
+          .join('')}</div>`;
+    }
+    return `<p class="solution-count" role="status">${visible.length}/${items.length} bài · Chọn một bài để xem ảnh đề và tự làm.</p><div class="solution-rows">${visible.map((item) => rowHtml(item, activeTopicId)).join('')}</div>`;
+  }
+
+  function topicOverviewBarHtml(area: KhdlItem['area'], ch: number, allChapterItems: KhdlItem[], activeTopic?: KhdlTopic): string {
+    const chTopics = chapterTopics(area, ch);
+    if (!chTopics.length) return '';
+    const chHref = href(`${areaSlug(area)}/chuong/${ch}`);
+    const chKnown = allChapterItems.filter((i) => marks[i.id]?.state === 'known').length;
+    return `<section class="khdl-topic-picker" aria-label="Chọn dạng bài trong chương ${ch}">
+      <div class="khdl-topic-picker-head">
+        <strong>Các dạng bài trong Chương ${ch} (${chTopics.length} dạng)</strong>
+        <span class="small muted">Chọn một dạng để luyện liên tục từ đầu đến cuối dạng đó</span>
+      </div>
+      <div class="khdl-topic-grid">
+        <a class="khdl-topic-chip all ${!activeTopic ? 'active' : ''}" href="${chHref}" data-topic-chip="all">
+          <div class="row between"><strong>Tất cả dạng</strong><span class="small muted">${chKnown}/${allChapterItems.length}</span></div>
+          <span class="small muted">Xem toàn bộ ${allChapterItems.length} bài chia nhóm theo dạng</span>
+        </a>
+        ${chTopics
+          .map((t) => {
+            const tItems = allChapterItems.filter((i) => i.topicId === t.id);
+            const tKnown = tItems.filter((i) => marks[i.id]?.state === 'known').length;
+            const pm = priorityMeta(t.priority);
+            const active = activeTopic?.id === t.id;
+            return `<a class="khdl-topic-chip ${active ? 'active' : ''} ${t.priority === 'high' ? 'priority-high' : ''}" href="${topicHref(t)}" data-topic-chip="${esc(t.id)}">
+              <div class="row between wrap"><span class="khdl-topic-code">Dạng ${esc(topicCode(t))}</span>${pill(pm.label, pm.color)}</div>
+              <strong>${esc(t.title)}</strong>
+              <span class="small muted">${tItems.length} bài${tKnown ? ` · ${tKnown} đã nắm` : ''}</span>
+            </a>`;
+          })
+          .join('')}
+      </div>
+      ${activeTopic ? (() => {
+        const tItems = allChapterItems.filter((i) => i.topicId === activeTopic.id);
+        const firstUnseen = tItems.find((i) => marks[i.id]?.state !== 'known') ?? tItems[0];
+        const pm = priorityMeta(activeTopic.priority);
+        return `<div class="khdl-topic-focus" data-active-topic="${esc(activeTopic.id)}">
+          <div>
+            <div class="row wrap" style="margin-bottom:4px">${pill(`ĐANG LUYỆN DẠNG ${topicCode(activeTopic)}`)}${pill(pm.label, pm.color)}</div>
+            <h2>${esc(activeTopic.title)}</h2>
+            <p>${esc(activeTopic.summary)}</p>
+          </div>
+          <div class="row wrap">
+            ${firstUnseen ? link(href(`dang/${activeTopic.id}/bai/${firstUnseen.id}`), `${icon('arrow')} Luyện ngay (${firstUnseen.code})`, 'btn primary') : ''}
+            ${link(chHref, 'Xem tất cả dạng', 'btn ghost')}
+          </div>
+        </div>`;
+      })() : ''}
+    </section>`;
+  }
+
+  function listPage(
+    title: string,
+    items: KhdlItem[],
+    context: string,
+    backHref: string,
+    backLabel: string,
+    opts?: { groupByTopic?: boolean; activeTopic?: KhdlTopic; area?: KhdlItem['area']; chapter?: number; allChapterItems?: KhdlItem[] }
+  ): string {
     if (listContext !== context) {
       query = '';
       stateFilter = context === 'review' ? 'review' : 'all';
       listContext = context;
     }
+    const groupByTopic = !!opts?.groupByTopic;
+    const activeTopicId = opts?.activeTopic?.id ?? '';
+    const topicBar = opts?.area && opts?.chapter && opts?.allChapterItems
+      ? topicOverviewBarHtml(opts.area, opts.chapter, opts.allChapterItems, opts.activeTopic)
+      : '';
     return `${link(backHref, icon('back') + ' ' + backLabel, 'text-link')}<h1 class="solution-list-title">${esc(title)}</h1>
-      <div class="solution-filters"><label class="solution-search">${icon('search')}<span class="sr-only">Tìm bài</span><input id="khdl-search" type="search" placeholder="Tìm mã bài, tiêu đề hoặc keyword…" value="${esc(query)}"></label>
+      ${topicBar}
+      <div class="solution-filters"><label class="solution-search">${icon('search')}<span class="sr-only">Tìm bài</span><input id="khdl-search" type="search" placeholder="Tìm mã bài, tiêu đề, dạng bài hoặc keyword…" value="${esc(query)}"></label>
       <label><span class="sr-only">Trạng thái</span><select id="khdl-state">${[['all', 'Mọi trạng thái'], ['new', 'Chưa đánh dấu'], ['review', 'Cần ôn'], ['known', 'Đã nắm']].map(([v, t]) => `<option value="${v}" ${stateFilter === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
-      <div id="khdl-results" data-ids="${items.map((i) => i.id).join(',')}">${rowsHtml(items)}</div>`;
+      <div id="khdl-results" data-ids="${items.map((i) => i.id).join(',')}" data-grouped="${groupByTopic ? '1' : '0'}" data-topic="${esc(activeTopicId)}">${rowsHtml(items, groupByTopic, activeTopicId || undefined)}</div>`;
   }
 
-  function itemPage(item: KhdlItem): string {
+  function itemPage(item: KhdlItem, focusedTopic?: KhdlTopic): string {
     if (lastItem !== item.id) {
       revealed = false;
       lastItem = item.id;
     }
-    const siblings = data.items.filter((i) => i.area === item.area && i.chapter === item.chapter);
+    const topic = focusedTopic ?? topicMap.get(item.topicId);
+    const inTopicMode = !!focusedTopic && focusedTopic.id === item.topicId;
+    const siblings = inTopicMode
+      ? data.items.filter((i) => i.topicId === focusedTopic.id)
+      : data.items.filter((i) => i.area === item.area && i.chapter === item.chapter);
     const at = siblings.findIndex((i) => i.id === item.id);
-    const backUrl = href(`${areaSlug(item.area)}/chuong/${item.chapter}`);
-    return `<div class="solution-breadcrumb">${link(backUrl, `${icon('back')} ${areaLabel(item.area)} · Chương ${item.chapter}`, 'text-link')}<span>${at + 1}/${siblings.length}</span></div>
+    const backUrl = inTopicMode
+      ? topicHref(focusedTopic)
+      : href(`${areaSlug(item.area)}/chuong/${item.chapter}`);
+    const backText = inTopicMode
+      ? `Dạng ${topicCode(focusedTopic)}: ${focusedTopic.title}`
+      : `${areaLabel(item.area)} · Chương ${item.chapter}`;
+    const siblingUrl = (id: string) => (inTopicMode ? href(`dang/${focusedTopic.id}/bai/${id}`) : href('bai/' + id));
+    return `<div class="solution-breadcrumb">${link(backUrl, `${icon('back')} ${backText}`, 'text-link')}<span>${inTopicMode ? `Bài trong dạng: ` : ''}${at + 1}/${siblings.length}</span></div>
       <article class="solved-item" data-item-id="${item.id}">
-        <div class="solved-heading">${pill(item.area === 'python' ? 'BÀI CODE PYTHON' : 'LÝ THUYẾT & BÀI TÍNH')}<span class="muted">Bài ${esc(item.code)}</span><h1>${esc(item.title)}</h1></div>
+        <div class="solved-heading">${pill(item.area === 'python' ? 'BÀI CODE PYTHON' : 'LÝ THUYẾT & BÀI TÍNH')}${topic ? `<a class="khdl-topic-badge" href="${topicHref(topic)}" title="Luyện toàn bộ bài thuộc dạng này">Dạng ${esc(topicCode(topic))} · ${esc(topic.title)}</a>` : ''}<span class="muted">Bài ${esc(item.code)}</span><h1>${esc(item.title)}</h1></div>
         <section class="original-problem" aria-label="Đề bài dạng ảnh"><h2>Đề bài</h2>${questionImagesHtml(item)}</section>
         ${item.note ? `<aside class="source-correction"><strong>Lưu ý dữ kiện / quy ước</strong><p>${esc(item.note)}</p></aside>` : ''}
         <div class="answer-toggle"><button class="btn primary" data-khdl-action="reveal" aria-expanded="${revealed}" aria-controls="worked-answer">${icon(revealed ? 'eye' : 'book')} ${revealed ? 'Ẩn lời giải' : 'Mở lời giải'}</button><span>Hãy tự giải trên giấy hoặc IDE trước khi đối chiếu.</span></div>
         ${revealed ? answerImagesHtml(item, true) : '<div id="worked-answer" hidden></div>'}
         <div class="reading-marks" aria-label="Tự đánh giá"><strong>Tự đánh giá:</strong><button class="btn ${marks[item.id]?.state === 'review' ? 'selected' : ''}" data-khdl-action="mark" data-id="${item.id}" data-state="review" aria-pressed="${marks[item.id]?.state === 'review'}">${icon('flag')} Cần ôn</button><button class="btn ${marks[item.id]?.state === 'known' ? 'selected' : ''}" data-khdl-action="mark" data-id="${item.id}" data-state="known" aria-pressed="${marks[item.id]?.state === 'known'}">${icon('check')} Đã nắm</button><span role="status" class="small muted">${markLabel(item)}</span></div>
       </article>
-      <nav class="item-pagination" aria-label="Bài trước và sau">${at > 0 ? link(href('bai/' + siblings[at - 1].id), icon('back') + ' Bài trước', 'btn') : '<span></span>'}${link(backUrl, 'Danh sách chương', 'btn')}${at < siblings.length - 1 ? link(href('bai/' + siblings[at + 1].id), 'Bài tiếp ' + icon('arrow'), 'btn primary') : '<span></span>'}</nav>`;
+      <nav class="item-pagination" aria-label="Bài trước và sau">${at > 0 ? link(siblingUrl(siblings[at - 1].id), icon('back') + ' Bài trước', 'btn') : '<span></span>'}${link(backUrl, inTopicMode ? 'Danh sách dạng này' : 'Danh sách chương', 'btn')}${at < siblings.length - 1 ? link(siblingUrl(siblings[at + 1].id), 'Bài tiếp ' + icon('arrow'), 'btn primary') : '<span></span>'}</nav>`;
   }
 
   function examsListPage(): string {
@@ -282,18 +399,51 @@ export function mountKhdl(subject: Subject, data: KhdlData): { render: () => voi
     else if (path === 'code-python') content = groupsPage('python');
     else if (path === 'luyen-de') content = examsListPage();
     else if ((m = path.match(/^luyen-de\/([a-z0-9-]+)$/)) && examMap.has(m[1])) content = examDetailPage(examMap.get(m[1])!);
-    else if ((m = path.match(/^ly-thuyet-tinh\/chuong\/(\d+)$/)) && data.chapters.some((c) => c.number === Number(m![1]))) {
+    else if ((m = path.match(/^(ly-thuyet-tinh|code-python)\/chuong\/(\d+)\/dang\/([a-z0-9-]+)$/)) && topicMap.has(m[3])) {
+      const area: KhdlItem['area'] = m[1] === 'ly-thuyet-tinh' ? 'theory-calc' : 'python';
+      const ch = Number(m[2]);
+      const activeTopic = topicMap.get(m[3])!;
+      if (activeTopic.area === area && activeTopic.chapter === ch) {
+        const chItems = data.items.filter((i) => i.area === area && i.chapter === ch);
+        const tItems = chItems.filter((i) => i.topicId === activeTopic.id);
+        content = listPage(
+          `${areaLabel(area)} · Chương ${ch}: ${chapterTitle(ch)}`,
+          tItems,
+          `${areaSlug(area)}-${ch}-${activeTopic.id}`,
+          href(areaSlug(area)),
+          'Chọn chương khác',
+          { groupByTopic: false, activeTopic, area, chapter: ch, allChapterItems: chItems }
+        );
+      } else {
+        content = `<div class="empty-state"><h1>Không tìm thấy dạng bài này</h1>${link(href(), 'Về môn Khoa học dữ liệu')}</div>`;
+      }
+    } else if ((m = path.match(/^ly-thuyet-tinh\/chuong\/(\d+)$/)) && data.chapters.some((c) => c.number === Number(m![1]))) {
       const ch = Number(m[1]);
-      content = listPage(`Lý thuyết & Bài tính · Chương ${ch}: ${chapterTitle(ch)}`, data.items.filter((i) => i.area === 'theory-calc' && i.chapter === ch), `tc-${ch}`, href('ly-thuyet-tinh'), 'Chọn chương khác');
+      const chItems = data.items.filter((i) => i.area === 'theory-calc' && i.chapter === ch);
+      content = listPage(`Lý thuyết & Bài tính · Chương ${ch}: ${chapterTitle(ch)}`, chItems, `tc-${ch}`, href('ly-thuyet-tinh'), 'Chọn chương khác', {
+        groupByTopic: true,
+        area: 'theory-calc',
+        chapter: ch,
+        allChapterItems: chItems,
+      });
     } else if ((m = path.match(/^code-python\/chuong\/(\d+)$/)) && data.chapters.some((c) => c.number === Number(m![1]))) {
       const ch = Number(m[1]);
-      content = listPage(`Bài code Python · Chương ${ch}: ${chapterTitle(ch)}`, data.items.filter((i) => i.area === 'python' && i.chapter === ch), `py-${ch}`, href('code-python'), 'Chọn chương khác');
+      const chItems = data.items.filter((i) => i.area === 'python' && i.chapter === ch);
+      content = listPage(`Bài code Python · Chương ${ch}: ${chapterTitle(ch)}`, chItems, `py-${ch}`, href('code-python'), 'Chọn chương khác', {
+        groupByTopic: true,
+        area: 'python',
+        chapter: ch,
+        allChapterItems: chItems,
+      });
     } else if (path === 'can-on') content = listPage('Những bài cần ôn lại', data.items, 'review', href(), 'Trang Khoa học dữ liệu');
     else if (path === 'nguon') content = sourcesPage();
-    else if (path.startsWith('bai/') && itemMap.has(path.slice(4))) content = itemPage(itemMap.get(path.slice(4))!);
+    else if ((m = path.match(/^dang\/([a-z0-9-]+)\/bai\/([a-z0-9-]+)$/)) && topicMap.has(m[1]) && itemMap.has(m[2])) {
+      content = itemPage(itemMap.get(m[2])!, topicMap.get(m[1])!);
+    } else if (path.startsWith('bai/') && itemMap.has(path.slice(4))) content = itemPage(itemMap.get(path.slice(4))!);
     else content = `<div class="empty-state"><h1>Không tìm thấy mục này</h1>${link(href(), 'Về môn Khoa học dữ liệu')}</div>`;
 
-    document.title = `${path.startsWith('bai/') ? itemMap.get(path.slice(4))?.title + ' — ' : ''}${subject.name} — Nắm ý`;
+    const activeItemId = path.startsWith('bai/') ? path.slice(4) : path.match(/^dang\/[a-z0-9-]+\/bai\/([a-z0-9-]+)$/)?.[1];
+    document.title = `${activeItemId && itemMap.has(activeItemId) ? itemMap.get(activeItemId)!.title + ' — ' : ''}${subject.name} — Nắm ý`;
     app.innerHTML = catalogShell(
       `<div class="solutions-page">${!storageAvailable ? '<p class="storage-notice" role="status">Trình duyệt chưa lưu được tự đánh giá.</p>' : ''}${content}</div>`,
       subjects,
@@ -314,7 +464,9 @@ export function mountKhdl(subject: Subject, data: KhdlData): { render: () => voi
     const el = app.querySelector<HTMLElement>('#khdl-results');
     if (!el) return;
     const items = (el.dataset.ids ?? '').split(',').map((id) => itemMap.get(id)).filter((i): i is KhdlItem => !!i);
-    el.innerHTML = rowsHtml(items);
+    const grouped = el.dataset.grouped === '1';
+    const activeTopicId = el.dataset.topic || undefined;
+    el.innerHTML = rowsHtml(items, grouped, activeTopicId);
   }
 
   function onClick(event: Event): void {

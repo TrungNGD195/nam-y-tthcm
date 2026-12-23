@@ -21,12 +21,23 @@ export type KhdlDocuments = {
   items: Record<string, KhdlDocItem>;
 };
 
+export type KhdlTopic = {
+  id: string;
+  area: 'theory-calc' | 'python';
+  chapter: number;
+  order: number;
+  title: string;
+  priority: 'high' | 'medium' | 'low';
+  summary: string;
+};
+
 export type KhdlItem = {
   id: string;
   revision: number;
   code: string;
   area: 'theory-calc' | 'python';
   chapter: number;
+  topicId: string;
   title: string;
   prompt: string;
   keywords: string[];
@@ -57,6 +68,7 @@ export type KhdlData = {
   version: string;
   updatedAt: string;
   chapters: { number: number; title: string }[];
+  topics: KhdlTopic[];
   items: KhdlItem[];
   exams: KhdlExam[];
   sources: { id: string; title: string; path: string }[];

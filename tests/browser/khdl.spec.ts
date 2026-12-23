@@ -7,12 +7,18 @@ test('KHDL hub has 2 chapter-based areas (theory/calc & Python) + exam practice 
   await page.goto('/#/mon/khoa-hoc-du-lieu');
   await expect(page.locator('.khdl-areas .solution-area')).toHaveCount(3);
 
-  // 1. Theory & Calc area -> Chapter 1 -> item 1.1 with question image & answer image
+  // 1. Theory & Calc area -> Chapter 1 -> grouped by problem types & filter/practice single type
   await page.getByRole('link', { name: 'Vào Lý thuyết & Bài tính', exact: false }).click();
   await expect(page.locator('.solution-group')).toHaveCount(4);
+  await expect(page.locator('.solution-group').first().locator('.khdl-topic-tag')).toHaveCount(5);
   await page.locator('.solution-group', { hasText: 'Chương 1' }).click();
-  await expect(page.locator('.solution-row').first()).toContainText('Bài 1.1');
+  await expect(page.locator('.khdl-topic-section')).toHaveCount(5);
+  await page.locator('[data-topic-chip=c1-ci]').click();
+  await expect(page.locator('[data-active-topic=c1-ci]')).toBeVisible();
+  await expect(page.locator('.solution-row')).toHaveCount(7);
   await page.locator('.solution-row').first().click();
+  await expect(page.locator('.solution-breadcrumb')).toContainText('1/7');
+  await expect(page.locator('.khdl-topic-badge')).toContainText('Dạng 1.4');
   await expect(page.locator('.khdl-question-pages img').first()).toBeVisible();
   await expect(page.locator('.answer-document-page')).toHaveCount(0);
   await page.locator('[data-khdl-action=reveal]').click();
@@ -23,10 +29,11 @@ test('KHDL hub has 2 chapter-based areas (theory/calc & Python) + exam practice 
   await page.reload();
   await expect(page.locator('[data-khdl-action=mark][data-state=known]')).toHaveAttribute('aria-pressed', 'true');
 
-  // 2. Python code area -> Chapter 3 -> Matplotlib item
+  // 2. Python code area -> Chapter 3 -> grouped into 3 chart types
   await page.goto('/#/mon/khoa-hoc-du-lieu/code-python');
   await expect(page.locator('.solution-group')).toHaveCount(4);
   await page.locator('.solution-group', { hasText: 'Chương 3' }).click();
+  await expect(page.locator('.khdl-topic-section')).toHaveCount(3);
   await expect(page.locator('.solution-row')).toHaveCount(7);
   await page.locator('.solution-row').first().click();
   await expect(page.locator('.khdl-question-pages img').first()).toBeVisible();

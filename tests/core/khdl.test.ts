@@ -15,6 +15,7 @@ test('KHDL dataset passes full schema, sequential numbering, image asset, and ex
   validateKhdl(data, subject, (src: string) => existsSync(new URL('public/' + src, root)));
   assert.equal(data.coverage.theoryCalc, 75);
   assert.equal(data.coverage.python, 19);
+  assert.equal(data.topics.length, 26);
   assert.equal(data.exams.length, 8);
   assert.equal(data.exams[0].isSample, true);
   assert.equal(data.exams[0].id, 'de-01');
