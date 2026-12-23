@@ -34,17 +34,63 @@ def quartiles_tukey(vals):
     return q1, q2, q3, iqr, lf, uf, outliers
 
 
+def fmt_vn(x: float, nd: int = 2) -> str:
+    return fmt(x, nd).replace('.', ',')
+
+
 def save_boxplot(vals, title, filename):
+    """Draw horizontal boxplot strictly matching Tukey median-of-halves quartiles (Q1, Q2, Q3, IQR)
+    used in PTIT exams, with explicit labels on whiskers, box quartiles, and outliers."""
     out = os.path.join(PLOT_DIR, filename)
-    fig, ax = plt.subplots(figsize=(6.0, 2.3), dpi=160)
-    ax.boxplot(vals, vert=False, widths=0.45, patch_artist=True,
-               boxprops=dict(facecolor='#dbeafe', color='#1d4ed8', lw=1.4),
-               medianprops=dict(color='#dc2626', lw=2),
-               whiskerprops=dict(color='#334155', lw=1.3),
-               capprops=dict(color='#334155', lw=1.3),
-               flierprops=dict(marker='o', markerfacecolor='#ef4444', markeredgecolor='#991b1b', markersize=6))
     q1, q2, q3, iqr, lf, uf, outliers = quartiles_tukey(vals)
-    ax.set_title(f"{title}  (Q1={fmt(q1,2)}, Q2={fmt(q2,2)}, Q3={fmt(q3,2)}, IQR={fmt(iqr,2)})", fontsize=9.5)
+    non_out = [v for v in sorted(vals) if lf <= v <= uf]
+    whislo, whishi = float(non_out[0]), float(non_out[-1])
+
+    fig, ax = plt.subplots(figsize=(6.2, 2.35), dpi=160)
+    bxp_stats = [{
+        'med': q2,
+        'q1': q1,
+        'q3': q3,
+        'whislo': whislo,
+        'whishi': whishi,
+        'fliers': outliers,
+    }]
+    ax.bxp(
+        bxp_stats,
+        vert=False,
+        widths=0.42,
+        patch_artist=True,
+        showfliers=True,
+        boxprops=dict(facecolor='#dbeafe', edgecolor='#1d4ed8', lw=1.4),
+        medianprops=dict(color='#dc2626', lw=2.0),
+        whiskerprops=dict(color='#334155', lw=1.3),
+        capprops=dict(color='#334155', lw=1.3),
+        flierprops=dict(marker='o', markerfacecolor='#ef4444', markeredgecolor='#991b1b', markersize=6),
+    )
+
+    # Add crisp non-overlapping labels above/below key boxplot points
+    ax.annotate(f'Min={fmt_vn(whislo)}', xy=(whislo, 1.0), xytext=(whislo, 0.67),
+                ha='center', va='top', fontsize=7.8, color='#334155')
+    ax.annotate(f'Q1={fmt_vn(q1)}', xy=(q1, 1.21), xytext=(q1, 1.33),
+                ha='center', va='bottom', fontsize=7.8, color='#1d4ed8', fontweight='bold')
+    ax.annotate(f'Q2={fmt_vn(q2)}', xy=(q2, 0.79), xytext=(q2, 0.67),
+                ha='center', va='top', fontsize=7.8, color='#dc2626', fontweight='bold')
+    ax.annotate(f'Q3={fmt_vn(q3)}', xy=(q3, 1.21), xytext=(q3, 1.33),
+                ha='center', va='bottom', fontsize=7.8, color='#1d4ed8', fontweight='bold')
+    ax.annotate(f'Max={fmt_vn(whishi)}', xy=(whishi, 1.0), xytext=(whishi, 0.67),
+                ha='center', va='top', fontsize=7.8, color='#334155')
+    for fl in outliers:
+        ax.annotate(f'{fmt_vn(fl)}', xy=(fl, 1.0), xytext=(fl, 1.22),
+                    ha='center', va='bottom', fontsize=7.8, color='#b91c1c', fontweight='bold')
+
+    all_x = sorted(vals)
+    span = max(all_x[-1] - all_x[0], 1)
+    ax.set_xlim(all_x[0] - 0.08 * span, all_x[-1] + 0.08 * span)
+    ax.set_ylim(0.50, 1.54)
+    ax.set_title(
+        f"{title}  (Q1={fmt_vn(q1)}, Q2={fmt_vn(q2)}, Q3={fmt_vn(q3)}, IQR={fmt_vn(iqr)})",
+        fontsize=9.2,
+    )
     ax.set_yticks([])
     ax.set_xlabel('Giá trị dữ liệu')
     ax.grid(True, axis='x', alpha=0.3)
@@ -310,6 +356,7 @@ def build_ch2346_items():
 
     # 2.3 (Kỳ hè 2026 Câu 1): PCA + dãy 22 số tìm ngoại lai bằng 3s
     d22 = np.array([1, 3, 4, 7, 22, 25, 32, 33, 35, 37, 40, 41, 42, 45, 50, 70, 90, 110, 112, 125, 151, 163], dtype=float)
+    sum22 = int(round(float(d22.sum())))
     m22 = float(d22.mean())
     var22 = float(d22.var(ddof=1))
     s22 = math.sqrt(var22)
@@ -340,16 +387,16 @@ def build_ch2346_items():
             },
             {
                 'section': 'Câu (b) — Tính trung bình, phương sai mẫu và khoảng 3s',
-                'lead': 'Với n = 22 quan sát, tổng ∑xᵢ = 1168',
+                'lead': f'Với n = 22 quan sát, tổng ∑xᵢ = {sum22}',
                 'text': (
-                    f'• Trung bình mẫu: $\\bar{{x}} = \\frac{{1168}}{{22}} \\approx {m22:.4f}$.\n'
+                    f'• Trung bình mẫu: $\\bar{{x}} = \\frac{{{sum22}}}{{22}} \\approx {m22:.4f}$.\n'
                     f'• Phương sai mẫu hiệu chỉnh: $s^2 = \\frac{{1}}{{21}}\\sum (x_i - \\bar{{x}})^2 \\approx {var22:.4f} \\Rightarrow s \\approx {s22:.4f}$.'
                 ),
-                'formula': rf'(\bar{{x}} - 3s;\; \bar{{x}} + 3s) = ({lo3:.4f};\; {hi3:.4f})',
+                'formula': rf'(\bar{{x}} - 3s;\; \bar{{x}} + 3s) = ({m22:.4f} - 3\cdot {s22:.4f};\; {m22:.4f} + 3\cdot {s22:.4f}) = ({lo3:.4f};\; {hi3:.4f})',
             },
             {
                 'section': 'Câu (b) — Kết luận ngoại lai',
-                'lead': 'So sánh min = 1 và max = 163 với khoảng (-88,52; 194,70)',
+                'lead': f'So sánh min = 1 và max = 163 với khoảng ({lo3:.2f}; {hi3:.2f})'.replace('.', ','),
                 'text': (
                     f'Tất cả 22 giá trị từ `1` đến `163` đều nằm gọn trong khoảng $({lo3:.2f};\\; {hi3:.2f})$ nên **dãy dữ liệu không có giá trị ngoại lai** theo quy tắc $3s$.'
                     if not out22 else f'Các giá trị ngoại lai: {out22}.'
@@ -460,7 +507,7 @@ def build_ch2346_items():
             {
                 'section': 'Bước 2 — Kết luận ngoại lai',
                 'lead': 'So sánh dữ liệu với đoạn [138,5; 398,5]',
-                'text': 'Vì toàn bộ 11 giá trị (`199` đến `371`) đều nằm trong $[138{,}5;\; 398{,}5]$ nên **không có giá trị ngoại lai**.',
+                'text': 'Vì toàn bộ 11 giá trị (`199` đến `371`) đều nằm trong $[138{,}5;\\; 398{,}5]$ nên **không có giá trị ngoại lai**.',
                 'blocks': [{'type': 'plot', 'path': bp11, 'caption': 'Biểu đồ hộp dãy 11 số liệu (không có điểm ngoại lai).'}],
             },
         ],
@@ -627,12 +674,12 @@ def build_ch2346_items():
                     f'nửa trên (`40, 41, 42, 45, 50, 60`) $\\Rightarrow Q_3 = (42+45)/2 = {fmt(q3_mm)}$; '
                     f'$\\mathrm{{IQR}} = {fmt(iqr_mm)}$.\n'
                     f'• Ngưỡng dưới $L = {fmt(q1_mm)} - 1{{,}}5({fmt(iqr_mm)}) = {fmt(lf_mm)}$; ngưỡng trên $U = {fmt(q3_mm)} + 1{{,}}5({fmt(iqr_mm)}) = {fmt(uf_mm)}$.\n'
-                    f'• Vì toàn bộ 12 giá trị (`10` đến `60`) đều nằm trong $[{fmt(lf_mm)};\; {fmt(uf_mm)}]$ nên **không có giá trị ngoại lai** (giữ nguyên cả 12 phần tử).'
+                    f'• Vì toàn bộ 12 giá trị (`10` đến `60`) đều nằm trong $[{fmt(lf_mm)};\\; {fmt(uf_mm)}]$ nên **không có giá trị ngoại lai** (giữ nguyên cả 12 phần tử).'
                 ),
             },
             {
                 'section': 'Bước 2 — Thực hiện co giãn Min–Max vào đoạn [0, 1]',
-                'lead': f'x_min = {xmin_mm}, x_max = {xmax_mm} → x\'ᵢ = (xᵢ − 10) / 50',
+                'lead': f'$x_{{\\min}} = {xmin_mm}$, $x_{{\\max}} = {xmax_mm}$ → $x\'_i = (x_i - 10) / 50$',
                 'text': 'Thay lần lượt từng giá trị vào công thức $x\'_i = (x_i - 10) / 50$:',
                 'blocks': [
                     {
@@ -693,7 +740,7 @@ def build_ch2346_items():
             },
             {
                 'section': 'Câu (b) — Xác định ngoại lai và biểu đồ hộp có nhãn',
-                'lead': f'So sánh với đoạn [{fmt(lf)}; {fmt(uf)}]',
+                'lead': f'So sánh với đoạn [{fmt_vn(lf)}; {fmt_vn(uf)}]',
                 'text': (
                     f'• Vì `75 > 69` nên dãy dữ liệu **có 1 giá trị ngoại lai là {out_26a[0]}**.\n'
                     f'• Hai đầu râu hộp (cực trị không phải ngoại lai): râu dưới dừng tại **{non_out_26a[0]}**, râu trên dừng tại **{non_out_26a[-1]}**; hộp trải từ $Q_1 = {fmt(q1)}$ đến $Q_3 = {fmt(q3)}$ với vạch trung vị $Q_2 = {fmt(q2)}$.'
@@ -735,7 +782,7 @@ def build_ch2346_items():
             },
             {
                 'section': 'Câu (b) — Xác định ngoại lai và biểu đồ hộp có nhãn',
-                'lead': f'So sánh min = 7 và max = 55 với đoạn [{fmt(lf)}; {fmt(uf)}]',
+                'lead': f'So sánh min = 7 và max = 55 với đoạn [{fmt_vn(lf)}; {fmt_vn(uf)}]',
                 'text': (
                     f'• Toàn bộ 12 giá trị từ `7` đến `55` đều nằm gọn trong $[{fmt(lf)};\\; {fmt(uf)}]$ nên **dãy dữ liệu không có giá trị ngoại lai**.\n'
                     f'• Hai đầu râu hộp dừng tại cực trị không ngoại lai: **{non_out_26b[0]}** và **{non_out_26b[-1]}**; hộp trải từ $Q_1 = {fmt(q1)}$ đến $Q_3 = {fmt(q3)}$ với vạch trung vị $Q_2 = {fmt(q2)}$.'
@@ -762,11 +809,11 @@ def build_ch2346_items():
             'Tính giá trị trung bình và phương sai của mẫu dữ liệu, sử dụng khoảng 4s xác định xem dữ liệu trên có giá trị ngoại lai hay không?'
         ),
         'keywords': ['Khoảng 4s = (x̄ − 2s, x̄ + 2s)', 'Phương sai mẫu', 'Giá trị ngoại lai'],
-        'note': 'Theo Giáo trình PTIT (tr. 60), "khoảng 4s" là khoảng có ĐỘ RỘNG bằng 4s, tức (x̄ − 2s, x̄ + 2s) (tương tự "khoảng 6s" là (x̄ − 3s, x̄ + 3s)).',
+        'note': 'Theo Giáo trình PTIT (tr. 62), "khoảng 4s" là khoảng có ĐỘ RỘNG bằng 4s, tức (x̄ − 2s, x̄ + 2s) (tương tự "khoảng 6s" là (x̄ − 3s, x̄ + 3s)).',
         'steps': [
             {
                 'section': 'Câu (a) — Giá trị ngoại lai & phương pháp trung bình – phương sai',
-                'lead': 'Dựa trên quy tắc thực nghiệm của phân phối chuẩn (Giáo trình tr. 60)',
+                'lead': 'Dựa trên quy tắc thực nghiệm của phân phối chuẩn (Giáo trình tr. 62)',
                 'text': (
                     '• **Giá trị ngoại lai:** điểm quan sát lệch quá xa khỏi phân bố chung của đa số dữ liệu.\n'
                     '• **Cách phát hiện bằng trung bình và phương sai:**\n'
@@ -784,7 +831,7 @@ def build_ch2346_items():
                     f'• Khoảng có độ rộng $4s$ là $(\\bar{{x}} - 2s;\\; \\bar{{x}} + 2s) = ({lo_4s:.4f};\\; {hi_4s:.4f})$.\n'
                     f'• Đối chiếu dãy số: `10 < {lo_4s:.2f}` (còn `60 < {hi_4s:.2f}`) $\\Rightarrow$ dãy dữ liệu **có 1 giá trị ngoại lai là {out_4s[0]}** theo khoảng $4s$.'
                 ),
-                'formula': rf'(\bar{{x}} - 2s;\; \bar{{x}} + 2s) = ({m_4s:.2f} - 2\cdot {s_4s:.2f};\; {m_4s:.2f} + 2\cdot {s_4s:.2f}) \approx ({lo_4s:.2f};\; {hi_4s:.2f})',
+                'formula': rf'(\bar{{x}} - 2s;\; \bar{{x}} + 2s) = ({m_4s:.4f} - 2\cdot {s_4s:.4f};\; {m_4s:.4f} + 2\cdot {s_4s:.4f}) \approx ({lo_4s:.4f};\; {hi_4s:.4f})',
             },
         ],
     })
@@ -890,12 +937,15 @@ def build_ch2346_items():
         'chapter': 2,
         'title': 'Tính Q1, Q2, Q3, IQR và vẽ biểu đồ hộp (Boxplot) bằng Python',
         'prompt': 'Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Viết chương trình Python tính Q1, Q2, Q3, IQR, xác định giá trị ngoại lai và vẽ minh họa bằng biểu đồ hộp.',
-        'keywords': ['matplotlib.pyplot.boxplot', 'numpy.percentile', 'IQR', 'Outlier'],
+        'keywords': ['matplotlib.pyplot.bxp', 'Tứ phân vị Tukey', 'IQR', 'Outlier'],
         'steps': [
             {
                 'section': 'Chương trình Python và hình kết quả',
-                'lead': 'Tính tứ phân vị và vẽ biểu đồ hộp ngang với matplotlib',
-                'text': 'Chương trình tính $Q_1=236, Q_2=278, Q_3=301, \\mathrm{IQR}=65$, hai ngưỡng $[138{,}5;\; 398{,}5]$ và vẽ biểu đồ hộp xác nhận không có điểm ngoại lai.',
+                'lead': 'Tính tứ phân vị theo trung vị hai nửa (Tukey) và vẽ biểu đồ hộp ngang',
+                'text': (
+                    'Chương trình tính theo đúng quy ước trung vị hai nửa dãy số (Tukey): $Q_1=236, Q_2=278, Q_3=301, \\mathrm{IQR}=65$, hai ngưỡng $[138{,}5;\\; 398{,}5]$ và vẽ biểu đồ hộp bằng `ax.bxp` xác nhận không có điểm ngoại lai. '
+                    '*(Lưu ý: Nếu dùng `np.percentile` mặc định nội suy tuyến tính trên mẫu lẻ $n=11$ thì $Q_1=252{,}5, Q_3=296{,}0$ và sẽ coi `371` là ngoại lai.)*'
+                ),
                 'blocks': [
                     {
                         'type': 'code',
@@ -903,21 +953,36 @@ def build_ch2346_items():
                         'content': (
                             "import numpy as np\n"
                             "import matplotlib.pyplot as plt\n\n"
-                            "data = [199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371]\n"
-                            "q1, q2, q3 = np.percentile(data, [25, 50, 75])\n"
+                            "data = sorted([199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371])\n"
+                            "n = len(data)\n"
+                            "q2 = float(np.median(data))\n"
+                            "q1 = float(np.median(data[:n // 2]))\n"
+                            "q3 = float(np.median(data[(n + 1) // 2:]))\n"
                             "iqr = q3 - q1\n"
                             "lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr\n"
                             "outliers = [x for x in data if x < lower or x > upper]\n"
-                            "print(f'Q1={q1}, Q2={q2}, Q3={q3}, IQR={iqr}')\n"
-                            "print(f'Khoang hop le: [{lower}, {upper}], Ngoai lai: {outliers}')\n\n"
-                            "plt.boxplot(data, vert=False)\n"
-                            "plt.title('Bieu do hop day 11 so lieu')\n"
-                            "plt.xlabel('Gia tri')\n"
-                            "plt.grid(True, axis='x')\n"
+                            "non_out = [x for x in data if lower <= x <= upper]\n"
+                            "print(f'Q1={q1:g}, Q2={q2:g}, Q3={q3:g}, IQR={iqr:g}')\n"
+                            "print(f'Khoang hop le: [{lower:g}, {upper:g}], Ngoai lai: {outliers}')\n\n"
+                            "fig, ax = plt.subplots()\n"
+                            "ax.bxp([{'med': q2, 'q1': q1, 'q3': q3,\n"
+                            "         'whislo': non_out[0], 'whishi': non_out[-1],\n"
+                            "         'fliers': outliers}], vert=False)\n"
+                            "ax.set_title('Bieu do hop day 11 so lieu')\n"
+                            "ax.set_xlabel('Gia tri')\n"
+                            "ax.grid(True, axis='x')\n"
                             "plt.show()"
                         ),
                     },
-                    {'type': 'plot', 'path': bp11, 'caption': 'Biểu đồ hộp sinh từ đoạn mã Python trên.'},
+                    {
+                        'type': 'code',
+                        'label': 'Kết quả chạy mẫu (Output)',
+                        'content': (
+                            "Q1=236, Q2=278, Q3=301, IQR=65\n"
+                            "Khoang hop le: [138.5, 398.5], Ngoai lai: []"
+                        ),
+                    },
+                    {'type': 'plot', 'path': bp11, 'caption': 'Biểu đồ hộp vẽ theo đúng tứ phân vị Tukey sinh từ đoạn mã Python trên.'},
                 ],
             },
         ],
@@ -1285,7 +1350,7 @@ def build_ch2346_items():
                 'section': 'Câu (b) — Nhận xét độ chính xác của mô hình',
                 'lead': 'Đánh giá tổng quan',
                 'text': (
-                    '• Mô hình đạt độ chính xác tổng thể khá tốt ($85{,}5\\%$, Macro-F1 $\\approx 85{,}76\\%$), các lớp phân bố cân bằng và đều có $F_1 > 84\\%$.\n'
+                    f'• Mô hình đạt độ chính xác tổng thể khá tốt ($85{{,}}5\\%$, Macro-F1 $\\approx {macro_f1_an*100:.2f}\\%$), các lớp phân bố cân bằng và đều có $F_1 > 84\\%$.\n'
                     '• Lớp Gà có Precision cao nhất ($90{,}91\\%$) nhưng Recall thấp nhất ($83{,}33\\%$); nhầm lẫn nhiều nhất xảy ra giữa Vịt và Ngan (40 Vịt → Ngan và 30 Ngan → Vịt).'
                 ),
             },
@@ -1347,8 +1412,8 @@ def build_ch2346_items():
                 'section': 'Câu (b) — Kết quả MSE, MAE và nhận xét',
                 'lead': 'Thay tổng vào công thức với n = 11',
                 'text': (
-                    f'• Sai số tuyệt đối trung bình $\\mathrm{{MAE}} \\approx {mae_v:.4f}$ điểm (trên thang 100 điểm, tương đương sai lệch trung bình khoảng $4{{,}}4\\%$), $\\mathrm{{RMSE}} = \\sqrt{{\\mathrm{{MSE}}}} \\approx {rmse_v:.4f}$ điểm.\n'
-                    '• Nhận xét: Mô hình hồi quy dự đoán điểm thi khá sát thực tế ở đa số sinh viên, nhưng có một vài điểm lệch mạnh (STT 11 lệch $+13{,}088$ điểm, STT 7 lệch $-5{,}264$ điểm) làm cho $\\mathrm{MSE}$ lớn hơn đáng kể so với $\\mathrm{MAE}^2$.'
+                    f'• Sai số tuyệt đối trung bình $\\mathrm{{MAE}} \\approx {mae_v:.4f}$ điểm (trên thang 100 điểm, tương đương sai lệch trung bình khoảng ${mae_v:.2f}\\%$), $\\mathrm{{RMSE}} = \\sqrt{{\\mathrm{{MSE}}}} \\approx {rmse_v:.4f}$ điểm.\n'
+                    '• Nhận xét: Mô hình hồi quy dự đoán sát thực tế ở nhóm sinh viên giữa, nhưng có một số điểm lệch lớn (STT 11 lệch $+13{,}088$, STT 10 lệch $+10{,}973$, STT 9 lệch $+8{,}148$, STT 7 lệch $-5{,}264$ điểm) làm cho $\\mathrm{MSE}$ lớn hơn đáng kể so với $\\mathrm{MAE}^2$.'
                 ),
                 'formula': rf'\mathrm{{MAE}} = \frac{{{sum(abs_e):.3f}}}{{11}} \approx {mae_v:.4f}, \qquad \mathrm{{MSE}} = \frac{{{sum(sq_e):.4f}}}{{11}} \approx {mse_v:.4f}',
             },
@@ -1457,7 +1522,7 @@ def build_ch2346_items():
                 'text': 'Ký hiệu các cột từ `1` đến `' + str(len(vocab_bg)) + '` tương ứng đúng thứ tự từ điển câu (a):',
                 'blocks': [{
                     'type': 'table',
-                    'label': 'Ma trận vector đặc trưng Bag-of-Bigrams (4 câu × 12 chiều)',
+                    'label': f'Ma trận vector đặc trưng Bag-of-Bigrams (4 câu × {len(vocab_bg)} chiều)',
                     'headers': ['Câu \\ Bigram'] + [f'{i+1}. {w}' for i, w in enumerate(vocab_bg)],
                     'rows': bg_rows,
                 }],
@@ -1809,8 +1874,8 @@ def build_ch2346_items():
                 'text': ', '.join(f'$\\bar{{r}}_{u} = {means61[u]:.2f}$' for u in u61) + '.',
                 'blocks': [{
                     'type': 'table',
-                    'label': 'Utility Matrix đã chuẩn hóa (r - r̄_u)',
-                    'headers': ['Người dùng', 'r̄_u', 'SP 1', 'SP 2', 'SP 3', 'SP 4', 'SP 5'],
+                    'label': 'Utility Matrix đã chuẩn hóa ($r_{ui} - \\bar{r}_u$)',
+                    'headers': ['Người dùng', '$\\bar{r}_u$', 'SP 1', 'SP 2', 'SP 3', 'SP 4', 'SP 5'],
                     'rows': [[u, f'{means61[u]:.2f}'] + [f'{v:.2f}' for v in norm61[u]] for u in u61],
                 }],
             },
@@ -1852,12 +1917,12 @@ def build_ch2346_items():
             cf_theory_step,
             {
                 'section': 'Câu (b) — Bước 1: Tính trung bình và chuẩn hóa Utility Matrix',
-                'lead': 'Tính r̄_u cho 5 người dùng A, B, C, D, E',
+                'lead': 'Tính $\\bar{r}_u$ cho 5 người dùng A, B, C, D, E',
                 'text': ', '.join(f'$\\bar{{r}}_{u} = {means62[u]:.2f}$' for u in u62) + '.',
                 'blocks': [{
                     'type': 'table',
                     'label': 'Utility Matrix đã chuẩn hóa',
-                    'headers': ['Người dùng', 'r̄_u', 'Sách 1', 'Sách 2', 'Sách 3', 'Sách 4', 'Sách 5'],
+                    'headers': ['Người dùng', '$\\bar{r}_u$', 'Sách 1', 'Sách 2', 'Sách 3', 'Sách 4', 'Sách 5'],
                     'rows': [[u, f'{means62[u]:.2f}'] + [f'{v:.2f}' for v in norm62[u]] for u in u62],
                 }],
             },
@@ -1889,9 +1954,9 @@ def build_ch2346_items():
         'title': 'Lọc cộng tác User-User CF bằng tương đồng Pearson (Kỳ hè 2026)',
         'prompt': (
             'Cho Utility matrix lưu đánh giá của 3 người dùng (A, B, C) với 4 sản phẩm (X, Y, Z, W) trên thang 5:\n'
-            'a) Tính đánh giá trung bình (r̄_u) của từng người dùng A, B, C.\n'
-            'b) Tính độ tương đồng Pearson sim(A, B) và sim(A, C).\n'
-            'c) Dự đoán điểm đánh giá của người dùng A cho sản phẩm Z (p_AZ) theo công thức User-User CF.'
+            'a) Tính đánh giá trung bình ($\\bar{r}_u$) của từng người dùng A, B, C.\n'
+            'b) Tính độ tương đồng Pearson $\\operatorname{sim}(A, B)$ và $\\operatorname{sim}(A, C)$.\n'
+            'c) Dự đoán điểm đánh giá của người dùng A cho sản phẩm Z ($p_{AZ}$) theo công thức User-User CF.'
         ),
         'promptTable': {
             'headers': ['Người dùng', 'Sản phẩm X', 'Sản phẩm Y', 'Sản phẩm Z', 'Sản phẩm W'],
@@ -1900,14 +1965,14 @@ def build_ch2346_items():
         'keywords': ['Pearson correlation', 'Đánh giá trung bình r̄_u', 'Dự đoán p_AZ'],
         'steps': [
             {
-                'section': 'Câu (a) — Đánh giá trung bình r̄_u của từng người dùng',
+                'section': 'Câu (a) — Đánh giá trung bình $\\bar{r}_u$ của từng người dùng',
                 'lead': 'Tính trung bình trên các sản phẩm đã đánh giá',
                 'text': 'Bỏ qua các ô `?` khi tính trung bình:',
                 'formula': r'\bar{r}_A = \frac{5+3}{2} = 4, \qquad \bar{r}_B = \frac{4+2+4+2}{4} = 3, \qquad \bar{r}_C = \frac{2+4+2+4}{4} = 3',
             },
             {
                 'section': 'Câu (b) — Độ tương đồng Pearson sim(A, B) và sim(A, C)',
-                'lead': 'Tính trên tập sản phẩm chung I_AB = I_AC = {X, Y}',
+                'lead': 'Tính trên tập sản phẩm chung $I_{AB} = I_{AC} = \\{X, Y\\}$',
                 'text': (
                     '• Vector lệch trung bình trên $\\{X, Y\\}$: '
                     '$A: (5-4,\\; 3-4) = (1, -1)$; $B: (4-3,\\; 2-3) = (1, -1)$; $C: (2-3,\\; 4-3) = (-1, 1)$.'
@@ -1918,7 +1983,7 @@ def build_ch2346_items():
                 ),
             },
             {
-                'section': 'Câu (c) — Dự đoán điểm đánh giá p_AZ',
+                'section': 'Câu (c) — Dự đoán điểm đánh giá $p_{AZ}$',
                 'lead': 'Thay vào công thức User-User CF có trị tuyệt đối ở mẫu',
                 'text': 'Cả B (cùng sở thích, $\\operatorname{sim}=+1$, chấm Z cao hơn trung bình $+1$) và C (ngược sở thích, $\\operatorname{sim}=-1$, chấm Z thấp hơn trung bình $-1$) đều đồng thuận đẩy dự đoán của A cho Z lên mức tối đa **5,0**.',
                 'formula': r'p_{AZ} = \bar{r}_A + \frac{\operatorname{sim}(A,B)(r_{BZ}-\bar{r}_B) + \operatorname{sim}(A,C)(r_{CZ}-\bar{r}_C)}{|\operatorname{sim}(A,B)| + |\operatorname{sim}(A,C)|} = 4 + \frac{1(4-3) + (-1)(2-3)}{|1| + |-1|} = 4 + \frac{2}{2} = 5{,}0',
@@ -2019,14 +2084,23 @@ def build_ch2346_items():
             },
             {
                 'section': 'Ý 2 — Tính độ tương tự dựa trên thông tin cá nhân',
-                'lead': 'Chuẩn hóa Min-Max cho Tuổi ∈ [22, 30] và One-hot cho Sở thích, Giới tính',
+                'lead': 'Chuẩn hóa Min–Max cho Tuổi ∈ [22, 30] và mã hóa nhị phân cho Sở thích, Giới tính',
                 'text': (
-                    '• Vector đặc trưng gồm: `Tuổi chuẩn hóa` $t = (\\text{Tuổi} - 22)/8$, `Giới tính Nam` ($1/0$), và khớp `Sở thích` ($1$ nếu trùng Khoa học).\n'
-                    '• So khớp với A (`Khoa học, 25 tuổi, Nam`):\n'
-                    '  - **Người E** (`Khoa học, 27, Nữ`): cùng sở thích Khoa học và gần tuổi nhất ($|\\Delta \\text{tuổi}| = 2$) → **tương tự nhất về nhân khẩu học**.\n'
-                    '  - **Người C** (`Kinh doanh, 28, Nam`): cùng giới tính Nam và chênh 3 tuổi → **tương tự thứ hai**.\n'
-                    '  - **Người D** và **Người B**: khác cả sở thích lẫn giới tính → độ tương tự thấp hơn.'
+                    '• Biểu diễn vector 3 chiều `(Khớp sở thích KH, Giới tính Nam, Tuổi chuẩn hóa)` với $t = (\\text{Tuổi} - 22)/8$ và tính khoảng cách Euclid $d(A, u)$ cùng độ tương tự $s = \\frac{1}{1 + d}$:\n'
+                    '• Thứ tự tương tự với A (`Khoa học, 25, Nam`) giảm dần: **Người E** ($s = 0{,}4924$) > **Người C** ($s = 0{,}4836$) > **Người D** ($s = 0{,}4060$) > **Người B** ($s = 0{,}3927$).'
                 ),
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Vector đặc trưng nhân khẩu học và độ tương tự với Người A',
+                    'headers': ['Người dùng', 'Vector (KH, Nam, t)', 'Khoảng cách Euclid d(A, u)', 'Độ tương tự 1/(1+d)'],
+                    'rows': [
+                        ['A (mục tiêu)', '(1; 1; 0,375)', '0,0000', '1,0000'],
+                        ['E (Khoa học, 27, Nữ)', '(1; 0; 0,625)', '1,0308', '0,4924'],
+                        ['C (Kinh doanh, 28, Nam)', '(0; 1; 0,750)', '1,0680', '0,4836'],
+                        ['D (Hài hước, 22, Nữ)', '(0; 0; 0,000)', '1,4631', '0,4060'],
+                        ['B (Trinh thám, 30, Nữ)', '(0; 0; 1,000)', '1,5462', '0,3927'],
+                    ],
+                }],
             },
         ],
     })
@@ -2065,12 +2139,12 @@ def build_ch2346_items():
         'steps': [
             {
                 'section': 'Bước 1 — Chuẩn hóa theo trung bình từng sản phẩm (theo cột)',
-                'lead': 'Tính r̄_i cho SP1..SP5 rồi trừ r̄_i (ô thiếu điền 0)',
+                'lead': 'Tính $\\bar{r}_i$ cho SP1..SP5 rồi trừ $\\bar{r}_i$ (ô thiếu điền 0)',
                 'text': ', '.join(f'$\\bar{{r}}_{{{sp}}} = {imeans[sp]:.2f}$' for sp in sp_names) + '.',
                 'blocks': [{
                     'type': 'table',
                     'label': 'Ma trận sản phẩm sau chuẩn hóa (hàng = Sản phẩm, cột = Người dùng)',
-                    'headers': ['Sản phẩm', 'r̄_i', 'A', 'B', 'C', 'D', 'E'],
+                    'headers': ['Sản phẩm', '$\\bar{r}_i$', 'A', 'B', 'C', 'D', 'E'],
                     'rows': [[sp, f'{imeans[sp]:.2f}'] + [f'{v:.2f}' for v in inorm[sp]] for sp in sp_names],
                 }],
             },
@@ -2088,7 +2162,7 @@ def build_ch2346_items():
                 'lead': 'Cosine trên vector sản phẩm đã chuẩn hóa',
                 'text': (
                     '• Kết quả: ' + ', '.join(f'$\\operatorname{{sim}}(\\text{{SP4}}, {sp}) = {isims_sp4[sp]:.4f}$' for sp in ['SP1','SP2','SP3','SP5']) + '.\n'
-                    '• Nhận xét: Dựa trên hành vi đánh giá, SP4 có độ tương đồng dương cao nhất với **SP3** ($+0{,}7746$), ngược chiều rõ rệt với **SP1** và **SP2** (những người thích SP1/SP2 lại chấm SP4 thấp). Nếu xét thêm thuộc tính sản phẩm, SP4 cùng nhóm `Điện tử` với SP1.'
+                    f'• Nhận xét: Dựa trên hành vi đánh giá, SP4 có độ tương đồng dương cao nhất với **SP5** ($+{isims_sp4["SP5"]:.4f}$), tiếp đến là **SP3** ($+{isims_sp4["SP3"]:.4f}$), và ngược chiều rõ rệt với **SP1** (${isims_sp4["SP1"]:.4f}$) và **SP2** (${isims_sp4["SP2"]:.4f}$). Nếu xét riêng thuộc tính nội dung, SP4 cùng nhóm `Điện tử` với SP1.'
                 ),
             },
         ],
@@ -2164,6 +2238,8 @@ def build_ch2346_items():
     u_26 = ['A', 'B', 'C', 'D']
     it_26 = ['X', 'Y', 'Z', 'W']
     m26a_means, m26a_sims, m26a_common, m26a_pos, m26a_pred = common_items_cf(m_26a, u_26, it_26, 'B', 'W', max_pos_k=2)
+    m26a_num = m26a_sims['C'] * (4 - m26a_means['C']) + m26a_sims['D'] * (5 - m26a_means['D'])
+    m26a_den = m26a_sims['C'] + m26a_sims['D']
     theory_calc.append({
         'key': 'ch6_cf_b_w_2627',
         'chapter': 6,
@@ -2171,8 +2247,8 @@ def build_ch2346_items():
         'prompt': (
             'a) Nêu ý tưởng lọc cộng tác dựa trên người dùng.\n'
             'b) Cho ma trận Utility Matrix (rating từ 1 đến 5; "–" là chưa đánh giá). Tính trung bình của tất cả người dùng và độ tương đồng của B với ba người còn lại. Dự đoán rating của B cho sản phẩm W.\n'
-            'Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá I_uv sau khi trừ trung bình người dùng r̄_u (trung bình mọi rating hiện có của u; không gán rating thiếu bằng 0). '
-            'Với sản phẩm đích t, tập láng giềng N gồm tối đa 2 người đã đánh giá t có độ tương đồng dương lớn nhất.'
+            'Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá $I_{uv}$ sau khi trừ trung bình người dùng $\\bar{r}_u$ (trung bình mọi rating hiện có của $u$; không gán rating thiếu bằng 0). '
+            'Với sản phẩm đích $t$, tập láng giềng $N$ gồm tối đa 2 người đã đánh giá $t$ có độ tương đồng dương lớn nhất.'
         ),
         'promptLatex': r's(u,v) = \frac{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)(r_{vi}-\bar{r}_v)}{\sqrt{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)^2}\sqrt{\sum_{i \in I_{uv}}(r_{vi}-\bar{r}_v)^2}}, \qquad \hat{r}_{ut} = \bar{r}_u + \frac{\sum_{v \in N} s(u,v)(r_{vt}-\bar{r}_v)}{\sum_{v \in N} s(u,v)}',
         'promptTable': {
@@ -2183,8 +2259,8 @@ def build_ch2346_items():
         'steps': [
             cf_exam_theory_step,
             {
-                'section': 'Câu (b) — Bước 1: Tính trung bình r̄_u và độ lệch trên các mục đã đánh giá',
-                'lead': 'r̄_A = 2,5; r̄_B = 11/3 ≈ 3,6667; r̄_C = 4,25; r̄_D = 3,0',
+                'section': 'Câu (b) — Bước 1: Tính trung bình $\\bar{r}_u$ và độ lệch trên các mục đã đánh giá',
+                'lead': '$\\bar{r}_A = 2{,}5$; $\\bar{r}_B = 11/3 \\approx 3{,}6667$; $\\bar{r}_C = 4{,}25$; $\\bar{r}_D = 3{,}0$',
                 'text': (
                     '• $\\bar{r}_A = \\frac{1+3+2+4}{4} = 2{,}5$; $\\bar{r}_B = \\frac{4+3+4}{3} = \\frac{11}{3} \\approx 3{,}6667$; '
                     '$\\bar{r}_C = \\frac{4+4+5+4}{4} = 4{,}25$; $\\bar{r}_D = \\frac{1+2+4+5}{4} = 3{,}0$.\n'
@@ -2192,8 +2268,8 @@ def build_ch2346_items():
                 ),
                 'blocks': [{
                     'type': 'table',
-                    'label': 'Bảng độ lệch (r_ui − r̄_u) trên từng mục hiện có',
-                    'headers': ['Người dùng', 'r̄_u', 'X', 'Y', 'Z', 'W'],
+                    'label': 'Bảng độ lệch ($r_{ui} - \\bar{r}_u$) trên từng mục hiện có',
+                    'headers': ['Người dùng', '$\\bar{r}_u$', 'X', 'Y', 'Z', 'W'],
                     'rows': [
                         ['A', '2,5000', '-1,5000', '+0,5000', '-0,5000', '+1,5000'],
                         ['B', '3,6667', '+0,3333', '-0,6667', '+0,3333', '—'],
@@ -2207,13 +2283,13 @@ def build_ch2346_items():
                 'lead': 'Chuẩn vector độ lệch của B trên {X, Y, Z}: √((1/3)² + (−2/3)² + (1/3)²) = √(6)/3 ≈ 0,8165',
                 'text': (
                     f'• Với **A** trên $\\{{X,Y,Z\\}}$: $s(B, A) = \\frac{{(1/3)(-1{{,}}5) + (-2/3)(0{{,}}5) + (1/3)(-0{{,}}5)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{2{{,}}75}}}} = \\frac{{-1}}{{1{{,}}3540}} \\approx$ **{m26a_sims["A"]:.4f}**.\n'
-                    f'• Với **C** trên $\\{{X,Y,Z\\}}$: $s(B, C) = \\frac{{(1/3)(-0{{,}}25) + (-2/3)(-0{{,}}25) + (1/3)(0{{,}}75)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{0{{,}}6875}}}} = \\frac{{1/3}}{{0{{,}}6770}} \\approx$ **{m26a_sims["C"]:.4f}**.\n'
-                    f'• Với **D** trên $\\{{X,Y,Z\\}}$: $s(B, D) = \\frac{{(1/3)(-2) + (-2/3)(-1) + (1/3)(1)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{6}}}} = \\frac{{1/3}}{{2}} \\approx$ **{m26a_sims["D"]:.4f}**.\n'
+                    f'• Với **C** trên $\\{{X,Y,Z\\}}$: $s(B, C) = \\frac{{(1/3)(-0{{,}}25) + (-2/3)(-0{{,}}25) + (1/3)(0{{,}}75)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{0{{,}}6875}}}} = \\frac{{1/3}}{{0{{,}}6770}} \\approx$ **{m26a_sims["C"]:.4f}** (chính xác ${m26a_sims["C"]:.5f}$).\n'
+                    f'• Với **D** trên $\\{{X,Y,Z\\}}$: $s(B, D) = \\frac{{(1/3)(-2) + (-2/3)(-1) + (1/3)(1)}}{{\\sqrt{{6/9}}\\cdot\\sqrt{{6}}}} = \\frac{{1/3}}{{2}} = \\frac{{1}}{{6}} \\approx$ **{m26a_sims["D"]:.4f}**.\n'
                     f'• Chọn tối đa 2 láng giềng có độ tương đồng dương lớn nhất đã đánh giá W: $N = \\{{{m26a_pos[0]},\\; {m26a_pos[1]}\\}}$ (loại A vì $s(B,A) < 0$).'
                 ),
                 'formula': (
-                    rf'\hat{{r}}_{{B,W}} = \frac{{11}}{{3}} + \frac{{{m26a_sims["C"]:.4f}\cdot(-0{{,}}25) + {m26a_sims["D"]:.4f}\cdot(2{{,}}0)}}{{{m26a_sims["C"]:.4f} + {m26a_sims["D"]:.4f}}} '
-                    rf'= 3{{,}}6667 + \frac{{0{{,}}2102}}{{0{{,}}6590}} \approx {m26a_pred:.4f} \approx {m26a_pred:.3f}'
+                    rf'\hat{{r}}_{{B,W}} = \frac{{11}}{{3}} + \frac{{{m26a_sims["C"]:.5f}\cdot(-0{{,}}25) + {m26a_sims["D"]:.5f}\cdot(2{{,}}0)}}{{{m26a_sims["C"]:.5f} + {m26a_sims["D"]:.5f}}} '
+                    rf'= 3{{,}}66667 + \frac{{{m26a_num:.5f}}}{{{m26a_den:.5f}}} \approx {m26a_pred:.4f} \approx {m26a_pred:.3f}'
                 ),
             },
         ],
@@ -2222,6 +2298,8 @@ def build_ch2346_items():
     # 6.9 (Đề số 2 năm học 2026–2027 · Câu 5): User-User CF dự đoán C cho X (công thức I_uv không gán 0)
     m_26b = [[2, 2, 5, 4], [2, 1, 3, 5], [None, 1, 5, 4], [2, None, 3, 4]]
     m26b_means, m26b_sims, m26b_common, m26b_pos, m26b_pred = common_items_cf(m_26b, u_26, it_26, 'C', 'X', max_pos_k=2)
+    m26b_num = m26b_sims['A'] * (2 - m26b_means['A']) + m26b_sims['B'] * (2 - m26b_means['B'])
+    m26b_den = m26b_sims['A'] + m26b_sims['B']
     theory_calc.append({
         'key': 'ch6_cf_c_x_2627',
         'chapter': 6,
@@ -2229,8 +2307,8 @@ def build_ch2346_items():
         'prompt': (
             'a) Nêu ý tưởng lọc cộng tác dựa trên người dùng.\n'
             'b) Cho ma trận Utility Matrix (rating từ 1 đến 5; "–" là chưa đánh giá). Tính trung bình của tất cả người dùng và độ tương đồng của C với ba người còn lại. Dự đoán rating của C cho sản phẩm X.\n'
-            'Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá I_uv sau khi trừ trung bình người dùng r̄_u (trung bình mọi rating hiện có của u; không gán rating thiếu bằng 0). '
-            'Với sản phẩm đích t, tập láng giềng N gồm tối đa 2 người đã đánh giá t có độ tương đồng dương lớn nhất.'
+            'Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá $I_{uv}$ sau khi trừ trung bình người dùng $\\bar{r}_u$ (trung bình mọi rating hiện có của $u$; không gán rating thiếu bằng 0). '
+            'Với sản phẩm đích $t$, tập láng giềng $N$ gồm tối đa 2 người đã đánh giá $t$ có độ tương đồng dương lớn nhất.'
         ),
         'promptLatex': r's(u,v) = \frac{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)(r_{vi}-\bar{r}_v)}{\sqrt{\sum_{i \in I_{uv}}(r_{ui}-\bar{r}_u)^2}\sqrt{\sum_{i \in I_{uv}}(r_{vi}-\bar{r}_v)^2}}, \qquad \hat{r}_{ut} = \bar{r}_u + \frac{\sum_{v \in N} s(u,v)(r_{vt}-\bar{r}_v)}{\sum_{v \in N} s(u,v)}',
         'promptTable': {
@@ -2241,8 +2319,8 @@ def build_ch2346_items():
         'steps': [
             cf_exam_theory_step,
             {
-                'section': 'Câu (b) — Bước 1: Tính trung bình r̄_u và độ lệch trên các mục hiện có',
-                'lead': 'r̄_A = 3,25; r̄_B = 2,75; r̄_C = 10/3 ≈ 3,3333; r̄_D = 3,0',
+                'section': 'Câu (b) — Bước 1: Tính trung bình $\\bar{r}_u$ và độ lệch trên các mục hiện có',
+                'lead': '$\\bar{r}_A = 3{,}25$; $\\bar{r}_B = 2{,}75$; $\\bar{r}_C = 10/3 \\approx 3{,}3333$; $\\bar{r}_D = 3{,}0$',
                 'text': (
                     '• $\\bar{r}_A = \\frac{2+2+5+4}{4} = 3{,}25$; $\\bar{r}_B = \\frac{2+1+3+5}{4} = 2{,}75$; '
                     '$\\bar{r}_C = \\frac{1+5+4}{3} = \\frac{10}{3} \\approx 3{,}3333$; $\\bar{r}_D = \\frac{2+3+4}{3} = 3{,}0$.\n'
@@ -2250,8 +2328,8 @@ def build_ch2346_items():
                 ),
                 'blocks': [{
                     'type': 'table',
-                    'label': 'Bảng độ lệch (r_ui − r̄_u) trên từng mục hiện có',
-                    'headers': ['Người dùng', 'r̄_u', 'X', 'Y', 'Z', 'W'],
+                    'label': 'Bảng độ lệch ($r_{ui} - \\bar{r}_u$) trên từng mục hiện có',
+                    'headers': ['Người dùng', '$\\bar{r}_u$', 'X', 'Y', 'Z', 'W'],
                     'rows': [
                         ['A', '3,2500', '-1,2500', '-1,2500', '+1,7500', '+0,7500'],
                         ['B', '2,7500', '-0,7500', '-1,7500', '+0,2500', '+2,2500'],
@@ -2264,14 +2342,14 @@ def build_ch2346_items():
                 'section': 'Câu (b) — Bước 2: Độ tương đồng của C với A, B, D & dự đoán rating C cho X',
                 'lead': 'Cả 3 người A, B, D đều có độ tương đồng dương; chọn 2 người lớn nhất là A và B',
                 'text': (
-                    f'• Với **A** trên $I_{{CA}} = \\{{Y,Z,W\\}}$: $s(C, A) = \\frac{{(-7/3)(-1{{,}}25) + (5/3)(1{{,}}75) + (2/3)(0{{,}}75)}}{{\\sqrt{{78/9}}\\cdot\\sqrt{{5{{,}}1875}}}} = \\frac{{6{{,}}3333}}{{6{{,}}7051}} \\approx$ **{m26b_sims["A"]:.4f}**.\n'
-                    f'• Với **B** trên $I_{{CB}} = \\{{Y,Z,W\\}}$: $s(C, B) = \\frac{{(-7/3)(-1{{,}}75) + (5/3)(0{{,}}25) + (2/3)(2{{,}}25)}}{{\\sqrt{{78/9}}\\cdot\\sqrt{{8{{,}}1875}}}} = \\frac{{6}}{{8{{,}}4237}} \\approx$ **{m26b_sims["B"]:.4f}**.\n'
+                    f'• Với **A** trên $I_{{CA}} = \\{{Y,Z,W\\}}$: $s(C, A) = \\frac{{(-7/3)(-1{{,}}25) + (5/3)(1{{,}}75) + (2/3)(0{{,}}75)}}{{\\sqrt{{78/9}}\\cdot\\sqrt{{5{{,}}1875}}}} = \\frac{{6{{,}}3333}}{{6{{,}}7051}} \\approx$ **{m26b_sims["A"]:.4f}** (chính xác ${m26b_sims["A"]:.5f}$).\n'
+                    f'• Với **B** trên $I_{{CB}} = \\{{Y,Z,W\\}}$: $s(C, B) = \\frac{{(-7/3)(-1{{,}}75) + (5/3)(0{{,}}25) + (2/3)(2{{,}}25)}}{{\\sqrt{{78/9}}\\cdot\\sqrt{{8{{,}}1875}}}} = \\frac{{6}}{{8{{,}}4237}} \\approx$ **{m26b_sims["B"]:.4f}** (chính xác ${m26b_sims["B"]:.5f}$).\n'
                     f'• Với **D** trên $I_{{CD}} = \\{{Z,W\\}}$: $s(C, D) = \\frac{{(5/3)(0) + (2/3)(1)}}{{\\sqrt{{29/9}}\\cdot\\sqrt{{1}}}} = \\frac{{2}}{{\\sqrt{{29}}}} \\approx$ **{m26b_sims["D"]:.4f}**.\n'
                     f'• Tập láng giềng $N$ gồm 2 người tương đồng dương lớn nhất đã đánh giá X là $N = \\{{{m26b_pos[0]},\\; {m26b_pos[1]}\\}}$:'
                 ),
                 'formula': (
-                    rf'\hat{{r}}_{{C,X}} = \frac{{10}}{{3}} + \frac{{{m26b_sims["A"]:.4f}\cdot(-1{{,}}25) + {m26b_sims["B"]:.4f}\cdot(-0{{,}}75)}}{{{m26b_sims["A"]:.4f} + {m26b_sims["B"]:.4f}}} '
-                    rf'= 3{{,}}3333 + \frac{{-1{{,}}7149}}{{1{{,}}6568}} \approx {m26b_pred:.4f} \approx {m26b_pred:.3f}'
+                    rf'\hat{{r}}_{{C,X}} = \frac{{10}}{{3}} + \frac{{{m26b_sims["A"]:.5f}\cdot(-1{{,}}25) + {m26b_sims["B"]:.5f}\cdot(-0{{,}}75)}}{{{m26b_sims["A"]:.5f} + {m26b_sims["B"]:.5f}}} '
+                    rf'= 3{{,}}33333 + \frac{{{m26b_num:.5f}}}{{{m26b_den:.5f}}} \approx {m26b_pred:.4f} \approx {m26b_pred:.3f}'
                 ),
             },
         ],
@@ -2287,7 +2365,7 @@ def build_ch2346_items():
         'steps': [
             {
                 'section': 'Chương trình Python hoàn chỉnh',
-                'lead': 'Dùng pandas và scikit-learn (TfidfVectorizer + cosine_similarity)',
+                'lead': 'Dùng `pandas` và `scikit-learn` (`TfidfVectorizer` + `cosine_similarity`)',
                 'text': 'Gộp các trường nội dung (thể loại, đạo diễn, diễn viên, mô tả), vector hóa bằng TF-IDF, tính ma trận tương đồng Cosine và gợi ý Top-K cho người dùng F (có xử lý cả trường hợp F mới chưa đánh giá).',
                 'blocks': [{
                     'type': 'code',
@@ -2358,8 +2436,8 @@ def build_ch2346_items():
                         'type': 'code',
                         'label': 'Kết quả chạy mẫu (Output)',
                         'content': (
-                            f"Do tuong dong voi A: {{'B': {sims62['B']:.4f}, 'C': {sims62['C']:.4f}, 'D': {sims62['D']:.4f}, 'E': {sims62['E']:.4f}}}\n"
-                            f"Top-2 lan can: {chosen62} -> Du doan r(A, Sach3) = {pred62:.4f}"
+                            f"Do tuong dong voi A: {{{', '.join(f'{k!r}: {round(sims62[k], 4)}' for k in ['B', 'C', 'D', 'E'])}}}\n"
+                            f"Top-2 lan can: {chosen62} -> Du doan r(A, Sach3) = {round(pred62, 4)}"
                         ),
                     },
                 ],
@@ -2408,8 +2486,8 @@ def build_ch2346_items():
                         'type': 'code',
                         'label': 'Kết quả chạy mẫu (Output)',
                         'content': (
-                            f"Du doan r(D, SP2) = {ipred_d_sp2:.4f} tu {ichosen_sp2}\n"
-                            f"Do tuong dong cua SP4: {{'SP1': {isims_sp4['SP1']:.4f}, 'SP2': {isims_sp4['SP2']:.4f}, 'SP3': {isims_sp4['SP3']:.4f}, 'SP5': {isims_sp4['SP5']:.4f}}}"
+                            f"Du doan r(D, SP2) = {round(ipred_d_sp2, 4)} tu {ichosen_sp2}\n"
+                            f"Do tuong dong cua SP4: {{{', '.join(f'{k!r}: {round(isims_sp4[k], 4)}' for k in ['SP1', 'SP2', 'SP3', 'SP5'])}}}"
                         ),
                     },
                 ],

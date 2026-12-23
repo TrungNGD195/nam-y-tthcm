@@ -14,7 +14,7 @@ Gợi ý dựa trên những người dùng có hành vi đánh giá tương t�
   3. Chọn $k$ người dùng lân cận tương đồng nhất đã đánh giá sản phẩm $i$ và dự đoán theo trung bình có trọng số (6.10): $\hat{r}_{u,i} = \bar{r}_u + \frac{\sum_{v \in N(u,i)} \operatorname{sim}(u,v)(r_{v,i} - \bar{r}_v)}{\sum_{v \in N(u,i)} |\operatorname{sim}(u,v)|}$.
 
 ## Câu (b) — Bước 1: Tính trung bình và chuẩn hóa Utility Matrix
-Tính r̄_u cho 5 người dùng A, B, C, D, E
+Tính $\bar{r}_u$ cho 5 người dùng A, B, C, D, E
 $\bar{r}_A = 3.50$, $\bar{r}_B = 4.00$, $\bar{r}_C = 4.00$, $\bar{r}_D = 3.50$, $\bar{r}_E = 4.00$.
 
 ## Câu (b) — Bước 2: Độ tương đồng với A & dự đoán Sách 3 từ 2 người gần nhất

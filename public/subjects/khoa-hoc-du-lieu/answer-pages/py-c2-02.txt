@@ -5,21 +5,30 @@ Cho dãy số liệu: 199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371. Vi�
 
 LỜI GIẢI:
 ## Chương trình Python và hình kết quả
-Tính tứ phân vị và vẽ biểu đồ hộp ngang với matplotlib
-Chương trình tính $Q_1=236, Q_2=278, Q_3=301, \mathrm{IQR}=65$, hai ngưỡng $[138{,}5;\; 398{,}5]$ và vẽ biểu đồ hộp xác nhận không có điểm ngoại lai.
+Tính tứ phân vị theo trung vị hai nửa (Tukey) và vẽ biểu đồ hộp ngang
+Chương trình tính theo đúng quy ước trung vị hai nửa dãy số (Tukey): $Q_1=236, Q_2=278, Q_3=301, \mathrm{IQR}=65$, hai ngưỡng $[138{,}5;\; 398{,}5]$ và vẽ biểu đồ hộp bằng `ax.bxp` xác nhận không có điểm ngoại lai. *(Lưu ý: Nếu dùng `np.percentile` mặc định nội suy tuyến tính trên mẫu lẻ $n=11$ thì $Q_1=252{,}5, Q_3=296{,}0$ và sẽ coi `371` là ngoại lai.)*
 import numpy as np
 import matplotlib.pyplot as plt
 
-data = [199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371]
-q1, q2, q3 = np.percentile(data, [25, 50, 75])
+data = sorted([199, 201, 236, 269, 271, 278, 283, 291, 301, 303, 371])
+n = len(data)
+q2 = float(np.median(data))
+q1 = float(np.median(data[:n // 2]))
+q3 = float(np.median(data[(n + 1) // 2:]))
 iqr = q3 - q1
 lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
 outliers = [x for x in data if x < lower or x > upper]
-print(f'Q1={q1}, Q2={q2}, Q3={q3}, IQR={iqr}')
-print(f'Khoang hop le: [{lower}, {upper}], Ngoai lai: {outliers}')
+non_out = [x for x in data if lower <= x <= upper]
+print(f'Q1={q1:g}, Q2={q2:g}, Q3={q3:g}, IQR={iqr:g}')
+print(f'Khoang hop le: [{lower:g}, {upper:g}], Ngoai lai: {outliers}')
 
-plt.boxplot(data, vert=False)
-plt.title('Bieu do hop day 11 so lieu')
-plt.xlabel('Gia tri')
-plt.grid(True, axis='x')
+fig, ax = plt.subplots()
+ax.bxp([{'med': q2, 'q1': q1, 'q3': q3,
+         'whislo': non_out[0], 'whishi': non_out[-1],
+         'fliers': outliers}], vert=False)
+ax.set_title('Bieu do hop day 11 so lieu')
+ax.set_xlabel('Gia tri')
+ax.grid(True, axis='x')
 plt.show()
+Q1=236, Q2=278, Q3=301, IQR=65
+Khoang hop le: [138.5, 398.5], Ngoai lai: []

@@ -30,5 +30,5 @@ cands = sorted([u for u in sims if not np.isnan(ratings.loc[u, 'Sach3'])], key=l
 pred = means['A'] + sum(sims[u] * normed.loc[u, 'Sach3'] for u in cands) / sum(abs(sims[u]) for u in cands)
 print('Do tuong dong voi A:', {k: round(v, 4) for k, v in sims.items()})
 print('Top-2 lan can:', cands, '-> Du doan r(A, Sach3) =', round(pred, 4))
-Do tuong dong voi A: {'B': 0.9487, 'C': -0.1581, 'D': -0.6500, 'E': -0.9487}
+Do tuong dong voi A: {'B': 0.9487, 'C': -0.1581, 'D': -0.65, 'E': -0.9487}
 Top-2 lan can: ['B', 'C'] -> Du doan r(A, Sach3) = 3.6429

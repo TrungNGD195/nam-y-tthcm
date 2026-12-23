@@ -15,11 +15,11 @@ Giảm chiều dữ liệu bằng phép chiếu trực giao giữ lại phương
   4. Chọn $K$ vector riêng ứng với $K$ trị riêng lớn nhất lập ma trận chiếu $U_K$, chiếu dữ liệu: $Z = U_K^T \hat{X}$.
 
 ## Câu (b) — Tính trung bình, phương sai mẫu và khoảng 3s
-Với n = 22 quan sát, tổng ∑xᵢ = 1168
-• Trung bình mẫu: $\bar{x} = \frac{1168}{22} \approx 56.2727$.
+Với n = 22 quan sát, tổng ∑xᵢ = 1238
+• Trung bình mẫu: $\bar{x} = \frac{1238}{22} \approx 56.2727$.
 • Phương sai mẫu hiệu chỉnh: $s^2 = \frac{1}{21}\sum (x_i - \bar{x})^2 \approx 2306.3983 \Rightarrow s \approx 48.0250$.
-Công thức: (\bar{x} - 3s;\; \bar{x} + 3s) = (-87.8022;\; 200.3477)
+Công thức: (\bar{x} - 3s;\; \bar{x} + 3s) = (56.2727 - 3\cdot 48.0250;\; 56.2727 + 3\cdot 48.0250) = (-87.8022;\; 200.3477)
 
 ## Câu (b) — Kết luận ngoại lai
-So sánh min = 1 và max = 163 với khoảng (-88,52; 194,70)
+So sánh min = 1 và max = 163 với khoảng (-87,80; 200,35)
 Tất cả 22 giá trị từ `1` đến `163` đều nằm gọn trong khoảng $(-87.80;\; 200.35)$ nên **dãy dữ liệu không có giá trị ngoại lai** theo quy tắc $3s$.

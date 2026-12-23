@@ -3,7 +3,7 @@ Bài 6.9: Lọc cộng tác User-User CF dự đoán C cho sản phẩm X (Đề
 ĐỀ BÀI:
 a) Nêu ý tưởng lọc cộng tác dựa trên người dùng.
 b) Cho ma trận Utility Matrix (rating từ 1 đến 5; "–" là chưa đánh giá). Tính trung bình của tất cả người dùng và độ tương đồng của C với ba người còn lại. Dự đoán rating của C cho sản phẩm X.
-Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá I_uv sau khi trừ trung bình người dùng r̄_u (trung bình mọi rating hiện có của u; không gán rating thiếu bằng 0). Với sản phẩm đích t, tập láng giềng N gồm tối đa 2 người đã đánh giá t có độ tương đồng dương lớn nhất.
+Quy ước trên đề: Dùng độ tương đồng cosine trên các mục cùng được đánh giá $I_{uv}$ sau khi trừ trung bình người dùng $\bar{r}_u$ (trung bình mọi rating hiện có của $u$; không gán rating thiếu bằng 0). Với sản phẩm đích $t$, tập láng giềng $N$ gồm tối đa 2 người đã đánh giá $t$ có độ tương đồng dương lớn nhất.
 
 LỜI GIẢI:
 ## Câu (a) — Ý tưởng lọc cộng tác dựa trên người dùng (User-User CF)
@@ -14,15 +14,15 @@ Gợi ý dựa trên những người dùng có hành vi đánh giá tương t�
   2. Đo độ tương đồng $s(u, v)$ giữa người dùng mục tiêu $u$ và từng người dùng khác $v$ bằng cosine trên tập mục cùng đánh giá $I_{uv}$ sau khi trừ trung bình $\bar{r}_u, \bar{r}_v$.
   3. Chọn tập láng giềng $N$ gồm các người dùng tương đồng dương cao nhất đã đánh giá sản phẩm đích $t$, rồi dự đoán bằng trung bình có trọng số độ lệch cộng lại $\bar{r}_u$.
 
-## Câu (b) — Bước 1: Tính trung bình r̄_u và độ lệch trên các mục hiện có
-r̄_A = 3,25; r̄_B = 2,75; r̄_C = 10/3 ≈ 3,3333; r̄_D = 3,0
+## Câu (b) — Bước 1: Tính trung bình $\bar{r}_u$ và độ lệch trên các mục hiện có
+$\bar{r}_A = 3{,}25$; $\bar{r}_B = 2{,}75$; $\bar{r}_C = 10/3 \approx 3{,}3333$; $\bar{r}_D = 3{,}0$
 • $\bar{r}_A = \frac{2+2+5+4}{4} = 3{,}25$; $\bar{r}_B = \frac{2+1+3+5}{4} = 2{,}75$; $\bar{r}_C = \frac{1+5+4}{3} = \frac{10}{3} \approx 3{,}3333$; $\bar{r}_D = \frac{2+3+4}{3} = 3{,}0$.
 • Chú ý tập mục chung khác nhau giữa các cặp: $I_{CA} = I_{CB} = \{Y, Z, W\}$, riêng với D chỉ có $I_{CD} = \{Z, W\}$ (không điền 0 cho ô khuyết Y của D).
 
 ## Câu (b) — Bước 2: Độ tương đồng của C với A, B, D & dự đoán rating C cho X
 Cả 3 người A, B, D đều có độ tương đồng dương; chọn 2 người lớn nhất là A và B
-• Với **A** trên $I_{CA} = \{Y,Z,W\}$: $s(C, A) = \frac{(-7/3)(-1{,}25) + (5/3)(1{,}75) + (2/3)(0{,}75)}{\sqrt{78/9}\cdot\sqrt{5{,}1875}} = \frac{6{,}3333}{6{,}7051} \approx$ **0.9446**.
-• Với **B** trên $I_{CB} = \{Y,Z,W\}$: $s(C, B) = \frac{(-7/3)(-1{,}75) + (5/3)(0{,}25) + (2/3)(2{,}25)}{\sqrt{78/9}\cdot\sqrt{8{,}1875}} = \frac{6}{8{,}4237} \approx$ **0.7123**.
+• Với **A** trên $I_{CA} = \{Y,Z,W\}$: $s(C, A) = \frac{(-7/3)(-1{,}25) + (5/3)(1{,}75) + (2/3)(0{,}75)}{\sqrt{78/9}\cdot\sqrt{5{,}1875}} = \frac{6{,}3333}{6{,}7051} \approx$ **0.9446** (chính xác $0.94455$).
+• Với **B** trên $I_{CB} = \{Y,Z,W\}$: $s(C, B) = \frac{(-7/3)(-1{,}75) + (5/3)(0{,}25) + (2/3)(2{,}25)}{\sqrt{78/9}\cdot\sqrt{8{,}1875}} = \frac{6}{8{,}4237} \approx$ **0.7123** (chính xác $0.71228$).
 • Với **D** trên $I_{CD} = \{Z,W\}$: $s(C, D) = \frac{(5/3)(0) + (2/3)(1)}{\sqrt{29/9}\cdot\sqrt{1}} = \frac{2}{\sqrt{29}} \approx$ **0.3714**.
 • Tập láng giềng $N$ gồm 2 người tương đồng dương lớn nhất đã đánh giá X là $N = \{A,\; B\}$:
-Công thức: \hat{r}_{C,X} = \frac{10}{3} + \frac{0.9446\cdot(-1{,}25) + 0.7123\cdot(-0{,}75)}{0.9446 + 0.7123} = 3{,}3333 + \frac{-1{,}7149}{1{,}6568} \approx 2.2983 \approx 2.298
+Công thức: \hat{r}_{C,X} = \frac{10}{3} + \frac{0.94455\cdot(-1{,}25) + 0.71228\cdot(-0{,}75)}{0.94455 + 0.71228} = 3{,}33333 + \frac{-1.71490}{1.65683} \approx 2.2983 \approx 2.298

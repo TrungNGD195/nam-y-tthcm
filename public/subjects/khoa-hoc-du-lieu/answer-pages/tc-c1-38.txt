@@ -1,24 +1,24 @@
 Bài 1.38: Kiểm định hai mẫu độc lập so sánh trung bình cơ sở A và B (Đề 2 năm 2026–2027)
 
 ĐỀ BÀI:
-Hai mẫu ngẫu nhiên độc lập của hai cơ sở A và B cho kết quả: A có n = 50, trung bình mẫu = 34,2; B có n = 50, trung bình mẫu = 36,8. Biết độ lệch chuẩn tổng thể tương ứng σ_A = 5 và σ_B = 6.
-Ở mức ý nghĩa α = 0,05, hãy kiểm định xem trung bình tổng thể của hai cơ sở có khác nhau hay không. Nêu giả thuyết, tính thống kê kiểm định, miền bác bỏ và kết luận. Giả sử hai mẫu độc lập và phép xấp xỉ chuẩn là phù hợp.
-Cho biết: z_{0,025} = 1,96. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)
+Hai mẫu ngẫu nhiên độc lập của hai cơ sở A và B cho kết quả: A có n = 50, trung bình mẫu = 34,2; B có n = 50, trung bình mẫu = 36,8. Biết độ lệch chuẩn tổng thể tương ứng $\sigma_A = 5$ và $\sigma_B = 6$.
+Ở mức ý nghĩa $\alpha = 0{,}05$, hãy kiểm định xem trung bình tổng thể của hai cơ sở có khác nhau hay không. Nêu giả thuyết, tính thống kê kiểm định, miền bác bỏ và kết luận. Giả sử hai mẫu độc lập và phép xấp xỉ chuẩn là phù hợp.
+Cho biết: $z_{0{,}025} = 1{,}96$. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)
 
 LỜI GIẢI:
 ## Bước 1 — Thiết lập cặp giả thuyết thống kê
-Kiểm định hai phía so sánh hai kỳ vọng μ_A và μ_B
+Kiểm định hai phía so sánh hai kỳ vọng $\mu_A$ và $\mu_B$
 Gọi $\mu_A, \mu_B$ lần lượt là giá trị trung bình tổng thể của hai cơ sở A và B.
 • Giả thuyết không: $H_0: \mu_A = \mu_B$ (hay $\mu_A - \mu_B = 0$).
 • Đối thuyết: $H_1: \mu_A \ne \mu_B$ (kiểm định hai phía).
 
 ## Bước 2 — Tính thống kê kiểm định Z và miền bác bỏ
-Hai mẫu độc lập đã biết σ_A = 5, σ_B = 6 (n_A = n_B = 50) → dùng tiêu chuẩn Z
+Hai mẫu độc lập đã biết $\sigma_A = 5, \sigma_B = 6$ ($n_A = n_B = 50$) → dùng tiêu chuẩn Z
 • Sai số chuẩn hiệu hai trung bình: $\mathrm{SE} = \sqrt{\frac{5^2}{50} + \frac{6^2}{50}} = \sqrt{0{,}5 + 0{,}72} = \sqrt{1{,}22} \approx 1.1045$.
 • Với $\alpha = 0{,}05$, kiểm định hai phía có giá trị tới hạn $z_{\alpha/2} = z_{0{,}025} = 1{,}96$, miền bác bỏ:
   $W_\alpha = (-\infty;\; -1{,}96) \cup (1{,}96;\; +\infty)$ (bác bỏ $H_0$ nếu $|z_{\text{qs}}| > 1{,}96$).
 Công thức: z_{\text{qs}} = \frac{\bar{x}_A - \bar{x}_B}{\sqrt{\dfrac{\sigma_A^2}{n_A} + \dfrac{\sigma_B^2}{n_B}}} = \frac{34{,}2 - 36{,}8}{\sqrt{1{,}22}} = \frac{-2{,}6}{1.1045} \approx -2.3539 \approx -2.354
 
 ## Bước 3 — Kết luận
-So sánh |z_qs| = 2.354 với 1,96
+So sánh $|z_{\text{qs}}| = 2.354$ với $1{,}96$
 Vì $z_{\text{qs}} \approx -2.354 \in W_\alpha$ ($|-2.354| > 1{,}96$), ta **bác bỏ $H_0$ và chấp nhận $H_1$**. Ở mức ý nghĩa $\alpha = 0{,}05$, có đủ cơ sở thống kê để kết luận trung bình tổng thể của hai cơ sở A và B là **khác nhau**.

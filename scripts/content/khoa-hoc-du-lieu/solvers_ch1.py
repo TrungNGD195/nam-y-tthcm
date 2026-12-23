@@ -1,6 +1,7 @@
 import math
 import os
 import numpy as np
+from scipy import stats as sp_stats
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -159,9 +160,9 @@ def build_ch1_items():
                 'section': 'Tính tích BA (cỡ 3×3)',
                 'lead': 'Nhân từng hàng của B với từng cột của A',
                 'text': (
-                    '• Hàng 1: $(1\\cdot 1 + (-2)\\cdot 2,\; 1\\cdot 1 + (-2)(-1),\; 1\\cdot 3 + (-2)(-2)) = (-3,\; 3,\; 7)$.\n'
-                    '• Hàng 2: $((-2)\\cdot 1 + 1\\cdot 2,\; (-2)\\cdot 1 + 1(-1),\; (-2)\\cdot 3 + 1(-2)) = (0,\; -3,\; -8)$.\n'
-                    '• Hàng 3: $(1\\cdot 1 + 2\\cdot 2,\; 1\\cdot 1 + 2(-1),\; 1\\cdot 3 + 2(-2)) = (5,\; -1,\; -1)$.'
+                    '• Hàng 1: $(1\\cdot 1 + (-2)\\cdot 2,\\; 1\\cdot 1 + (-2)(-1),\\; 1\\cdot 3 + (-2)(-2)) = (-3,\\; 3,\\; 7)$.\n'
+                    '• Hàng 2: $((-2)\\cdot 1 + 1\\cdot 2,\\; (-2)\\cdot 1 + 1(-1),\\; (-2)\\cdot 3 + 1(-2)) = (0,\\; -3,\\; -8)$.\n'
+                    '• Hàng 3: $(1\\cdot 1 + 2\\cdot 2,\\; 1\\cdot 1 + 2(-1),\\; 1\\cdot 3 + 2(-2)) = (5,\\; -1,\\; -1)$.'
                 ),
                 'formula': rf'BA = {mat_tex(BA)}',
             },
@@ -437,7 +438,8 @@ def build_ch1_items():
 
     # 1.13: Pin laptop N(260, 50^2) (Trùng Bài tập 1.14 GT — bản tính toán a, b)
     p_gt_240 = 1.0 - norm_cdf((240 - 260) / 50)
-    t_min_95 = 260 - 1.6448536 * 50
+    z_95_exact = float(sp_stats.norm.ppf(0.95))
+    t_min_95 = 260 - z_95_exact * 50
     theory_calc.append({
         'key': 'ch1_battery_pin',
         'chapter': 1,
@@ -459,8 +461,8 @@ def build_ch1_items():
             {
                 'section': 'Câu (b) — Thời gian tối thiểu để xác suất đạt 95%',
                 'lead': 'Tìm t₀ sao cho P(X ≥ t₀) = 0,95',
-                'text': 'Ta cần $P(X < t_0) = 0{,}05 \\Rightarrow z_0 = -z_{0{,}95} \\approx -1{,}645$.',
-                'formula': rf'\frac{{t_0 - 260}}{{50}} = -1{{,}}645 \;\Rightarrow\; t_0 = 260 - 1{{,}}645 \times 50 \approx {t_min_95:.2f}\text{{ phút}}',
+                'text': 'Ta cần $P(X < t_0) = 0{,}05 \\Rightarrow z_0 = -z_{0{,}95} \\approx -1{,}6449$ (nếu làm tròn $z_0 = -1{,}645$ thì $t_0 = 177{,}75$ phút).',
+                'formula': rf'\frac{{t_0 - 260}}{{50}} = -1{{,}}6449 \;\Rightarrow\; t_0 = 260 - 1{{,}}6449 \times 50 \approx {t_min_95:.2f}\text{{ phút}}',
             },
         ],
     })
@@ -468,7 +470,7 @@ def build_ch1_items():
     # 1.14: Ước lượng KTC 1 (22 cây)
     trees22 = np.array([11,12,12.5,13,13,15.5,16,17,22,23,25,26,27,28,28,29,30,32,33,33,34,34], dtype=float)
     m22, s22 = float(trees22.mean()), float(trees22.std(ddof=1))
-    t21 = 2.0796
+    t21 = float(sp_stats.t.ppf(0.975, len(trees22) - 1))
     e22 = t21 * s22 / math.sqrt(len(trees22))
     theory_calc.append({
         'key': 'ch1_ci_22trees',
@@ -485,9 +487,9 @@ def build_ch1_items():
             },
             {
                 'section': 'Bước 2 — Tính khoảng tin cậy 95% theo phân phối Student',
-                'lead': 'Vì chưa biết σ và n = 22 < 30, dùng t(0,025; 21) ≈ 2,080',
-                'text': f'Bán kính khoảng tin cậy $\\varepsilon = t_{{0{{,}}025; 21}} \\cdot \\frac{{s}}{{\\sqrt{{22}}}} \\approx {e22:.4f}$.',
-                'formula': rf'\mu \in ({m22 - e22:.4f};\; {m22 + e22:.4f})',
+                'lead': f'Vì chưa biết σ và n = 22 < 30, dùng t(0,025; 21) ≈ {t21:.4f}'.replace('.', ','),
+                'text': f'Bán kính khoảng tin cậy $\\varepsilon = t_{{0{{,}}025; 21}} \\cdot \\frac{{s}}{{\\sqrt{{22}}}} = {t21:.4f} \\cdot \\frac{{{s22:.4f}}}{{\\sqrt{{22}}}} \\approx {e22:.4f}$.',
+                'formula': rf'\mu \in ({m22:.4f} - {e22:.4f};\; {m22:.4f} + {e22:.4f}) = ({m22 - e22:.4f};\; {m22 + e22:.4f})',
             },
         ],
     })
@@ -823,7 +825,8 @@ def build_ch1_items():
     })
 
     # 1.31 (BT 1.17 GT): n=25, x̄=15, s=3, KTC 95%
-    e117 = 2.0639 * 3 / math.sqrt(25)
+    t24 = float(sp_stats.t.ppf(0.975, 24))
+    e117 = t24 * 3 / math.sqrt(25)
     theory_calc.append({
         'key': 'ch1_gt_1_17',
         'chapter': 1,
@@ -834,9 +837,9 @@ def build_ch1_items():
         'steps': [
             {
                 'section': 'Áp dụng phân phối Student với df = n - 1 = 24',
-                'lead': 'Tra bảng t(0,025; 24) ≈ 2,064',
-                'text': f'Vì chưa biết $\\sigma$ và $n = 25 < 30$, dùng $t_{{0{{,}}025; 24}} \\approx 2{{,}}064$.',
-                'formula': rf'\varepsilon = 2{{,}}064 \cdot \frac{{3}}{{\sqrt{{25}}}} \approx {e117:.4f} \;\Rightarrow\; \mu \in ({15 - e117:.4f};\; {15 + e117:.4f})',
+                'lead': 'Tra bảng t(0,025; 24) ≈ 2,0639',
+                'text': f'Vì chưa biết $\\sigma$ và $n = 25 < 30$, dùng $t_{{0{{,}}025; 24}} \\approx {t24:.4f}$ (nếu làm tròn $2{{,}}064$ thì $\\varepsilon = 1{{,}}2384$).',
+                'formula': rf'\varepsilon = {t24:.4f} \cdot \frac{{3}}{{\sqrt{{25}}}} \approx {e117:.4f} \;\Rightarrow\; \mu \in ({15 - e117:.4f};\; {15 + e117:.4f})',
             },
         ],
     })
@@ -888,7 +891,8 @@ def build_ch1_items():
     # 1.34 (BT 1.20 GT): Hạt giống 21.5 tạ/ha, 16 vườn
     seeds = np.array([19.2,18.7,22.4,20.3,16.8,25.1,17.0,15.8,21.0,18.6,23.7,24.1,23.4,19.8,21.7,18.9], dtype=float)
     m_s, s_s = float(seeds.mean()), float(seeds.std(ddof=1))
-    t_s = (m_s - 21.5) / (s_s / math.sqrt(len(seeds)))
+    t_s, p_s = sp_stats.ttest_1samp(seeds, popmean=21.5)
+    t_s, p_s = float(t_s), float(p_s)
     theory_calc.append({
         'key': 'ch1_gt_1_20',
         'chapter': 1,
@@ -901,13 +905,13 @@ def build_ch1_items():
                 'section': 'Bước 1 — Tính trung bình và độ lệch chuẩn mẫu',
                 'lead': 'Với n = 16 vườn thí nghiệm',
                 'text': f'Tổng $\\sum x_i = {seeds.sum():.1f}$.',
-                'formula': rf'\bar{{x}} = {m_s:.4f}, \qquad s = \sqrt{{\frac{{1}}{{15}}\sum (x_i - \bar{{x}})^2}} \approx {s_s:.4f}',
+                'formula': rf'\bar{{x}} = \frac{{{seeds.sum():.1f}}}{{16}} = {m_s:.5f}, \qquad s = \sqrt{{\frac{{1}}{{15}}\sum (x_i - \bar{{x}})^2}} \approx {s_s:.4f}',
             },
             {
                 'section': 'Bước 2 — Tính thống kê t và kết luận',
                 'lead': 'H₀: μ = 21,5; H₁: μ ≠ 21,5 với t(0,025; 15) ≈ 2,131',
                 'text': f'Vì $|t| = {abs(t_s):.4f} < 2{{,}}131$ nên **chưa bác bỏ $H_0$**. Với mức ý nghĩa 5%, tuyên bố của công ty hạt giống là chấp nhận được.',
-                'formula': rf't = \frac{{{m_s:.4f} - 21{{,}}5}}{{{s_s:.4f} / \sqrt{{16}}}} \approx {t_s:.4f}',
+                'formula': rf't = \frac{{{m_s:.5f} - 21{{,}}5}}{{{s_s:.4f} / \sqrt{{16}}}} \approx {t_s:.4f}',
             },
         ],
     })
@@ -1005,25 +1009,25 @@ def build_ch1_items():
             'Khảo sát ngẫu nhiên 360 khách hàng cho thấy có 128 người ưa chuộng một sản phẩm mới. Với mức tin cậy 95%, hãy:\n'
             'a) Xây dựng khoảng tin cậy cho tỷ lệ khách hàng ưa chuộng sản phẩm.\n'
             'b) Xác định cỡ mẫu tối thiểu (tổng số khách cần khảo sát) để sai số không vượt quá 0,035, sử dụng tỷ lệ mẫu đã có làm ước lượng ban đầu.\n'
-            'Cho biết: z_{0,025} = 1,96. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)'
+            'Cho biết: $z_{0{,}025} = 1{,}96$. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)'
         ),
         'keywords': ['Khoảng tin cậy tỷ lệ', 'z₀.₀₂₅ = 1,96', 'Cỡ mẫu tối thiểu'],
         'steps': [
             {
                 'section': 'Câu (a) — Xây dựng khoảng tin cậy 95% cho tỷ lệ p',
-                'lead': 'Tỷ lệ mẫu f = 128/360 ≈ 0,3556; mẫu lớn (nf = 128 ≥ 10, n(1−f) = 232 ≥ 10)',
+                'lead': 'Tỷ lệ mẫu f = 128/360 ≈ 0,35556; mẫu lớn (nf = 128 ≥ 10, n(1−f) = 232 ≥ 10)',
                 'text': (
-                    f'• Tỷ lệ mẫu: $f = \\hat{{p}} = \\frac{{128}}{{360}} = \\frac{{16}}{{45}} \\approx {p360:.4f}$.\n'
+                    f'• Tỷ lệ mẫu: $f = \\hat{{p}} = \\frac{{128}}{{360}} = \\frac{{16}}{{45}} \\approx {p360:.5f}$.\n'
                     f'• Độ tin cậy $1 - \\alpha = 0{{,}}95 \\Rightarrow \\alpha = 0{{,}}05 \\Rightarrow z_{{0{{,}}025}} = 1{{,}}96$.\n'
-                    f'• Sai số chuẩn: $\\mathrm{{SE}} = \\sqrt{{\\frac{{f(1-f)}}{{n}}}} = \\sqrt{{\\frac{{{p360:.4f}\\cdot {1-p360:.4f}}}{{360}}}} \\approx {se360:.6f}$.\n'
-                    f'• Độ chính xác (biên sai số): $\\varepsilon = z_{{0{{,}}025}}\\cdot\\mathrm{{SE}} = 1{{,}}96 \\cdot {se360:.6f} \\approx {eps360:.4f}$.\n'
+                    f'• Sai số chuẩn: $\\mathrm{{SE}} = \\sqrt{{\\frac{{f(1-f)}}{{n}}}} = \\sqrt{{\\frac{{(16/45)(29/45)}}{{360}}}} \\approx {se360:.6f}$.\n'
+                    f'• Độ chính xác (biên sai số): $\\varepsilon = z_{{0{{,}}025}}\\cdot\\mathrm{{SE}} = 1{{,}}96 \\cdot {se360:.6f} \\approx {eps360:.5f}$.\n'
                     f'• Khoảng tin cậy 95%: $({ci360_lo:.4f};\\; {ci360_hi:.4f}) \\approx$ **({ci360_lo:.3f}; {ci360_hi:.3f})** (từ $30{{,}}6\\%$ đến $40{{,}}5\\%$).'
                 ),
-                'formula': rf'\left(f - \varepsilon;\; f + \varepsilon\right) = \left({p360:.4f} - {eps360:.4f};\; {p360:.4f} + {eps360:.4f}\right) \approx ({ci360_lo:.3f};\; {ci360_hi:.3f})',
+                'formula': rf'\left(f - \varepsilon;\; f + \varepsilon\right) = \left({p360:.5f} - {eps360:.5f};\; {p360:.5f} + {eps360:.5f}\right) = ({ci360_lo:.4f};\; {ci360_hi:.4f}) \approx ({ci360_lo:.3f};\; {ci360_hi:.3f})',
             },
             {
                 'section': 'Câu (b) — Cỡ mẫu tối thiểu để sai số không vượt quá 0,035',
-                'lead': 'Giải bất phương trình z₀.₀₂₅ · √(f(1−f)/n) ≤ 0,035',
+                'lead': 'Giải bất phương trình $z_{0{,}025}\\cdot\\sqrt{f(1-f)/n} \\le 0{,}035$',
                 'text': f'Vì cỡ mẫu là số nguyên nên làm tròn lên: cần khảo sát tối thiểu **{nmin_360} khách hàng**.',
                 'formula': rf'n \ge \left(\frac{{z_{{0{{,}}025}}}}{{\varepsilon_0}}\right)^2 f(1-f) = \left(\frac{{1{{,}}96}}{{0{{,}}035}}\right)^2 \cdot \frac{{16}}{{45}} \cdot \frac{{29}}{{45}} = 3136 \cdot 0{{,}}229136 \approx {nmin_360_raw:.4f} \;\Rightarrow\; n_{{\min}} = {nmin_360}',
             },
@@ -1039,16 +1043,16 @@ def build_ch1_items():
         'title': 'Kiểm định hai mẫu độc lập so sánh trung bình cơ sở A và B (Đề 2 năm 2026–2027)',
         'prompt': (
             'Hai mẫu ngẫu nhiên độc lập của hai cơ sở A và B cho kết quả: A có n = 50, trung bình mẫu = 34,2; B có n = 50, trung bình mẫu = 36,8. '
-            'Biết độ lệch chuẩn tổng thể tương ứng σ_A = 5 và σ_B = 6.\n'
-            'Ở mức ý nghĩa α = 0,05, hãy kiểm định xem trung bình tổng thể của hai cơ sở có khác nhau hay không. '
+            'Biết độ lệch chuẩn tổng thể tương ứng $\\sigma_A = 5$ và $\\sigma_B = 6$.\n'
+            'Ở mức ý nghĩa $\\alpha = 0{,}05$, hãy kiểm định xem trung bình tổng thể của hai cơ sở có khác nhau hay không. '
             'Nêu giả thuyết, tính thống kê kiểm định, miền bác bỏ và kết luận. Giả sử hai mẫu độc lập và phép xấp xỉ chuẩn là phù hợp.\n'
-            'Cho biết: z_{0,025} = 1,96. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)'
+            'Cho biết: $z_{0{,}025} = 1{,}96$. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)'
         ),
         'keywords': ['Kiểm định 2 mẫu độc lập', 'Biết σ₁, σ₂', 'Kiểm định Z hai phía', 'Miền bác bỏ'],
         'steps': [
             {
                 'section': 'Bước 1 — Thiết lập cặp giả thuyết thống kê',
-                'lead': 'Kiểm định hai phía so sánh hai kỳ vọng μ_A và μ_B',
+                'lead': 'Kiểm định hai phía so sánh hai kỳ vọng $\\mu_A$ và $\\mu_B$',
                 'text': (
                     'Gọi $\\mu_A, \\mu_B$ lần lượt là giá trị trung bình tổng thể của hai cơ sở A và B.\n'
                     '• Giả thuyết không: $H_0: \\mu_A = \\mu_B$ (hay $\\mu_A - \\mu_B = 0$).\n'
@@ -1057,7 +1061,7 @@ def build_ch1_items():
             },
             {
                 'section': 'Bước 2 — Tính thống kê kiểm định Z và miền bác bỏ',
-                'lead': 'Hai mẫu độc lập đã biết σ_A = 5, σ_B = 6 (n_A = n_B = 50) → dùng tiêu chuẩn Z',
+                'lead': 'Hai mẫu độc lập đã biết $\\sigma_A = 5, \\sigma_B = 6$ ($n_A = n_B = 50$) → dùng tiêu chuẩn Z',
                 'text': (
                     f'• Sai số chuẩn hiệu hai trung bình: $\\mathrm{{SE}} = \\sqrt{{\\frac{{5^2}}{{50}} + \\frac{{6^2}}{{50}}}} = \\sqrt{{0{{,}}5 + 0{{,}}72}} = \\sqrt{{1{{,}}22}} \\approx {se_ab2:.4f}$.\n'
                     f'• Với $\\alpha = 0{{,}}05$, kiểm định hai phía có giá trị tới hạn $z_{{\\alpha/2}} = z_{{0{{,}}025}} = 1{{,}}96$, miền bác bỏ:\n'
@@ -1067,7 +1071,7 @@ def build_ch1_items():
             },
             {
                 'section': 'Bước 3 — Kết luận',
-                'lead': f'So sánh |z_qs| = {abs(z_ab2):.3f} với 1,96',
+                'lead': f'So sánh $|z_{{\\text{{qs}}}}| = {abs(z_ab2):.3f}$ với $1{{,}}96$',
                 'text': f'Vì $z_{{\\text{{qs}}}} \\approx {z_ab2:.3f} \\in W_\\alpha$ ($|{z_ab2:.3f}| > 1{{,}}96$), ta **bác bỏ $H_0$ và chấp nhận $H_1$**. Ở mức ý nghĩa $\\alpha = 0{{,}}05$, có đủ cơ sở thống kê để kết luận trung bình tổng thể của hai cơ sở A và B là **khác nhau**.',
             },
         ],
@@ -1251,6 +1255,10 @@ def build_ch1_items():
     })
 
     # 6 bài Python kiểm nghiệm KTC & Kiểm định (BT 1.16 -> 1.21 GT)
+    ci116_lo, ci116_hi = sp_stats.norm.interval(0.95, loc=8900, scale=500 / math.sqrt(15))
+    ci117_lo, ci117_hi = sp_stats.t.interval(0.95, df=24, loc=15, scale=3 / math.sqrt(25))
+    ci118z_lo, ci118z_hi = sp_stats.norm.interval(0.95, loc=8900, scale=500 / math.sqrt(100))
+    ci118t_lo, ci118t_hi = sp_stats.t.interval(0.95, df=99, loc=8900, scale=500 / math.sqrt(100))
     py_stats_specs = [
         (
             'py_ch1_ci_116',
@@ -1265,7 +1273,7 @@ def build_ch1_items():
                 "low, high = norm.interval(0.95, loc=x_bar, scale=se)\n"
                 "print(f'KTC 95% (z): ({low:.2f}, {high:.2f}) gio')"
             ),
-            f'KTC 95% (z): ({8900 - e116:.2f}, {8900 + e116:.2f}) gio',
+            f'KTC 95% (z): ({ci116_lo:.2f}, {ci116_hi:.2f}) gio',
         ),
         (
             'py_ch1_ci_117',
@@ -1280,7 +1288,7 @@ def build_ch1_items():
                 "low, high = t.interval(0.95, df=n-1, loc=x_bar, scale=se)\n"
                 "print(f'KTC 95% (t, df={n-1}): ({low:.4f}, {high:.4f})')"
             ),
-            f'KTC 95% (t, df=24): ({15 - e117:.4f}, {15 + e117:.4f})',
+            f'KTC 95% (t, df=24): ({ci117_lo:.4f}, {ci117_hi:.4f})',
         ),
         (
             'py_ch1_ci_118',
@@ -1292,10 +1300,12 @@ def build_ch1_items():
                 "from scipy.stats import norm, t\n\n"
                 "x_bar, s, n = 8900, 500, 100\n"
                 "se = s / math.sqrt(n)\n"
-                "print('KTC 95% (z):', tuple(round(v, 2) for v in norm.interval(0.95, loc=x_bar, scale=se)))\n"
-                "print('KTC 95% (t):', tuple(round(v, 2) for v in t.interval(0.95, df=n-1, loc=x_bar, scale=se)))"
+                "lo_z, hi_z = norm.interval(0.95, loc=x_bar, scale=se)\n"
+                "lo_t, hi_t = t.interval(0.95, df=n-1, loc=x_bar, scale=se)\n"
+                "print(f'KTC 95% (z): ({lo_z:.2f}, {hi_z:.2f})')\n"
+                "print(f'KTC 95% (t): ({lo_t:.2f}, {hi_t:.2f})')"
             ),
-            f'KTC 95% (z): ({8900 - e118:.2f}, {8900 + e118:.2f})\nKTC 95% (t): (8800.79, 8999.21)',
+            f'KTC 95% (z): ({ci118z_lo:.2f}, {ci118z_hi:.2f})\nKTC 95% (t): ({ci118t_lo:.2f}, {ci118t_hi:.2f})',
         ),
         (
             'py_ch1_ht_119',
@@ -1317,7 +1327,7 @@ def build_ch1_items():
         (
             'py_ch1_ht_120',
             'Kiểm nghiệm Python: Kiểm định t một mẫu cho 16 vườn hạt giống',
-            'Viết chương trình Python dùng scipy.stats.ttest_1samp kiểm định năng suất trung bình 16 vườn thí nghiệm so với μ₀ = 21,5 tạ/ha (α = 5%).',
+            'Viết chương trình Python dùng `scipy.stats.ttest_1samp` kiểm định năng suất trung bình 16 vườn thí nghiệm so với μ₀ = 21,5 tạ/ha (α = 5%).',
             ['scipy.stats.ttest_1samp', 'Kiểm định hai phía'],
             (
                 "from scipy.stats import ttest_1samp\n\n"
@@ -1327,7 +1337,7 @@ def build_ch1_items():
                 "print(f't = {t_stat:.4f}, p-value = {p_val:.4f}')\n"
                 "print('Bac bo H0' if p_val < 0.05 else 'Chua du co so bac bo H0')"
             ),
-            f't = {t_s:.4f}, p-value = 0.1458\nChua du co so bac bo H0',
+            f't = {t_s:.4f}, p-value = {p_s:.4f}\nChua du co so bac bo H0',
         ),
         (
             'py_ch1_ht_121',

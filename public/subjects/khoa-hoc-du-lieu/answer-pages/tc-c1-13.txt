@@ -13,5 +13,5 @@ Công thức: P(X > 240) = P(Z > -0{,}4) = \Phi(0{,}4) \approx 0.6554 \;(\approx
 
 ## Câu (b) — Thời gian tối thiểu để xác suất đạt 95%
 Tìm t₀ sao cho P(X ≥ t₀) = 0,95
-Ta cần $P(X < t_0) = 0{,}05 \Rightarrow z_0 = -z_{0{,}95} \approx -1{,}645$.
-Công thức: \frac{t_0 - 260}{50} = -1{,}645 \;\Rightarrow\; t_0 = 260 - 1{,}645 \times 50 \approx 177.76\text{ phút}
+Ta cần $P(X < t_0) = 0{,}05 \Rightarrow z_0 = -z_{0{,}95} \approx -1{,}6449$ (nếu làm tròn $z_0 = -1{,}645$ thì $t_0 = 177{,}75$ phút).
+Công thức: \frac{t_0 - 260}{50} = -1{,}6449 \;\Rightarrow\; t_0 = 260 - 1{,}6449 \times 50 \approx 177.76\text{ phút}

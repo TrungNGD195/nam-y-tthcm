@@ -12,9 +12,6 @@ Chuẩn hóa theo trung bình người dùng & dùng Top-2 lân cận (B và C)
 • Dự đoán cho Người A với Sách 3 (dùng $k=2$ lân cận gần nhất B, C): $\hat{r}_{A,\text{Sách 3}} \approx 3.6429$.
 
 ## Ý 2 — Tính độ tương tự dựa trên thông tin cá nhân
-Chuẩn hóa Min-Max cho Tuổi ∈ [22, 30] và One-hot cho Sở thích, Giới tính
-• Vector đặc trưng gồm: `Tuổi chuẩn hóa` $t = (\text{Tuổi} - 22)/8$, `Giới tính Nam` ($1/0$), và khớp `Sở thích` ($1$ nếu trùng Khoa học).
-• So khớp với A (`Khoa học, 25 tuổi, Nam`):
-  - **Người E** (`Khoa học, 27, Nữ`): cùng sở thích Khoa học và gần tuổi nhất ($|\Delta \text{tuổi}| = 2$) → **tương tự nhất về nhân khẩu học**.
-  - **Người C** (`Kinh doanh, 28, Nam`): cùng giới tính Nam và chênh 3 tuổi → **tương tự thứ hai**.
-  - **Người D** và **Người B**: khác cả sở thích lẫn giới tính → độ tương tự thấp hơn.
+Chuẩn hóa Min–Max cho Tuổi ∈ [22, 30] và mã hóa nhị phân cho Sở thích, Giới tính
+• Biểu diễn vector 3 chiều `(Khớp sở thích KH, Giới tính Nam, Tuổi chuẩn hóa)` với $t = (\text{Tuổi} - 22)/8$ và tính khoảng cách Euclid $d(A, u)$ cùng độ tương tự $s = \frac{1}{1 + d}$:
+• Thứ tự tương tự với A (`Khoa học, 25, Nam`) giảm dần: **Người E** ($s = 0{,}4924$) > **Người C** ($s = 0{,}4836$) > **Người D** ($s = 0{,}4060$) > **Người B** ($s = 0{,}3927$).

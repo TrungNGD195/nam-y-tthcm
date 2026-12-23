@@ -17,5 +17,5 @@ Dãy 12 số đã sắp tăng dần: $Q_2 = (37+40)/2 = 38.5$; nửa dưới (`1
 • Vì toàn bộ 12 giá trị (`10` đến `60`) đều nằm trong $[7.25;\; 65.25]$ nên **không có giá trị ngoại lai** (giữ nguyên cả 12 phần tử).
 
 ## Bước 2 — Thực hiện co giãn Min–Max vào đoạn [0, 1]
-x_min = 10, x_max = 60 → x'ᵢ = (xᵢ − 10) / 50
+$x_{\min} = 10$, $x_{\max} = 60$ → $x'_i = (x_i - 10) / 50$
 Thay lần lượt từng giá trị vào công thức $x'_i = (x_i - 10) / 50$:

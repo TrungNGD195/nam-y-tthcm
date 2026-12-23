@@ -17,6 +17,6 @@ Tổng $|y_i - \hat{y}_i| = 62.976$, tổng $(y_i - \hat{y}_i)^2 = 492.2410$ v�
 
 ## Câu (b) — Kết quả MSE, MAE và nhận xét
 Thay tổng vào công thức với n = 11
-• Sai số tuyệt đối trung bình $\mathrm{MAE} \approx 5.7251$ điểm (trên thang 100 điểm, tương đương sai lệch trung bình khoảng $4{,}4\%$), $\mathrm{RMSE} = \sqrt{\mathrm{MSE}} \approx 6.6895$ điểm.
-• Nhận xét: Mô hình hồi quy dự đoán điểm thi khá sát thực tế ở đa số sinh viên, nhưng có một vài điểm lệch mạnh (STT 11 lệch $+13{,}088$ điểm, STT 7 lệch $-5{,}264$ điểm) làm cho $\mathrm{MSE}$ lớn hơn đáng kể so với $\mathrm{MAE}^2$.
+• Sai số tuyệt đối trung bình $\mathrm{MAE} \approx 5.7251$ điểm (trên thang 100 điểm, tương đương sai lệch trung bình khoảng $5.73\%$), $\mathrm{RMSE} = \sqrt{\mathrm{MSE}} \approx 6.6895$ điểm.
+• Nhận xét: Mô hình hồi quy dự đoán sát thực tế ở nhóm sinh viên giữa, nhưng có một số điểm lệch lớn (STT 11 lệch $+13{,}088$, STT 10 lệch $+10{,}973$, STT 9 lệch $+8{,}148$, STT 7 lệch $-5{,}264$ điểm) làm cho $\mathrm{MSE}$ lớn hơn đáng kể so với $\mathrm{MAE}^2$.
 Công thức: \mathrm{MAE} = \frac{62.976}{11} \approx 5.7251, \qquad \mathrm{MSE} = \frac{492.2410}{11} \approx 44.7492

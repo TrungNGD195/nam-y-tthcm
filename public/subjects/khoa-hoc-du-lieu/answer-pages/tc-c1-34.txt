@@ -7,9 +7,9 @@ LỜI GIẢI:
 ## Bước 1 — Tính trung bình và độ lệch chuẩn mẫu
 Với n = 16 vườn thí nghiệm
 Tổng $\sum x_i = 326.5$.
-Công thức: \bar{x} = 20.4062, \qquad s = \sqrt{\frac{1}{15}\sum (x_i - \bar{x})^2} \approx 2.7999
+Công thức: \bar{x} = \frac{326.5}{16} = 20.40625, \qquad s = \sqrt{\frac{1}{15}\sum (x_i - \bar{x})^2} \approx 2.7999
 
 ## Bước 2 — Tính thống kê t và kết luận
 H₀: μ = 21,5; H₁: μ ≠ 21,5 với t(0,025; 15) ≈ 2,131
 Vì $|t| = 1.5626 < 2{,}131$ nên **chưa bác bỏ $H_0$**. Với mức ý nghĩa 5%, tuyên bố của công ty hạt giống là chấp nhận được.
-Công thức: t = \frac{20.4062 - 21{,}5}{2.7999 / \sqrt{16}} \approx -1.5626
+Công thức: t = \frac{20.40625 - 21{,}5}{2.7999 / \sqrt{16}} \approx -1.5626

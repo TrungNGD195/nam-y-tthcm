@@ -31,12 +31,17 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+function normalizeMathDecimals(tex) {
+  // Standardize Vietnamese decimal commas inside KaTeX math only (never touches Python code blocks)
+  return String(tex).replace(/(\d)\.(\d)/g, '$1{,}$2');
+}
+
 function renderInlineRich(text) {
   const mathTokens = [];
   const withPlaceholders = String(text).replace(/\$([^$\n]+)\$/g, (_, tex) => {
     const idx = mathTokens.length;
     mathTokens.push(
-      katex.renderToString(tex, {
+      katex.renderToString(normalizeMathDecimals(tex), {
         displayMode: false,
         throwOnError: false,
         strict: 'ignore',
@@ -47,11 +52,12 @@ function renderInlineRich(text) {
   let s = escapeHtml(withPlaceholders);
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  s = s.replace(/\*\(([^*\n]+)\)\*/g, '<em>($1)</em>');
   return s.replace(/\uE000MATH(\d+)\uE001/g, (_, idx) => mathTokens[Number(idx)]);
 }
 
 function renderEquation(tex) {
-  const clean = String(tex).trim().replace(/^\$\$|\$\$$/g, '');
+  const clean = normalizeMathDecimals(String(tex).trim().replace(/^\$\$|\$\$$/g, ''));
   return `<div class="equation">${katex.renderToString(clean, {
     displayMode: true,
     throwOnError: false,
@@ -85,7 +91,7 @@ function renderTextLines(text) {
 }
 
 function renderTable(tbl) {
-  const cap = tbl.label ? `<figcaption>${escapeHtml(tbl.label)}</figcaption>` : '';
+  const cap = tbl.label ? `<figcaption>${renderInlineRich(tbl.label)}</figcaption>` : '';
   const thead = tbl.headers?.length
     ? `<thead><tr>${tbl.headers.map((h) => `<th>${renderInlineRich(String(h))}</th>`).join('')}</tr></thead>`
     : '';
@@ -149,7 +155,7 @@ function renderColabBlocks(blocks = []) {
       html += renderTable(block);
     } else if (block.type === 'plot' && block.path && fs.existsSync(block.path)) {
       const b64 = fs.readFileSync(block.path).toString('base64');
-      const cap = block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : '';
+      const cap = block.caption ? `<figcaption>${renderInlineRich(block.caption)}</figcaption>` : '';
       html += `<figure class="colab-plot"><img src="data:image/png;base64,${b64}" alt="Biểu đồ minh họa" />${cap}</figure>`;
     }
   }
@@ -185,13 +191,13 @@ const katexCss = buildInlineKatexCss();
 // Exact XLA exam-paper aesthetic (Times New Roman 13pt, clean white paper, centered equations, crisp tables) + Google Colab light code cells
 const EXAM_CSS = `
   ${katexCss}
-  @page { size: A4; margin: 14mm 15mm 15mm 15mm; }
+  @page { size: A4; margin: 11.5mm 14mm 12mm 14mm; }
   * { box-sizing: border-box; }
   html { background: #ffffff; color: #111111; }
   body {
     margin: 0; padding: 0;
     font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
-    font-size: 13pt; line-height: 1.46; color: #111111; background: #ffffff;
+    font-size: 12.6pt; line-height: 1.42; color: #111111; background: #ffffff;
   }
   .doc-item { position: relative; break-after: page; page-break-after: always; }
   .doc-item:last-child { break-after: auto; page-break-after: auto; }
@@ -199,55 +205,55 @@ const EXAM_CSS = `
     position: absolute; top: 0; left: 0;
     font-size: 1pt; line-height: 1pt; color: #ffffff; user-select: none;
   }
-  .item-header { border-bottom: 1pt solid #555555; padding-bottom: 5pt; margin-bottom: 10pt; }
+  .item-header { border-bottom: 1pt solid #555555; padding-bottom: 4.5pt; margin-bottom: 8.5pt; }
   .item-area {
     font-family: Arial, "Segoe UI", sans-serif; font-size: 9pt;
-    letter-spacing: 0.3pt; color: #3c5147; text-transform: uppercase; margin: 0 0 3pt 0;
+    letter-spacing: 0.3pt; color: #3c5147; text-transform: uppercase; margin: 0 0 2.5pt 0;
   }
-  .item-header h1 { font-size: 15.5pt; line-height: 1.3; margin: 0; font-weight: bold; color: #111111; }
+  .item-header h1 { font-size: 15pt; line-height: 1.28; margin: 0; font-weight: bold; color: #111111; }
   .answer-title {
-    text-align: center; font-size: 15.5pt; font-weight: bold;
-    margin: 0 0 10pt 0; letter-spacing: 0.2pt; color: #111111;
+    text-align: center; font-size: 15pt; font-weight: bold;
+    margin: 0 0 8pt 0; letter-spacing: 0.2pt; color: #111111;
   }
   .part-heading {
-    font-size: 13.8pt; font-weight: bold; line-height: 1.35;
-    border-bottom: 0.8pt solid #555555; padding-bottom: 3pt;
-    margin: 11pt 0 7pt 0; break-after: avoid; color: #111111;
+    font-size: 13.4pt; font-weight: bold; line-height: 1.32;
+    border-bottom: 0.8pt solid #555555; padding-bottom: 2.5pt;
+    margin: 9pt 0 5.5pt 0; break-after: avoid; color: #111111;
   }
-  .part-heading:first-of-type { margin-top: 4pt; }
-  .answer-block { margin-bottom: 7pt; }
-  .lead-line { margin: 5pt 0 4pt 0; font-weight: bold; break-after: avoid; }
-  p { margin: 4.5pt 0; orphans: 3; widows: 3; }
-  .bullet-points { margin: 3pt 0 5pt 0; padding-left: 16pt; list-style: disc; }
-  .bullet-points li { margin: 2.5pt 0; line-height: 1.46; }
+  .part-heading:first-of-type { margin-top: 3pt; }
+  .answer-block { margin-bottom: 5.5pt; }
+  .lead-line { margin: 4pt 0 3pt 0; font-weight: bold; break-after: avoid; }
+  p { margin: 3.8pt 0; orphans: 3; widows: 3; }
+  .bullet-points { margin: 2.5pt 0 4pt 0; padding-left: 16pt; list-style: disc; }
+  .bullet-points li { margin: 2pt 0; line-height: 1.42; }
   .inline-code {
-    font-family: Consolas, "Courier New", monospace; font-size: 10.8pt;
+    font-family: Consolas, "Courier New", monospace; font-size: 10.6pt;
     background: #f3f4f6; padding: 0.5pt 3pt; border-radius: 2pt;
   }
   .equation {
-    text-align: center; font-size: 12.2pt; margin: 5pt 0 7pt 0; padding: 1pt 0;
+    text-align: center; font-size: 12pt; margin: 4pt 0 5.5pt 0; padding: 0.5pt 0;
     break-inside: avoid;
   }
-  .katex-display { margin: 0.2em 0 !important; }
-  .katex { font-size: 1.02em; }
-  .data-table { margin: 7pt 0 9pt 0; break-inside: avoid; }
+  .katex-display { margin: 0.16em 0 !important; }
+  .katex { font-size: 1.01em; }
+  .data-table { margin: 5.5pt 0 7pt 0; break-inside: avoid; }
   .data-table figcaption {
-    font-style: italic; text-align: center; font-size: 11.2pt; margin-bottom: 4pt; color: #222222;
+    font-style: italic; text-align: center; font-size: 11pt; margin-bottom: 3pt; color: #222222;
   }
   .data-table table {
     border-collapse: collapse; margin: 0 auto; max-width: 100%; width: auto;
-    font-size: 11pt; text-align: center;
+    font-size: 10.6pt; text-align: center;
   }
   .data-table th, .data-table td {
-    border: 0.6pt solid #555555; padding: 2.8pt 5.5pt; overflow-wrap: anywhere;
+    border: 0.6pt solid #555555; padding: 2.2pt 5pt; overflow-wrap: anywhere;
   }
   .data-table th { background: #f2f2f2; font-weight: bold; }
   .correction {
-    padding: 6pt 10pt; border-left: 2pt solid #555555; background: #f6f6f6;
-    font-size: 11.2pt; margin: 8pt 0; break-inside: avoid;
+    padding: 5pt 9pt; border-left: 2pt solid #555555; background: #f6f6f6;
+    font-size: 11pt; margin: 6pt 0; break-inside: avoid;
   }
   .references {
-    font-size: 10pt; border-top: 0.5pt solid #aaaaaa; margin-top: 12pt; padding-top: 5pt; color: #333333;
+    font-size: 9.8pt; border-top: 0.5pt solid #aaaaaa; margin-top: 8.5pt; padding-top: 4pt; color: #333333;
   }
 
   /* Google Colab Light-Theme Code & Output Cells */
@@ -292,10 +298,10 @@ const EXAM_CSS = `
     font-size: 9.6pt; line-height: 1.45; color: #202124; white-space: pre-wrap;
   }
   .colab-plot {
-    margin: 7pt 0 9pt 0; text-align: center; break-inside: avoid;
+    margin: 5pt 0 7pt 0; text-align: center; break-inside: avoid;
   }
-  .colab-plot img { max-width: 90%; height: auto; border: 1px solid #d1d5db; border-radius: 4px; }
-  .colab-plot figcaption { font-style: italic; font-size: 10.8pt; color: #333333; margin-top: 3pt; }
+  .colab-plot img { max-width: 88%; max-height: 220px; width: auto; height: auto; border: 1px solid #d1d5db; border-radius: 4px; }
+  .colab-plot figcaption { font-style: italic; font-size: 10.6pt; color: #333333; margin-top: 2.5pt; }
 `;
 
 const AUTO_SHRINK_SCRIPT = `
@@ -351,7 +357,7 @@ const aSections = data.items.map((item) => {
   }
 
   const bodyHtml = groups.map((g) => {
-    const headingHtml = g.heading ? `<h3 class="part-heading">${escapeHtml(g.heading)}</h3>` : '';
+    const headingHtml = g.heading ? `<h3 class="part-heading">${renderInlineRich(g.heading)}</h3>` : '';
     const stepsHtml = g.steps.map((s) => {
       // Skip redundant generic leads like "Kết luận", "Nhận xét", "Chương trình Python đầy đủ" when prose/code speaks for itself
       const leadClean = String(s.lead || '').trim();
@@ -449,7 +455,7 @@ def render_pdf_to_items(pdf_path, prefix_tag, out_dir, rel_prefix, suffix, crop_
             if bbox and bbox[3] > max_y:
                 max_y = bbox[3]
         clip_rect = page.rect
-        if crop_bottom and max_y > 60:
+        if crop_bottom and max_y > 10:
             crop_h = min(h, max_y + 34)
             clip_rect = pymupdf.Rect(0, 0, w, crop_h)
         pix = page.get_pixmap(dpi=150, clip=clip_rect)

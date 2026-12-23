@@ -6,7 +6,7 @@ b) Cho dãy dữ liệu: 10, 22, 25, 33, 35, 37, 40, 41, 42, 45, 50, 60. Tính g
 
 LỜI GIẢI:
 ## Câu (a) — Giá trị ngoại lai & phương pháp trung bình – phương sai
-Dựa trên quy tắc thực nghiệm của phân phối chuẩn (Giáo trình tr. 60)
+Dựa trên quy tắc thực nghiệm của phân phối chuẩn (Giáo trình tr. 62)
 • **Giá trị ngoại lai:** điểm quan sát lệch quá xa khỏi phân bố chung của đa số dữ liệu.
 • **Cách phát hiện bằng trung bình và phương sai:**
   1. Tính trung bình mẫu $\bar{x}$ và phương sai mẫu hiệu chỉnh $s^2 = \frac{1}{n-1}\sum (x_i - \bar{x})^2 \Rightarrow s = \sqrt{s^2}$.
@@ -19,4 +19,4 @@ Với n = 12, ∑xᵢ = 440, ∑xᵢ² = 18062
 • Phương sai mẫu hiệu chỉnh: $s^2 = \frac{18062 - 440^2/12}{11} = \frac{1928{,}6667}{11} \approx 175.3333 \Rightarrow s \approx 13.2413$.
 • Khoảng có độ rộng $4s$ là $(\bar{x} - 2s;\; \bar{x} + 2s) = (10.1840;\; 63.1494)$.
 • Đối chiếu dãy số: `10 < 10.18` (còn `60 < 63.15`) $\Rightarrow$ dãy dữ liệu **có 1 giá trị ngoại lai là 10** theo khoảng $4s$.
-Công thức: (\bar{x} - 2s;\; \bar{x} + 2s) = (36.67 - 2\cdot 13.24;\; 36.67 + 2\cdot 13.24) \approx (10.18;\; 63.15)
+Công thức: (\bar{x} - 2s;\; \bar{x} + 2s) = (36.6667 - 2\cdot 13.2413;\; 36.6667 + 2\cdot 13.2413) \approx (10.1840;\; 63.1494)

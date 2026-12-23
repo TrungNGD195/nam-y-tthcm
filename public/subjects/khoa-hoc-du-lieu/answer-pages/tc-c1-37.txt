@@ -4,19 +4,19 @@ Bài 1.37: Ước lượng khoảng tin cậy 95% tỷ lệ & cỡ mẫu tối t
 Khảo sát ngẫu nhiên 360 khách hàng cho thấy có 128 người ưa chuộng một sản phẩm mới. Với mức tin cậy 95%, hãy:
 a) Xây dựng khoảng tin cậy cho tỷ lệ khách hàng ưa chuộng sản phẩm.
 b) Xác định cỡ mẫu tối thiểu (tổng số khách cần khảo sát) để sai số không vượt quá 0,035, sử dụng tỷ lệ mẫu đã có làm ước lượng ban đầu.
-Cho biết: z_{0,025} = 1,96. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)
+Cho biết: $z_{0{,}025} = 1{,}96$. (Giữ ít nhất 4 chữ số thập phân ở bước trung gian; làm tròn kết quả không nguyên đến 3 chữ số thập phân.)
 
 LỜI GIẢI:
 ## Câu (a) — Xây dựng khoảng tin cậy 95% cho tỷ lệ p
-Tỷ lệ mẫu f = 128/360 ≈ 0,3556; mẫu lớn (nf = 128 ≥ 10, n(1−f) = 232 ≥ 10)
-• Tỷ lệ mẫu: $f = \hat{p} = \frac{128}{360} = \frac{16}{45} \approx 0.3556$.
+Tỷ lệ mẫu f = 128/360 ≈ 0,35556; mẫu lớn (nf = 128 ≥ 10, n(1−f) = 232 ≥ 10)
+• Tỷ lệ mẫu: $f = \hat{p} = \frac{128}{360} = \frac{16}{45} \approx 0.35556$.
 • Độ tin cậy $1 - \alpha = 0{,}95 \Rightarrow \alpha = 0{,}05 \Rightarrow z_{0{,}025} = 1{,}96$.
-• Sai số chuẩn: $\mathrm{SE} = \sqrt{\frac{f(1-f)}{n}} = \sqrt{\frac{0.3556\cdot 0.6444}{360}} \approx 0.025229$.
-• Độ chính xác (biên sai số): $\varepsilon = z_{0{,}025}\cdot\mathrm{SE} = 1{,}96 \cdot 0.025229 \approx 0.0494$.
+• Sai số chuẩn: $\mathrm{SE} = \sqrt{\frac{f(1-f)}{n}} = \sqrt{\frac{(16/45)(29/45)}{360}} \approx 0.025229$.
+• Độ chính xác (biên sai số): $\varepsilon = z_{0{,}025}\cdot\mathrm{SE} = 1{,}96 \cdot 0.025229 \approx 0.04945$.
 • Khoảng tin cậy 95%: $(0.3061;\; 0.4050) \approx$ **(0.306; 0.405)** (từ $30{,}6\%$ đến $40{,}5\%$).
-Công thức: \left(f - \varepsilon;\; f + \varepsilon\right) = \left(0.3556 - 0.0494;\; 0.3556 + 0.0494\right) \approx (0.306;\; 0.405)
+Công thức: \left(f - \varepsilon;\; f + \varepsilon\right) = \left(0.35556 - 0.04945;\; 0.35556 + 0.04945\right) = (0.3061;\; 0.4050) \approx (0.306;\; 0.405)
 
 ## Câu (b) — Cỡ mẫu tối thiểu để sai số không vượt quá 0,035
-Giải bất phương trình z₀.₀₂₅ · √(f(1−f)/n) ≤ 0,035
+Giải bất phương trình $z_{0{,}025}\cdot\sqrt{f(1-f)/n} \le 0{,}035$
 Vì cỡ mẫu là số nguyên nên làm tròn lên: cần khảo sát tối thiểu **719 khách hàng**.
 Công thức: n \ge \left(\frac{z_{0{,}025}}{\varepsilon_0}\right)^2 f(1-f) = \left(\frac{1{,}96}{0{,}035}\right)^2 \cdot \frac{16}{45} \cdot \frac{29}{45} = 3136 \cdot 0{,}229136 \approx 718.5699 \;\Rightarrow\; n_{\min} = 719

@@ -7,7 +7,7 @@ Cho Ma trận Rating 5 người dùng (A–E) × 5 sản phẩm (SP1–SP5) cùn
 
 LỜI GIẢI:
 ## Bước 1 — Chuẩn hóa theo trung bình từng sản phẩm (theo cột)
-Tính r̄_i cho SP1..SP5 rồi trừ r̄_i (ô thiếu điền 0)
+Tính $\bar{r}_i$ cho SP1..SP5 rồi trừ $\bar{r}_i$ (ô thiếu điền 0)
 $\bar{r}_{SP1} = 3.75$, $\bar{r}_{SP2} = 3.00$, $\bar{r}_{SP3} = 4.50$, $\bar{r}_{SP4} = 3.50$, $\bar{r}_{SP5} = 4.00$.
 
 ## Ý 1 — Dự đoán Người D đánh giá Sản phẩm 2
@@ -19,4 +19,4 @@ Công thức: \hat{r}_{D,\text{SP2}} = 3.00 + \frac{(0.8528)(0.25) + (-0.2041)(-
 ## Ý 2 — Độ tương tự giữa Sản phẩm 4 và các sản phẩm khác
 Cosine trên vector sản phẩm đã chuẩn hóa
 • Kết quả: $\operatorname{sim}(\text{SP4}, SP1) = -0.9139$, $\operatorname{sim}(\text{SP4}, SP2) = -0.8165$, $\operatorname{sim}(\text{SP4}, SP3) = 0.2500$, $\operatorname{sim}(\text{SP4}, SP5) = 0.6124$.
-• Nhận xét: Dựa trên hành vi đánh giá, SP4 có độ tương đồng dương cao nhất với **SP3** ($+0{,}7746$), ngược chiều rõ rệt với **SP1** và **SP2** (những người thích SP1/SP2 lại chấm SP4 thấp). Nếu xét thêm thuộc tính sản phẩm, SP4 cùng nhóm `Điện tử` với SP1.
+• Nhận xét: Dựa trên hành vi đánh giá, SP4 có độ tương đồng dương cao nhất với **SP5** ($+0.6124$), tiếp đến là **SP3** ($+0.2500$), và ngược chiều rõ rệt với **SP1** ($-0.9139$) và **SP2** ($-0.8165$). Nếu xét riêng thuộc tính nội dung, SP4 cùng nhóm `Điện tử` với SP1.

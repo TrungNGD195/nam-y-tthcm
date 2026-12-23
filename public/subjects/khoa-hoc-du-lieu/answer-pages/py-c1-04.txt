@@ -12,7 +12,9 @@ from scipy.stats import norm, t
 
 x_bar, s, n = 8900, 500, 100
 se = s / math.sqrt(n)
-print('KTC 95% (z):', tuple(round(v, 2) for v in norm.interval(0.95, loc=x_bar, scale=se)))
-print('KTC 95% (t):', tuple(round(v, 2) for v in t.interval(0.95, df=n-1, loc=x_bar, scale=se)))
+lo_z, hi_z = norm.interval(0.95, loc=x_bar, scale=se)
+lo_t, hi_t = t.interval(0.95, df=n-1, loc=x_bar, scale=se)
+print(f'KTC 95% (z): ({lo_z:.2f}, {hi_z:.2f})')
+print(f'KTC 95% (t): ({lo_t:.2f}, {hi_t:.2f})')
 KTC 95% (z): (8802.00, 8998.00)
 KTC 95% (t): (8800.79, 8999.21)

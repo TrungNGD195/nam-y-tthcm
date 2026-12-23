@@ -11,6 +11,6 @@ Tổng $\sum x_i = 514.0$, cỡ mẫu $n = 22$.
 Công thức: \bar{x} = \frac{514.0}{22} \approx 23.3636, \qquad s = \sqrt{\frac{1}{21}\sum (x_i - \bar{x})^2} \approx 8.1696
 
 ## Bước 2 — Tính khoảng tin cậy 95% theo phân phối Student
-Vì chưa biết σ và n = 22 < 30, dùng t(0,025; 21) ≈ 2,080
-Bán kính khoảng tin cậy $\varepsilon = t_{0{,}025; 21} \cdot \frac{s}{\sqrt{22}} \approx 3.6222$.
-Công thức: \mu \in (19.7415;\; 26.9858)
+Vì chưa biết σ và n = 22 < 30, dùng t(0,025; 21) ≈ 2,0796
+Bán kính khoảng tin cậy $\varepsilon = t_{0{,}025; 21} \cdot \frac{s}{\sqrt{22}} = 2.0796 \cdot \frac{8.1696}{\sqrt{22}} \approx 3.6222$.
+Công thức: \mu \in (23.3636 - 3.6222;\; 23.3636 + 3.6222) = (19.7414;\; 26.9858)

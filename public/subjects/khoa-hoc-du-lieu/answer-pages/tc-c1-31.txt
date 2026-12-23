@@ -5,6 +5,6 @@ Một tổng thể X có phân phối chuẩn. Quan sát mẫu ngẫu nhiên kí
 
 LỜI GIẢI:
 ## Áp dụng phân phối Student với df = n - 1 = 24
-Tra bảng t(0,025; 24) ≈ 2,064
-Vì chưa biết $\sigma$ và $n = 25 < 30$, dùng $t_{0{,}025; 24} \approx 2{,}064$.
-Công thức: \varepsilon = 2{,}064 \cdot \frac{3}{\sqrt{25}} \approx 1.2383 \;\Rightarrow\; \mu \in (13.7617;\; 16.2383)
+Tra bảng t(0,025; 24) ≈ 2,0639
+Vì chưa biết $\sigma$ và $n = 25 < 30$, dùng $t_{0{,}025; 24} \approx 2.0639$ (nếu làm tròn $2{,}064$ thì $\varepsilon = 1{,}2384$).
+Công thức: \varepsilon = 2.0639 \cdot \frac{3}{\sqrt{25}} \approx 1.2383 \;\Rightarrow\; \mu \in (13.7617;\; 16.2383)

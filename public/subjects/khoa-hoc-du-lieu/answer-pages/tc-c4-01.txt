@@ -24,5 +24,5 @@ Tổng số dự đoán đúng $= 250 + 300 + 305 = 855$ trên $1000$ ảnh $\Ri
 
 ## Câu (b) — Nhận xét độ chính xác của mô hình
 Đánh giá tổng quan
-• Mô hình đạt độ chính xác tổng thể khá tốt ($85{,}5\%$, Macro-F1 $\approx 85{,}76\%$), các lớp phân bố cân bằng và đều có $F_1 > 84\%$.
+• Mô hình đạt độ chính xác tổng thể khá tốt ($85{,}5\%$, Macro-F1 $\approx 85.60\%$), các lớp phân bố cân bằng và đều có $F_1 > 84\%$.
 • Lớp Gà có Precision cao nhất ($90{,}91\%$) nhưng Recall thấp nhất ($83{,}33\%$); nhầm lẫn nhiều nhất xảy ra giữa Vịt và Ngan (40 Vịt → Ngan và 30 Ngan → Vịt).

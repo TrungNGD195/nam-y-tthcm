@@ -20,6 +20,6 @@ Dãy tăng dần (n = 12): 7, 12, 17, 20, 24, 28, 31, 35, 38, 40, 45, 55
 Công thức: L = Q_1 - 1{,}5\cdot\mathrm{IQR} = 18.5 - 30{,}75 = -12.25, \qquad U = Q_3 + 1{,}5\cdot\mathrm{IQR} = 39 + 30{,}75 = 69.75
 
 ## Câu (b) — Xác định ngoại lai và biểu đồ hộp có nhãn
-So sánh min = 7 và max = 55 với đoạn [-12.25; 69.75]
+So sánh min = 7 và max = 55 với đoạn [-12,25; 69,75]
 • Toàn bộ 12 giá trị từ `7` đến `55` đều nằm gọn trong $[-12.25;\; 69.75]$ nên **dãy dữ liệu không có giá trị ngoại lai**.
 • Hai đầu râu hộp dừng tại cực trị không ngoại lai: **7** và **55**; hộp trải từ $Q_1 = 18.5$ đến $Q_3 = 39$ với vạch trung vị $Q_2 = 29.5$.

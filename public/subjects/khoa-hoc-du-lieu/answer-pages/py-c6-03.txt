@@ -30,4 +30,4 @@ sims_sp4 = {it: round(cos(normed.loc['SP4'], normed.loc[it]), 4) for it in items
 print('Du doan r(D, SP2) =', round(pred_d_sp2, 4), 'tu', cands)
 print('Do tuong dong cua SP4:', sims_sp4)
 Du doan r(D, SP2) = 3.4914 tu ['SP1', 'SP3']
-Do tuong dong cua SP4: {'SP1': -0.9139, 'SP2': -0.8165, 'SP3': 0.2500, 'SP5': 0.6124}
+Do tuong dong cua SP4: {'SP1': -0.9139, 'SP2': -0.8165, 'SP3': 0.25, 'SP5': 0.6124}
