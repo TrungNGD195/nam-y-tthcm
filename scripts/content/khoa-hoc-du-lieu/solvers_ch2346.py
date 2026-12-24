@@ -11,7 +11,9 @@ os.makedirs(PLOT_DIR, exist_ok=True)
 
 
 def fmt(x: float, nd: int = 4) -> str:
-    s = f"{x:.{nd}f}".rstrip('0').rstrip('.')
+    s = f"{x:.{nd}f}"
+    if '.' in s:
+        s = s.rstrip('0').rstrip('.')
     return '0' if s == '-0' else s
 
 
@@ -590,18 +592,48 @@ def build_ch2346_items():
 
     # 2.10 (Bài 2.15): PCA 3D -> 2D bộ dữ liệu BMI
     Xbmi = np.array([[160,55,21.5],[170,65,22.5],[180,80,24.7],[175,70,22.9],[165,60,22.0]], dtype=float)
+    bmi_names = ['A', 'B', 'C', 'D', 'E']
     m_bmi = Xbmi.mean(axis=0)
     Xc_bmi = Xbmi - m_bmi
     cov_bmi = (Xc_bmi.T @ Xc_bmi) / (len(Xbmi) - 1)
     ev_bmi, evec_bmi = np.linalg.eigh(cov_bmi)
     idx_b = np.argsort(ev_bmi)[::-1]
     ev_bmi, evec_bmi = ev_bmi[idx_b], evec_bmi[:, idx_b]
-    U2_bmi = evec_bmi[:, :2]
+    U2_bmi = evec_bmi[:, :2].copy()
     for j in range(2):
         if U2_bmi[0, j] < 0:
             U2_bmi[:, j] *= -1
     Z_bmi = Xc_bmi @ U2_bmi
     var_ratio = ev_bmi / ev_bmi.sum() * 100
+    v1_raw = U2_bmi[:, 0] / U2_bmi[0, 0]
+    v2_raw = U2_bmi[:, 1] / U2_bmi[0, 1]
+    n1_raw = float(np.linalg.norm(v1_raw))
+    n2_raw = float(np.linalg.norm(v2_raw))
+
+    def fmt_signed_int(val: float) -> str:
+        iv = int(round(val))
+        return '0' if iv == 0 else f'{iv:+d}'
+
+    u1_str = f'({U2_bmi[0,0]:.4f};\\; {U2_bmi[1,0]:.4f};\\; {U2_bmi[2,0]:.4f})^T'
+    u2_str = f'({U2_bmi[0,1]:.4f};\\; {U2_bmi[1,1]:.4f};\\; {U2_bmi[2,1]:.4f})^T'
+
+    proj_lines = []
+    for i, nm in enumerate(bmi_names):
+        x1, x2, x3 = Xc_bmi[i]
+        sx1 = fmt(x1, 2)
+        sx2 = fmt(x2, 2)
+        sx3 = f'{x3:.2f}'
+        p1 = f'({sx1})' if x1 < 0 else sx1
+        p2 = f'({sx2})' if x2 < 0 else sx2
+        p3 = f'({sx3})' if x3 < 0 else sx3
+        z1_s = f'+{Z_bmi[i,0]:.2f}' if Z_bmi[i,0] > 0 else f'{Z_bmi[i,0]:.2f}'
+        z2_s = f'+{Z_bmi[i,1]:.2f}' if Z_bmi[i,1] > 0 else f'{Z_bmi[i,1]:.2f}'
+        proj_lines.append(
+            f'• **Người {nm}** $\\hat{{x}}_{nm} = ({sx1};\\; {sx2};\\; {sx3})$: '
+            f'$z_{{{nm}1}} = {p1}({U2_bmi[0,0]:.4f}) + {p2}({U2_bmi[1,0]:.4f}) + {p3}({U2_bmi[2,0]:.4f}) \\approx {z1_s}$; '
+            f'$z_{{{nm}2}} = {p1}({U2_bmi[0,1]:.4f}) + {p2}({U2_bmi[1,1]:.4f}) + {p3}({U2_bmi[2,1]:.4f}) \\approx {z2_s}$.'
+        )
+
     theory_calc.append({
         'key': 'ch2_pca_bmi',
         'chapter': 2,
@@ -611,12 +643,41 @@ def build_ch2346_items():
             'headers': ['Tên', 'Chiều cao (cm)', 'Cân nặng (kg)', 'BMI'],
             'rows': [['A','160','55','21.5'], ['B','170','65','22.5'], ['C','180','80','24.7'], ['D','175','70','22.9'], ['E','165','60','22.0']],
         },
-        'keywords': ['PCA 3D→2D', 'Ma trận hiệp phương sai 3×3', 'Tỷ lệ phương sai giữ lại'],
+        'keywords': ['PCA 3D→2D', 'Ma trận hiệp phương sai 3×3', 'Trị riêng & vector riêng', 'Tỷ lệ phương sai giữ lại'],
         'steps': [
             {
-                'section': 'Bước 1 — Tính vector trung bình và ma trận hiệp phương sai S',
-                'lead': 'x̄ = (170; 66; 22,72)',
-                'text': f'Tâm hóa $\\hat{{X}} = X - \\bar{{x}}$ rồi tính $S = \\frac{{1}}{{4}}\\hat{{X}}^T\\hat{{X}}$:',
+                'section': 'Bước 1 — Tính vector trung bình và tâm hóa dữ liệu',
+                'lead': 'Bước 1 — Tính vector trung bình $\\bar{x}$ và ma trận tâm hóa $\\hat{X} = X - \\bar{x}$',
+                'text': (
+                    'Ký hiệu 3 thuộc tính là $x_1$ (Chiều cao, cm), $x_2$ (Cân nặng, kg), $x_3$ (BMI) với $n = 5$ quan sát. '
+                    'Tính trung bình mẫu của từng thuộc tính:\n'
+                    '• $\\bar{x}_1 = \\frac{160 + 170 + 180 + 175 + 165}{5} = \\frac{850}{5} = 170$.\n'
+                    '• $\\bar{x}_2 = \\frac{55 + 65 + 80 + 70 + 60}{5} = \\frac{330}{5} = 66$.\n'
+                    '• $\\bar{x}_3 = \\frac{21{,}5 + 22{,}5 + 24{,}7 + 22{,}9 + 22{,}0}{5} = \\frac{113{,}6}{5} = 22{,}72$.\n'
+                    'Suy ra vector trung bình $\\bar{x} = (170;\\; 66;\\; 22{,}72)$. Lấy từng hàng của $X$ trừ $\\bar{x}$ ta thu được ma trận tâm hóa $\\hat{X}$ cỡ $5 \\times 3$:'
+                ),
+                'blocks': [{
+                    'type': 'table',
+                    'label': 'Bảng dữ liệu sau khi tâm hóa $\\hat{X} = X - \\bar{x}$ (kiểm chứng: tổng mỗi cột đều bằng 0)',
+                    'headers': ['Người', '$\\hat{x}_1 = x_1 - 170$', '$\\hat{x}_2 = x_2 - 66$', '$\\hat{x}_3 = x_3 - 22{,}72$'],
+                    'rows': [
+                        [nm, fmt_signed_int(Xc_bmi[i,0]), fmt_signed_int(Xc_bmi[i,1]), f'{Xc_bmi[i,2]:+.2f}'.replace('.', ',')]
+                        for i, nm in enumerate(bmi_names)
+                    ],
+                }],
+            },
+            {
+                'section': 'Bước 2 — Tính ma trận hiệp phương sai mẫu S',
+                'lead': 'Bước 2 — Tính ma trận hiệp phương sai mẫu $S = \\frac{1}{n-1}\\hat{X}^T\\hat{X}$',
+                'text': (
+                    'Với $n - 1 = 4$, ma trận hiệp phương sai $S$ đối xứng cấp $3 \\times 3$ có các phần tử $s_{jk} = s_{kj} = \\frac{1}{4}\\sum_{i=1}^{5}\\hat{x}_{ij}\\hat{x}_{ik}$:\n'
+                    '• $s_{11} = \\frac{(-10)^2 + 0^2 + 10^2 + 5^2 + (-5)^2}{4} = \\frac{100 + 0 + 100 + 25 + 25}{4} = \\frac{250}{4} = 62{,}500$.\n'
+                    '• $s_{22} = \\frac{(-11)^2 + (-1)^2 + 14^2 + 4^2 + (-6)^2}{4} = \\frac{121 + 1 + 196 + 16 + 36}{4} = \\frac{370}{4} = 92{,}500$.\n'
+                    '• $s_{33} = \\frac{(-1{,}22)^2 + (-0{,}22)^2 + 1{,}98^2 + 0{,}18^2 + (-0{,}72)^2}{4} = \\frac{1{,}4884 + 0{,}0484 + 3{,}9204 + 0{,}0324 + 0{,}5184}{4} = \\frac{6{,}008}{4} = 1{,}502$.\n'
+                    '• $s_{12} = s_{21} = \\frac{(-10)(-11) + 0(-1) + 10(14) + 5(4) + (-5)(-6)}{4} = \\frac{110 + 0 + 140 + 20 + 30}{4} = \\frac{300}{4} = 75{,}000$.\n'
+                    '• $s_{13} = s_{31} = \\frac{(-10)(-1{,}22) + 0(-0{,}22) + 10(1{,}98) + 5(0{,}18) + (-5)(-0{,}72)}{4} = \\frac{12{,}2 + 0 + 19{,}8 + 0{,}9 + 3{,}6}{4} = \\frac{36{,}5}{4} = 9{,}125$.\n'
+                    '• $s_{23} = s_{32} = \\frac{(-11)(-1{,}22) + (-1)(-0{,}22) + 14(1{,}98) + 4(0{,}18) + (-6)(-0{,}72)}{4} = \\frac{13{,}42 + 0{,}22 + 27{,}72 + 0{,}72 + 4{,}32}{4} = \\frac{46{,}4}{4} = 11{,}600$.'
+                ),
                 'formula': (
                     r'S = \begin{bmatrix}'
                     + f'{cov_bmi[0,0]:.3f} & {cov_bmi[0,1]:.3f} & {cov_bmi[0,2]:.3f}\\\\ '
@@ -626,18 +687,119 @@ def build_ch2346_items():
                 ),
             },
             {
-                'section': 'Bước 2 — Trị riêng, vector riêng và tọa độ 2D sau chiếu',
-                'lead': f'Giữ 2 thành phần chính (PC1 + PC2 giải thích {var_ratio[0]+var_ratio[1]:.2f}% phương sai)',
+                'section': 'Bước 3 — Lập phương trình đặc trưng và tìm các trị riêng',
+                'lead': 'Bước 3 — Lập phương trình đặc trưng $\\det(S - \\lambda I) = 0$ và tìm trị riêng',
                 'text': (
-                    f'• Các trị riêng: $\\lambda_1 \\approx {ev_bmi[0]:.4f}$ ({var_ratio[0]:.2f}%), $\\lambda_2 \\approx {ev_bmi[1]:.4f}$ ({var_ratio[1]:.2f}%), $\\lambda_3 \\approx {ev_bmi[2]:.4f}$ ({var_ratio[2]:.2f}%).\n'
-                    f'• $u_1 \\approx ({U2_bmi[0,0]:.4f},\\; {U2_bmi[1,0]:.4f},\\; {U2_bmi[2,0]:.4f})^T$; $u_2 \\approx ({U2_bmi[0,1]:.4f},\\; {U2_bmi[1,1]:.4f},\\; {U2_bmi[2,1]:.4f})^T$.'
+                    'Phương trình đặc trưng của ma trận $3 \\times 3$ có dạng $\\lambda^3 - c_1\\lambda^2 + c_2\\lambda - c_3 = 0$, với:\n'
+                    '• $c_1 = \\operatorname{tr}(S) = 62{,}500 + 92{,}500 + 1{,}502 = 156{,}502$.\n'
+                    '• $c_2 = (s_{11}s_{22} - s_{12}^2) + (s_{11}s_{33} - s_{13}^2) + (s_{22}s_{33} - s_{23}^2) = (62{,}5 \\cdot 92{,}5 - 75^2) + (62{,}5 \\cdot 1{,}502 - 9{,}125^2) + (92{,}5 \\cdot 1{,}502 - 11{,}6^2) = 156{,}25 + 10{,}609375 + 4{,}375 = 171{,}234375$.\n'
+                    '• $c_3 = \\det(S) = 62{,}5(92{,}5 \\cdot 1{,}502 - 11{,}6^2) - 75(75 \\cdot 1{,}502 - 11{,}6 \\cdot 9{,}125) + 9{,}125(75 \\cdot 11{,}6 - 92{,}5 \\cdot 9{,}125) = 62{,}5(4{,}375) - 75(6{,}8) + 9{,}125(25{,}9375) = 0{,}1171875$.'
                 ),
+                'formula': r'\lambda^3 - 156{,}502\,\lambda^2 + 171{,}234375\,\lambda - 0{,}1171875 = 0',
+            },
+            {
+                'section': 'Bước 3b — Nghiệm trị riêng và tỷ lệ phương sai',
+                'lead': 'Nghiệm phương trình đặc trưng (sắp xếp theo thứ tự giảm dần):',
+                'text': (
+                    f'• $\\lambda_1 \\approx {ev_bmi[0]:.4f}$ (chiếm $\\frac{{{ev_bmi[0]:.4f}}}{{156{{,}}502}} \\approx {var_ratio[0]:.2f}\\%$ phương sai).\n'
+                    f'• $\\lambda_2 \\approx {ev_bmi[1]:.4f}$ (chiếm $\\frac{{{ev_bmi[1]:.4f}}}{{156{{,}}502}} \\approx {var_ratio[1]:.2f}\\%$ phương sai).\n'
+                    f'• $\\lambda_3 \\approx {ev_bmi[2]:.4f}$ (chiếm $\\frac{{{ev_bmi[2]:.4f}}}{{156{{,}}502}} \\approx {var_ratio[2]:.4f}\\% \\approx 0\\%$ phương sai).\n'
+                    f'Để giảm từ 3 chiều về 2 chiều, ta chọn $K = 2$ trị riêng lớn nhất $\\lambda_1, \\lambda_2$, bảo toàn **{(var_ratio[0]+var_ratio[1]):.4f}% ≈ 100%** tổng phương sai *(kiểm chứng: $\\lambda_1 + \\lambda_2 + \\lambda_3 = 156{{,}}502 = \\operatorname{{tr}}(S)$)*.'
+                    .replace('99.9996', '99,9996')
+                ),
+            },
+            {
+                'section': 'Bước 4a — Tìm vector riêng đơn vị u1',
+                'lead': 'Bước 4 — Tìm và chuẩn hóa hai vector riêng đơn vị $u_1, u_2$',
+                'text': (
+                    f'Giải hệ thuần nhất $(S - \\lambda_j I)v^{{(j)}} = 0$ (chọn $v_1 = 1$, giải hệ 2 phương trình đầu tìm $v_2, v_3$, rồi chuẩn hóa $u_j = v^{{(j)}}/\\|v^{{(j)}}\\|$).\n'
+                    f'• **Ứng với $\\lambda_1 \\approx {ev_bmi[0]:.4f}$:** hệ $(S - {ev_bmi[0]:.4f}I)v = 0$ (2 phương trình đầu):'
+                ),
+                'formula': (
+                    r'\begin{cases}'
+                    r'-92{,}9001\,v_1 + 75\,v_2 + 9{,}125\,v_3 = 0 \\'
+                    r'75\,v_1 - 62{,}9001\,v_2 + 11{,}6\,v_3 = 0'
+                    r'\end{cases}'
+                    r'\;\xrightarrow{v_1 = 1}\;'
+                    r'\begin{cases}'
+                    r'75\,v_2 + 9{,}125\,v_3 = 92{,}9001 \\'
+                    r'-62{,}9001\,v_2 + 11{,}6\,v_3 = -75'
+                    r'\end{cases}'
+                ),
+            },
+            {
+                'section': 'Bước 4b — Kết quả u1 và tìm vector riêng đơn vị u2',
+                'lead': '',
+                'text': (
+                    'Giải hệ 2 ẩn theo quy tắc Cramer: $D = 75(11{,}6) - 9{,}125(-62{,}9001) \\approx 1443{,}9634$, '
+                    '$D_{v_2} = 92{,}9001(11{,}6) - 9{,}125(-75) \\approx 1762{,}0162$, '
+                    '$D_{v_3} = 75(-75) - 92{,}9001(-62{,}9001) \\approx 218{,}4256$. '
+                    f'Suy ra $v_2 = \\frac{{1762{{,}}0162}}{{1443{{,}}9634}} \\approx {v1_raw[1]:.4f}$, $v_3 = \\frac{{218{{,}}4256}}{{1443{{,}}9634}} \\approx {v1_raw[2]:.4f} \\Rightarrow v^{{(1)}} = (1;\\; {v1_raw[1]:.4f};\\; {v1_raw[2]:.4f})^T$. '
+                    f'Độ dài $\\|v^{{(1)}}\\| = \\sqrt{{1^2 + {v1_raw[1]:.4f}^2 + {v1_raw[2]:.4f}^2}} \\approx {n1_raw:.4f}$, chuẩn hóa thu được $u_1 = \\frac{{v^{{(1)}}}}{{\\|v^{{(1)}}\\|}} \\approx {u1_str}$.\n'
+                    f'• **Ứng với $\\lambda_2 \\approx {ev_bmi[1]:.4f}$:** hệ $(S - {ev_bmi[1]:.4f}I)v = 0$ (2 phương trình đầu):'
+                ),
+                'formula': (
+                    r'\begin{cases}'
+                    r'61{,}3988\,v_1 + 75\,v_2 + 9{,}125\,v_3 = 0 \\'
+                    r'75\,v_1 + 91{,}3988\,v_2 + 11{,}6\,v_3 = 0'
+                    r'\end{cases}'
+                    r'\;\xrightarrow{v_1 = 1}\;'
+                    r'\begin{cases}'
+                    r'75\,v_2 + 9{,}125\,v_3 = -61{,}3988 \\'
+                    r'91{,}3988\,v_2 + 11{,}6\,v_3 = -75'
+                    r'\end{cases}'
+                ),
+            },
+            {
+                'section': 'Bước 4c — Kết quả u2 và kiểm chứng trực giao',
+                'lead': '',
+                'text': (
+                    'Giải hệ 2 ẩn theo quy tắc Cramer: $D = 75(11{,}6) - 9{,}125(91{,}3988) \\approx 35{,}9860$, '
+                    '$D_{v_2} = (-61{,}3988)(11{,}6) - 9{,}125(-75) \\approx -27{,}8511$, '
+                    '$D_{v_3} = 75(-75) - (-61{,}3988)(91{,}3988) \\approx -13{,}2234$. '
+                    f'Suy ra $v_2 = \\frac{{-27{{,}}8511}}{{35{{,}}9860}} \\approx {v2_raw[1]:.4f}$, $v_3 = \\frac{{-13{{,}}2234}}{{35{{,}}9860}} \\approx {v2_raw[2]:.4f} \\Rightarrow v^{{(2)}} = (1;\\; {v2_raw[1]:.4f};\\; {v2_raw[2]:.4f})^T$. '
+                    f'Độ dài $\\|v^{{(2)}}\\| = \\sqrt{{1^2 + ({v2_raw[1]:.4f})^2 + ({v2_raw[2]:.4f})^2}} \\approx {n2_raw:.4f}$, chuẩn hóa thu được $u_2 = \\frac{{v^{{(2)}}}}{{\\|v^{{(2)}}\\|}} \\approx {u2_str}$.\n'
+                    f'*(Kiểm chứng trực giao: $u_1^T u_2 \\approx ({U2_bmi[0,0]:.4f})({U2_bmi[0,1]:.4f}) + ({U2_bmi[1,0]:.4f})({U2_bmi[1,1]:.4f}) + ({U2_bmi[2,0]:.4f})({U2_bmi[2,1]:.4f}) \\approx 0$.)*'
+                ),
+            },
+            {
+                'section': 'Bước 5 — Chiếu dữ liệu từ 3D xuống 2D',
+                'lead': 'Bước 5 — Chiếu dữ liệu xuống không gian 2 chiều $Z = \\hat{X}\\cdot U_2$ với $U_2 = [u_1,\\; u_2]$',
+                'text': 'Lập ma trận chiếu $U_2 = [u_1,\\; u_2]$ (cỡ $3 \\times 2$) và công thức tọa độ 2 chiều mới cho từng người $i \\in \\{A, B, C, D, E\\}$:',
+                'formula': (
+                    r'U_2 \approx \begin{bmatrix}'
+                    + f'{U2_bmi[0,0]:.4f} & {U2_bmi[0,1]:.4f}\\\\ '
+                    + f'{U2_bmi[1,0]:.4f} & {U2_bmi[1,1]:.4f}\\\\ '
+                    + f'{U2_bmi[2,0]:.4f} & {U2_bmi[2,1]:.4f}'
+                    + r'\end{bmatrix}, \quad '
+                    + r'\begin{cases}'
+                    + f'z_{{i1}} = {U2_bmi[0,0]:.4f}\\,\\hat{{x}}_{{i1}} + {U2_bmi[1,0]:.4f}\\,\\hat{{x}}_{{i2}} + {U2_bmi[2,0]:.4f}\\,\\hat{{x}}_{{i3}} \\\\'
+                    + f'z_{{i2}} = {U2_bmi[0,1]:.4f}\\,\\hat{{x}}_{{i1}} - {abs(U2_bmi[1,1]):.4f}\\,\\hat{{x}}_{{i2}} - {abs(U2_bmi[2,1]):.4f}\\,\\hat{{x}}_{{i3}}'
+                    + r'\end{cases}'
+                ),
+            },
+            {
+                'section': 'Bước 5b — Thay số chi tiết và bảng kết quả 2D',
+                'lead': '',
+                'text': '\n'.join(proj_lines),
                 'blocks': [{
                     'type': 'table',
-                    'label': 'Dữ liệu sau khi chiếu xuống không gian 2 chiều Z = X̂ · [u₁, u₂]',
-                    'headers': ['Người', 'PC1 (z₁)', 'PC2 (z₂)'],
-                    'rows': [[nm, f'{Z_bmi[i,0]:.4f}', f'{Z_bmi[i,1]:.4f}'] for i, nm in enumerate(['A','B','C','D','E'])],
+                    'label': 'Kết quả bộ dữ liệu sau khi giảm chiều từ 3D xuống 2D ($Z = \\hat{X} \\cdot [u_1,\\; u_2]$)',
+                    'headers': ['Người', 'PC1 ($z_1$)', 'PC2 ($z_2$)'],
+                    'rows': [
+                        [nm, f'{Z_bmi[i,0]:+.2f}'.replace('.', ','), f'{Z_bmi[i,1]:+.2f}'.replace('.', ',')]
+                        for i, nm in enumerate(bmi_names)
+                    ],
                 }],
+            },
+            {
+                'section': 'Nhận xét kết quả PCA',
+                'lead': '',
+                'text': (
+                    '• **Nhận xét:** Hai thành phần chính đầu bảo toàn **99,9996%** phương sai (thành phần thứ 3 có $\\lambda_3 \\approx 0{,}0007 \\approx 0$ vì $\\mathrm{BMI} = \\text{Cân nặng}/(\\text{Chiều cao})^2$ gần như phụ thuộc tuyến tính vào chiều cao và cân nặng trong khoảng đo hẹp). '
+                    'Phương sai mẫu hai cột mới khớp đúng trị riêng: $s^2(\\mathrm{PC1}) = \\lambda_1 \\approx 155{,}40$, $s^2(\\mathrm{PC2}) = \\lambda_2 \\approx 1{,}10$ '
+                    '*(lưu ý: nếu đổi dấu vector riêng thành $-u_1$ hoặc $-u_2$ thì cột tọa độ tương ứng đổi dấu nhưng vẫn biểu diễn cùng không gian chiếu PCA)*.'
+                ),
             },
         ],
     })

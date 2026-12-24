@@ -1,7 +1,7 @@
 {
   "subjectId": "khoa-hoc-du-lieu",
   "version": "2026.12.23-khdl-topics",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "chapters": [
     {
       "number": 1,
@@ -1956,58 +1956,147 @@
       "keywords": [
         "PCA 3D→2D",
         "Ma trận hiệp phương sai 3×3",
+        "Trị riêng & vector riêng",
         "Tỷ lệ phương sai giữ lại"
       ],
       "note": "",
       "steps": [
         {
-          "section": "Bước 1 — Tính vector trung bình và ma trận hiệp phương sai S",
-          "lead": "x̄ = (170; 66; 22,72)",
-          "text": "Tâm hóa $\\hat{X} = X - \\bar{x}$ rồi tính $S = \\frac{1}{4}\\hat{X}^T\\hat{X}$:",
-          "formula": "S = \\begin{bmatrix}62.500 & 75.000 & 9.125\\\\ 75.000 & 92.500 & 11.600\\\\ 9.125 & 11.600 & 1.502\\end{bmatrix}"
-        },
-        {
-          "section": "Bước 2 — Trị riêng, vector riêng và tọa độ 2D sau chiếu",
-          "lead": "Giữ 2 thành phần chính (PC1 + PC2 giải thích 100.00% phương sai)",
-          "text": "• Các trị riêng: $\\lambda_1 \\approx 155.4001$ (99.30%), $\\lambda_2 \\approx 1.1012$ (0.70%), $\\lambda_3 \\approx 0.0007$ (0.00%).\n• $u_1 \\approx (0.6310,\\; 0.7699,\\; 0.0954)^T$; $u_2 \\approx (0.7594,\\; -0.5877,\\; -0.2791)^T$.",
+          "section": "Bước 1 — Tính vector trung bình và tâm hóa dữ liệu",
+          "lead": "Bước 1 — Tính vector trung bình $\\bar{x}$ và ma trận tâm hóa $\\hat{X} = X - \\bar{x}$",
+          "text": "Ký hiệu 3 thuộc tính là $x_1$ (Chiều cao, cm), $x_2$ (Cân nặng, kg), $x_3$ (BMI) với $n = 5$ quan sát. Tính trung bình mẫu của từng thuộc tính:\n• $\\bar{x}_1 = \\frac{160 + 170 + 180 + 175 + 165}{5} = \\frac{850}{5} = 170$.\n• $\\bar{x}_2 = \\frac{55 + 65 + 80 + 70 + 60}{5} = \\frac{330}{5} = 66$.\n• $\\bar{x}_3 = \\frac{21{,}5 + 22{,}5 + 24{,}7 + 22{,}9 + 22{,}0}{5} = \\frac{113{,}6}{5} = 22{,}72$.\nSuy ra vector trung bình $\\bar{x} = (170;\\; 66;\\; 22{,}72)$. Lấy từng hàng của $X$ trừ $\\bar{x}$ ta thu được ma trận tâm hóa $\\hat{X}$ cỡ $5 \\times 3$:",
           "blocks": [
             {
               "type": "table",
-              "label": "Dữ liệu sau khi chiếu xuống không gian 2 chiều Z = X̂ · [u₁, u₂]",
+              "label": "Bảng dữ liệu sau khi tâm hóa $\\hat{X} = X - \\bar{x}$ (kiểm chứng: tổng mỗi cột đều bằng 0)",
               "headers": [
                 "Người",
-                "PC1 (z₁)",
-                "PC2 (z₂)"
+                "$\\hat{x}_1 = x_1 - 170$",
+                "$\\hat{x}_2 = x_2 - 66$",
+                "$\\hat{x}_3 = x_3 - 22{,}72$"
               ],
               "rows": [
                 [
                   "A",
-                  "-14.8952",
-                  "-0.7885"
+                  "-10",
+                  "-11",
+                  "-1,22"
                 ],
                 [
                   "B",
-                  "-0.7909",
-                  "0.6491"
+                  "0",
+                  "-1",
+                  "-0,22"
                 ],
                 [
                   "C",
-                  "17.2775",
-                  "-1.1868"
+                  "+10",
+                  "+14",
+                  "+1,98"
                 ],
                 [
                   "D",
-                  "6.2517",
-                  "1.3959"
+                  "+5",
+                  "+4",
+                  "+0,18"
                 ],
                 [
                   "E",
-                  "-7.8431",
-                  "-0.0697"
+                  "-5",
+                  "-6",
+                  "-0,72"
                 ]
               ]
             }
           ]
+        },
+        {
+          "section": "Bước 2 — Tính ma trận hiệp phương sai mẫu S",
+          "lead": "Bước 2 — Tính ma trận hiệp phương sai mẫu $S = \\frac{1}{n-1}\\hat{X}^T\\hat{X}$",
+          "text": "Với $n - 1 = 4$, ma trận hiệp phương sai $S$ đối xứng cấp $3 \\times 3$ có các phần tử $s_{jk} = s_{kj} = \\frac{1}{4}\\sum_{i=1}^{5}\\hat{x}_{ij}\\hat{x}_{ik}$:\n• $s_{11} = \\frac{(-10)^2 + 0^2 + 10^2 + 5^2 + (-5)^2}{4} = \\frac{100 + 0 + 100 + 25 + 25}{4} = \\frac{250}{4} = 62{,}500$.\n• $s_{22} = \\frac{(-11)^2 + (-1)^2 + 14^2 + 4^2 + (-6)^2}{4} = \\frac{121 + 1 + 196 + 16 + 36}{4} = \\frac{370}{4} = 92{,}500$.\n• $s_{33} = \\frac{(-1{,}22)^2 + (-0{,}22)^2 + 1{,}98^2 + 0{,}18^2 + (-0{,}72)^2}{4} = \\frac{1{,}4884 + 0{,}0484 + 3{,}9204 + 0{,}0324 + 0{,}5184}{4} = \\frac{6{,}008}{4} = 1{,}502$.\n• $s_{12} = s_{21} = \\frac{(-10)(-11) + 0(-1) + 10(14) + 5(4) + (-5)(-6)}{4} = \\frac{110 + 0 + 140 + 20 + 30}{4} = \\frac{300}{4} = 75{,}000$.\n• $s_{13} = s_{31} = \\frac{(-10)(-1{,}22) + 0(-0{,}22) + 10(1{,}98) + 5(0{,}18) + (-5)(-0{,}72)}{4} = \\frac{12{,}2 + 0 + 19{,}8 + 0{,}9 + 3{,}6}{4} = \\frac{36{,}5}{4} = 9{,}125$.\n• $s_{23} = s_{32} = \\frac{(-11)(-1{,}22) + (-1)(-0{,}22) + 14(1{,}98) + 4(0{,}18) + (-6)(-0{,}72)}{4} = \\frac{13{,}42 + 0{,}22 + 27{,}72 + 0{,}72 + 4{,}32}{4} = \\frac{46{,}4}{4} = 11{,}600$.",
+          "formula": "S = \\begin{bmatrix}62.500 & 75.000 & 9.125\\\\ 75.000 & 92.500 & 11.600\\\\ 9.125 & 11.600 & 1.502\\end{bmatrix}"
+        },
+        {
+          "section": "Bước 3 — Lập phương trình đặc trưng và tìm các trị riêng",
+          "lead": "Bước 3 — Lập phương trình đặc trưng $\\det(S - \\lambda I) = 0$ và tìm trị riêng",
+          "text": "Phương trình đặc trưng của ma trận $3 \\times 3$ có dạng $\\lambda^3 - c_1\\lambda^2 + c_2\\lambda - c_3 = 0$, với:\n• $c_1 = \\operatorname{tr}(S) = 62{,}500 + 92{,}500 + 1{,}502 = 156{,}502$.\n• $c_2 = (s_{11}s_{22} - s_{12}^2) + (s_{11}s_{33} - s_{13}^2) + (s_{22}s_{33} - s_{23}^2) = (62{,}5 \\cdot 92{,}5 - 75^2) + (62{,}5 \\cdot 1{,}502 - 9{,}125^2) + (92{,}5 \\cdot 1{,}502 - 11{,}6^2) = 156{,}25 + 10{,}609375 + 4{,}375 = 171{,}234375$.\n• $c_3 = \\det(S) = 62{,}5(92{,}5 \\cdot 1{,}502 - 11{,}6^2) - 75(75 \\cdot 1{,}502 - 11{,}6 \\cdot 9{,}125) + 9{,}125(75 \\cdot 11{,}6 - 92{,}5 \\cdot 9{,}125) = 62{,}5(4{,}375) - 75(6{,}8) + 9{,}125(25{,}9375) = 0{,}1171875$.",
+          "formula": "\\lambda^3 - 156{,}502\\,\\lambda^2 + 171{,}234375\\,\\lambda - 0{,}1171875 = 0"
+        },
+        {
+          "section": "Bước 3b — Nghiệm trị riêng và tỷ lệ phương sai",
+          "lead": "Nghiệm phương trình đặc trưng (sắp xếp theo thứ tự giảm dần):",
+          "text": "• $\\lambda_1 \\approx 155.4001$ (chiếm $\\frac{155.4001}{156{,}502} \\approx 99.30\\%$ phương sai).\n• $\\lambda_2 \\approx 1.1012$ (chiếm $\\frac{1.1012}{156{,}502} \\approx 0.70\\%$ phương sai).\n• $\\lambda_3 \\approx 0.0007$ (chiếm $\\frac{0.0007}{156{,}502} \\approx 0.0004\\% \\approx 0\\%$ phương sai).\nĐể giảm từ 3 chiều về 2 chiều, ta chọn $K = 2$ trị riêng lớn nhất $\\lambda_1, \\lambda_2$, bảo toàn **99,9996% ≈ 100%** tổng phương sai *(kiểm chứng: $\\lambda_1 + \\lambda_2 + \\lambda_3 = 156{,}502 = \\operatorname{tr}(S)$)*."
+        },
+        {
+          "section": "Bước 4a — Tìm vector riêng đơn vị u1",
+          "lead": "Bước 4 — Tìm và chuẩn hóa hai vector riêng đơn vị $u_1, u_2$",
+          "text": "Giải hệ thuần nhất $(S - \\lambda_j I)v^{(j)} = 0$ (chọn $v_1 = 1$, giải hệ 2 phương trình đầu tìm $v_2, v_3$, rồi chuẩn hóa $u_j = v^{(j)}/\\|v^{(j)}\\|$).\n• **Ứng với $\\lambda_1 \\approx 155.4001$:** hệ $(S - 155.4001I)v = 0$ (2 phương trình đầu):",
+          "formula": "\\begin{cases}-92{,}9001\\,v_1 + 75\\,v_2 + 9{,}125\\,v_3 = 0 \\\\75\\,v_1 - 62{,}9001\\,v_2 + 11{,}6\\,v_3 = 0\\end{cases}\\;\\xrightarrow{v_1 = 1}\\;\\begin{cases}75\\,v_2 + 9{,}125\\,v_3 = 92{,}9001 \\\\-62{,}9001\\,v_2 + 11{,}6\\,v_3 = -75\\end{cases}"
+        },
+        {
+          "section": "Bước 4b — Kết quả u1 và tìm vector riêng đơn vị u2",
+          "lead": "",
+          "text": "Giải hệ 2 ẩn theo quy tắc Cramer: $D = 75(11{,}6) - 9{,}125(-62{,}9001) \\approx 1443{,}9634$, $D_{v_2} = 92{,}9001(11{,}6) - 9{,}125(-75) \\approx 1762{,}0162$, $D_{v_3} = 75(-75) - 92{,}9001(-62{,}9001) \\approx 218{,}4256$. Suy ra $v_2 = \\frac{1762{,}0162}{1443{,}9634} \\approx 1.2203$, $v_3 = \\frac{218{,}4256}{1443{,}9634} \\approx 0.1513 \\Rightarrow v^{(1)} = (1;\\; 1.2203;\\; 0.1513)^T$. Độ dài $\\|v^{(1)}\\| = \\sqrt{1^2 + 1.2203^2 + 0.1513^2} \\approx 1.5849$, chuẩn hóa thu được $u_1 = \\frac{v^{(1)}}{\\|v^{(1)}\\|} \\approx (0.6310;\\; 0.7699;\\; 0.0954)^T$.\n• **Ứng với $\\lambda_2 \\approx 1.1012$:** hệ $(S - 1.1012I)v = 0$ (2 phương trình đầu):",
+          "formula": "\\begin{cases}61{,}3988\\,v_1 + 75\\,v_2 + 9{,}125\\,v_3 = 0 \\\\75\\,v_1 + 91{,}3988\\,v_2 + 11{,}6\\,v_3 = 0\\end{cases}\\;\\xrightarrow{v_1 = 1}\\;\\begin{cases}75\\,v_2 + 9{,}125\\,v_3 = -61{,}3988 \\\\91{,}3988\\,v_2 + 11{,}6\\,v_3 = -75\\end{cases}"
+        },
+        {
+          "section": "Bước 4c — Kết quả u2 và kiểm chứng trực giao",
+          "lead": "",
+          "text": "Giải hệ 2 ẩn theo quy tắc Cramer: $D = 75(11{,}6) - 9{,}125(91{,}3988) \\approx 35{,}9860$, $D_{v_2} = (-61{,}3988)(11{,}6) - 9{,}125(-75) \\approx -27{,}8511$, $D_{v_3} = 75(-75) - (-61{,}3988)(91{,}3988) \\approx -13{,}2234$. Suy ra $v_2 = \\frac{-27{,}8511}{35{,}9860} \\approx -0.7739$, $v_3 = \\frac{-13{,}2234}{35{,}9860} \\approx -0.3675 \\Rightarrow v^{(2)} = (1;\\; -0.7739;\\; -0.3675)^T$. Độ dài $\\|v^{(2)}\\| = \\sqrt{1^2 + (-0.7739)^2 + (-0.3675)^2} \\approx 1.3168$, chuẩn hóa thu được $u_2 = \\frac{v^{(2)}}{\\|v^{(2)}\\|} \\approx (0.7594;\\; -0.5877;\\; -0.2791)^T$.\n*(Kiểm chứng trực giao: $u_1^T u_2 \\approx (0.6310)(0.7594) + (0.7699)(-0.5877) + (0.0954)(-0.2791) \\approx 0$.)*"
+        },
+        {
+          "section": "Bước 5 — Chiếu dữ liệu từ 3D xuống 2D",
+          "lead": "Bước 5 — Chiếu dữ liệu xuống không gian 2 chiều $Z = \\hat{X}\\cdot U_2$ với $U_2 = [u_1,\\; u_2]$",
+          "text": "Lập ma trận chiếu $U_2 = [u_1,\\; u_2]$ (cỡ $3 \\times 2$) và công thức tọa độ 2 chiều mới cho từng người $i \\in \\{A, B, C, D, E\\}$:",
+          "formula": "U_2 \\approx \\begin{bmatrix}0.6310 & 0.7594\\\\ 0.7699 & -0.5877\\\\ 0.0954 & -0.2791\\end{bmatrix}, \\quad \\begin{cases}z_{i1} = 0.6310\\,\\hat{x}_{i1} + 0.7699\\,\\hat{x}_{i2} + 0.0954\\,\\hat{x}_{i3} \\\\z_{i2} = 0.7594\\,\\hat{x}_{i1} - 0.5877\\,\\hat{x}_{i2} - 0.2791\\,\\hat{x}_{i3}\\end{cases}"
+        },
+        {
+          "section": "Bước 5b — Thay số chi tiết và bảng kết quả 2D",
+          "lead": "",
+          "text": "• **Người A** $\\hat{x}_A = (-10;\\; -11;\\; -1.22)$: $z_{A1} = (-10)(0.6310) + (-11)(0.7699) + (-1.22)(0.0954) \\approx -14.90$; $z_{A2} = (-10)(0.7594) + (-11)(-0.5877) + (-1.22)(-0.2791) \\approx -0.79$.\n• **Người B** $\\hat{x}_B = (0;\\; -1;\\; -0.22)$: $z_{B1} = 0(0.6310) + (-1)(0.7699) + (-0.22)(0.0954) \\approx -0.79$; $z_{B2} = 0(0.7594) + (-1)(-0.5877) + (-0.22)(-0.2791) \\approx +0.65$.\n• **Người C** $\\hat{x}_C = (10;\\; 14;\\; 1.98)$: $z_{C1} = 10(0.6310) + 14(0.7699) + 1.98(0.0954) \\approx +17.28$; $z_{C2} = 10(0.7594) + 14(-0.5877) + 1.98(-0.2791) \\approx -1.19$.\n• **Người D** $\\hat{x}_D = (5;\\; 4;\\; 0.18)$: $z_{D1} = 5(0.6310) + 4(0.7699) + 0.18(0.0954) \\approx +6.25$; $z_{D2} = 5(0.7594) + 4(-0.5877) + 0.18(-0.2791) \\approx +1.40$.\n• **Người E** $\\hat{x}_E = (-5;\\; -6;\\; -0.72)$: $z_{E1} = (-5)(0.6310) + (-6)(0.7699) + (-0.72)(0.0954) \\approx -7.84$; $z_{E2} = (-5)(0.7594) + (-6)(-0.5877) + (-0.72)(-0.2791) \\approx -0.07$.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Kết quả bộ dữ liệu sau khi giảm chiều từ 3D xuống 2D ($Z = \\hat{X} \\cdot [u_1,\\; u_2]$)",
+              "headers": [
+                "Người",
+                "PC1 ($z_1$)",
+                "PC2 ($z_2$)"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "-14,90",
+                  "-0,79"
+                ],
+                [
+                  "B",
+                  "-0,79",
+                  "+0,65"
+                ],
+                [
+                  "C",
+                  "+17,28",
+                  "-1,19"
+                ],
+                [
+                  "D",
+                  "+6,25",
+                  "+1,40"
+                ],
+                [
+                  "E",
+                  "-7,84",
+                  "-0,07"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Nhận xét kết quả PCA",
+          "lead": "",
+          "text": "• **Nhận xét:** Hai thành phần chính đầu bảo toàn **99,9996%** phương sai (thành phần thứ 3 có $\\lambda_3 \\approx 0{,}0007 \\approx 0$ vì $\\mathrm{BMI} = \\text{Cân nặng}/(\\text{Chiều cao})^2$ gần như phụ thuộc tuyến tính vào chiều cao và cân nặng trong khoảng đo hẹp). Phương sai mẫu hai cột mới khớp đúng trị riêng: $s^2(\\mathrm{PC1}) = \\lambda_1 \\approx 155{,}40$, $s^2(\\mathrm{PC2}) = \\lambda_2 \\approx 1{,}10$ *(lưu ý: nếu đổi dấu vector riêng thành $-u_1$ hoặc $-u_2$ thì cột tọa độ tương ứng đổi dấu nhưng vẫn biểu diễn cùng không gian chiếu PCA)*."
         }
       ]
     },
